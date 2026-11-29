@@ -1,0 +1,2993 @@
+{
+  "scope": "Independent placement-only USB edge audit; no routed/CAM/physical-fit claim.",
+  "missing_preview": "Only USB X/orientations were supplied. Other part placement is the public 9193b3c compact all-top study, not a verified reconstruction of the missing preview.",
+  "manufacturer_reference": "https://www.hestore.hu/prod_getfile.php?id=21618",
+  "fab_screen_reference": "https://jlcpcb.com/capabilities/Capabilities",
+  "manufacturer_mm": {
+    "peg_to_edge": 5.79,
+    "peg_to_mating_face": 6.28,
+    "nominal_face_overhang": 0.49,
+    "layout_tolerance": 0.05
+  },
+  "imported_slot_vs_drawing_mm": {
+    "hole_width": [
+      0.7999984,
+      0.6
+    ],
+    "copper_width": [
+      1.1999976,
+      0.9
+    ],
+    "front_hole_length": [
+      1.1999976,
+      1.4
+    ],
+    "front_copper_length": [
+      1.7999964,
+      1.7
+    ],
+    "rear_hole_length": [
+      1.499997,
+      1.7
+    ],
+    "rear_copper_length": [
+      1.999996,
+      2.0
+    ]
+  },
+  "edge_budget_assumptions_mm": {
+    "project_copper_edge_min": 0.25,
+    "regular_routed_outline_inward": 0.2,
+    "slot_position_outward": 0.075,
+    "slot_positive_size_radial": 0.065,
+    "copper_growth_screen": 0.05,
+    "not_supplier_acceptance": true
+  },
+  "cases": {
+    "baseline": {
+      "input_sha256": "ab9064e010857f392dfa65870b444780a886c4723bfae0fbde2f143f970652c1",
+      "unchanged_non_USB_physical_records": true,
+      "traces": 0,
+      "vias": 0,
+      "native_source_errors": 0,
+      "native_placement": {},
+      "native_selected": {
+        "checkPadPadClearance": 0,
+        "checkPadTraceClearance": 0,
+        "checkCopperToBoardEdgeClearance": 0,
+        "checkDifferentNetViaSpacing": 0,
+        "checkPcbCopperOverKeepout": 0
+      },
+      "independent": {
+        "shorts": 0,
+        "clearance_violations": 0,
+        "drill_spacing_violations": 0,
+        "board_edge_violations": 0,
+        "screw_keepout_violations": 0,
+        "disconnected_nets": 70
+      },
+      "USB": {},
+      "independent_clearance_by_other_component": {}
+    },
+    "flush": {
+      "input_sha256": "3b6d5395ceafcaa531c38ecfddbe5b349489bbe0dd8a4b78a53e6649a7de755b",
+      "unchanged_non_USB_physical_records": true,
+      "traces": 0,
+      "vias": 0,
+      "native_source_errors": 27,
+      "native_placement": {
+        "pcb_component_outside_board_error": 2,
+        "pcb_footprint_overlap_error": 41,
+        "pcb_pad_pad_clearance_error": 37,
+        "pcb_courtyard_overlap_error": 21
+      },
+      "native_selected": {
+        "checkPadPadClearance": 37,
+        "checkPadTraceClearance": 0,
+        "checkCopperToBoardEdgeClearance": 0,
+        "checkDifferentNetViaSpacing": 0,
+        "checkPcbCopperOverKeepout": 0
+      },
+      "independent": {
+        "shorts": 29,
+        "clearance_violations": 37,
+        "drill_spacing_violations": 0,
+        "board_edge_violations": 0,
+        "screw_keepout_violations": 0,
+        "disconnected_nets": 70
+      },
+      "USB": {
+        "J_PD": {
+          "source_pose_mm_deg": [
+            0.15,
+            12.149971099999949,
+            180
+          ],
+          "pcb_center": {
+            "x": 0.15000000000000036,
+            "y": 12.57501464999995
+          },
+          "native_CAD_bounds": {
+            "min": [
+              -4.319999999999999,
+              9.600000000000001,
+              -0.050010999999999806
+            ],
+            "max": [
+              4.62,
+              17.5,
+              4.050989
+            ]
+          },
+          "physical_peg_vs_PCB_hole_y_error_mm": 0.0055961000000532835,
+          "peg_to_edge_mm": 6.2555961000000515,
+          "drawing_predicted_face_overhang_mm": 0.02440389999994874,
+          "CAD_face_overhang_mm": 0.0,
+          "CAD_peg_to_face_mm": 6.249999999999998,
+          "slot_copper_min_edge_mm": 1.6758999000000525,
+          "slot_drill_min_edge_mm": 1.9758993000000515,
+          "all_copper_min_edge_mm": 1.6758999000000525,
+          "all_drill_min_edge_mm": 1.9758993000000515,
+          "lands_and_drills": [
+            {
+              "id": "pcb_plated_hole_0",
+              "kind": "pcb_plated_hole",
+              "port": "EH1",
+              "pin": 2,
+              "net": "GND",
+              "copper_or_NPTH_edge_mm": 1.6758999000000525,
+              "drill_edge_mm": 1.9758993000000515,
+              "copper_edge_after_outline_and_growth_mm": 1.4258999000000525,
+              "drill_edge_after_outline_position_size_mm": 1.6358993000000515
+            },
+            {
+              "id": "pcb_plated_hole_1",
+              "kind": "pcb_plated_hole",
+              "port": "EH2",
+              "pin": 1,
+              "net": "GND",
+              "copper_or_NPTH_edge_mm": 5.755724100000052,
+              "drill_edge_mm": 6.005723600000051,
+              "copper_edge_after_outline_and_growth_mm": 5.505724100000052,
+              "drill_edge_after_outline_position_size_mm": 5.665723600000051
+            },
+            {
+              "id": "pcb_plated_hole_2",
+              "kind": "pcb_plated_hole",
+              "port": "EH3",
+              "pin": 4,
+              "net": "GND",
+              "copper_or_NPTH_edge_mm": 5.755724100000052,
+              "drill_edge_mm": 6.005723600000051,
+              "copper_edge_after_outline_and_growth_mm": 5.505724100000052,
+              "drill_edge_after_outline_position_size_mm": 5.665723600000051
+            },
+            {
+              "id": "pcb_plated_hole_3",
+              "kind": "pcb_plated_hole",
+              "port": "EH4",
+              "pin": 3,
+              "net": "GND",
+              "copper_or_NPTH_edge_mm": 1.6758999000000525,
+              "drill_edge_mm": 1.9758993000000515,
+              "copper_edge_after_outline_and_growth_mm": 1.4258999000000525,
+              "drill_edge_after_outline_position_size_mm": 1.6358993000000515
+            },
+            {
+              "id": "pcb_smtpad_0",
+              "kind": "pcb_smtpad",
+              "port": "SBU2",
+              "pin": 5,
+              "net": null,
+              "copper_or_NPTH_edge_mm": 6.874073400000052,
+              "drill_edge_mm": null,
+              "copper_edge_after_outline_and_growth_mm": 6.624073400000052,
+              "drill_edge_after_outline_position_size_mm": null
+            },
+            {
+              "id": "pcb_smtpad_1",
+              "kind": "pcb_smtpad",
+              "port": "CC1",
+              "pin": 6,
+              "net": "PD_CC1",
+              "copper_or_NPTH_edge_mm": 6.874073400000052,
+              "drill_edge_mm": null,
+              "copper_edge_after_outline_and_growth_mm": 6.624073400000052,
+              "drill_edge_after_outline_position_size_mm": null
+            },
+            {
+              "id": "pcb_smtpad_2",
+              "kind": "pcb_smtpad",
+              "port": "DM2",
+              "pin": 7,
+              "net": null,
+              "copper_or_NPTH_edge_mm": 6.874073400000052,
+              "drill_edge_mm": null,
+              "copper_edge_after_outline_and_growth_mm": 6.624073400000052,
+              "drill_edge_after_outline_position_size_mm": null
+            },
+            {
+              "id": "pcb_smtpad_3",
+              "kind": "pcb_smtpad",
+              "port": "DP1",
+              "pin": 8,
+              "net": null,
+              "copper_or_NPTH_edge_mm": 6.874073400000052,
+              "drill_edge_mm": null,
+              "copper_edge_after_outline_and_growth_mm": 6.624073400000052,
+              "drill_edge_after_outline_position_size_mm": null
+            },
+            {
+              "id": "pcb_smtpad_4",
+              "kind": "pcb_smtpad",
+              "port": "DM1",
+              "pin": 9,
+              "net": null,
+              "copper_or_NPTH_edge_mm": 6.874073400000052,
+              "drill_edge_mm": null,
+              "copper_edge_after_outline_and_growth_mm": 6.624073400000052,
+              "drill_edge_after_outline_position_size_mm": null
+            },
+            {
+              "id": "pcb_smtpad_5",
+              "kind": "pcb_smtpad",
+              "port": "DP2",
+              "pin": 10,
+              "net": null,
+              "copper_or_NPTH_edge_mm": 6.874073400000052,
+              "drill_edge_mm": null,
+              "copper_edge_after_outline_and_growth_mm": 6.624073400000052,
+              "drill_edge_after_outline_position_size_mm": null
+            },
+            {
+              "id": "pcb_smtpad_6",
+              "kind": "pcb_smtpad",
+              "port": "SBU1",
+              "pin": 11,
+              "net": null,
+              "copper_or_NPTH_edge_mm": 6.874073400000052,
+              "drill_edge_mm": null,
+              "copper_edge_after_outline_and_growth_mm": 6.624073400000052,
+              "drill_edge_after_outline_position_size_mm": null
+            },
+            {
+              "id": "pcb_smtpad_7",
+              "kind": "pcb_smtpad",
+              "port": "CC2",
+              "pin": 12,
+              "net": "PD_CC2",
+              "copper_or_NPTH_edge_mm": 6.874073400000052,
+              "drill_edge_mm": null,
+              "copper_edge_after_outline_and_growth_mm": 6.624073400000052,
+              "drill_edge_after_outline_position_size_mm": null
+            },
+            {
+              "id": "pcb_smtpad_8",
+              "kind": "pcb_smtpad",
+              "port": "GND1",
+              "pin": 13,
+              "net": "GND",
+              "copper_or_NPTH_edge_mm": 6.873984500000052,
+              "drill_edge_mm": null,
+              "copper_edge_after_outline_and_growth_mm": 6.623984500000052,
+              "drill_edge_after_outline_position_size_mm": null
+            },
+            {
+              "id": "pcb_smtpad_9",
+              "kind": "pcb_smtpad",
+              "port": "GND2",
+              "pin": 14,
+              "net": "GND",
+              "copper_or_NPTH_edge_mm": 6.87418770000005,
+              "drill_edge_mm": null,
+              "copper_edge_after_outline_and_growth_mm": 6.62418770000005,
+              "drill_edge_after_outline_position_size_mm": null
+            },
+            {
+              "id": "pcb_smtpad_10",
+              "kind": "pcb_smtpad",
+              "port": "VBUS1",
+              "pin": 15,
+              "net": "PD_VBUS",
+              "copper_or_NPTH_edge_mm": 6.874187700000052,
+              "drill_edge_mm": null,
+              "copper_edge_after_outline_and_growth_mm": 6.624187700000052,
+              "drill_edge_after_outline_position_size_mm": null
+            },
+            {
+              "id": "pcb_smtpad_11",
+              "kind": "pcb_smtpad",
+              "port": "VBUS2",
+              "pin": 16,
+              "net": "PD_VBUS",
+              "copper_or_NPTH_edge_mm": 6.874009900000052,
+              "drill_edge_mm": null,
+              "copper_edge_after_outline_and_growth_mm": 6.624009900000052,
+              "drill_edge_after_outline_position_size_mm": null
+            },
+            {
+              "id": "pcb_hole_4",
+              "kind": "pcb_hole",
+              "port": null,
+              "pin": null,
+              "net": null,
+              "copper_or_NPTH_edge_mm": 5.955596700000051,
+              "drill_edge_mm": 5.955596700000051,
+              "copper_edge_after_outline_and_growth_mm": null,
+              "drill_edge_after_outline_position_size_mm": 5.615596700000051
+            },
+            {
+              "id": "pcb_hole_5",
+              "kind": "pcb_hole",
+              "port": null,
+              "pin": null,
+              "net": null,
+              "copper_or_NPTH_edge_mm": 5.955596700000051,
+              "drill_edge_mm": 5.955596700000051,
+              "copper_edge_after_outline_and_growth_mm": null,
+              "drill_edge_after_outline_position_size_mm": 5.615596700000051
+            }
+          ]
+        },
+        "J_DATA": {
+          "source_pose_mm_deg": [
+            -4.55,
+            -12.149971099999949,
+            0
+          ],
+          "pcb_center": {
+            "x": -4.55,
+            "y": -12.57501464999995
+          },
+          "native_CAD_bounds": {
+            "min": [
+              -9.02,
+              -17.500000000000004,
+              -0.050010999999999806
+            ],
+            "max": [
+              -0.08000000000000007,
+              -9.600000000000001,
+              4.050989
+            ]
+          },
+          "physical_peg_vs_PCB_hole_y_error_mm": -0.0055961000000532835,
+          "peg_to_edge_mm": 6.2555961000000515,
+          "drawing_predicted_face_overhang_mm": 0.02440389999994874,
+          "CAD_face_overhang_mm": 3.552713678800501e-15,
+          "CAD_peg_to_face_mm": 6.250000000000002,
+          "slot_copper_min_edge_mm": 1.6758999000000525,
+          "slot_drill_min_edge_mm": 1.9758993000000515,
+          "all_copper_min_edge_mm": 1.6758999000000525,
+          "all_drill_min_edge_mm": 1.9758993000000515,
+          "lands_and_drills": [
+            {
+              "id": "pcb_plated_hole_4",
+              "kind": "pcb_plated_hole",
+              "port": "EH1",
+              "pin": 2,
+              "net": "GND",
+              "copper_or_NPTH_edge_mm": 1.6758999000000525,
+              "drill_edge_mm": 1.9758993000000515,
+              "copper_edge_after_outline_and_growth_mm": 1.4258999000000525,
+              "drill_edge_after_outline_position_size_mm": 1.6358993000000515
+            },
+            {
+              "id": "pcb_plated_hole_5",
+              "kind": "pcb_plated_hole",
+              "port": "EH2",
+              "pin": 1,
+              "net": "GND",
+              "copper_or_NPTH_edge_mm": 5.755724100000052,
+              "drill_edge_mm": 6.005723600000051,
+              "copper_edge_after_outline_and_growth_mm": 5.505724100000052,
+              "drill_edge_after_outline_position_size_mm": 5.665723600000051
+            },
+            {
+              "id": "pcb_plated_hole_6",
+              "kind": "pcb_plated_hole",
+              "port": "EH3",
+              "pin": 4,
+              "net": "GND",
+              "copper_or_NPTH_edge_mm": 5.755724100000052,
+              "drill_edge_mm": 6.005723600000051,
+              "copper_edge_after_outline_and_growth_mm": 5.505724100000052,
+              "drill_edge_after_outline_position_size_mm": 5.665723600000051
+            },
+            {
+              "id": "pcb_plated_hole_7",
+              "kind": "pcb_plated_hole",
+              "port": "EH4",
+              "pin": 3,
+              "net": "GND",
+              "copper_or_NPTH_edge_mm": 1.6758999000000525,
+              "drill_edge_mm": 1.9758993000000515,
+              "copper_edge_after_outline_and_growth_mm": 1.4258999000000525,
+              "drill_edge_after_outline_position_size_mm": 1.6358993000000515
+            },
+            {
+              "id": "pcb_smtpad_12",
+              "kind": "pcb_smtpad",
+              "port": "SBU2",
+              "pin": 5,
+              "net": null,
+              "copper_or_NPTH_edge_mm": 6.874073400000052,
+              "drill_edge_mm": null,
+              "copper_edge_after_outline_and_growth_mm": 6.624073400000052,
+              "drill_edge_after_outline_position_size_mm": null
+            },
+            {
+              "id": "pcb_smtpad_13",
+              "kind": "pcb_smtpad",
+              "port": "CC1",
+              "pin": 6,
+              "net": "DATA_CC1",
+              "copper_or_NPTH_edge_mm": 6.874073400000052,
+              "drill_edge_mm": null,
+              "copper_edge_after_outline_and_growth_mm": 6.624073400000052,
+              "drill_edge_after_outline_position_size_mm": null
+            },
+            {
+              "id": "pcb_smtpad_14",
+              "kind": "pcb_smtpad",
+              "port": "DM2",
+              "pin": 7,
+              "net": "USB_DM",
+              "copper_or_NPTH_edge_mm": 6.874073400000052,
+              "drill_edge_mm": null,
+              "copper_edge_after_outline_and_growth_mm": 6.624073400000052,
+              "drill_edge_after_outline_position_size_mm": null
+            },
+            {
+              "id": "pcb_smtpad_15",
+              "kind": "pcb_smtpad",
+              "port": "DP1",
+              "pin": 8,
+              "net": "USB_DP",
+              "copper_or_NPTH_edge_mm": 6.874073400000052,
+              "drill_edge_mm": null,
+              "copper_edge_after_outline_and_growth_mm": 6.624073400000052,
+              "drill_edge_after_outline_position_size_mm": null
+            },
+            {
+              "id": "pcb_smtpad_16",
+              "kind": "pcb_smtpad",
+              "port": "DM1",
+              "pin": 9,
+              "net": "USB_DM",
+              "copper_or_NPTH_edge_mm": 6.874073400000052,
+              "drill_edge_mm": null,
+              "copper_edge_after_outline_and_growth_mm": 6.624073400000052,
+              "drill_edge_after_outline_position_size_mm": null
+            },
+            {
+              "id": "pcb_smtpad_17",
+              "kind": "pcb_smtpad",
+              "port": "DP2",
+              "pin": 10,
+              "net": "USB_DP",
+              "copper_or_NPTH_edge_mm": 6.874073400000052,
+              "drill_edge_mm": null,
+              "copper_edge_after_outline_and_growth_mm": 6.624073400000052,
+              "drill_edge_after_outline_position_size_mm": null
+            },
+            {
+              "id": "pcb_smtpad_18",
+              "kind": "pcb_smtpad",
+              "port": "SBU1",
+              "pin": 11,
+              "net": null,
+              "copper_or_NPTH_edge_mm": 6.874073400000052,
+              "drill_edge_mm": null,
+              "copper_edge_after_outline_and_growth_mm": 6.624073400000052,
+              "drill_edge_after_outline_position_size_mm": null
+            },
+            {
+              "id": "pcb_smtpad_19",
+              "kind": "pcb_smtpad",
+              "port": "CC2",
+              "pin": 12,
+              "net": "DATA_CC2",
+              "copper_or_NPTH_edge_mm": 6.874073400000052,
+              "drill_edge_mm": null,
+              "copper_edge_after_outline_and_growth_mm": 6.624073400000052,
+              "drill_edge_after_outline_position_size_mm": null
+            },
+            {
+              "id": "pcb_smtpad_20",
+              "kind": "pcb_smtpad",
+              "port": "GND1",
+              "pin": 13,
+              "net": "GND",
+              "copper_or_NPTH_edge_mm": 6.873984500000052,
+              "drill_edge_mm": null,
+              "copper_edge_after_outline_and_growth_mm": 6.623984500000052,
+              "drill_edge_after_outline_position_size_mm": null
+            },
+            {
+              "id": "pcb_smtpad_21",
+              "kind": "pcb_smtpad",
+              "port": "GND2",
+              "pin": 14,
+              "net": "GND",
+              "copper_or_NPTH_edge_mm": 6.874187700000052,
+              "drill_edge_mm": null,
+              "copper_edge_after_outline_and_growth_mm": 6.624187700000052,
+              "drill_edge_after_outline_position_size_mm": null
+            },
+            {
+              "id": "pcb_smtpad_22",
+              "kind": "pcb_smtpad",
+              "port": "VBUS1",
+              "pin": 15,
+              "net": "DATA_VBUS",
+              "copper_or_NPTH_edge_mm": 6.874187700000052,
+              "drill_edge_mm": null,
+              "copper_edge_after_outline_and_growth_mm": 6.624187700000052,
+              "drill_edge_after_outline_position_size_mm": null
+            },
+            {
+              "id": "pcb_smtpad_23",
+              "kind": "pcb_smtpad",
+              "port": "VBUS2",
+              "pin": 16,
+              "net": "DATA_VBUS",
+              "copper_or_NPTH_edge_mm": 6.8740099000000505,
+              "drill_edge_mm": null,
+              "copper_edge_after_outline_and_growth_mm": 6.6240099000000505,
+              "drill_edge_after_outline_position_size_mm": null
+            },
+            {
+              "id": "pcb_hole_6",
+              "kind": "pcb_hole",
+              "port": null,
+              "pin": null,
+              "net": null,
+              "copper_or_NPTH_edge_mm": 5.955596700000051,
+              "drill_edge_mm": 5.955596700000051,
+              "copper_edge_after_outline_and_growth_mm": null,
+              "drill_edge_after_outline_position_size_mm": 5.615596700000051
+            },
+            {
+              "id": "pcb_hole_7",
+              "kind": "pcb_hole",
+              "port": null,
+              "pin": null,
+              "net": null,
+              "copper_or_NPTH_edge_mm": 5.955596700000051,
+              "drill_edge_mm": 5.955596700000051,
+              "copper_edge_after_outline_and_growth_mm": null,
+              "drill_edge_after_outline_position_size_mm": 5.615596700000051
+            }
+          ]
+        }
+      },
+      "independent_clearance_by_other_component": {
+        "BZ1": {
+          "count": 6,
+          "minimum_gap_mm": 0.0,
+          "pairs": [
+            {
+              "a": "pcb_plated_hole_5",
+              "b": "pcb_smtpad_324",
+              "a_ref": "J_DATA.EH2",
+              "b_ref": "BZ1._NEG",
+              "a_net": "GND",
+              "b_net": "BUZZER_SINK",
+              "layer": "top",
+              "clearance_mm": 0.0,
+              "required_mm": 0.15
+            },
+            {
+              "a": "pcb_plated_hole_6",
+              "b": "pcb_smtpad_323",
+              "a_ref": "J_DATA.EH3",
+              "b_ref": "BZ1._POS",
+              "a_net": "GND",
+              "b_net": "V3V3",
+              "layer": "top",
+              "clearance_mm": 0.0,
+              "required_mm": 0.15
+            },
+            {
+              "a": "pcb_smtpad_20",
+              "b": "pcb_smtpad_323",
+              "a_ref": "J_DATA.GND1",
+              "b_ref": "BZ1._POS",
+              "a_net": "GND",
+              "b_net": "V3V3",
+              "layer": "top",
+              "clearance_mm": 0.0,
+              "required_mm": 0.15
+            },
+            {
+              "a": "pcb_smtpad_21",
+              "b": "pcb_smtpad_324",
+              "a_ref": "J_DATA.GND2",
+              "b_ref": "BZ1._NEG",
+              "a_net": "GND",
+              "b_net": "BUZZER_SINK",
+              "layer": "top",
+              "clearance_mm": 0.0,
+              "required_mm": 0.15
+            },
+            {
+              "a": "pcb_smtpad_22",
+              "b": "pcb_smtpad_324",
+              "a_ref": "J_DATA.VBUS1",
+              "b_ref": "BZ1._NEG",
+              "a_net": "DATA_VBUS",
+              "b_net": "BUZZER_SINK",
+              "layer": "top",
+              "clearance_mm": 0.0,
+              "required_mm": 0.15
+            },
+            {
+              "a": "pcb_smtpad_23",
+              "b": "pcb_smtpad_323",
+              "a_ref": "J_DATA.VBUS2",
+              "b_ref": "BZ1._POS",
+              "a_net": "DATA_VBUS",
+              "b_net": "V3V3",
+              "layer": "top",
+              "clearance_mm": 0.0,
+              "required_mm": 0.15
+            }
+          ]
+        },
+        "C_DRV_LOGIC": {
+          "count": 4,
+          "minimum_gap_mm": 0.0,
+          "pairs": [
+            {
+              "a": "pcb_smtpad_0",
+              "b": "pcb_smtpad_223",
+              "a_ref": "J_PD.SBU2",
+              "b_ref": "C_DRV_LOGIC.pin1",
+              "a_net": null,
+              "b_net": "V3V3",
+              "layer": "top",
+              "clearance_mm": 0.0,
+              "required_mm": 0.15
+            },
+            {
+              "a": "pcb_smtpad_1",
+              "b": "pcb_smtpad_222",
+              "a_ref": "J_PD.CC1",
+              "b_ref": "C_DRV_LOGIC.pin2",
+              "a_net": "PD_CC1",
+              "b_net": "GND",
+              "layer": "top",
+              "clearance_mm": 0.0,
+              "required_mm": 0.15
+            },
+            {
+              "a": "pcb_smtpad_2",
+              "b": "pcb_smtpad_222",
+              "a_ref": "J_PD.DM2",
+              "b_ref": "C_DRV_LOGIC.pin2",
+              "a_net": null,
+              "b_net": "GND",
+              "layer": "top",
+              "clearance_mm": 0.0,
+              "required_mm": 0.15
+            },
+            {
+              "a": "pcb_smtpad_11",
+              "b": "pcb_smtpad_223",
+              "a_ref": "J_PD.VBUS2",
+              "b_ref": "C_DRV_LOGIC.pin1",
+              "a_net": "PD_VBUS",
+              "b_net": "V3V3",
+              "layer": "top",
+              "clearance_mm": 0.0,
+              "required_mm": 0.15
+            }
+          ]
+        },
+        "C_IO42": {
+          "count": 4,
+          "minimum_gap_mm": 0.0,
+          "pairs": [
+            {
+              "a": "pcb_smtpad_4",
+              "b": "pcb_smtpad_107",
+              "a_ref": "J_PD.DM1",
+              "b_ref": "C_IO42.pin1",
+              "a_net": null,
+              "b_net": "V3V3",
+              "layer": "top",
+              "clearance_mm": 0.0,
+              "required_mm": 0.15
+            },
+            {
+              "a": "pcb_smtpad_4",
+              "b": "pcb_smtpad_106",
+              "a_ref": "J_PD.DM1",
+              "b_ref": "C_IO42.pin2",
+              "a_net": null,
+              "b_net": "GND",
+              "layer": "top",
+              "clearance_mm": 0.0,
+              "required_mm": 0.15
+            },
+            {
+              "a": "pcb_smtpad_5",
+              "b": "pcb_smtpad_107",
+              "a_ref": "J_PD.DP2",
+              "b_ref": "C_IO42.pin1",
+              "a_net": null,
+              "b_net": "V3V3",
+              "layer": "top",
+              "clearance_mm": 0.0,
+              "required_mm": 0.15
+            },
+            {
+              "a": "pcb_smtpad_5",
+              "b": "pcb_smtpad_106",
+              "a_ref": "J_PD.DP2",
+              "b_ref": "C_IO42.pin2",
+              "a_net": null,
+              "b_net": "GND",
+              "layer": "top",
+              "clearance_mm": 0.0,
+              "required_mm": 0.15
+            }
+          ]
+        },
+        "C_VM_SENSE": {
+          "count": 4,
+          "minimum_gap_mm": 0.004071400000052349,
+          "pairs": [
+            {
+              "a": "pcb_smtpad_0",
+              "b": "pcb_smtpad_165",
+              "a_ref": "J_PD.SBU2",
+              "b_ref": "C_VM_SENSE.pin2",
+              "a_net": null,
+              "b_net": "GND",
+              "layer": "top",
+              "clearance_mm": 0.00407140000005235,
+              "required_mm": 0.15
+            },
+            {
+              "a": "pcb_smtpad_1",
+              "b": "pcb_smtpad_165",
+              "a_ref": "J_PD.CC1",
+              "b_ref": "C_VM_SENSE.pin2",
+              "a_net": "PD_CC1",
+              "b_net": "GND",
+              "layer": "top",
+              "clearance_mm": 0.004071400000052349,
+              "required_mm": 0.15
+            },
+            {
+              "a": "pcb_smtpad_2",
+              "b": "pcb_smtpad_166",
+              "a_ref": "J_PD.DM2",
+              "b_ref": "C_VM_SENSE.pin1",
+              "a_net": null,
+              "b_net": "VM_SENSE",
+              "layer": "top",
+              "clearance_mm": 0.00407140000005235,
+              "required_mm": 0.15
+            },
+            {
+              "a": "pcb_smtpad_3",
+              "b": "pcb_smtpad_166",
+              "a_ref": "J_PD.DP1",
+              "b_ref": "C_VM_SENSE.pin1",
+              "a_net": null,
+              "b_net": "VM_SENSE",
+              "layer": "top",
+              "clearance_mm": 0.00407140000005235,
+              "required_mm": 0.15
+            }
+          ]
+        },
+        "R_BOOT": {
+          "count": 1,
+          "minimum_gap_mm": 0.012896890779985327,
+          "pairs": [
+            {
+              "a": "pcb_plated_hole_0",
+              "b": "pcb_smtpad_135",
+              "a_ref": "J_PD.EH1",
+              "b_ref": "R_BOOT.pin2",
+              "a_net": "GND",
+              "b_net": "BOOT_PAD",
+              "layer": "top",
+              "clearance_mm": 0.012896890779985327,
+              "required_mm": 0.15
+            }
+          ]
+        },
+        "R_DM": {
+          "count": 4,
+          "minimum_gap_mm": 0.0,
+          "pairs": [
+            {
+              "a": "pcb_smtpad_6",
+              "b": "pcb_smtpad_150",
+              "a_ref": "J_PD.SBU1",
+              "b_ref": "R_DM.pin1",
+              "a_net": null,
+              "b_net": "MCU_DM",
+              "layer": "top",
+              "clearance_mm": 0.0,
+              "required_mm": 0.15
+            },
+            {
+              "a": "pcb_smtpad_6",
+              "b": "pcb_smtpad_149",
+              "a_ref": "J_PD.SBU1",
+              "b_ref": "R_DM.pin2",
+              "a_net": null,
+              "b_net": "USB_DM",
+              "layer": "top",
+              "clearance_mm": 0.0,
+              "required_mm": 0.15
+            },
+            {
+              "a": "pcb_smtpad_7",
+              "b": "pcb_smtpad_150",
+              "a_ref": "J_PD.CC2",
+              "b_ref": "R_DM.pin1",
+              "a_net": "PD_CC2",
+              "b_net": "MCU_DM",
+              "layer": "top",
+              "clearance_mm": 0.0,
+              "required_mm": 0.15
+            },
+            {
+              "a": "pcb_smtpad_7",
+              "b": "pcb_smtpad_149",
+              "a_ref": "J_PD.CC2",
+              "b_ref": "R_DM.pin2",
+              "a_net": "PD_CC2",
+              "b_net": "USB_DM",
+              "layer": "top",
+              "clearance_mm": 0.0,
+              "required_mm": 0.15
+            }
+          ]
+        },
+        "R_DP": {
+          "count": 4,
+          "minimum_gap_mm": 0.0,
+          "pairs": [
+            {
+              "a": "pcb_smtpad_9",
+              "b": "pcb_smtpad_152",
+              "a_ref": "J_PD.GND2",
+              "b_ref": "R_DP.pin1",
+              "a_net": "GND",
+              "b_net": "MCU_DP",
+              "layer": "top",
+              "clearance_mm": 0.0,
+              "required_mm": 0.15
+            },
+            {
+              "a": "pcb_smtpad_9",
+              "b": "pcb_smtpad_151",
+              "a_ref": "J_PD.GND2",
+              "b_ref": "R_DP.pin2",
+              "a_net": "GND",
+              "b_net": "USB_DP",
+              "layer": "top",
+              "clearance_mm": 0.0,
+              "required_mm": 0.15
+            },
+            {
+              "a": "pcb_smtpad_10",
+              "b": "pcb_smtpad_152",
+              "a_ref": "J_PD.VBUS1",
+              "b_ref": "R_DP.pin1",
+              "a_net": "PD_VBUS",
+              "b_net": "MCU_DP",
+              "layer": "top",
+              "clearance_mm": 0.0,
+              "required_mm": 0.15
+            },
+            {
+              "a": "pcb_smtpad_10",
+              "b": "pcb_smtpad_151",
+              "a_ref": "J_PD.VBUS1",
+              "b_ref": "R_DP.pin2",
+              "a_net": "PD_VBUS",
+              "b_net": "USB_DP",
+              "layer": "top",
+              "clearance_mm": 0.0,
+              "required_mm": 0.15
+            }
+          ]
+        },
+        "R_IA": {
+          "count": 4,
+          "minimum_gap_mm": 0.0,
+          "pairs": [
+            {
+              "a": "pcb_smtpad_8",
+              "b": "pcb_smtpad_245",
+              "a_ref": "J_PD.GND1",
+              "b_ref": "R_IA.pin1",
+              "a_net": "GND",
+              "b_net": "I_A_RAW",
+              "layer": "top",
+              "clearance_mm": 0.0,
+              "required_mm": 0.15
+            },
+            {
+              "a": "pcb_smtpad_8",
+              "b": "pcb_smtpad_244",
+              "a_ref": "J_PD.GND1",
+              "b_ref": "R_IA.pin2",
+              "a_net": "GND",
+              "b_net": "I_A_ADC",
+              "layer": "top",
+              "clearance_mm": 0.0,
+              "required_mm": 0.15
+            },
+            {
+              "a": "pcb_smtpad_11",
+              "b": "pcb_smtpad_245",
+              "a_ref": "J_PD.VBUS2",
+              "b_ref": "R_IA.pin1",
+              "a_net": "PD_VBUS",
+              "b_net": "I_A_RAW",
+              "layer": "top",
+              "clearance_mm": 0.08005420000000084,
+              "required_mm": 0.15
+            },
+            {
+              "a": "pcb_smtpad_11",
+              "b": "pcb_smtpad_244",
+              "a_ref": "J_PD.VBUS2",
+              "b_ref": "R_IA.pin2",
+              "a_net": "PD_VBUS",
+              "b_net": "I_A_ADC",
+              "layer": "top",
+              "clearance_mm": 0.08005420000000062,
+              "required_mm": 0.15
+            }
+          ]
+        },
+        "R_REF_H": {
+          "count": 1,
+          "minimum_gap_mm": 0.0,
+          "pairs": [
+            {
+              "a": "pcb_plated_hole_2",
+              "b": "pcb_smtpad_264",
+              "a_ref": "J_PD.EH3",
+              "b_ref": "R_REF_H.pin2",
+              "a_net": "GND",
+              "b_net": "VREF",
+              "layer": "top",
+              "clearance_mm": 0.0,
+              "required_mm": 0.15
+            }
+          ]
+        },
+        "R_VM_H": {
+          "count": 1,
+          "minimum_gap_mm": 0.0,
+          "pairs": [
+            {
+              "a": "pcb_plated_hole_0",
+              "b": "pcb_smtpad_161",
+              "a_ref": "J_PD.EH1",
+              "b_ref": "R_VM_H.pin2",
+              "a_net": "GND",
+              "b_net": "VM_SENSE",
+              "layer": "top",
+              "clearance_mm": 0.0,
+              "required_mm": 0.15
+            }
+          ]
+        },
+        "U_FLASH": {
+          "count": 4,
+          "minimum_gap_mm": 0.0,
+          "pairs": [
+            {
+              "a": "pcb_plated_hole_1",
+              "b": "pcb_smtpad_126",
+              "a_ref": "J_PD.EH2",
+              "b_ref": "U_FLASH.IO0",
+              "a_net": "GND",
+              "b_net": "QSPI_SD0",
+              "layer": "top",
+              "clearance_mm": 0.0,
+              "required_mm": 0.15
+            },
+            {
+              "a": "pcb_plated_hole_1",
+              "b": "pcb_smtpad_127",
+              "a_ref": "J_PD.EH2",
+              "b_ref": "U_FLASH.CLK",
+              "a_net": "GND",
+              "b_net": "QSPI_SCLK",
+              "layer": "top",
+              "clearance_mm": 0.0,
+              "required_mm": 0.15
+            },
+            {
+              "a": "pcb_plated_hole_1",
+              "b": "pcb_smtpad_128",
+              "a_ref": "J_PD.EH2",
+              "b_ref": "U_FLASH.IO3",
+              "a_net": "GND",
+              "b_net": "QSPI_SD3",
+              "layer": "top",
+              "clearance_mm": 0.0016878999999998534,
+              "required_mm": 0.15
+            },
+            {
+              "a": "pcb_plated_hole_1",
+              "b": "pcb_smtpad_129",
+              "a_ref": "J_PD.EH2",
+              "b_ref": "U_FLASH.VCC",
+              "a_net": "GND",
+              "b_net": "V3V3",
+              "layer": "top",
+              "clearance_mm": 0.0,
+              "required_mm": 0.15
+            }
+          ]
+        }
+      }
+    },
+    "outward049": {
+      "input_sha256": "e0a160887d463a2a8c31bf42173e0e5f85a09bd6c7e664f7e11b62f9cb1cdc29",
+      "unchanged_non_USB_physical_records": true,
+      "traces": 0,
+      "vias": 0,
+      "native_source_errors": 20,
+      "native_placement": {
+        "pcb_component_outside_board_error": 2,
+        "pcb_footprint_overlap_error": 45,
+        "pcb_pad_pad_clearance_error": 37,
+        "pcb_courtyard_overlap_error": 18
+      },
+      "native_selected": {
+        "checkPadPadClearance": 37,
+        "checkPadTraceClearance": 0,
+        "checkCopperToBoardEdgeClearance": 0,
+        "checkDifferentNetViaSpacing": 0,
+        "checkPcbCopperOverKeepout": 0
+      },
+      "independent": {
+        "shorts": 34,
+        "clearance_violations": 37,
+        "drill_spacing_violations": 0,
+        "board_edge_violations": 0,
+        "screw_keepout_violations": 0,
+        "disconnected_nets": 70
+      },
+      "USB": {
+        "J_PD": {
+          "source_pose_mm_deg": [
+            0.15,
+            12.639971099999949,
+            180
+          ],
+          "pcb_center": {
+            "x": 0.15000000000000036,
+            "y": 13.065014649999949
+          },
+          "native_CAD_bounds": {
+            "min": [
+              -4.319999999999999,
+              10.09,
+              -0.050010999999999806
+            ],
+            "max": [
+              4.62,
+              17.990000000000002,
+              4.050989
+            ]
+          },
+          "physical_peg_vs_PCB_hole_y_error_mm": 0.005596100000051507,
+          "peg_to_edge_mm": 5.765596100000051,
+          "drawing_predicted_face_overhang_mm": 0.514403899999949,
+          "CAD_face_overhang_mm": 0.490000000000002,
+          "CAD_peg_to_face_mm": 6.250000000000002,
+          "slot_copper_min_edge_mm": 1.1858999000000523,
+          "slot_drill_min_edge_mm": 1.4858993000000495,
+          "all_copper_min_edge_mm": 1.1858999000000523,
+          "all_drill_min_edge_mm": 1.4858993000000495,
+          "lands_and_drills": [
+            {
+              "id": "pcb_plated_hole_0",
+              "kind": "pcb_plated_hole",
+              "port": "EH1",
+              "pin": 2,
+              "net": "GND",
+              "copper_or_NPTH_edge_mm": 1.1858999000000523,
+              "drill_edge_mm": 1.4858993000000495,
+              "copper_edge_after_outline_and_growth_mm": 0.9358999000000523,
+              "drill_edge_after_outline_position_size_mm": 1.1458993000000495
+            },
+            {
+              "id": "pcb_plated_hole_1",
+              "kind": "pcb_plated_hole",
+              "port": "EH2",
+              "pin": 1,
+              "net": "GND",
+              "copper_or_NPTH_edge_mm": 5.265724100000051,
+              "drill_edge_mm": 5.515723600000051,
+              "copper_edge_after_outline_and_growth_mm": 5.015724100000051,
+              "drill_edge_after_outline_position_size_mm": 5.175723600000051
+            },
+            {
+              "id": "pcb_plated_hole_2",
+              "kind": "pcb_plated_hole",
+              "port": "EH3",
+              "pin": 4,
+              "net": "GND",
+              "copper_or_NPTH_edge_mm": 5.265724100000051,
+              "drill_edge_mm": 5.515723600000051,
+              "copper_edge_after_outline_and_growth_mm": 5.015724100000051,
+              "drill_edge_after_outline_position_size_mm": 5.175723600000051
+            },
+            {
+              "id": "pcb_plated_hole_3",
+              "kind": "pcb_plated_hole",
+              "port": "EH4",
+              "pin": 3,
+              "net": "GND",
+              "copper_or_NPTH_edge_mm": 1.1858999000000523,
+              "drill_edge_mm": 1.4858993000000495,
+              "copper_edge_after_outline_and_growth_mm": 0.9358999000000523,
+              "drill_edge_after_outline_position_size_mm": 1.1458993000000495
+            },
+            {
+              "id": "pcb_smtpad_0",
+              "kind": "pcb_smtpad",
+              "port": "SBU2",
+              "pin": 5,
+              "net": null,
+              "copper_or_NPTH_edge_mm": 6.384073400000052,
+              "drill_edge_mm": null,
+              "copper_edge_after_outline_and_growth_mm": 6.134073400000052,
+              "drill_edge_after_outline_position_size_mm": null
+            },
+            {
+              "id": "pcb_smtpad_1",
+              "kind": "pcb_smtpad",
+              "port": "CC1",
+              "pin": 6,
+              "net": "PD_CC1",
+              "copper_or_NPTH_edge_mm": 6.384073400000052,
+              "drill_edge_mm": null,
+              "copper_edge_after_outline_and_growth_mm": 6.134073400000052,
+              "drill_edge_after_outline_position_size_mm": null
+            },
+            {
+              "id": "pcb_smtpad_2",
+              "kind": "pcb_smtpad",
+              "port": "DM2",
+              "pin": 7,
+              "net": null,
+              "copper_or_NPTH_edge_mm": 6.384073400000052,
+              "drill_edge_mm": null,
+              "copper_edge_after_outline_and_growth_mm": 6.134073400000052,
+              "drill_edge_after_outline_position_size_mm": null
+            },
+            {
+              "id": "pcb_smtpad_3",
+              "kind": "pcb_smtpad",
+              "port": "DP1",
+              "pin": 8,
+              "net": null,
+              "copper_or_NPTH_edge_mm": 6.384073400000052,
+              "drill_edge_mm": null,
+              "copper_edge_after_outline_and_growth_mm": 6.134073400000052,
+              "drill_edge_after_outline_position_size_mm": null
+            },
+            {
+              "id": "pcb_smtpad_4",
+              "kind": "pcb_smtpad",
+              "port": "DM1",
+              "pin": 9,
+              "net": null,
+              "copper_or_NPTH_edge_mm": 6.384073400000052,
+              "drill_edge_mm": null,
+              "copper_edge_after_outline_and_growth_mm": 6.134073400000052,
+              "drill_edge_after_outline_position_size_mm": null
+            },
+            {
+              "id": "pcb_smtpad_5",
+              "kind": "pcb_smtpad",
+              "port": "DP2",
+              "pin": 10,
+              "net": null,
+              "copper_or_NPTH_edge_mm": 6.384073400000052,
+              "drill_edge_mm": null,
+              "copper_edge_after_outline_and_growth_mm": 6.134073400000052,
+              "drill_edge_after_outline_position_size_mm": null
+            },
+            {
+              "id": "pcb_smtpad_6",
+              "kind": "pcb_smtpad",
+              "port": "SBU1",
+              "pin": 11,
+              "net": null,
+              "copper_or_NPTH_edge_mm": 6.384073400000052,
+              "drill_edge_mm": null,
+              "copper_edge_after_outline_and_growth_mm": 6.134073400000052,
+              "drill_edge_after_outline_position_size_mm": null
+            },
+            {
+              "id": "pcb_smtpad_7",
+              "kind": "pcb_smtpad",
+              "port": "CC2",
+              "pin": 12,
+              "net": "PD_CC2",
+              "copper_or_NPTH_edge_mm": 6.384073400000052,
+              "drill_edge_mm": null,
+              "copper_edge_after_outline_and_growth_mm": 6.134073400000052,
+              "drill_edge_after_outline_position_size_mm": null
+            },
+            {
+              "id": "pcb_smtpad_8",
+              "kind": "pcb_smtpad",
+              "port": "GND1",
+              "pin": 13,
+              "net": "GND",
+              "copper_or_NPTH_edge_mm": 6.383984500000052,
+              "drill_edge_mm": null,
+              "copper_edge_after_outline_and_growth_mm": 6.133984500000052,
+              "drill_edge_after_outline_position_size_mm": null
+            },
+            {
+              "id": "pcb_smtpad_9",
+              "kind": "pcb_smtpad",
+              "port": "GND2",
+              "pin": 14,
+              "net": "GND",
+              "copper_or_NPTH_edge_mm": 6.3841877000000515,
+              "drill_edge_mm": null,
+              "copper_edge_after_outline_and_growth_mm": 6.1341877000000515,
+              "drill_edge_after_outline_position_size_mm": null
+            },
+            {
+              "id": "pcb_smtpad_10",
+              "kind": "pcb_smtpad",
+              "port": "VBUS1",
+              "pin": 15,
+              "net": "PD_VBUS",
+              "copper_or_NPTH_edge_mm": 6.3841877000000515,
+              "drill_edge_mm": null,
+              "copper_edge_after_outline_and_growth_mm": 6.1341877000000515,
+              "drill_edge_after_outline_position_size_mm": null
+            },
+            {
+              "id": "pcb_smtpad_11",
+              "kind": "pcb_smtpad",
+              "port": "VBUS2",
+              "pin": 16,
+              "net": "PD_VBUS",
+              "copper_or_NPTH_edge_mm": 6.384009900000052,
+              "drill_edge_mm": null,
+              "copper_edge_after_outline_and_growth_mm": 6.134009900000052,
+              "drill_edge_after_outline_position_size_mm": null
+            },
+            {
+              "id": "pcb_hole_4",
+              "kind": "pcb_hole",
+              "port": null,
+              "pin": null,
+              "net": null,
+              "copper_or_NPTH_edge_mm": 5.4655967000000505,
+              "drill_edge_mm": 5.4655967000000505,
+              "copper_edge_after_outline_and_growth_mm": null,
+              "drill_edge_after_outline_position_size_mm": 5.125596700000051
+            },
+            {
+              "id": "pcb_hole_5",
+              "kind": "pcb_hole",
+              "port": null,
+              "pin": null,
+              "net": null,
+              "copper_or_NPTH_edge_mm": 5.4655967000000505,
+              "drill_edge_mm": 5.4655967000000505,
+              "copper_edge_after_outline_and_growth_mm": null,
+              "drill_edge_after_outline_position_size_mm": 5.125596700000051
+            }
+          ]
+        },
+        "J_DATA": {
+          "source_pose_mm_deg": [
+            -4.55,
+            -12.639971099999949,
+            0
+          ],
+          "pcb_center": {
+            "x": -4.55,
+            "y": -13.065014649999949
+          },
+          "native_CAD_bounds": {
+            "min": [
+              -9.02,
+              -17.990000000000002,
+              -0.050010999999999806
+            ],
+            "max": [
+              -0.08000000000000007,
+              -10.09,
+              4.050989
+            ]
+          },
+          "physical_peg_vs_PCB_hole_y_error_mm": -0.005596100000051507,
+          "peg_to_edge_mm": 5.765596100000051,
+          "drawing_predicted_face_overhang_mm": 0.514403899999949,
+          "CAD_face_overhang_mm": 0.490000000000002,
+          "CAD_peg_to_face_mm": 6.250000000000002,
+          "slot_copper_min_edge_mm": 1.1858999000000487,
+          "slot_drill_min_edge_mm": 1.4858993000000495,
+          "all_copper_min_edge_mm": 1.1858999000000487,
+          "all_drill_min_edge_mm": 1.4858993000000495,
+          "lands_and_drills": [
+            {
+              "id": "pcb_plated_hole_4",
+              "kind": "pcb_plated_hole",
+              "port": "EH1",
+              "pin": 2,
+              "net": "GND",
+              "copper_or_NPTH_edge_mm": 1.1858999000000487,
+              "drill_edge_mm": 1.4858993000000495,
+              "copper_edge_after_outline_and_growth_mm": 0.9358999000000487,
+              "drill_edge_after_outline_position_size_mm": 1.1458993000000495
+            },
+            {
+              "id": "pcb_plated_hole_5",
+              "kind": "pcb_plated_hole",
+              "port": "EH2",
+              "pin": 1,
+              "net": "GND",
+              "copper_or_NPTH_edge_mm": 5.265724100000051,
+              "drill_edge_mm": 5.515723600000051,
+              "copper_edge_after_outline_and_growth_mm": 5.015724100000051,
+              "drill_edge_after_outline_position_size_mm": 5.175723600000051
+            },
+            {
+              "id": "pcb_plated_hole_6",
+              "kind": "pcb_plated_hole",
+              "port": "EH3",
+              "pin": 4,
+              "net": "GND",
+              "copper_or_NPTH_edge_mm": 5.265724100000051,
+              "drill_edge_mm": 5.515723600000051,
+              "copper_edge_after_outline_and_growth_mm": 5.015724100000051,
+              "drill_edge_after_outline_position_size_mm": 5.175723600000051
+            },
+            {
+              "id": "pcb_plated_hole_7",
+              "kind": "pcb_plated_hole",
+              "port": "EH4",
+              "pin": 3,
+              "net": "GND",
+              "copper_or_NPTH_edge_mm": 1.1858999000000487,
+              "drill_edge_mm": 1.4858993000000495,
+              "copper_edge_after_outline_and_growth_mm": 0.9358999000000487,
+              "drill_edge_after_outline_position_size_mm": 1.1458993000000495
+            },
+            {
+              "id": "pcb_smtpad_12",
+              "kind": "pcb_smtpad",
+              "port": "SBU2",
+              "pin": 5,
+              "net": null,
+              "copper_or_NPTH_edge_mm": 6.384073400000052,
+              "drill_edge_mm": null,
+              "copper_edge_after_outline_and_growth_mm": 6.134073400000052,
+              "drill_edge_after_outline_position_size_mm": null
+            },
+            {
+              "id": "pcb_smtpad_13",
+              "kind": "pcb_smtpad",
+              "port": "CC1",
+              "pin": 6,
+              "net": "DATA_CC1",
+              "copper_or_NPTH_edge_mm": 6.384073400000052,
+              "drill_edge_mm": null,
+              "copper_edge_after_outline_and_growth_mm": 6.134073400000052,
+              "drill_edge_after_outline_position_size_mm": null
+            },
+            {
+              "id": "pcb_smtpad_14",
+              "kind": "pcb_smtpad",
+              "port": "DM2",
+              "pin": 7,
+              "net": "USB_DM",
+              "copper_or_NPTH_edge_mm": 6.384073400000052,
+              "drill_edge_mm": null,
+              "copper_edge_after_outline_and_growth_mm": 6.134073400000052,
+              "drill_edge_after_outline_position_size_mm": null
+            },
+            {
+              "id": "pcb_smtpad_15",
+              "kind": "pcb_smtpad",
+              "port": "DP1",
+              "pin": 8,
+              "net": "USB_DP",
+              "copper_or_NPTH_edge_mm": 6.384073400000052,
+              "drill_edge_mm": null,
+              "copper_edge_after_outline_and_growth_mm": 6.134073400000052,
+              "drill_edge_after_outline_position_size_mm": null
+            },
+            {
+              "id": "pcb_smtpad_16",
+              "kind": "pcb_smtpad",
+              "port": "DM1",
+              "pin": 9,
+              "net": "USB_DM",
+              "copper_or_NPTH_edge_mm": 6.384073400000052,
+              "drill_edge_mm": null,
+              "copper_edge_after_outline_and_growth_mm": 6.134073400000052,
+              "drill_edge_after_outline_position_size_mm": null
+            },
+            {
+              "id": "pcb_smtpad_17",
+              "kind": "pcb_smtpad",
+              "port": "DP2",
+              "pin": 10,
+              "net": "USB_DP",
+              "copper_or_NPTH_edge_mm": 6.384073400000052,
+              "drill_edge_mm": null,
+              "copper_edge_after_outline_and_growth_mm": 6.134073400000052,
+              "drill_edge_after_outline_position_size_mm": null
+            },
+            {
+              "id": "pcb_smtpad_18",
+              "kind": "pcb_smtpad",
+              "port": "SBU1",
+              "pin": 11,
+              "net": null,
+              "copper_or_NPTH_edge_mm": 6.384073400000052,
+              "drill_edge_mm": null,
+              "copper_edge_after_outline_and_growth_mm": 6.134073400000052,
+              "drill_edge_after_outline_position_size_mm": null
+            },
+            {
+              "id": "pcb_smtpad_19",
+              "kind": "pcb_smtpad",
+              "port": "CC2",
+              "pin": 12,
+              "net": "DATA_CC2",
+              "copper_or_NPTH_edge_mm": 6.384073400000052,
+              "drill_edge_mm": null,
+              "copper_edge_after_outline_and_growth_mm": 6.134073400000052,
+              "drill_edge_after_outline_position_size_mm": null
+            },
+            {
+              "id": "pcb_smtpad_20",
+              "kind": "pcb_smtpad",
+              "port": "GND1",
+              "pin": 13,
+              "net": "GND",
+              "copper_or_NPTH_edge_mm": 6.383984500000052,
+              "drill_edge_mm": null,
+              "copper_edge_after_outline_and_growth_mm": 6.133984500000052,
+              "drill_edge_after_outline_position_size_mm": null
+            },
+            {
+              "id": "pcb_smtpad_21",
+              "kind": "pcb_smtpad",
+              "port": "GND2",
+              "pin": 14,
+              "net": "GND",
+              "copper_or_NPTH_edge_mm": 6.3841877000000515,
+              "drill_edge_mm": null,
+              "copper_edge_after_outline_and_growth_mm": 6.1341877000000515,
+              "drill_edge_after_outline_position_size_mm": null
+            },
+            {
+              "id": "pcb_smtpad_22",
+              "kind": "pcb_smtpad",
+              "port": "VBUS1",
+              "pin": 15,
+              "net": "DATA_VBUS",
+              "copper_or_NPTH_edge_mm": 6.3841877000000515,
+              "drill_edge_mm": null,
+              "copper_edge_after_outline_and_growth_mm": 6.1341877000000515,
+              "drill_edge_after_outline_position_size_mm": null
+            },
+            {
+              "id": "pcb_smtpad_23",
+              "kind": "pcb_smtpad",
+              "port": "VBUS2",
+              "pin": 16,
+              "net": "DATA_VBUS",
+              "copper_or_NPTH_edge_mm": 6.384009900000052,
+              "drill_edge_mm": null,
+              "copper_edge_after_outline_and_growth_mm": 6.134009900000052,
+              "drill_edge_after_outline_position_size_mm": null
+            },
+            {
+              "id": "pcb_hole_6",
+              "kind": "pcb_hole",
+              "port": null,
+              "pin": null,
+              "net": null,
+              "copper_or_NPTH_edge_mm": 5.4655967000000505,
+              "drill_edge_mm": 5.4655967000000505,
+              "copper_edge_after_outline_and_growth_mm": null,
+              "drill_edge_after_outline_position_size_mm": 5.125596700000051
+            },
+            {
+              "id": "pcb_hole_7",
+              "kind": "pcb_hole",
+              "port": null,
+              "pin": null,
+              "net": null,
+              "copper_or_NPTH_edge_mm": 5.4655967000000505,
+              "drill_edge_mm": 5.4655967000000505,
+              "copper_edge_after_outline_and_growth_mm": null,
+              "drill_edge_after_outline_position_size_mm": 5.125596700000051
+            }
+          ]
+        }
+      },
+      "independent_clearance_by_other_component": {
+        "BZ1": {
+          "count": 6,
+          "minimum_gap_mm": 0.0,
+          "pairs": [
+            {
+              "a": "pcb_plated_hole_5",
+              "b": "pcb_smtpad_324",
+              "a_ref": "J_DATA.EH2",
+              "b_ref": "BZ1._NEG",
+              "a_net": "GND",
+              "b_net": "BUZZER_SINK",
+              "layer": "top",
+              "clearance_mm": 0.0,
+              "required_mm": 0.15
+            },
+            {
+              "a": "pcb_plated_hole_6",
+              "b": "pcb_smtpad_323",
+              "a_ref": "J_DATA.EH3",
+              "b_ref": "BZ1._POS",
+              "a_net": "GND",
+              "b_net": "V3V3",
+              "layer": "top",
+              "clearance_mm": 0.0,
+              "required_mm": 0.15
+            },
+            {
+              "a": "pcb_smtpad_20",
+              "b": "pcb_smtpad_323",
+              "a_ref": "J_DATA.GND1",
+              "b_ref": "BZ1._POS",
+              "a_net": "GND",
+              "b_net": "V3V3",
+              "layer": "top",
+              "clearance_mm": 0.0,
+              "required_mm": 0.15
+            },
+            {
+              "a": "pcb_smtpad_21",
+              "b": "pcb_smtpad_324",
+              "a_ref": "J_DATA.GND2",
+              "b_ref": "BZ1._NEG",
+              "a_net": "GND",
+              "b_net": "BUZZER_SINK",
+              "layer": "top",
+              "clearance_mm": 0.0,
+              "required_mm": 0.15
+            },
+            {
+              "a": "pcb_smtpad_22",
+              "b": "pcb_smtpad_324",
+              "a_ref": "J_DATA.VBUS1",
+              "b_ref": "BZ1._NEG",
+              "a_net": "DATA_VBUS",
+              "b_net": "BUZZER_SINK",
+              "layer": "top",
+              "clearance_mm": 0.0,
+              "required_mm": 0.15
+            },
+            {
+              "a": "pcb_smtpad_23",
+              "b": "pcb_smtpad_323",
+              "a_ref": "J_DATA.VBUS2",
+              "b_ref": "BZ1._POS",
+              "a_net": "DATA_VBUS",
+              "b_net": "V3V3",
+              "layer": "top",
+              "clearance_mm": 0.0,
+              "required_mm": 0.15
+            }
+          ]
+        },
+        "C_DRV_LOGIC": {
+          "count": 4,
+          "minimum_gap_mm": 0.0,
+          "pairs": [
+            {
+              "a": "pcb_smtpad_0",
+              "b": "pcb_smtpad_223",
+              "a_ref": "J_PD.SBU2",
+              "b_ref": "C_DRV_LOGIC.pin1",
+              "a_net": null,
+              "b_net": "V3V3",
+              "layer": "top",
+              "clearance_mm": 0.0,
+              "required_mm": 0.15
+            },
+            {
+              "a": "pcb_smtpad_1",
+              "b": "pcb_smtpad_222",
+              "a_ref": "J_PD.CC1",
+              "b_ref": "C_DRV_LOGIC.pin2",
+              "a_net": "PD_CC1",
+              "b_net": "GND",
+              "layer": "top",
+              "clearance_mm": 0.0,
+              "required_mm": 0.15
+            },
+            {
+              "a": "pcb_smtpad_2",
+              "b": "pcb_smtpad_222",
+              "a_ref": "J_PD.DM2",
+              "b_ref": "C_DRV_LOGIC.pin2",
+              "a_net": null,
+              "b_net": "GND",
+              "layer": "top",
+              "clearance_mm": 0.0,
+              "required_mm": 0.15
+            },
+            {
+              "a": "pcb_smtpad_11",
+              "b": "pcb_smtpad_223",
+              "a_ref": "J_PD.VBUS2",
+              "b_ref": "C_DRV_LOGIC.pin1",
+              "a_net": "PD_VBUS",
+              "b_net": "V3V3",
+              "layer": "top",
+              "clearance_mm": 0.0,
+              "required_mm": 0.15
+            }
+          ]
+        },
+        "C_IO42": {
+          "count": 4,
+          "minimum_gap_mm": 0.0,
+          "pairs": [
+            {
+              "a": "pcb_smtpad_4",
+              "b": "pcb_smtpad_107",
+              "a_ref": "J_PD.DM1",
+              "b_ref": "C_IO42.pin1",
+              "a_net": null,
+              "b_net": "V3V3",
+              "layer": "top",
+              "clearance_mm": 0.0,
+              "required_mm": 0.15
+            },
+            {
+              "a": "pcb_smtpad_4",
+              "b": "pcb_smtpad_106",
+              "a_ref": "J_PD.DM1",
+              "b_ref": "C_IO42.pin2",
+              "a_net": null,
+              "b_net": "GND",
+              "layer": "top",
+              "clearance_mm": 0.0,
+              "required_mm": 0.15
+            },
+            {
+              "a": "pcb_smtpad_5",
+              "b": "pcb_smtpad_107",
+              "a_ref": "J_PD.DP2",
+              "b_ref": "C_IO42.pin1",
+              "a_net": null,
+              "b_net": "V3V3",
+              "layer": "top",
+              "clearance_mm": 0.0,
+              "required_mm": 0.15
+            },
+            {
+              "a": "pcb_smtpad_5",
+              "b": "pcb_smtpad_106",
+              "a_ref": "J_PD.DP2",
+              "b_ref": "C_IO42.pin2",
+              "a_net": null,
+              "b_net": "GND",
+              "layer": "top",
+              "clearance_mm": 0.0,
+              "required_mm": 0.15
+            }
+          ]
+        },
+        "C_IO49": {
+          "count": 1,
+          "minimum_gap_mm": 0.0,
+          "pairs": [
+            {
+              "a": "pcb_plated_hole_1",
+              "b": "pcb_smtpad_109",
+              "a_ref": "J_PD.EH2",
+              "b_ref": "C_IO49.pin1",
+              "a_net": "GND",
+              "b_net": "V3V3",
+              "layer": "top",
+              "clearance_mm": 0.0,
+              "required_mm": 0.15
+            }
+          ]
+        },
+        "C_VM_SENSE": {
+          "count": 4,
+          "minimum_gap_mm": 0.0,
+          "pairs": [
+            {
+              "a": "pcb_smtpad_0",
+              "b": "pcb_smtpad_165",
+              "a_ref": "J_PD.SBU2",
+              "b_ref": "C_VM_SENSE.pin2",
+              "a_net": null,
+              "b_net": "GND",
+              "layer": "top",
+              "clearance_mm": 0.0,
+              "required_mm": 0.15
+            },
+            {
+              "a": "pcb_smtpad_1",
+              "b": "pcb_smtpad_165",
+              "a_ref": "J_PD.CC1",
+              "b_ref": "C_VM_SENSE.pin2",
+              "a_net": "PD_CC1",
+              "b_net": "GND",
+              "layer": "top",
+              "clearance_mm": 0.0,
+              "required_mm": 0.15
+            },
+            {
+              "a": "pcb_smtpad_2",
+              "b": "pcb_smtpad_166",
+              "a_ref": "J_PD.DM2",
+              "b_ref": "C_VM_SENSE.pin1",
+              "a_net": null,
+              "b_net": "VM_SENSE",
+              "layer": "top",
+              "clearance_mm": 0.0,
+              "required_mm": 0.15
+            },
+            {
+              "a": "pcb_smtpad_3",
+              "b": "pcb_smtpad_166",
+              "a_ref": "J_PD.DP1",
+              "b_ref": "C_VM_SENSE.pin1",
+              "a_net": null,
+              "b_net": "VM_SENSE",
+              "layer": "top",
+              "clearance_mm": 0.0,
+              "required_mm": 0.15
+            }
+          ]
+        },
+        "R_BOOT": {
+          "count": 1,
+          "minimum_gap_mm": 0.0,
+          "pairs": [
+            {
+              "a": "pcb_plated_hole_0",
+              "b": "pcb_smtpad_135",
+              "a_ref": "J_PD.EH1",
+              "b_ref": "R_BOOT.pin2",
+              "a_net": "GND",
+              "b_net": "BOOT_PAD",
+              "layer": "top",
+              "clearance_mm": 0.0,
+              "required_mm": 0.15
+            }
+          ]
+        },
+        "R_DM": {
+          "count": 4,
+          "minimum_gap_mm": 0.0,
+          "pairs": [
+            {
+              "a": "pcb_smtpad_6",
+              "b": "pcb_smtpad_150",
+              "a_ref": "J_PD.SBU1",
+              "b_ref": "R_DM.pin1",
+              "a_net": null,
+              "b_net": "MCU_DM",
+              "layer": "top",
+              "clearance_mm": 0.0,
+              "required_mm": 0.15
+            },
+            {
+              "a": "pcb_smtpad_6",
+              "b": "pcb_smtpad_149",
+              "a_ref": "J_PD.SBU1",
+              "b_ref": "R_DM.pin2",
+              "a_net": null,
+              "b_net": "USB_DM",
+              "layer": "top",
+              "clearance_mm": 0.0,
+              "required_mm": 0.15
+            },
+            {
+              "a": "pcb_smtpad_7",
+              "b": "pcb_smtpad_150",
+              "a_ref": "J_PD.CC2",
+              "b_ref": "R_DM.pin1",
+              "a_net": "PD_CC2",
+              "b_net": "MCU_DM",
+              "layer": "top",
+              "clearance_mm": 0.0,
+              "required_mm": 0.15
+            },
+            {
+              "a": "pcb_smtpad_7",
+              "b": "pcb_smtpad_149",
+              "a_ref": "J_PD.CC2",
+              "b_ref": "R_DM.pin2",
+              "a_net": "PD_CC2",
+              "b_net": "USB_DM",
+              "layer": "top",
+              "clearance_mm": 0.0,
+              "required_mm": 0.15
+            }
+          ]
+        },
+        "R_DP": {
+          "count": 4,
+          "minimum_gap_mm": 0.0,
+          "pairs": [
+            {
+              "a": "pcb_smtpad_9",
+              "b": "pcb_smtpad_152",
+              "a_ref": "J_PD.GND2",
+              "b_ref": "R_DP.pin1",
+              "a_net": "GND",
+              "b_net": "MCU_DP",
+              "layer": "top",
+              "clearance_mm": 0.0,
+              "required_mm": 0.15
+            },
+            {
+              "a": "pcb_smtpad_9",
+              "b": "pcb_smtpad_151",
+              "a_ref": "J_PD.GND2",
+              "b_ref": "R_DP.pin2",
+              "a_net": "GND",
+              "b_net": "USB_DP",
+              "layer": "top",
+              "clearance_mm": 0.0,
+              "required_mm": 0.15
+            },
+            {
+              "a": "pcb_smtpad_10",
+              "b": "pcb_smtpad_152",
+              "a_ref": "J_PD.VBUS1",
+              "b_ref": "R_DP.pin1",
+              "a_net": "PD_VBUS",
+              "b_net": "MCU_DP",
+              "layer": "top",
+              "clearance_mm": 0.0,
+              "required_mm": 0.15
+            },
+            {
+              "a": "pcb_smtpad_10",
+              "b": "pcb_smtpad_151",
+              "a_ref": "J_PD.VBUS1",
+              "b_ref": "R_DP.pin2",
+              "a_net": "PD_VBUS",
+              "b_net": "USB_DP",
+              "layer": "top",
+              "clearance_mm": 0.0,
+              "required_mm": 0.15
+            }
+          ]
+        },
+        "R_IA": {
+          "count": 4,
+          "minimum_gap_mm": 0.0,
+          "pairs": [
+            {
+              "a": "pcb_smtpad_8",
+              "b": "pcb_smtpad_245",
+              "a_ref": "J_PD.GND1",
+              "b_ref": "R_IA.pin1",
+              "a_net": "GND",
+              "b_net": "I_A_RAW",
+              "layer": "top",
+              "clearance_mm": 0.0,
+              "required_mm": 0.15
+            },
+            {
+              "a": "pcb_smtpad_8",
+              "b": "pcb_smtpad_244",
+              "a_ref": "J_PD.GND1",
+              "b_ref": "R_IA.pin2",
+              "a_net": "GND",
+              "b_net": "I_A_ADC",
+              "layer": "top",
+              "clearance_mm": 0.0,
+              "required_mm": 0.15
+            },
+            {
+              "a": "pcb_smtpad_11",
+              "b": "pcb_smtpad_245",
+              "a_ref": "J_PD.VBUS2",
+              "b_ref": "R_IA.pin1",
+              "a_net": "PD_VBUS",
+              "b_net": "I_A_RAW",
+              "layer": "top",
+              "clearance_mm": 0.080054200000001,
+              "required_mm": 0.15
+            },
+            {
+              "a": "pcb_smtpad_11",
+              "b": "pcb_smtpad_244",
+              "a_ref": "J_PD.VBUS2",
+              "b_ref": "R_IA.pin2",
+              "a_net": "PD_VBUS",
+              "b_net": "I_A_ADC",
+              "layer": "top",
+              "clearance_mm": 0.08005420000000071,
+              "required_mm": 0.15
+            }
+          ]
+        },
+        "R_REF_H": {
+          "count": 1,
+          "minimum_gap_mm": 0.0,
+          "pairs": [
+            {
+              "a": "pcb_plated_hole_2",
+              "b": "pcb_smtpad_264",
+              "a_ref": "J_PD.EH3",
+              "b_ref": "R_REF_H.pin2",
+              "a_net": "GND",
+              "b_net": "VREF",
+              "layer": "top",
+              "clearance_mm": 0.0,
+              "required_mm": 0.15
+            }
+          ]
+        },
+        "R_VM_H": {
+          "count": 1,
+          "minimum_gap_mm": 0.0,
+          "pairs": [
+            {
+              "a": "pcb_plated_hole_0",
+              "b": "pcb_smtpad_161",
+              "a_ref": "J_PD.EH1",
+              "b_ref": "R_VM_H.pin2",
+              "a_net": "GND",
+              "b_net": "VM_SENSE",
+              "layer": "top",
+              "clearance_mm": 0.0,
+              "required_mm": 0.15
+            }
+          ]
+        },
+        "U_FLASH": {
+          "count": 3,
+          "minimum_gap_mm": 0.0,
+          "pairs": [
+            {
+              "a": "pcb_plated_hole_1",
+              "b": "pcb_smtpad_127",
+              "a_ref": "J_PD.EH2",
+              "b_ref": "U_FLASH.CLK",
+              "a_net": "GND",
+              "b_net": "QSPI_SCLK",
+              "layer": "top",
+              "clearance_mm": 0.0,
+              "required_mm": 0.15
+            },
+            {
+              "a": "pcb_plated_hole_1",
+              "b": "pcb_smtpad_128",
+              "a_ref": "J_PD.EH2",
+              "b_ref": "U_FLASH.IO3",
+              "a_net": "GND",
+              "b_net": "QSPI_SD3",
+              "layer": "top",
+              "clearance_mm": 0.0,
+              "required_mm": 0.15
+            },
+            {
+              "a": "pcb_plated_hole_1",
+              "b": "pcb_smtpad_129",
+              "a_ref": "J_PD.EH2",
+              "b_ref": "U_FLASH.VCC",
+              "a_net": "GND",
+              "b_net": "V3V3",
+              "layer": "top",
+              "clearance_mm": 0.0016878999999998534,
+              "required_mm": 0.15
+            }
+          ]
+        }
+      }
+    },
+    "datum": {
+      "input_sha256": "881ce20e145e68b8aca5fccc5a4c342362dfd0e5b1d125577ca3041a94e75181",
+      "unchanged_non_USB_physical_records": true,
+      "traces": 0,
+      "vias": 0,
+      "native_source_errors": 20,
+      "native_placement": {
+        "pcb_component_outside_board_error": 2,
+        "pcb_footprint_overlap_error": 45,
+        "pcb_pad_pad_clearance_error": 37,
+        "pcb_courtyard_overlap_error": 18
+      },
+      "native_selected": {
+        "checkPadPadClearance": 37,
+        "checkPadTraceClearance": 0,
+        "checkCopperToBoardEdgeClearance": 0,
+        "checkDifferentNetViaSpacing": 0,
+        "checkPcbCopperOverKeepout": 0
+      },
+      "independent": {
+        "shorts": 34,
+        "clearance_violations": 37,
+        "drill_spacing_violations": 0,
+        "board_edge_violations": 0,
+        "screw_keepout_violations": 0,
+        "disconnected_nets": 70
+      },
+      "USB": {
+        "J_PD": {
+          "source_pose_mm_deg": [
+            0.15,
+            12.6155672,
+            180
+          ],
+          "pcb_center": {
+            "x": 0.15000000000000036,
+            "y": 13.040610749999999
+          },
+          "native_CAD_bounds": {
+            "min": [
+              -4.319999999999999,
+              10.06559610000005,
+              -0.050010999999999806
+            ],
+            "max": [
+              4.62,
+              17.96559610000005,
+              4.050989
+            ]
+          },
+          "physical_peg_vs_PCB_hole_y_error_mm": 0.005596100000051507,
+          "peg_to_edge_mm": 5.790000000000001,
+          "drawing_predicted_face_overhang_mm": 0.4899999999999993,
+          "CAD_face_overhang_mm": 0.4655961000000488,
+          "CAD_peg_to_face_mm": 6.249999999999998,
+          "slot_copper_min_edge_mm": 1.2103037999999984,
+          "slot_drill_min_edge_mm": 1.510303200000001,
+          "all_copper_min_edge_mm": 1.2103037999999984,
+          "all_drill_min_edge_mm": 1.510303200000001,
+          "lands_and_drills": [
+            {
+              "id": "pcb_plated_hole_0",
+              "kind": "pcb_plated_hole",
+              "port": "EH1",
+              "pin": 2,
+              "net": "GND",
+              "copper_or_NPTH_edge_mm": 1.2103037999999984,
+              "drill_edge_mm": 1.510303200000001,
+              "copper_edge_after_outline_and_growth_mm": 0.9603037999999984,
+              "drill_edge_after_outline_position_size_mm": 1.1703032000000009
+            },
+            {
+              "id": "pcb_plated_hole_1",
+              "kind": "pcb_plated_hole",
+              "port": "EH2",
+              "pin": 1,
+              "net": "GND",
+              "copper_or_NPTH_edge_mm": 5.290128000000001,
+              "drill_edge_mm": 5.5401275000000005,
+              "copper_edge_after_outline_and_growth_mm": 5.040128000000001,
+              "drill_edge_after_outline_position_size_mm": 5.200127500000001
+            },
+            {
+              "id": "pcb_plated_hole_2",
+              "kind": "pcb_plated_hole",
+              "port": "EH3",
+              "pin": 4,
+              "net": "GND",
+              "copper_or_NPTH_edge_mm": 5.290128000000001,
+              "drill_edge_mm": 5.5401275000000005,
+              "copper_edge_after_outline_and_growth_mm": 5.040128000000001,
+              "drill_edge_after_outline_position_size_mm": 5.200127500000001
+            },
+            {
+              "id": "pcb_plated_hole_3",
+              "kind": "pcb_plated_hole",
+              "port": "EH4",
+              "pin": 3,
+              "net": "GND",
+              "copper_or_NPTH_edge_mm": 1.2103037999999984,
+              "drill_edge_mm": 1.510303200000001,
+              "copper_edge_after_outline_and_growth_mm": 0.9603037999999984,
+              "drill_edge_after_outline_position_size_mm": 1.1703032000000009
+            },
+            {
+              "id": "pcb_smtpad_0",
+              "kind": "pcb_smtpad",
+              "port": "SBU2",
+              "pin": 5,
+              "net": null,
+              "copper_or_NPTH_edge_mm": 6.408477300000001,
+              "drill_edge_mm": null,
+              "copper_edge_after_outline_and_growth_mm": 6.158477300000001,
+              "drill_edge_after_outline_position_size_mm": null
+            },
+            {
+              "id": "pcb_smtpad_1",
+              "kind": "pcb_smtpad",
+              "port": "CC1",
+              "pin": 6,
+              "net": "PD_CC1",
+              "copper_or_NPTH_edge_mm": 6.408477300000001,
+              "drill_edge_mm": null,
+              "copper_edge_after_outline_and_growth_mm": 6.158477300000001,
+              "drill_edge_after_outline_position_size_mm": null
+            },
+            {
+              "id": "pcb_smtpad_2",
+              "kind": "pcb_smtpad",
+              "port": "DM2",
+              "pin": 7,
+              "net": null,
+              "copper_or_NPTH_edge_mm": 6.408477300000001,
+              "drill_edge_mm": null,
+              "copper_edge_after_outline_and_growth_mm": 6.158477300000001,
+              "drill_edge_after_outline_position_size_mm": null
+            },
+            {
+              "id": "pcb_smtpad_3",
+              "kind": "pcb_smtpad",
+              "port": "DP1",
+              "pin": 8,
+              "net": null,
+              "copper_or_NPTH_edge_mm": 6.408477300000001,
+              "drill_edge_mm": null,
+              "copper_edge_after_outline_and_growth_mm": 6.158477300000001,
+              "drill_edge_after_outline_position_size_mm": null
+            },
+            {
+              "id": "pcb_smtpad_4",
+              "kind": "pcb_smtpad",
+              "port": "DM1",
+              "pin": 9,
+              "net": null,
+              "copper_or_NPTH_edge_mm": 6.408477300000001,
+              "drill_edge_mm": null,
+              "copper_edge_after_outline_and_growth_mm": 6.158477300000001,
+              "drill_edge_after_outline_position_size_mm": null
+            },
+            {
+              "id": "pcb_smtpad_5",
+              "kind": "pcb_smtpad",
+              "port": "DP2",
+              "pin": 10,
+              "net": null,
+              "copper_or_NPTH_edge_mm": 6.408477300000001,
+              "drill_edge_mm": null,
+              "copper_edge_after_outline_and_growth_mm": 6.158477300000001,
+              "drill_edge_after_outline_position_size_mm": null
+            },
+            {
+              "id": "pcb_smtpad_6",
+              "kind": "pcb_smtpad",
+              "port": "SBU1",
+              "pin": 11,
+              "net": null,
+              "copper_or_NPTH_edge_mm": 6.408477300000001,
+              "drill_edge_mm": null,
+              "copper_edge_after_outline_and_growth_mm": 6.158477300000001,
+              "drill_edge_after_outline_position_size_mm": null
+            },
+            {
+              "id": "pcb_smtpad_7",
+              "kind": "pcb_smtpad",
+              "port": "CC2",
+              "pin": 12,
+              "net": "PD_CC2",
+              "copper_or_NPTH_edge_mm": 6.408477300000001,
+              "drill_edge_mm": null,
+              "copper_edge_after_outline_and_growth_mm": 6.158477300000001,
+              "drill_edge_after_outline_position_size_mm": null
+            },
+            {
+              "id": "pcb_smtpad_8",
+              "kind": "pcb_smtpad",
+              "port": "GND1",
+              "pin": 13,
+              "net": "GND",
+              "copper_or_NPTH_edge_mm": 6.4083884000000015,
+              "drill_edge_mm": null,
+              "copper_edge_after_outline_and_growth_mm": 6.1583884000000015,
+              "drill_edge_after_outline_position_size_mm": null
+            },
+            {
+              "id": "pcb_smtpad_9",
+              "kind": "pcb_smtpad",
+              "port": "GND2",
+              "pin": 14,
+              "net": "GND",
+              "copper_or_NPTH_edge_mm": 6.408591600000001,
+              "drill_edge_mm": null,
+              "copper_edge_after_outline_and_growth_mm": 6.158591600000001,
+              "drill_edge_after_outline_position_size_mm": null
+            },
+            {
+              "id": "pcb_smtpad_10",
+              "kind": "pcb_smtpad",
+              "port": "VBUS1",
+              "pin": 15,
+              "net": "PD_VBUS",
+              "copper_or_NPTH_edge_mm": 6.408591600000001,
+              "drill_edge_mm": null,
+              "copper_edge_after_outline_and_growth_mm": 6.158591600000001,
+              "drill_edge_after_outline_position_size_mm": null
+            },
+            {
+              "id": "pcb_smtpad_11",
+              "kind": "pcb_smtpad",
+              "port": "VBUS2",
+              "pin": 16,
+              "net": "PD_VBUS",
+              "copper_or_NPTH_edge_mm": 6.408413800000002,
+              "drill_edge_mm": null,
+              "copper_edge_after_outline_and_growth_mm": 6.158413800000002,
+              "drill_edge_after_outline_position_size_mm": null
+            },
+            {
+              "id": "pcb_hole_4",
+              "kind": "pcb_hole",
+              "port": null,
+              "pin": null,
+              "net": null,
+              "copper_or_NPTH_edge_mm": 5.4900006,
+              "drill_edge_mm": 5.4900006,
+              "copper_edge_after_outline_and_growth_mm": null,
+              "drill_edge_after_outline_position_size_mm": 5.1500006
+            },
+            {
+              "id": "pcb_hole_5",
+              "kind": "pcb_hole",
+              "port": null,
+              "pin": null,
+              "net": null,
+              "copper_or_NPTH_edge_mm": 5.4900006,
+              "drill_edge_mm": 5.4900006,
+              "copper_edge_after_outline_and_growth_mm": null,
+              "drill_edge_after_outline_position_size_mm": 5.1500006
+            }
+          ]
+        },
+        "J_DATA": {
+          "source_pose_mm_deg": [
+            -4.55,
+            -12.6155672,
+            0
+          ],
+          "pcb_center": {
+            "x": -4.55,
+            "y": -13.040610749999999
+          },
+          "native_CAD_bounds": {
+            "min": [
+              -9.02,
+              -17.965596100000052,
+              -0.050010999999999806
+            ],
+            "max": [
+              -0.08000000000000007,
+              -10.06559610000005,
+              4.050989
+            ]
+          },
+          "physical_peg_vs_PCB_hole_y_error_mm": -0.005596100000051507,
+          "peg_to_edge_mm": 5.790000000000001,
+          "drawing_predicted_face_overhang_mm": 0.4899999999999993,
+          "CAD_face_overhang_mm": 0.46559610000005236,
+          "CAD_peg_to_face_mm": 6.250000000000002,
+          "slot_copper_min_edge_mm": 1.2103037999999984,
+          "slot_drill_min_edge_mm": 1.510303200000001,
+          "all_copper_min_edge_mm": 1.2103037999999984,
+          "all_drill_min_edge_mm": 1.510303200000001,
+          "lands_and_drills": [
+            {
+              "id": "pcb_plated_hole_4",
+              "kind": "pcb_plated_hole",
+              "port": "EH1",
+              "pin": 2,
+              "net": "GND",
+              "copper_or_NPTH_edge_mm": 1.2103037999999984,
+              "drill_edge_mm": 1.510303200000001,
+              "copper_edge_after_outline_and_growth_mm": 0.9603037999999984,
+              "drill_edge_after_outline_position_size_mm": 1.1703032000000009
+            },
+            {
+              "id": "pcb_plated_hole_5",
+              "kind": "pcb_plated_hole",
+              "port": "EH2",
+              "pin": 1,
+              "net": "GND",
+              "copper_or_NPTH_edge_mm": 5.290128000000001,
+              "drill_edge_mm": 5.5401275000000005,
+              "copper_edge_after_outline_and_growth_mm": 5.040128000000001,
+              "drill_edge_after_outline_position_size_mm": 5.200127500000001
+            },
+            {
+              "id": "pcb_plated_hole_6",
+              "kind": "pcb_plated_hole",
+              "port": "EH3",
+              "pin": 4,
+              "net": "GND",
+              "copper_or_NPTH_edge_mm": 5.290128000000001,
+              "drill_edge_mm": 5.5401275000000005,
+              "copper_edge_after_outline_and_growth_mm": 5.040128000000001,
+              "drill_edge_after_outline_position_size_mm": 5.200127500000001
+            },
+            {
+              "id": "pcb_plated_hole_7",
+              "kind": "pcb_plated_hole",
+              "port": "EH4",
+              "pin": 3,
+              "net": "GND",
+              "copper_or_NPTH_edge_mm": 1.2103037999999984,
+              "drill_edge_mm": 1.510303200000001,
+              "copper_edge_after_outline_and_growth_mm": 0.9603037999999984,
+              "drill_edge_after_outline_position_size_mm": 1.1703032000000009
+            },
+            {
+              "id": "pcb_smtpad_12",
+              "kind": "pcb_smtpad",
+              "port": "SBU2",
+              "pin": 5,
+              "net": null,
+              "copper_or_NPTH_edge_mm": 6.408477300000001,
+              "drill_edge_mm": null,
+              "copper_edge_after_outline_and_growth_mm": 6.158477300000001,
+              "drill_edge_after_outline_position_size_mm": null
+            },
+            {
+              "id": "pcb_smtpad_13",
+              "kind": "pcb_smtpad",
+              "port": "CC1",
+              "pin": 6,
+              "net": "DATA_CC1",
+              "copper_or_NPTH_edge_mm": 6.408477300000001,
+              "drill_edge_mm": null,
+              "copper_edge_after_outline_and_growth_mm": 6.158477300000001,
+              "drill_edge_after_outline_position_size_mm": null
+            },
+            {
+              "id": "pcb_smtpad_14",
+              "kind": "pcb_smtpad",
+              "port": "DM2",
+              "pin": 7,
+              "net": "USB_DM",
+              "copper_or_NPTH_edge_mm": 6.408477300000001,
+              "drill_edge_mm": null,
+              "copper_edge_after_outline_and_growth_mm": 6.158477300000001,
+              "drill_edge_after_outline_position_size_mm": null
+            },
+            {
+              "id": "pcb_smtpad_15",
+              "kind": "pcb_smtpad",
+              "port": "DP1",
+              "pin": 8,
+              "net": "USB_DP",
+              "copper_or_NPTH_edge_mm": 6.408477300000001,
+              "drill_edge_mm": null,
+              "copper_edge_after_outline_and_growth_mm": 6.158477300000001,
+              "drill_edge_after_outline_position_size_mm": null
+            },
+            {
+              "id": "pcb_smtpad_16",
+              "kind": "pcb_smtpad",
+              "port": "DM1",
+              "pin": 9,
+              "net": "USB_DM",
+              "copper_or_NPTH_edge_mm": 6.408477300000001,
+              "drill_edge_mm": null,
+              "copper_edge_after_outline_and_growth_mm": 6.158477300000001,
+              "drill_edge_after_outline_position_size_mm": null
+            },
+            {
+              "id": "pcb_smtpad_17",
+              "kind": "pcb_smtpad",
+              "port": "DP2",
+              "pin": 10,
+              "net": "USB_DP",
+              "copper_or_NPTH_edge_mm": 6.408477300000001,
+              "drill_edge_mm": null,
+              "copper_edge_after_outline_and_growth_mm": 6.158477300000001,
+              "drill_edge_after_outline_position_size_mm": null
+            },
+            {
+              "id": "pcb_smtpad_18",
+              "kind": "pcb_smtpad",
+              "port": "SBU1",
+              "pin": 11,
+              "net": null,
+              "copper_or_NPTH_edge_mm": 6.408477300000001,
+              "drill_edge_mm": null,
+              "copper_edge_after_outline_and_growth_mm": 6.158477300000001,
+              "drill_edge_after_outline_position_size_mm": null
+            },
+            {
+              "id": "pcb_smtpad_19",
+              "kind": "pcb_smtpad",
+              "port": "CC2",
+              "pin": 12,
+              "net": "DATA_CC2",
+              "copper_or_NPTH_edge_mm": 6.408477300000001,
+              "drill_edge_mm": null,
+              "copper_edge_after_outline_and_growth_mm": 6.158477300000001,
+              "drill_edge_after_outline_position_size_mm": null
+            },
+            {
+              "id": "pcb_smtpad_20",
+              "kind": "pcb_smtpad",
+              "port": "GND1",
+              "pin": 13,
+              "net": "GND",
+              "copper_or_NPTH_edge_mm": 6.4083884000000015,
+              "drill_edge_mm": null,
+              "copper_edge_after_outline_and_growth_mm": 6.1583884000000015,
+              "drill_edge_after_outline_position_size_mm": null
+            },
+            {
+              "id": "pcb_smtpad_21",
+              "kind": "pcb_smtpad",
+              "port": "GND2",
+              "pin": 14,
+              "net": "GND",
+              "copper_or_NPTH_edge_mm": 6.408591600000001,
+              "drill_edge_mm": null,
+              "copper_edge_after_outline_and_growth_mm": 6.158591600000001,
+              "drill_edge_after_outline_position_size_mm": null
+            },
+            {
+              "id": "pcb_smtpad_22",
+              "kind": "pcb_smtpad",
+              "port": "VBUS1",
+              "pin": 15,
+              "net": "DATA_VBUS",
+              "copper_or_NPTH_edge_mm": 6.408591600000001,
+              "drill_edge_mm": null,
+              "copper_edge_after_outline_and_growth_mm": 6.158591600000001,
+              "drill_edge_after_outline_position_size_mm": null
+            },
+            {
+              "id": "pcb_smtpad_23",
+              "kind": "pcb_smtpad",
+              "port": "VBUS2",
+              "pin": 16,
+              "net": "DATA_VBUS",
+              "copper_or_NPTH_edge_mm": 6.408413800000002,
+              "drill_edge_mm": null,
+              "copper_edge_after_outline_and_growth_mm": 6.158413800000002,
+              "drill_edge_after_outline_position_size_mm": null
+            },
+            {
+              "id": "pcb_hole_6",
+              "kind": "pcb_hole",
+              "port": null,
+              "pin": null,
+              "net": null,
+              "copper_or_NPTH_edge_mm": 5.4900006,
+              "drill_edge_mm": 5.4900006,
+              "copper_edge_after_outline_and_growth_mm": null,
+              "drill_edge_after_outline_position_size_mm": 5.1500006
+            },
+            {
+              "id": "pcb_hole_7",
+              "kind": "pcb_hole",
+              "port": null,
+              "pin": null,
+              "net": null,
+              "copper_or_NPTH_edge_mm": 5.4900006,
+              "drill_edge_mm": 5.4900006,
+              "copper_edge_after_outline_and_growth_mm": null,
+              "drill_edge_after_outline_position_size_mm": 5.1500006
+            }
+          ]
+        }
+      },
+      "independent_clearance_by_other_component": {
+        "BZ1": {
+          "count": 6,
+          "minimum_gap_mm": 0.0,
+          "pairs": [
+            {
+              "a": "pcb_plated_hole_5",
+              "b": "pcb_smtpad_324",
+              "a_ref": "J_DATA.EH2",
+              "b_ref": "BZ1._NEG",
+              "a_net": "GND",
+              "b_net": "BUZZER_SINK",
+              "layer": "top",
+              "clearance_mm": 0.0,
+              "required_mm": 0.15
+            },
+            {
+              "a": "pcb_plated_hole_6",
+              "b": "pcb_smtpad_323",
+              "a_ref": "J_DATA.EH3",
+              "b_ref": "BZ1._POS",
+              "a_net": "GND",
+              "b_net": "V3V3",
+              "layer": "top",
+              "clearance_mm": 0.0,
+              "required_mm": 0.15
+            },
+            {
+              "a": "pcb_smtpad_20",
+              "b": "pcb_smtpad_323",
+              "a_ref": "J_DATA.GND1",
+              "b_ref": "BZ1._POS",
+              "a_net": "GND",
+              "b_net": "V3V3",
+              "layer": "top",
+              "clearance_mm": 0.0,
+              "required_mm": 0.15
+            },
+            {
+              "a": "pcb_smtpad_21",
+              "b": "pcb_smtpad_324",
+              "a_ref": "J_DATA.GND2",
+              "b_ref": "BZ1._NEG",
+              "a_net": "GND",
+              "b_net": "BUZZER_SINK",
+              "layer": "top",
+              "clearance_mm": 0.0,
+              "required_mm": 0.15
+            },
+            {
+              "a": "pcb_smtpad_22",
+              "b": "pcb_smtpad_324",
+              "a_ref": "J_DATA.VBUS1",
+              "b_ref": "BZ1._NEG",
+              "a_net": "DATA_VBUS",
+              "b_net": "BUZZER_SINK",
+              "layer": "top",
+              "clearance_mm": 0.0,
+              "required_mm": 0.15
+            },
+            {
+              "a": "pcb_smtpad_23",
+              "b": "pcb_smtpad_323",
+              "a_ref": "J_DATA.VBUS2",
+              "b_ref": "BZ1._POS",
+              "a_net": "DATA_VBUS",
+              "b_net": "V3V3",
+              "layer": "top",
+              "clearance_mm": 0.0,
+              "required_mm": 0.15
+            }
+          ]
+        },
+        "C_DRV_LOGIC": {
+          "count": 4,
+          "minimum_gap_mm": 0.0,
+          "pairs": [
+            {
+              "a": "pcb_smtpad_0",
+              "b": "pcb_smtpad_223",
+              "a_ref": "J_PD.SBU2",
+              "b_ref": "C_DRV_LOGIC.pin1",
+              "a_net": null,
+              "b_net": "V3V3",
+              "layer": "top",
+              "clearance_mm": 0.0,
+              "required_mm": 0.15
+            },
+            {
+              "a": "pcb_smtpad_1",
+              "b": "pcb_smtpad_222",
+              "a_ref": "J_PD.CC1",
+              "b_ref": "C_DRV_LOGIC.pin2",
+              "a_net": "PD_CC1",
+              "b_net": "GND",
+              "layer": "top",
+              "clearance_mm": 0.0,
+              "required_mm": 0.15
+            },
+            {
+              "a": "pcb_smtpad_2",
+              "b": "pcb_smtpad_222",
+              "a_ref": "J_PD.DM2",
+              "b_ref": "C_DRV_LOGIC.pin2",
+              "a_net": null,
+              "b_net": "GND",
+              "layer": "top",
+              "clearance_mm": 0.0,
+              "required_mm": 0.15
+            },
+            {
+              "a": "pcb_smtpad_11",
+              "b": "pcb_smtpad_223",
+              "a_ref": "J_PD.VBUS2",
+              "b_ref": "C_DRV_LOGIC.pin1",
+              "a_net": "PD_VBUS",
+              "b_net": "V3V3",
+              "layer": "top",
+              "clearance_mm": 0.0,
+              "required_mm": 0.15
+            }
+          ]
+        },
+        "C_IO42": {
+          "count": 4,
+          "minimum_gap_mm": 0.0,
+          "pairs": [
+            {
+              "a": "pcb_smtpad_4",
+              "b": "pcb_smtpad_107",
+              "a_ref": "J_PD.DM1",
+              "b_ref": "C_IO42.pin1",
+              "a_net": null,
+              "b_net": "V3V3",
+              "layer": "top",
+              "clearance_mm": 0.0,
+              "required_mm": 0.15
+            },
+            {
+              "a": "pcb_smtpad_4",
+              "b": "pcb_smtpad_106",
+              "a_ref": "J_PD.DM1",
+              "b_ref": "C_IO42.pin2",
+              "a_net": null,
+              "b_net": "GND",
+              "layer": "top",
+              "clearance_mm": 0.0,
+              "required_mm": 0.15
+            },
+            {
+              "a": "pcb_smtpad_5",
+              "b": "pcb_smtpad_107",
+              "a_ref": "J_PD.DP2",
+              "b_ref": "C_IO42.pin1",
+              "a_net": null,
+              "b_net": "V3V3",
+              "layer": "top",
+              "clearance_mm": 0.0,
+              "required_mm": 0.15
+            },
+            {
+              "a": "pcb_smtpad_5",
+              "b": "pcb_smtpad_106",
+              "a_ref": "J_PD.DP2",
+              "b_ref": "C_IO42.pin2",
+              "a_net": null,
+              "b_net": "GND",
+              "layer": "top",
+              "clearance_mm": 0.0,
+              "required_mm": 0.15
+            }
+          ]
+        },
+        "C_IO49": {
+          "count": 1,
+          "minimum_gap_mm": 0.0,
+          "pairs": [
+            {
+              "a": "pcb_plated_hole_1",
+              "b": "pcb_smtpad_109",
+              "a_ref": "J_PD.EH2",
+              "b_ref": "C_IO49.pin1",
+              "a_net": "GND",
+              "b_net": "V3V3",
+              "layer": "top",
+              "clearance_mm": 0.0,
+              "required_mm": 0.15
+            }
+          ]
+        },
+        "C_VM_SENSE": {
+          "count": 4,
+          "minimum_gap_mm": 0.0,
+          "pairs": [
+            {
+              "a": "pcb_smtpad_0",
+              "b": "pcb_smtpad_165",
+              "a_ref": "J_PD.SBU2",
+              "b_ref": "C_VM_SENSE.pin2",
+              "a_net": null,
+              "b_net": "GND",
+              "layer": "top",
+              "clearance_mm": 0.0,
+              "required_mm": 0.15
+            },
+            {
+              "a": "pcb_smtpad_1",
+              "b": "pcb_smtpad_165",
+              "a_ref": "J_PD.CC1",
+              "b_ref": "C_VM_SENSE.pin2",
+              "a_net": "PD_CC1",
+              "b_net": "GND",
+              "layer": "top",
+              "clearance_mm": 0.0,
+              "required_mm": 0.15
+            },
+            {
+              "a": "pcb_smtpad_2",
+              "b": "pcb_smtpad_166",
+              "a_ref": "J_PD.DM2",
+              "b_ref": "C_VM_SENSE.pin1",
+              "a_net": null,
+              "b_net": "VM_SENSE",
+              "layer": "top",
+              "clearance_mm": 0.0,
+              "required_mm": 0.15
+            },
+            {
+              "a": "pcb_smtpad_3",
+              "b": "pcb_smtpad_166",
+              "a_ref": "J_PD.DP1",
+              "b_ref": "C_VM_SENSE.pin1",
+              "a_net": null,
+              "b_net": "VM_SENSE",
+              "layer": "top",
+              "clearance_mm": 0.0,
+              "required_mm": 0.15
+            }
+          ]
+        },
+        "R_BOOT": {
+          "count": 1,
+          "minimum_gap_mm": 0.0,
+          "pairs": [
+            {
+              "a": "pcb_plated_hole_0",
+              "b": "pcb_smtpad_135",
+              "a_ref": "J_PD.EH1",
+              "b_ref": "R_BOOT.pin2",
+              "a_net": "GND",
+              "b_net": "BOOT_PAD",
+              "layer": "top",
+              "clearance_mm": 0.0,
+              "required_mm": 0.15
+            }
+          ]
+        },
+        "R_DM": {
+          "count": 4,
+          "minimum_gap_mm": 0.0,
+          "pairs": [
+            {
+              "a": "pcb_smtpad_6",
+              "b": "pcb_smtpad_150",
+              "a_ref": "J_PD.SBU1",
+              "b_ref": "R_DM.pin1",
+              "a_net": null,
+              "b_net": "MCU_DM",
+              "layer": "top",
+              "clearance_mm": 0.0,
+              "required_mm": 0.15
+            },
+            {
+              "a": "pcb_smtpad_6",
+              "b": "pcb_smtpad_149",
+              "a_ref": "J_PD.SBU1",
+              "b_ref": "R_DM.pin2",
+              "a_net": null,
+              "b_net": "USB_DM",
+              "layer": "top",
+              "clearance_mm": 0.0,
+              "required_mm": 0.15
+            },
+            {
+              "a": "pcb_smtpad_7",
+              "b": "pcb_smtpad_150",
+              "a_ref": "J_PD.CC2",
+              "b_ref": "R_DM.pin1",
+              "a_net": "PD_CC2",
+              "b_net": "MCU_DM",
+              "layer": "top",
+              "clearance_mm": 0.0,
+              "required_mm": 0.15
+            },
+            {
+              "a": "pcb_smtpad_7",
+              "b": "pcb_smtpad_149",
+              "a_ref": "J_PD.CC2",
+              "b_ref": "R_DM.pin2",
+              "a_net": "PD_CC2",
+              "b_net": "USB_DM",
+              "layer": "top",
+              "clearance_mm": 0.0,
+              "required_mm": 0.15
+            }
+          ]
+        },
+        "R_DP": {
+          "count": 4,
+          "minimum_gap_mm": 0.0,
+          "pairs": [
+            {
+              "a": "pcb_smtpad_9",
+              "b": "pcb_smtpad_152",
+              "a_ref": "J_PD.GND2",
+              "b_ref": "R_DP.pin1",
+              "a_net": "GND",
+              "b_net": "MCU_DP",
+              "layer": "top",
+              "clearance_mm": 0.0,
+              "required_mm": 0.15
+            },
+            {
+              "a": "pcb_smtpad_9",
+              "b": "pcb_smtpad_151",
+              "a_ref": "J_PD.GND2",
+              "b_ref": "R_DP.pin2",
+              "a_net": "GND",
+              "b_net": "USB_DP",
+              "layer": "top",
+              "clearance_mm": 0.0,
+              "required_mm": 0.15
+            },
+            {
+              "a": "pcb_smtpad_10",
+              "b": "pcb_smtpad_152",
+              "a_ref": "J_PD.VBUS1",
+              "b_ref": "R_DP.pin1",
+              "a_net": "PD_VBUS",
+              "b_net": "MCU_DP",
+              "layer": "top",
+              "clearance_mm": 0.0,
+              "required_mm": 0.15
+            },
+            {
+              "a": "pcb_smtpad_10",
+              "b": "pcb_smtpad_151",
+              "a_ref": "J_PD.VBUS1",
+              "b_ref": "R_DP.pin2",
+              "a_net": "PD_VBUS",
+              "b_net": "USB_DP",
+              "layer": "top",
+              "clearance_mm": 0.0,
+              "required_mm": 0.15
+            }
+          ]
+        },
+        "R_IA": {
+          "count": 4,
+          "minimum_gap_mm": 0.0,
+          "pairs": [
+            {
+              "a": "pcb_smtpad_8",
+              "b": "pcb_smtpad_245",
+              "a_ref": "J_PD.GND1",
+              "b_ref": "R_IA.pin1",
+              "a_net": "GND",
+              "b_net": "I_A_RAW",
+              "layer": "top",
+              "clearance_mm": 0.0,
+              "required_mm": 0.15
+            },
+            {
+              "a": "pcb_smtpad_8",
+              "b": "pcb_smtpad_244",
+              "a_ref": "J_PD.GND1",
+              "b_ref": "R_IA.pin2",
+              "a_net": "GND",
+              "b_net": "I_A_ADC",
+              "layer": "top",
+              "clearance_mm": 0.0,
+              "required_mm": 0.15
+            },
+            {
+              "a": "pcb_smtpad_11",
+              "b": "pcb_smtpad_245",
+              "a_ref": "J_PD.VBUS2",
+              "b_ref": "R_IA.pin1",
+              "a_net": "PD_VBUS",
+              "b_net": "I_A_RAW",
+              "layer": "top",
+              "clearance_mm": 0.080054200000001,
+              "required_mm": 0.15
+            },
+            {
+              "a": "pcb_smtpad_11",
+              "b": "pcb_smtpad_244",
+              "a_ref": "J_PD.VBUS2",
+              "b_ref": "R_IA.pin2",
+              "a_net": "PD_VBUS",
+              "b_net": "I_A_ADC",
+              "layer": "top",
+              "clearance_mm": 0.08005420000000071,
+              "required_mm": 0.15
+            }
+          ]
+        },
+        "R_REF_H": {
+          "count": 1,
+          "minimum_gap_mm": 0.0,
+          "pairs": [
+            {
+              "a": "pcb_plated_hole_2",
+              "b": "pcb_smtpad_264",
+              "a_ref": "J_PD.EH3",
+              "b_ref": "R_REF_H.pin2",
+              "a_net": "GND",
+              "b_net": "VREF",
+              "layer": "top",
+              "clearance_mm": 0.0,
+              "required_mm": 0.15
+            }
+          ]
+        },
+        "R_VM_H": {
+          "count": 1,
+          "minimum_gap_mm": 0.0,
+          "pairs": [
+            {
+              "a": "pcb_plated_hole_0",
+              "b": "pcb_smtpad_161",
+              "a_ref": "J_PD.EH1",
+              "b_ref": "R_VM_H.pin2",
+              "a_net": "GND",
+              "b_net": "VM_SENSE",
+              "layer": "top",
+              "clearance_mm": 0.0,
+              "required_mm": 0.15
+            }
+          ]
+        },
+        "U_FLASH": {
+          "count": 3,
+          "minimum_gap_mm": 0.0,
+          "pairs": [
+            {
+              "a": "pcb_plated_hole_1",
+              "b": "pcb_smtpad_127",
+              "a_ref": "J_PD.EH2",
+              "b_ref": "U_FLASH.CLK",
+              "a_net": "GND",
+              "b_net": "QSPI_SCLK",
+              "layer": "top",
+              "clearance_mm": 0.0,
+              "required_mm": 0.15
+            },
+            {
+              "a": "pcb_plated_hole_1",
+              "b": "pcb_smtpad_128",
+              "a_ref": "J_PD.EH2",
+              "b_ref": "U_FLASH.IO3",
+              "a_net": "GND",
+              "b_net": "QSPI_SD3",
+              "layer": "top",
+              "clearance_mm": 0.0,
+              "required_mm": 0.15
+            },
+            {
+              "a": "pcb_plated_hole_1",
+              "b": "pcb_smtpad_129",
+              "a_ref": "J_PD.EH2",
+              "b_ref": "U_FLASH.VCC",
+              "a_net": "GND",
+              "b_net": "V3V3",
+              "layer": "top",
+              "clearance_mm": 0.0016878999999998534,
+              "required_mm": 0.15
+            }
+          ]
+        }
+      }
+    }
+  },
+  "promotion": "REJECTED: copper/body/courtyard collisions remain. Outline checks and original placement are unchanged. No copper routing or enclosure/cable fit was verified."
+}

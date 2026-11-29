@@ -1,0 +1,3789 @@
+{
+  "source_errors": [
+    {
+      "type": "pcb_component_outside_board_error",
+      "pcb_component_outside_board_error_id": "pcb_component_outside_board_error_0",
+      "error_type": "pcb_component_outside_board_error",
+      "message": "Component J_PD extends outside board boundaries by 0.72mm. Try moving it 0.72mm down to fit within the board edge.",
+      "pcb_component_id": "pcb_component_0",
+      "pcb_board_id": "pcb_board_0",
+      "component_center": {
+        "x": 0.15000000000000036,
+        "y": 13.040610749999999
+      },
+      "component_bounds": {
+        "min_x": -5.02511079999997,
+        "max_x": 5.325110799999972,
+        "min_y": 9.541436400000078,
+        "max_y": 18.21558819999997
+      },
+      "subcircuit_id": "subcircuit_source_group_0",
+      "source_component_id": "source_component_0"
+    },
+    {
+      "type": "pcb_component_outside_board_error",
+      "pcb_component_outside_board_error_id": "pcb_component_outside_board_error_1",
+      "error_type": "pcb_component_outside_board_error",
+      "message": "Component J_DATA extends outside board boundaries by 0.72mm. Try moving it 0.72mm up to fit within the board edge.",
+      "pcb_component_id": "pcb_component_1",
+      "pcb_board_id": "pcb_board_0",
+      "component_center": {
+        "x": -4.55,
+        "y": -13.040610749999999
+      },
+      "component_bounds": {
+        "min_x": -9.725110799999971,
+        "max_x": 0.6251107999999705,
+        "min_y": -18.21558819999997,
+        "max_y": -9.541436400000078
+      },
+      "subcircuit_id": "subcircuit_source_group_0",
+      "source_component_id": "source_component_1"
+    },
+    {
+      "type": "pcb_footprint_overlap_error",
+      "pcb_footprint_overlap_error_id": "pcb_footprint_overlap_error_0",
+      "error_type": "pcb_footprint_overlap_error",
+      "pcb_error_id": "pcb_component_overlap_pcb_component_0_pcb_component_11",
+      "pcb_component_ids": [
+        "pcb_component_0",
+        "pcb_component_11"
+      ],
+      "message": "J_PD overlaps C_IO42: 4 footprint overlaps, 4 pad clearance violations, 1 courtyard conflict. Move the components apart.",
+      "related_errors": [
+        {
+          "type": "pcb_footprint_overlap_error",
+          "pcb_error_id": "pcb_footprint_overlap_pcb_smtpad_4_pcb_smtpad_106",
+          "error_type": "pcb_footprint_overlap_error",
+          "message": "pcb_smtpad J_PD.DM1 overlaps with pcb_smtpad C_IO42.pin2",
+          "pcb_component_ids": [
+            "pcb_component_0",
+            "pcb_component_11"
+          ],
+          "pcb_smtpad_ids": [
+            "pcb_smtpad_4",
+            "pcb_smtpad_106"
+          ]
+        },
+        {
+          "type": "pcb_footprint_overlap_error",
+          "pcb_error_id": "pcb_footprint_overlap_pcb_smtpad_4_pcb_smtpad_107",
+          "error_type": "pcb_footprint_overlap_error",
+          "message": "pcb_smtpad J_PD.DM1 overlaps with pcb_smtpad C_IO42.pin1",
+          "pcb_component_ids": [
+            "pcb_component_0",
+            "pcb_component_11"
+          ],
+          "pcb_smtpad_ids": [
+            "pcb_smtpad_4",
+            "pcb_smtpad_107"
+          ]
+        },
+        {
+          "type": "pcb_footprint_overlap_error",
+          "pcb_error_id": "pcb_footprint_overlap_pcb_smtpad_5_pcb_smtpad_106",
+          "error_type": "pcb_footprint_overlap_error",
+          "message": "pcb_smtpad J_PD.DP2 overlaps with pcb_smtpad C_IO42.pin2",
+          "pcb_component_ids": [
+            "pcb_component_0",
+            "pcb_component_11"
+          ],
+          "pcb_smtpad_ids": [
+            "pcb_smtpad_5",
+            "pcb_smtpad_106"
+          ]
+        },
+        {
+          "type": "pcb_footprint_overlap_error",
+          "pcb_error_id": "pcb_footprint_overlap_pcb_smtpad_5_pcb_smtpad_107",
+          "error_type": "pcb_footprint_overlap_error",
+          "message": "pcb_smtpad J_PD.DP2 overlaps with pcb_smtpad C_IO42.pin1",
+          "pcb_component_ids": [
+            "pcb_component_0",
+            "pcb_component_11"
+          ],
+          "pcb_smtpad_ids": [
+            "pcb_smtpad_5",
+            "pcb_smtpad_107"
+          ]
+        },
+        {
+          "type": "pcb_pad_pad_clearance_error",
+          "pcb_pad_pad_clearance_error_id": "pad_pad_clearance_pcb_smtpad_107_pcb_smtpad_4",
+          "error_type": "pcb_pad_pad_clearance_error",
+          "message": "Pads J_PD.DM1 and C_IO42.pin1 are too close (clearance: 0mm, minimum: 0.15mm)",
+          "pcb_pad_ids": [
+            "pcb_smtpad_4",
+            "pcb_smtpad_107"
+          ],
+          "minimum_clearance": 0.15,
+          "actual_clearance": 0,
+          "center": {
+            "x": -0.24996800000000013,
+            "y": 10.085704
+          }
+        },
+        {
+          "type": "pcb_pad_pad_clearance_error",
+          "pcb_pad_pad_clearance_error_id": "pad_pad_clearance_pcb_smtpad_106_pcb_smtpad_4",
+          "error_type": "pcb_pad_pad_clearance_error",
+          "message": "Pads J_PD.DM1 and C_IO42.pin2 are too close (clearance: 0mm, minimum: 0.15mm)",
+          "pcb_pad_ids": [
+            "pcb_smtpad_4",
+            "pcb_smtpad_106"
+          ],
+          "minimum_clearance": 0.15,
+          "actual_clearance": 0,
+          "center": {
+            "x": -0.24996800000000013,
+            "y": 10.50582
+          }
+        },
+        {
+          "type": "pcb_pad_pad_clearance_error",
+          "pcb_pad_pad_clearance_error_id": "pad_pad_clearance_pcb_smtpad_107_pcb_smtpad_5",
+          "error_type": "pcb_pad_pad_clearance_error",
+          "message": "Pads J_PD.DP2 and C_IO42.pin1 are too close (clearance: 0mm, minimum: 0.15mm)",
+          "pcb_pad_ids": [
+            "pcb_smtpad_5",
+            "pcb_smtpad_107"
+          ],
+          "minimum_clearance": 0.15,
+          "actual_clearance": 0,
+          "center": {
+            "x": -0.5000310000000001,
+            "y": 10.085704
+          }
+        },
+        {
+          "type": "pcb_pad_pad_clearance_error",
+          "pcb_pad_pad_clearance_error_id": "pad_pad_clearance_pcb_smtpad_106_pcb_smtpad_5",
+          "error_type": "pcb_pad_pad_clearance_error",
+          "message": "Pads J_PD.DP2 and C_IO42.pin2 are too close (clearance: 0mm, minimum: 0.15mm)",
+          "pcb_pad_ids": [
+            "pcb_smtpad_5",
+            "pcb_smtpad_106"
+          ],
+          "minimum_clearance": 0.15,
+          "actual_clearance": 0,
+          "center": {
+            "x": -0.5000310000000001,
+            "y": 10.50582
+          }
+        },
+        {
+          "type": "pcb_courtyard_overlap_error",
+          "pcb_error_id": "pcb_courtyard_overlap_pcb_component_0_pcb_component_11",
+          "error_type": "pcb_courtyard_overlap_error",
+          "message": "Courtyard of J_PD overlaps with courtyard of C_IO42",
+          "pcb_component_ids": [
+            "pcb_component_0",
+            "pcb_component_11"
+          ]
+        }
+      ],
+      "pcb_smtpad_ids": [
+        "pcb_smtpad_106",
+        "pcb_smtpad_107",
+        "pcb_smtpad_4",
+        "pcb_smtpad_5"
+      ]
+    },
+    {
+      "type": "pcb_footprint_overlap_error",
+      "pcb_footprint_overlap_error_id": "pcb_footprint_overlap_error_1",
+      "error_type": "pcb_footprint_overlap_error",
+      "pcb_error_id": "pcb_component_overlap_pcb_component_0_pcb_component_12",
+      "pcb_component_ids": [
+        "pcb_component_0",
+        "pcb_component_12"
+      ],
+      "message": "J_PD overlaps C_IO49: 3 footprint overlaps, 1 pad clearance violation, 1 courtyard conflict. Move the components apart.",
+      "related_errors": [
+        {
+          "type": "pcb_footprint_overlap_error",
+          "pcb_error_id": "pcb_footprint_overlap_pcb_plated_hole_1_pcb_smtpad_108",
+          "error_type": "pcb_footprint_overlap_error",
+          "message": "pcb_plated_hole J_PD.EH2 overlaps with pcb_smtpad C_IO49.pin2",
+          "pcb_component_ids": [
+            "pcb_component_0",
+            "pcb_component_12"
+          ],
+          "pcb_smtpad_ids": [
+            "pcb_smtpad_108"
+          ],
+          "pcb_plated_hole_ids": [
+            "pcb_plated_hole_1"
+          ]
+        },
+        {
+          "type": "pcb_footprint_overlap_error",
+          "pcb_error_id": "pcb_footprint_overlap_pcb_plated_hole_1_pcb_smtpad_109",
+          "error_type": "pcb_footprint_overlap_error",
+          "message": "pcb_plated_hole J_PD.EH2 overlaps with pcb_smtpad C_IO49.pin1",
+          "pcb_component_ids": [
+            "pcb_component_0",
+            "pcb_component_12"
+          ],
+          "pcb_smtpad_ids": [
+            "pcb_smtpad_109"
+          ],
+          "pcb_plated_hole_ids": [
+            "pcb_plated_hole_1"
+          ]
+        },
+        {
+          "type": "pcb_footprint_overlap_error",
+          "pcb_error_id": "pcb_footprint_overlap_pcb_plated_hole_1_pcb_courtyard_outline_12",
+          "error_type": "pcb_footprint_overlap_error",
+          "message": "pcb_plated_hole J_PD.EH2 overlaps with pcb_courtyard_outline unnamed courtyard outline",
+          "pcb_component_ids": [
+            "pcb_component_0",
+            "pcb_component_12"
+          ],
+          "pcb_plated_hole_ids": [
+            "pcb_plated_hole_1"
+          ]
+        },
+        {
+          "type": "pcb_pad_pad_clearance_error",
+          "pcb_pad_pad_clearance_error_id": "pad_pad_clearance_pcb_plated_hole_1_pcb_smtpad_109",
+          "error_type": "pcb_pad_pad_clearance_error",
+          "message": "Pads C_IO49.pin1 and J_PD.EH2 are too close (clearance: -0.037mm, minimum: 0.15mm)",
+          "pcb_pad_ids": [
+            "pcb_smtpad_109",
+            "pcb_plated_hole_1"
+          ],
+          "minimum_clearance": 0.15,
+          "actual_clearance": -0.036666800116121334,
+          "center": {
+            "x": -3.8200509499999997,
+            "y": 11.70737855
+          }
+        },
+        {
+          "type": "pcb_courtyard_overlap_error",
+          "pcb_error_id": "pcb_courtyard_overlap_pcb_component_0_pcb_component_12",
+          "error_type": "pcb_courtyard_overlap_error",
+          "message": "Courtyard of J_PD overlaps with courtyard of C_IO49",
+          "pcb_component_ids": [
+            "pcb_component_0",
+            "pcb_component_12"
+          ]
+        }
+      ],
+      "pcb_smtpad_ids": [
+        "pcb_smtpad_108",
+        "pcb_smtpad_109"
+      ],
+      "pcb_plated_hole_ids": [
+        "pcb_plated_hole_1"
+      ]
+    },
+    {
+      "type": "pcb_footprint_overlap_error",
+      "pcb_footprint_overlap_error_id": "pcb_footprint_overlap_error_2",
+      "error_type": "pcb_footprint_overlap_error",
+      "pcb_error_id": "pcb_component_overlap_pcb_component_0_pcb_component_19",
+      "pcb_component_ids": [
+        "pcb_component_0",
+        "pcb_component_19"
+      ],
+      "message": "J_PD overlaps U_FLASH: 4 footprint overlaps, 3 pad clearance violations, 1 courtyard conflict. Move the components apart.",
+      "related_errors": [
+        {
+          "type": "pcb_footprint_overlap_error",
+          "pcb_error_id": "pcb_footprint_overlap_pcb_plated_hole_1_pcb_smtpad_127",
+          "error_type": "pcb_footprint_overlap_error",
+          "message": "pcb_plated_hole J_PD.EH2 overlaps with pcb_smtpad U_FLASH.CLK",
+          "pcb_component_ids": [
+            "pcb_component_0",
+            "pcb_component_19"
+          ],
+          "pcb_smtpad_ids": [
+            "pcb_smtpad_127"
+          ],
+          "pcb_plated_hole_ids": [
+            "pcb_plated_hole_1"
+          ]
+        },
+        {
+          "type": "pcb_footprint_overlap_error",
+          "pcb_error_id": "pcb_footprint_overlap_pcb_plated_hole_1_pcb_smtpad_128",
+          "error_type": "pcb_footprint_overlap_error",
+          "message": "pcb_plated_hole J_PD.EH2 overlaps with pcb_smtpad U_FLASH.IO3",
+          "pcb_component_ids": [
+            "pcb_component_0",
+            "pcb_component_19"
+          ],
+          "pcb_smtpad_ids": [
+            "pcb_smtpad_128"
+          ],
+          "pcb_plated_hole_ids": [
+            "pcb_plated_hole_1"
+          ]
+        },
+        {
+          "type": "pcb_footprint_overlap_error",
+          "pcb_error_id": "pcb_footprint_overlap_pcb_plated_hole_1_pcb_smtpad_129",
+          "error_type": "pcb_footprint_overlap_error",
+          "message": "pcb_plated_hole J_PD.EH2 overlaps with pcb_smtpad U_FLASH.VCC",
+          "pcb_component_ids": [
+            "pcb_component_0",
+            "pcb_component_19"
+          ],
+          "pcb_smtpad_ids": [
+            "pcb_smtpad_129"
+          ],
+          "pcb_plated_hole_ids": [
+            "pcb_plated_hole_1"
+          ]
+        },
+        {
+          "type": "pcb_footprint_overlap_error",
+          "pcb_error_id": "pcb_footprint_overlap_pcb_plated_hole_1_pcb_courtyard_outline_19",
+          "error_type": "pcb_footprint_overlap_error",
+          "message": "pcb_plated_hole J_PD.EH2 overlaps with pcb_courtyard_outline unnamed courtyard outline",
+          "pcb_component_ids": [
+            "pcb_component_0",
+            "pcb_component_19"
+          ],
+          "pcb_plated_hole_ids": [
+            "pcb_plated_hole_1"
+          ]
+        },
+        {
+          "type": "pcb_pad_pad_clearance_error",
+          "pcb_pad_pad_clearance_error_id": "pad_pad_clearance_pcb_plated_hole_1_pcb_smtpad_127",
+          "error_type": "pcb_pad_pad_clearance_error",
+          "message": "Pads U_FLASH.CLK and J_PD.EH2 are too close (clearance: -0.09mm, minimum: 0.15mm)",
+          "pcb_pad_ids": [
+            "pcb_smtpad_127",
+            "pcb_plated_hole_1"
+          ],
+          "minimum_clearance": 0.15,
+          "actual_clearance": -0.08990195000000178,
+          "center": {
+            "x": -4.150955999999999,
+            "y": 10.679826125
+          }
+        },
+        {
+          "type": "pcb_pad_pad_clearance_error",
+          "pcb_pad_pad_clearance_error_id": "pad_pad_clearance_pcb_plated_hole_1_pcb_smtpad_128",
+          "error_type": "pcb_pad_pad_clearance_error",
+          "message": "Pads U_FLASH.IO3 and J_PD.EH2 are too close (clearance: -0.59mm, minimum: 0.15mm)",
+          "pcb_pad_ids": [
+            "pcb_smtpad_128",
+            "pcb_plated_hole_1"
+          ],
+          "minimum_clearance": 0.15,
+          "actual_clearance": -0.5897739500000017,
+          "center": {
+            "x": -4.150955999999999,
+            "y": 10.929762125
+          }
+        },
+        {
+          "type": "pcb_pad_pad_clearance_error",
+          "pcb_pad_pad_clearance_error_id": "pad_pad_clearance_pcb_plated_hole_1_pcb_smtpad_129",
+          "error_type": "pcb_pad_pad_clearance_error",
+          "message": "Pads U_FLASH.VCC and J_PD.EH2 are too close (clearance: -0.6mm, minimum: 0.15mm)",
+          "pcb_pad_ids": [
+            "pcb_smtpad_129",
+            "pcb_plated_hole_1"
+          ],
+          "minimum_clearance": 0.15,
+          "actual_clearance": -0.5999988,
+          "center": {
+            "x": -4.150955999999999,
+            "y": 11.179952125
+          }
+        },
+        {
+          "type": "pcb_courtyard_overlap_error",
+          "pcb_error_id": "pcb_courtyard_overlap_pcb_component_0_pcb_component_19",
+          "error_type": "pcb_courtyard_overlap_error",
+          "message": "Courtyard of J_PD overlaps with courtyard of U_FLASH",
+          "pcb_component_ids": [
+            "pcb_component_0",
+            "pcb_component_19"
+          ]
+        }
+      ],
+      "pcb_smtpad_ids": [
+        "pcb_smtpad_127",
+        "pcb_smtpad_128",
+        "pcb_smtpad_129"
+      ],
+      "pcb_plated_hole_ids": [
+        "pcb_plated_hole_1"
+      ]
+    },
+    {
+      "type": "pcb_footprint_overlap_error",
+      "pcb_footprint_overlap_error_id": "pcb_footprint_overlap_error_3",
+      "error_type": "pcb_footprint_overlap_error",
+      "pcb_error_id": "pcb_component_overlap_pcb_component_0_pcb_component_22",
+      "pcb_component_ids": [
+        "pcb_component_0",
+        "pcb_component_22"
+      ],
+      "message": "J_PD overlaps R_BOOT: 2 footprint overlaps, 1 pad clearance violation, 1 courtyard conflict. Move the components apart.",
+      "related_errors": [
+        {
+          "type": "pcb_footprint_overlap_error",
+          "pcb_error_id": "pcb_footprint_overlap_pcb_plated_hole_0_pcb_smtpad_135",
+          "error_type": "pcb_footprint_overlap_error",
+          "message": "pcb_plated_hole J_PD.EH1 overlaps with pcb_smtpad R_BOOT.pin2",
+          "pcb_component_ids": [
+            "pcb_component_0",
+            "pcb_component_22"
+          ],
+          "pcb_smtpad_ids": [
+            "pcb_smtpad_135"
+          ],
+          "pcb_plated_hole_ids": [
+            "pcb_plated_hole_0"
+          ]
+        },
+        {
+          "type": "pcb_footprint_overlap_error",
+          "pcb_error_id": "pcb_footprint_overlap_pcb_plated_hole_0_pcb_courtyard_outline_22",
+          "error_type": "pcb_footprint_overlap_error",
+          "message": "pcb_plated_hole J_PD.EH1 overlaps with pcb_courtyard_outline unnamed courtyard outline",
+          "pcb_component_ids": [
+            "pcb_component_0",
+            "pcb_component_22"
+          ],
+          "pcb_plated_hole_ids": [
+            "pcb_plated_hole_0"
+          ]
+        },
+        {
+          "type": "pcb_pad_pad_clearance_error",
+          "pcb_pad_pad_clearance_error_id": "pad_pad_clearance_pcb_plated_hole_0_pcb_smtpad_135",
+          "error_type": "pcb_pad_pad_clearance_error",
+          "message": "Pads R_BOOT.pin2 and J_PD.EH1 are too close (clearance: -0.045mm, minimum: 0.15mm)",
+          "pcb_pad_ids": [
+            "pcb_smtpad_135",
+            "pcb_plated_hole_0"
+          ],
+          "minimum_clearance": 0.15,
+          "actual_clearance": -0.0451127999999994,
+          "center": {
+            "x": -4.587555999999999,
+            "y": 15.578441
+          }
+        },
+        {
+          "type": "pcb_courtyard_overlap_error",
+          "pcb_error_id": "pcb_courtyard_overlap_pcb_component_0_pcb_component_22",
+          "error_type": "pcb_courtyard_overlap_error",
+          "message": "Courtyard of J_PD overlaps with courtyard of R_BOOT",
+          "pcb_component_ids": [
+            "pcb_component_0",
+            "pcb_component_22"
+          ]
+        }
+      ],
+      "pcb_smtpad_ids": [
+        "pcb_smtpad_135"
+      ],
+      "pcb_plated_hole_ids": [
+        "pcb_plated_hole_0"
+      ]
+    },
+    {
+      "type": "pcb_footprint_overlap_error",
+      "pcb_footprint_overlap_error_id": "pcb_footprint_overlap_error_4",
+      "error_type": "pcb_footprint_overlap_error",
+      "pcb_error_id": "pcb_component_overlap_pcb_component_0_pcb_component_28",
+      "pcb_component_ids": [
+        "pcb_component_0",
+        "pcb_component_28"
+      ],
+      "message": "J_PD overlaps R_DM: 4 footprint overlaps, 4 pad clearance violations, 1 courtyard conflict. Move the components apart.",
+      "related_errors": [
+        {
+          "type": "pcb_footprint_overlap_error",
+          "pcb_error_id": "pcb_footprint_overlap_pcb_smtpad_6_pcb_smtpad_149",
+          "error_type": "pcb_footprint_overlap_error",
+          "message": "pcb_smtpad J_PD.SBU1 overlaps with pcb_smtpad R_DM.pin2",
+          "pcb_component_ids": [
+            "pcb_component_0",
+            "pcb_component_28"
+          ],
+          "pcb_smtpad_ids": [
+            "pcb_smtpad_6",
+            "pcb_smtpad_149"
+          ]
+        },
+        {
+          "type": "pcb_footprint_overlap_error",
+          "pcb_error_id": "pcb_footprint_overlap_pcb_smtpad_6_pcb_smtpad_150",
+          "error_type": "pcb_footprint_overlap_error",
+          "message": "pcb_smtpad J_PD.SBU1 overlaps with pcb_smtpad R_DM.pin1",
+          "pcb_component_ids": [
+            "pcb_component_0",
+            "pcb_component_28"
+          ],
+          "pcb_smtpad_ids": [
+            "pcb_smtpad_6",
+            "pcb_smtpad_150"
+          ]
+        },
+        {
+          "type": "pcb_footprint_overlap_error",
+          "pcb_error_id": "pcb_footprint_overlap_pcb_smtpad_7_pcb_smtpad_149",
+          "error_type": "pcb_footprint_overlap_error",
+          "message": "pcb_smtpad J_PD.CC2 overlaps with pcb_smtpad R_DM.pin2",
+          "pcb_component_ids": [
+            "pcb_component_0",
+            "pcb_component_28"
+          ],
+          "pcb_smtpad_ids": [
+            "pcb_smtpad_7",
+            "pcb_smtpad_149"
+          ]
+        },
+        {
+          "type": "pcb_footprint_overlap_error",
+          "pcb_error_id": "pcb_footprint_overlap_pcb_smtpad_7_pcb_smtpad_150",
+          "error_type": "pcb_footprint_overlap_error",
+          "message": "pcb_smtpad J_PD.CC2 overlaps with pcb_smtpad R_DM.pin1",
+          "pcb_component_ids": [
+            "pcb_component_0",
+            "pcb_component_28"
+          ],
+          "pcb_smtpad_ids": [
+            "pcb_smtpad_7",
+            "pcb_smtpad_150"
+          ]
+        },
+        {
+          "type": "pcb_pad_pad_clearance_error",
+          "pcb_pad_pad_clearance_error_id": "pad_pad_clearance_pcb_smtpad_150_pcb_smtpad_6",
+          "error_type": "pcb_pad_pad_clearance_error",
+          "message": "Pads J_PD.SBU1 and R_DM.pin1 are too close (clearance: 0mm, minimum: 0.15mm)",
+          "pcb_pad_ids": [
+            "pcb_smtpad_6",
+            "pcb_smtpad_150"
+          ],
+          "minimum_clearance": 0.15,
+          "actual_clearance": 0,
+          "center": {
+            "x": -1.29984,
+            "y": 10.104353999999999
+          }
+        },
+        {
+          "type": "pcb_pad_pad_clearance_error",
+          "pcb_pad_pad_clearance_error_id": "pad_pad_clearance_pcb_smtpad_149_pcb_smtpad_6",
+          "error_type": "pcb_pad_pad_clearance_error",
+          "message": "Pads J_PD.SBU1 and R_DM.pin2 are too close (clearance: 0mm, minimum: 0.15mm)",
+          "pcb_pad_ids": [
+            "pcb_smtpad_6",
+            "pcb_smtpad_149"
+          ],
+          "minimum_clearance": 0.15,
+          "actual_clearance": 0,
+          "center": {
+            "x": -1.29984,
+            "y": 10.53717
+          }
+        },
+        {
+          "type": "pcb_pad_pad_clearance_error",
+          "pcb_pad_pad_clearance_error_id": "pad_pad_clearance_pcb_smtpad_150_pcb_smtpad_7",
+          "error_type": "pcb_pad_pad_clearance_error",
+          "message": "Pads J_PD.CC2 and R_DM.pin1 are too close (clearance: 0mm, minimum: 0.15mm)",
+          "pcb_pad_ids": [
+            "pcb_smtpad_7",
+            "pcb_smtpad_150"
+          ],
+          "minimum_clearance": 0.15,
+          "actual_clearance": 0,
+          "center": {
+            "x": -1.55003,
+            "y": 10.104353999999999
+          }
+        },
+        {
+          "type": "pcb_pad_pad_clearance_error",
+          "pcb_pad_pad_clearance_error_id": "pad_pad_clearance_pcb_smtpad_149_pcb_smtpad_7",
+          "error_type": "pcb_pad_pad_clearance_error",
+          "message": "Pads J_PD.CC2 and R_DM.pin2 are too close (clearance: 0mm, minimum: 0.15mm)",
+          "pcb_pad_ids": [
+            "pcb_smtpad_7",
+            "pcb_smtpad_149"
+          ],
+          "minimum_clearance": 0.15,
+          "actual_clearance": 0,
+          "center": {
+            "x": -1.55003,
+            "y": 10.53717
+          }
+        },
+        {
+          "type": "pcb_courtyard_overlap_error",
+          "pcb_error_id": "pcb_courtyard_overlap_pcb_component_0_pcb_component_28",
+          "error_type": "pcb_courtyard_overlap_error",
+          "message": "Courtyard of J_PD overlaps with courtyard of R_DM",
+          "pcb_component_ids": [
+            "pcb_component_0",
+            "pcb_component_28"
+          ]
+        }
+      ],
+      "pcb_smtpad_ids": [
+        "pcb_smtpad_149",
+        "pcb_smtpad_150",
+        "pcb_smtpad_6",
+        "pcb_smtpad_7"
+      ]
+    },
+    {
+      "type": "pcb_footprint_overlap_error",
+      "pcb_footprint_overlap_error_id": "pcb_footprint_overlap_error_5",
+      "error_type": "pcb_footprint_overlap_error",
+      "pcb_error_id": "pcb_component_overlap_pcb_component_0_pcb_component_29",
+      "pcb_component_ids": [
+        "pcb_component_0",
+        "pcb_component_29"
+      ],
+      "message": "J_PD overlaps R_DP: 4 footprint overlaps, 4 pad clearance violations, 1 courtyard conflict. Move the components apart.",
+      "related_errors": [
+        {
+          "type": "pcb_footprint_overlap_error",
+          "pcb_error_id": "pcb_footprint_overlap_pcb_smtpad_9_pcb_smtpad_151",
+          "error_type": "pcb_footprint_overlap_error",
+          "message": "pcb_smtpad J_PD.GND2 overlaps with pcb_smtpad R_DP.pin2",
+          "pcb_component_ids": [
+            "pcb_component_0",
+            "pcb_component_29"
+          ],
+          "pcb_smtpad_ids": [
+            "pcb_smtpad_9",
+            "pcb_smtpad_151"
+          ]
+        },
+        {
+          "type": "pcb_footprint_overlap_error",
+          "pcb_error_id": "pcb_footprint_overlap_pcb_smtpad_9_pcb_smtpad_152",
+          "error_type": "pcb_footprint_overlap_error",
+          "message": "pcb_smtpad J_PD.GND2 overlaps with pcb_smtpad R_DP.pin1",
+          "pcb_component_ids": [
+            "pcb_component_0",
+            "pcb_component_29"
+          ],
+          "pcb_smtpad_ids": [
+            "pcb_smtpad_9",
+            "pcb_smtpad_152"
+          ]
+        },
+        {
+          "type": "pcb_footprint_overlap_error",
+          "pcb_error_id": "pcb_footprint_overlap_pcb_smtpad_10_pcb_smtpad_151",
+          "error_type": "pcb_footprint_overlap_error",
+          "message": "pcb_smtpad J_PD.VBUS1 overlaps with pcb_smtpad R_DP.pin2",
+          "pcb_component_ids": [
+            "pcb_component_0",
+            "pcb_component_29"
+          ],
+          "pcb_smtpad_ids": [
+            "pcb_smtpad_10",
+            "pcb_smtpad_151"
+          ]
+        },
+        {
+          "type": "pcb_footprint_overlap_error",
+          "pcb_error_id": "pcb_footprint_overlap_pcb_smtpad_10_pcb_smtpad_152",
+          "error_type": "pcb_footprint_overlap_error",
+          "message": "pcb_smtpad J_PD.VBUS1 overlaps with pcb_smtpad R_DP.pin1",
+          "pcb_component_ids": [
+            "pcb_component_0",
+            "pcb_component_29"
+          ],
+          "pcb_smtpad_ids": [
+            "pcb_smtpad_10",
+            "pcb_smtpad_152"
+          ]
+        },
+        {
+          "type": "pcb_pad_pad_clearance_error",
+          "pcb_pad_pad_clearance_error_id": "pad_pad_clearance_pcb_smtpad_152_pcb_smtpad_9",
+          "error_type": "pcb_pad_pad_clearance_error",
+          "message": "Pads J_PD.GND2 and R_DP.pin1 are too close (clearance: 0mm, minimum: 0.15mm)",
+          "pcb_pad_ids": [
+            "pcb_smtpad_9",
+            "pcb_smtpad_152"
+          ],
+          "minimum_clearance": 0.15,
+          "actual_clearance": 0,
+          "center": {
+            "x": -2.8250031500000006,
+            "y": 10.1043032
+          }
+        },
+        {
+          "type": "pcb_pad_pad_clearance_error",
+          "pcb_pad_pad_clearance_error_id": "pad_pad_clearance_pcb_smtpad_151_pcb_smtpad_9",
+          "error_type": "pcb_pad_pad_clearance_error",
+          "message": "Pads J_PD.GND2 and R_DP.pin2 are too close (clearance: 0mm, minimum: 0.15mm)",
+          "pcb_pad_ids": [
+            "pcb_smtpad_9",
+            "pcb_smtpad_151"
+          ],
+          "minimum_clearance": 0.15,
+          "actual_clearance": 0,
+          "center": {
+            "x": -2.8250031500000006,
+            "y": 10.5371192
+          }
+        },
+        {
+          "type": "pcb_pad_pad_clearance_error",
+          "pcb_pad_pad_clearance_error_id": "pad_pad_clearance_pcb_smtpad_10_pcb_smtpad_152",
+          "error_type": "pcb_pad_pad_clearance_error",
+          "message": "Pads J_PD.VBUS1 and R_DP.pin1 are too close (clearance: 0mm, minimum: 0.15mm)",
+          "pcb_pad_ids": [
+            "pcb_smtpad_10",
+            "pcb_smtpad_152"
+          ],
+          "minimum_clearance": 0.15,
+          "actual_clearance": 0,
+          "center": {
+            "x": -2.4250801500000003,
+            "y": 10.1043032
+          }
+        },
+        {
+          "type": "pcb_pad_pad_clearance_error",
+          "pcb_pad_pad_clearance_error_id": "pad_pad_clearance_pcb_smtpad_10_pcb_smtpad_151",
+          "error_type": "pcb_pad_pad_clearance_error",
+          "message": "Pads J_PD.VBUS1 and R_DP.pin2 are too close (clearance: 0mm, minimum: 0.15mm)",
+          "pcb_pad_ids": [
+            "pcb_smtpad_10",
+            "pcb_smtpad_151"
+          ],
+          "minimum_clearance": 0.15,
+          "actual_clearance": 0,
+          "center": {
+            "x": -2.4250801500000003,
+            "y": 10.5371192
+          }
+        },
+        {
+          "type": "pcb_courtyard_overlap_error",
+          "pcb_error_id": "pcb_courtyard_overlap_pcb_component_0_pcb_component_29",
+          "error_type": "pcb_courtyard_overlap_error",
+          "message": "Courtyard of J_PD overlaps with courtyard of R_DP",
+          "pcb_component_ids": [
+            "pcb_component_0",
+            "pcb_component_29"
+          ]
+        }
+      ],
+      "pcb_smtpad_ids": [
+        "pcb_smtpad_10",
+        "pcb_smtpad_151",
+        "pcb_smtpad_152",
+        "pcb_smtpad_9"
+      ]
+    },
+    {
+      "type": "pcb_footprint_overlap_error",
+      "pcb_footprint_overlap_error_id": "pcb_footprint_overlap_error_6",
+      "error_type": "pcb_footprint_overlap_error",
+      "pcb_error_id": "pcb_component_overlap_pcb_component_0_pcb_component_34",
+      "pcb_component_ids": [
+        "pcb_component_0",
+        "pcb_component_34"
+      ],
+      "message": "J_PD overlaps R_VM_H: 2 footprint overlaps, 1 pad clearance violation, 1 courtyard conflict. Move the components apart.",
+      "related_errors": [
+        {
+          "type": "pcb_footprint_overlap_error",
+          "pcb_error_id": "pcb_footprint_overlap_pcb_plated_hole_0_pcb_smtpad_161",
+          "error_type": "pcb_footprint_overlap_error",
+          "message": "pcb_plated_hole J_PD.EH1 overlaps with pcb_smtpad R_VM_H.pin2",
+          "pcb_component_ids": [
+            "pcb_component_0",
+            "pcb_component_34"
+          ],
+          "pcb_smtpad_ids": [
+            "pcb_smtpad_161"
+          ],
+          "pcb_plated_hole_ids": [
+            "pcb_plated_hole_0"
+          ]
+        },
+        {
+          "type": "pcb_footprint_overlap_error",
+          "pcb_error_id": "pcb_footprint_overlap_pcb_plated_hole_0_pcb_courtyard_outline_34",
+          "error_type": "pcb_footprint_overlap_error",
+          "message": "pcb_plated_hole J_PD.EH1 overlaps with pcb_courtyard_outline unnamed courtyard outline",
+          "pcb_component_ids": [
+            "pcb_component_0",
+            "pcb_component_34"
+          ],
+          "pcb_plated_hole_ids": [
+            "pcb_plated_hole_0"
+          ]
+        },
+        {
+          "type": "pcb_pad_pad_clearance_error",
+          "pcb_pad_pad_clearance_error_id": "pad_pad_clearance_pcb_plated_hole_0_pcb_smtpad_161",
+          "error_type": "pcb_pad_pad_clearance_error",
+          "message": "Pads R_VM_H.pin2 and J_PD.EH1 are too close (clearance: -0.018mm, minimum: 0.15mm)",
+          "pcb_pad_ids": [
+            "pcb_smtpad_161",
+            "pcb_plated_hole_0"
+          ],
+          "minimum_clearance": 0.15,
+          "actual_clearance": -0.018455053864801507,
+          "center": {
+            "x": -4.587555999999999,
+            "y": 15.011257
+          }
+        },
+        {
+          "type": "pcb_courtyard_overlap_error",
+          "pcb_error_id": "pcb_courtyard_overlap_pcb_component_0_pcb_component_34",
+          "error_type": "pcb_courtyard_overlap_error",
+          "message": "Courtyard of J_PD overlaps with courtyard of R_VM_H",
+          "pcb_component_ids": [
+            "pcb_component_0",
+            "pcb_component_34"
+          ]
+        }
+      ],
+      "pcb_smtpad_ids": [
+        "pcb_smtpad_161"
+      ],
+      "pcb_plated_hole_ids": [
+        "pcb_plated_hole_0"
+      ]
+    },
+    {
+      "type": "pcb_footprint_overlap_error",
+      "pcb_footprint_overlap_error_id": "pcb_footprint_overlap_error_7",
+      "error_type": "pcb_footprint_overlap_error",
+      "pcb_error_id": "pcb_component_overlap_pcb_component_0_pcb_component_36",
+      "pcb_component_ids": [
+        "pcb_component_0",
+        "pcb_component_36"
+      ],
+      "message": "J_PD overlaps C_VM_SENSE: 4 footprint overlaps, 4 pad clearance violations, 1 courtyard conflict. Move the components apart.",
+      "related_errors": [
+        {
+          "type": "pcb_footprint_overlap_error",
+          "pcb_error_id": "pcb_footprint_overlap_pcb_smtpad_0_pcb_smtpad_165",
+          "error_type": "pcb_footprint_overlap_error",
+          "message": "pcb_smtpad J_PD.SBU2 overlaps with pcb_smtpad C_VM_SENSE.pin2",
+          "pcb_component_ids": [
+            "pcb_component_0",
+            "pcb_component_36"
+          ],
+          "pcb_smtpad_ids": [
+            "pcb_smtpad_0",
+            "pcb_smtpad_165"
+          ]
+        },
+        {
+          "type": "pcb_footprint_overlap_error",
+          "pcb_error_id": "pcb_footprint_overlap_pcb_smtpad_1_pcb_smtpad_165",
+          "error_type": "pcb_footprint_overlap_error",
+          "message": "pcb_smtpad J_PD.CC1 overlaps with pcb_smtpad C_VM_SENSE.pin2",
+          "pcb_component_ids": [
+            "pcb_component_0",
+            "pcb_component_36"
+          ],
+          "pcb_smtpad_ids": [
+            "pcb_smtpad_1",
+            "pcb_smtpad_165"
+          ]
+        },
+        {
+          "type": "pcb_footprint_overlap_error",
+          "pcb_error_id": "pcb_footprint_overlap_pcb_smtpad_2_pcb_smtpad_166",
+          "error_type": "pcb_footprint_overlap_error",
+          "message": "pcb_smtpad J_PD.DM2 overlaps with pcb_smtpad C_VM_SENSE.pin1",
+          "pcb_component_ids": [
+            "pcb_component_0",
+            "pcb_component_36"
+          ],
+          "pcb_smtpad_ids": [
+            "pcb_smtpad_2",
+            "pcb_smtpad_166"
+          ]
+        },
+        {
+          "type": "pcb_footprint_overlap_error",
+          "pcb_error_id": "pcb_footprint_overlap_pcb_smtpad_3_pcb_smtpad_166",
+          "error_type": "pcb_footprint_overlap_error",
+          "message": "pcb_smtpad J_PD.DP1 overlaps with pcb_smtpad C_VM_SENSE.pin1",
+          "pcb_component_ids": [
+            "pcb_component_0",
+            "pcb_component_36"
+          ],
+          "pcb_smtpad_ids": [
+            "pcb_smtpad_3",
+            "pcb_smtpad_166"
+          ]
+        },
+        {
+          "type": "pcb_pad_pad_clearance_error",
+          "pcb_pad_pad_clearance_error_id": "pad_pad_clearance_pcb_smtpad_0_pcb_smtpad_165",
+          "error_type": "pcb_pad_pad_clearance_error",
+          "message": "Pads J_PD.SBU2 and C_VM_SENSE.pin2 are too close (clearance: 0mm, minimum: 0.15mm)",
+          "pcb_pad_ids": [
+            "pcb_smtpad_0",
+            "pcb_smtpad_165"
+          ],
+          "minimum_clearance": 0.15,
+          "actual_clearance": 0,
+          "center": {
+            "x": 1.7100879999999998,
+            "y": 10.670762
+          }
+        },
+        {
+          "type": "pcb_pad_pad_clearance_error",
+          "pcb_pad_pad_clearance_error_id": "pad_pad_clearance_pcb_smtpad_1_pcb_smtpad_165",
+          "error_type": "pcb_pad_pad_clearance_error",
+          "message": "Pads J_PD.CC1 and C_VM_SENSE.pin2 are too close (clearance: 0mm, minimum: 0.15mm)",
+          "pcb_pad_ids": [
+            "pcb_smtpad_1",
+            "pcb_smtpad_165"
+          ],
+          "minimum_clearance": 0.15,
+          "actual_clearance": 0,
+          "center": {
+            "x": 1.460025,
+            "y": 10.670762
+          }
+        },
+        {
+          "type": "pcb_pad_pad_clearance_error",
+          "pcb_pad_pad_clearance_error_id": "pad_pad_clearance_pcb_smtpad_166_pcb_smtpad_2",
+          "error_type": "pcb_pad_pad_clearance_error",
+          "message": "Pads J_PD.DM2 and C_VM_SENSE.pin1 are too close (clearance: 0mm, minimum: 0.15mm)",
+          "pcb_pad_ids": [
+            "pcb_smtpad_2",
+            "pcb_smtpad_166"
+          ],
+          "minimum_clearance": 0.15,
+          "actual_clearance": 0,
+          "center": {
+            "x": 0.789973,
+            "y": 10.670762
+          }
+        },
+        {
+          "type": "pcb_pad_pad_clearance_error",
+          "pcb_pad_pad_clearance_error_id": "pad_pad_clearance_pcb_smtpad_166_pcb_smtpad_3",
+          "error_type": "pcb_pad_pad_clearance_error",
+          "message": "Pads J_PD.DP1 and C_VM_SENSE.pin1 are too close (clearance: 0mm, minimum: 0.15mm)",
+          "pcb_pad_ids": [
+            "pcb_smtpad_3",
+            "pcb_smtpad_166"
+          ],
+          "minimum_clearance": 0.15,
+          "actual_clearance": 0,
+          "center": {
+            "x": 0.5399099999999999,
+            "y": 10.670762
+          }
+        },
+        {
+          "type": "pcb_courtyard_overlap_error",
+          "pcb_error_id": "pcb_courtyard_overlap_pcb_component_0_pcb_component_36",
+          "error_type": "pcb_courtyard_overlap_error",
+          "message": "Courtyard of J_PD overlaps with courtyard of C_VM_SENSE",
+          "pcb_component_ids": [
+            "pcb_component_0",
+            "pcb_component_36"
+          ]
+        }
+      ],
+      "pcb_smtpad_ids": [
+        "pcb_smtpad_0",
+        "pcb_smtpad_1",
+        "pcb_smtpad_165",
+        "pcb_smtpad_166",
+        "pcb_smtpad_2",
+        "pcb_smtpad_3"
+      ]
+    },
+    {
+      "type": "pcb_footprint_overlap_error",
+      "pcb_footprint_overlap_error_id": "pcb_footprint_overlap_error_8",
+      "error_type": "pcb_footprint_overlap_error",
+      "pcb_error_id": "pcb_component_overlap_pcb_component_0_pcb_component_45",
+      "pcb_component_ids": [
+        "pcb_component_0",
+        "pcb_component_45"
+      ],
+      "message": "J_PD overlaps U_DRV: 1 footprint overlap, 1 courtyard conflict. Move the components apart.",
+      "related_errors": [
+        {
+          "type": "pcb_footprint_overlap_error",
+          "pcb_error_id": "pcb_footprint_overlap_pcb_plated_hole_2_pcb_courtyard_outline_45",
+          "error_type": "pcb_footprint_overlap_error",
+          "message": "pcb_plated_hole J_PD.EH3 overlaps with pcb_courtyard_outline unnamed courtyard outline",
+          "pcb_component_ids": [
+            "pcb_component_0",
+            "pcb_component_45"
+          ],
+          "pcb_plated_hole_ids": [
+            "pcb_plated_hole_2"
+          ]
+        },
+        {
+          "type": "pcb_courtyard_overlap_error",
+          "pcb_error_id": "pcb_courtyard_overlap_pcb_component_0_pcb_component_45",
+          "error_type": "pcb_courtyard_overlap_error",
+          "message": "Courtyard of J_PD overlaps with courtyard of U_DRV",
+          "pcb_component_ids": [
+            "pcb_component_0",
+            "pcb_component_45"
+          ]
+        }
+      ],
+      "pcb_plated_hole_ids": [
+        "pcb_plated_hole_2"
+      ]
+    },
+    {
+      "type": "pcb_footprint_overlap_error",
+      "pcb_footprint_overlap_error_id": "pcb_footprint_overlap_error_9",
+      "error_type": "pcb_footprint_overlap_error",
+      "pcb_error_id": "pcb_component_overlap_pcb_component_0_pcb_component_49",
+      "pcb_component_ids": [
+        "pcb_component_0",
+        "pcb_component_49"
+      ],
+      "message": "J_PD overlaps C_DRV_LOGIC: 4 footprint overlaps, 4 pad clearance violations, 1 courtyard conflict. Move the components apart.",
+      "related_errors": [
+        {
+          "type": "pcb_footprint_overlap_error",
+          "pcb_error_id": "pcb_footprint_overlap_pcb_smtpad_0_pcb_smtpad_223",
+          "error_type": "pcb_footprint_overlap_error",
+          "message": "pcb_smtpad J_PD.SBU2 overlaps with pcb_smtpad C_DRV_LOGIC.pin1",
+          "pcb_component_ids": [
+            "pcb_component_0",
+            "pcb_component_49"
+          ],
+          "pcb_smtpad_ids": [
+            "pcb_smtpad_0",
+            "pcb_smtpad_223"
+          ]
+        },
+        {
+          "type": "pcb_footprint_overlap_error",
+          "pcb_error_id": "pcb_footprint_overlap_pcb_smtpad_1_pcb_smtpad_222",
+          "error_type": "pcb_footprint_overlap_error",
+          "message": "pcb_smtpad J_PD.CC1 overlaps with pcb_smtpad C_DRV_LOGIC.pin2",
+          "pcb_component_ids": [
+            "pcb_component_0",
+            "pcb_component_49"
+          ],
+          "pcb_smtpad_ids": [
+            "pcb_smtpad_1",
+            "pcb_smtpad_222"
+          ]
+        },
+        {
+          "type": "pcb_footprint_overlap_error",
+          "pcb_error_id": "pcb_footprint_overlap_pcb_smtpad_2_pcb_smtpad_222",
+          "error_type": "pcb_footprint_overlap_error",
+          "message": "pcb_smtpad J_PD.DM2 overlaps with pcb_smtpad C_DRV_LOGIC.pin2",
+          "pcb_component_ids": [
+            "pcb_component_0",
+            "pcb_component_49"
+          ],
+          "pcb_smtpad_ids": [
+            "pcb_smtpad_2",
+            "pcb_smtpad_222"
+          ]
+        },
+        {
+          "type": "pcb_footprint_overlap_error",
+          "pcb_error_id": "pcb_footprint_overlap_pcb_smtpad_11_pcb_smtpad_223",
+          "error_type": "pcb_footprint_overlap_error",
+          "message": "pcb_smtpad J_PD.VBUS2 overlaps with pcb_smtpad C_DRV_LOGIC.pin1",
+          "pcb_component_ids": [
+            "pcb_component_0",
+            "pcb_component_49"
+          ],
+          "pcb_smtpad_ids": [
+            "pcb_smtpad_11",
+            "pcb_smtpad_223"
+          ]
+        },
+        {
+          "type": "pcb_pad_pad_clearance_error",
+          "pcb_pad_pad_clearance_error_id": "pad_pad_clearance_pcb_smtpad_0_pcb_smtpad_223",
+          "error_type": "pcb_pad_pad_clearance_error",
+          "message": "Pads J_PD.SBU2 and C_DRV_LOGIC.pin1 are too close (clearance: 0mm, minimum: 0.15mm)",
+          "pcb_pad_ids": [
+            "pcb_smtpad_0",
+            "pcb_smtpad_223"
+          ],
+          "minimum_clearance": 0.15,
+          "actual_clearance": 0,
+          "center": {
+            "x": 2.0100879999999997,
+            "y": 10.095762
+          }
+        },
+        {
+          "type": "pcb_pad_pad_clearance_error",
+          "pcb_pad_pad_clearance_error_id": "pad_pad_clearance_pcb_smtpad_1_pcb_smtpad_222",
+          "error_type": "pcb_pad_pad_clearance_error",
+          "message": "Pads J_PD.CC1 and C_DRV_LOGIC.pin2 are too close (clearance: 0mm, minimum: 0.15mm)",
+          "pcb_pad_ids": [
+            "pcb_smtpad_1",
+            "pcb_smtpad_222"
+          ],
+          "minimum_clearance": 0.15,
+          "actual_clearance": 0,
+          "center": {
+            "x": 1.339909,
+            "y": 10.095762
+          }
+        },
+        {
+          "type": "pcb_pad_pad_clearance_error",
+          "pcb_pad_pad_clearance_error_id": "pad_pad_clearance_pcb_smtpad_2_pcb_smtpad_222",
+          "error_type": "pcb_pad_pad_clearance_error",
+          "message": "Pads J_PD.DM2 and C_DRV_LOGIC.pin2 are too close (clearance: 0mm, minimum: 0.15mm)",
+          "pcb_pad_ids": [
+            "pcb_smtpad_2",
+            "pcb_smtpad_222"
+          ],
+          "minimum_clearance": 0.15,
+          "actual_clearance": 0,
+          "center": {
+            "x": 1.0899729999999999,
+            "y": 10.095762
+          }
+        },
+        {
+          "type": "pcb_pad_pad_clearance_error",
+          "pcb_pad_pad_clearance_error_id": "pad_pad_clearance_pcb_smtpad_11_pcb_smtpad_223",
+          "error_type": "pcb_pad_pad_clearance_error",
+          "message": "Pads J_PD.VBUS2 and C_DRV_LOGIC.pin1 are too close (clearance: 0mm, minimum: 0.15mm)",
+          "pcb_pad_ids": [
+            "pcb_smtpad_11",
+            "pcb_smtpad_223"
+          ],
+          "minimum_clearance": 0.15,
+          "actual_clearance": 0,
+          "center": {
+            "x": 2.33503655,
+            "y": 10.095793749999999
+          }
+        },
+        {
+          "type": "pcb_courtyard_overlap_error",
+          "pcb_error_id": "pcb_courtyard_overlap_pcb_component_0_pcb_component_49",
+          "error_type": "pcb_courtyard_overlap_error",
+          "message": "Courtyard of J_PD overlaps with courtyard of C_DRV_LOGIC",
+          "pcb_component_ids": [
+            "pcb_component_0",
+            "pcb_component_49"
+          ]
+        }
+      ],
+      "pcb_smtpad_ids": [
+        "pcb_smtpad_0",
+        "pcb_smtpad_1",
+        "pcb_smtpad_11",
+        "pcb_smtpad_2",
+        "pcb_smtpad_222",
+        "pcb_smtpad_223"
+      ]
+    },
+    {
+      "type": "pcb_footprint_overlap_error",
+      "pcb_footprint_overlap_error_id": "pcb_footprint_overlap_error_10",
+      "error_type": "pcb_footprint_overlap_error",
+      "pcb_error_id": "pcb_component_overlap_pcb_component_0_pcb_component_57",
+      "pcb_component_ids": [
+        "pcb_component_0",
+        "pcb_component_57"
+      ],
+      "message": "J_PD overlaps R_IA: 2 footprint overlaps, 4 pad clearance violations, 1 courtyard conflict. Move the components apart.",
+      "related_errors": [
+        {
+          "type": "pcb_footprint_overlap_error",
+          "pcb_error_id": "pcb_footprint_overlap_pcb_smtpad_8_pcb_smtpad_244",
+          "error_type": "pcb_footprint_overlap_error",
+          "message": "pcb_smtpad J_PD.GND1 overlaps with pcb_smtpad R_IA.pin2",
+          "pcb_component_ids": [
+            "pcb_component_0",
+            "pcb_component_57"
+          ],
+          "pcb_smtpad_ids": [
+            "pcb_smtpad_8",
+            "pcb_smtpad_244"
+          ]
+        },
+        {
+          "type": "pcb_footprint_overlap_error",
+          "pcb_error_id": "pcb_footprint_overlap_pcb_smtpad_8_pcb_smtpad_245",
+          "error_type": "pcb_footprint_overlap_error",
+          "message": "pcb_smtpad J_PD.GND1 overlaps with pcb_smtpad R_IA.pin1",
+          "pcb_component_ids": [
+            "pcb_component_0",
+            "pcb_component_57"
+          ],
+          "pcb_smtpad_ids": [
+            "pcb_smtpad_8",
+            "pcb_smtpad_245"
+          ]
+        },
+        {
+          "type": "pcb_pad_pad_clearance_error",
+          "pcb_pad_pad_clearance_error_id": "pad_pad_clearance_pcb_smtpad_245_pcb_smtpad_8",
+          "error_type": "pcb_pad_pad_clearance_error",
+          "message": "Pads J_PD.GND1 and R_IA.pin1 are too close (clearance: 0mm, minimum: 0.15mm)",
+          "pcb_pad_ids": [
+            "pcb_smtpad_8",
+            "pcb_smtpad_245"
+          ],
+          "minimum_clearance": 0.15,
+          "actual_clearance": 0,
+          "center": {
+            "x": 3.2749777499999997,
+            "y": 10.079353999999999
+          }
+        },
+        {
+          "type": "pcb_pad_pad_clearance_error",
+          "pcb_pad_pad_clearance_error_id": "pad_pad_clearance_pcb_smtpad_244_pcb_smtpad_8",
+          "error_type": "pcb_pad_pad_clearance_error",
+          "message": "Pads J_PD.GND1 and R_IA.pin2 are too close (clearance: 0mm, minimum: 0.15mm)",
+          "pcb_pad_ids": [
+            "pcb_smtpad_8",
+            "pcb_smtpad_244"
+          ],
+          "minimum_clearance": 0.15,
+          "actual_clearance": 0,
+          "center": {
+            "x": 3.2749777499999997,
+            "y": 10.51217
+          }
+        },
+        {
+          "type": "pcb_pad_pad_clearance_error",
+          "pcb_pad_pad_clearance_error_id": "pad_pad_clearance_pcb_smtpad_11_pcb_smtpad_245",
+          "error_type": "pcb_pad_pad_clearance_error",
+          "message": "Pads J_PD.VBUS2 and R_IA.pin1 are too close (clearance: 0.08mm, minimum: 0.15mm)",
+          "pcb_pad_ids": [
+            "pcb_smtpad_11",
+            "pcb_smtpad_245"
+          ],
+          "minimum_clearance": 0.15,
+          "actual_clearance": 0.08005420000000107,
+          "center": {
+            "x": 2.87497855,
+            "y": 10.07938575
+          }
+        },
+        {
+          "type": "pcb_pad_pad_clearance_error",
+          "pcb_pad_pad_clearance_error_id": "pad_pad_clearance_pcb_smtpad_11_pcb_smtpad_244",
+          "error_type": "pcb_pad_pad_clearance_error",
+          "message": "Pads J_PD.VBUS2 and R_IA.pin2 are too close (clearance: 0.08mm, minimum: 0.15mm)",
+          "pcb_pad_ids": [
+            "pcb_smtpad_11",
+            "pcb_smtpad_244"
+          ],
+          "minimum_clearance": 0.15,
+          "actual_clearance": 0.08005420000000063,
+          "center": {
+            "x": 2.87497855,
+            "y": 10.51220175
+          }
+        },
+        {
+          "type": "pcb_courtyard_overlap_error",
+          "pcb_error_id": "pcb_courtyard_overlap_pcb_component_0_pcb_component_57",
+          "error_type": "pcb_courtyard_overlap_error",
+          "message": "Courtyard of J_PD overlaps with courtyard of R_IA",
+          "pcb_component_ids": [
+            "pcb_component_0",
+            "pcb_component_57"
+          ]
+        }
+      ],
+      "pcb_smtpad_ids": [
+        "pcb_smtpad_11",
+        "pcb_smtpad_244",
+        "pcb_smtpad_245",
+        "pcb_smtpad_8"
+      ]
+    },
+    {
+      "type": "pcb_footprint_overlap_error",
+      "pcb_footprint_overlap_error_id": "pcb_footprint_overlap_error_11",
+      "error_type": "pcb_footprint_overlap_error",
+      "pcb_error_id": "pcb_component_overlap_pcb_component_0_pcb_component_64",
+      "pcb_component_ids": [
+        "pcb_component_0",
+        "pcb_component_64"
+      ],
+      "message": "J_PD overlaps R_REF_H: 2 footprint overlaps, 1 pad clearance violation, 1 courtyard conflict. Move the components apart.",
+      "related_errors": [
+        {
+          "type": "pcb_footprint_overlap_error",
+          "pcb_error_id": "pcb_footprint_overlap_pcb_plated_hole_2_pcb_smtpad_264",
+          "error_type": "pcb_footprint_overlap_error",
+          "message": "pcb_plated_hole J_PD.EH3 overlaps with pcb_smtpad R_REF_H.pin2",
+          "pcb_component_ids": [
+            "pcb_component_0",
+            "pcb_component_64"
+          ],
+          "pcb_smtpad_ids": [
+            "pcb_smtpad_264"
+          ],
+          "pcb_plated_hole_ids": [
+            "pcb_plated_hole_2"
+          ]
+        },
+        {
+          "type": "pcb_footprint_overlap_error",
+          "pcb_error_id": "pcb_footprint_overlap_pcb_plated_hole_2_pcb_courtyard_outline_64",
+          "error_type": "pcb_footprint_overlap_error",
+          "message": "pcb_plated_hole J_PD.EH3 overlaps with pcb_courtyard_outline unnamed courtyard outline",
+          "pcb_component_ids": [
+            "pcb_component_0",
+            "pcb_component_64"
+          ],
+          "pcb_plated_hole_ids": [
+            "pcb_plated_hole_2"
+          ]
+        },
+        {
+          "type": "pcb_pad_pad_clearance_error",
+          "pcb_pad_pad_clearance_error_id": "pad_pad_clearance_pcb_plated_hole_2_pcb_smtpad_264",
+          "error_type": "pcb_pad_pad_clearance_error",
+          "message": "Pads R_REF_H.pin2 and J_PD.EH3 are too close (clearance: -0.6mm, minimum: 0.15mm)",
+          "pcb_pad_ids": [
+            "pcb_smtpad_264",
+            "pcb_plated_hole_2"
+          ],
+          "minimum_clearance": 0.15,
+          "actual_clearance": -0.5999988,
+          "center": {
+            "x": 4.514238000000001,
+            "y": 11.554936999999999
+          }
+        },
+        {
+          "type": "pcb_courtyard_overlap_error",
+          "pcb_error_id": "pcb_courtyard_overlap_pcb_component_0_pcb_component_64",
+          "error_type": "pcb_courtyard_overlap_error",
+          "message": "Courtyard of J_PD overlaps with courtyard of R_REF_H",
+          "pcb_component_ids": [
+            "pcb_component_0",
+            "pcb_component_64"
+          ]
+        }
+      ],
+      "pcb_smtpad_ids": [
+        "pcb_smtpad_264"
+      ],
+      "pcb_plated_hole_ids": [
+        "pcb_plated_hole_2"
+      ]
+    },
+    {
+      "type": "pcb_footprint_overlap_error",
+      "pcb_footprint_overlap_error_id": "pcb_footprint_overlap_error_12",
+      "error_type": "pcb_footprint_overlap_error",
+      "pcb_error_id": "pcb_component_overlap_pcb_component_1_pcb_component_85",
+      "pcb_component_ids": [
+        "pcb_component_1",
+        "pcb_component_85"
+      ],
+      "message": "J_DATA overlaps BZ1: 8 footprint overlaps, 6 pad clearance violations, 1 courtyard conflict. Move the components apart.",
+      "related_errors": [
+        {
+          "type": "pcb_footprint_overlap_error",
+          "pcb_error_id": "pcb_footprint_overlap_pcb_smtpad_20_pcb_smtpad_323",
+          "error_type": "pcb_footprint_overlap_error",
+          "message": "pcb_smtpad J_DATA.GND1 overlaps with pcb_smtpad BZ1._POS",
+          "pcb_component_ids": [
+            "pcb_component_1",
+            "pcb_component_85"
+          ],
+          "pcb_smtpad_ids": [
+            "pcb_smtpad_20",
+            "pcb_smtpad_323"
+          ]
+        },
+        {
+          "type": "pcb_footprint_overlap_error",
+          "pcb_error_id": "pcb_footprint_overlap_pcb_smtpad_21_pcb_smtpad_324",
+          "error_type": "pcb_footprint_overlap_error",
+          "message": "pcb_smtpad J_DATA.GND2 overlaps with pcb_smtpad BZ1._NEG",
+          "pcb_component_ids": [
+            "pcb_component_1",
+            "pcb_component_85"
+          ],
+          "pcb_smtpad_ids": [
+            "pcb_smtpad_21",
+            "pcb_smtpad_324"
+          ]
+        },
+        {
+          "type": "pcb_footprint_overlap_error",
+          "pcb_error_id": "pcb_footprint_overlap_pcb_smtpad_22_pcb_smtpad_324",
+          "error_type": "pcb_footprint_overlap_error",
+          "message": "pcb_smtpad J_DATA.VBUS1 overlaps with pcb_smtpad BZ1._NEG",
+          "pcb_component_ids": [
+            "pcb_component_1",
+            "pcb_component_85"
+          ],
+          "pcb_smtpad_ids": [
+            "pcb_smtpad_22",
+            "pcb_smtpad_324"
+          ]
+        },
+        {
+          "type": "pcb_footprint_overlap_error",
+          "pcb_error_id": "pcb_footprint_overlap_pcb_smtpad_23_pcb_smtpad_323",
+          "error_type": "pcb_footprint_overlap_error",
+          "message": "pcb_smtpad J_DATA.VBUS2 overlaps with pcb_smtpad BZ1._POS",
+          "pcb_component_ids": [
+            "pcb_component_1",
+            "pcb_component_85"
+          ],
+          "pcb_smtpad_ids": [
+            "pcb_smtpad_23",
+            "pcb_smtpad_323"
+          ]
+        },
+        {
+          "type": "pcb_footprint_overlap_error",
+          "pcb_error_id": "pcb_footprint_overlap_pcb_plated_hole_5_pcb_smtpad_324",
+          "error_type": "pcb_footprint_overlap_error",
+          "message": "pcb_plated_hole J_DATA.EH2 overlaps with pcb_smtpad BZ1._NEG",
+          "pcb_component_ids": [
+            "pcb_component_1",
+            "pcb_component_85"
+          ],
+          "pcb_smtpad_ids": [
+            "pcb_smtpad_324"
+          ],
+          "pcb_plated_hole_ids": [
+            "pcb_plated_hole_5"
+          ]
+        },
+        {
+          "type": "pcb_footprint_overlap_error",
+          "pcb_error_id": "pcb_footprint_overlap_pcb_plated_hole_5_pcb_courtyard_outline_85",
+          "error_type": "pcb_footprint_overlap_error",
+          "message": "pcb_plated_hole J_DATA.EH2 overlaps with pcb_courtyard_outline unnamed courtyard outline",
+          "pcb_component_ids": [
+            "pcb_component_1",
+            "pcb_component_85"
+          ],
+          "pcb_plated_hole_ids": [
+            "pcb_plated_hole_5"
+          ]
+        },
+        {
+          "type": "pcb_footprint_overlap_error",
+          "pcb_error_id": "pcb_footprint_overlap_pcb_plated_hole_6_pcb_smtpad_323",
+          "error_type": "pcb_footprint_overlap_error",
+          "message": "pcb_plated_hole J_DATA.EH3 overlaps with pcb_smtpad BZ1._POS",
+          "pcb_component_ids": [
+            "pcb_component_1",
+            "pcb_component_85"
+          ],
+          "pcb_smtpad_ids": [
+            "pcb_smtpad_323"
+          ],
+          "pcb_plated_hole_ids": [
+            "pcb_plated_hole_6"
+          ]
+        },
+        {
+          "type": "pcb_footprint_overlap_error",
+          "pcb_error_id": "pcb_footprint_overlap_pcb_plated_hole_6_pcb_courtyard_outline_85",
+          "error_type": "pcb_footprint_overlap_error",
+          "message": "pcb_plated_hole J_DATA.EH3 overlaps with pcb_courtyard_outline unnamed courtyard outline",
+          "pcb_component_ids": [
+            "pcb_component_1",
+            "pcb_component_85"
+          ],
+          "pcb_plated_hole_ids": [
+            "pcb_plated_hole_6"
+          ]
+        },
+        {
+          "type": "pcb_pad_pad_clearance_error",
+          "pcb_pad_pad_clearance_error_id": "pad_pad_clearance_pcb_smtpad_20_pcb_smtpad_323",
+          "error_type": "pcb_pad_pad_clearance_error",
+          "message": "Pads J_DATA.GND1 and BZ1._POS are too close (clearance: 0mm, minimum: 0.15mm)",
+          "pcb_pad_ids": [
+            "pcb_smtpad_20",
+            "pcb_smtpad_323"
+          ],
+          "minimum_clearance": 0.15,
+          "actual_clearance": 0,
+          "center": {
+            "x": -8.049885249999999,
+            "y": -10.890732999999999
+          }
+        },
+        {
+          "type": "pcb_pad_pad_clearance_error",
+          "pcb_pad_pad_clearance_error_id": "pad_pad_clearance_pcb_smtpad_21_pcb_smtpad_324",
+          "error_type": "pcb_pad_pad_clearance_error",
+          "message": "Pads J_DATA.GND2 and BZ1._NEG are too close (clearance: 0mm, minimum: 0.15mm)",
+          "pcb_pad_ids": [
+            "pcb_smtpad_21",
+            "pcb_smtpad_324"
+          ],
+          "minimum_clearance": 0.15,
+          "actual_clearance": 0,
+          "center": {
+            "x": -1.2500893499999999,
+            "y": -10.8906822
+          }
+        },
+        {
+          "type": "pcb_pad_pad_clearance_error",
+          "pcb_pad_pad_clearance_error_id": "pad_pad_clearance_pcb_smtpad_22_pcb_smtpad_324",
+          "error_type": "pcb_pad_pad_clearance_error",
+          "message": "Pads J_DATA.VBUS1 and BZ1._NEG are too close (clearance: 0mm, minimum: 0.15mm)",
+          "pcb_pad_ids": [
+            "pcb_smtpad_22",
+            "pcb_smtpad_324"
+          ],
+          "minimum_clearance": 0.15,
+          "actual_clearance": 0,
+          "center": {
+            "x": -1.65001235,
+            "y": -10.8906822
+          }
+        },
+        {
+          "type": "pcb_pad_pad_clearance_error",
+          "pcb_pad_pad_clearance_error_id": "pad_pad_clearance_pcb_smtpad_23_pcb_smtpad_323",
+          "error_type": "pcb_pad_pad_clearance_error",
+          "message": "Pads J_DATA.VBUS2 and BZ1._POS are too close (clearance: 0mm, minimum: 0.15mm)",
+          "pcb_pad_ids": [
+            "pcb_smtpad_23",
+            "pcb_smtpad_323"
+          ],
+          "minimum_clearance": 0.15,
+          "actual_clearance": 0,
+          "center": {
+            "x": -7.649886049999999,
+            "y": -10.890764749999999
+          }
+        },
+        {
+          "type": "pcb_pad_pad_clearance_error",
+          "pcb_pad_pad_clearance_error_id": "pad_pad_clearance_pcb_plated_hole_6_pcb_smtpad_323",
+          "error_type": "pcb_pad_pad_clearance_error",
+          "message": "Pads BZ1._POS and J_DATA.EH3 are too close (clearance: -0.6mm, minimum: 0.15mm)",
+          "pcb_pad_ids": [
+            "pcb_smtpad_323",
+            "pcb_plated_hole_6"
+          ],
+          "minimum_clearance": 0.15,
+          "actual_clearance": -0.5999988,
+          "center": {
+            "x": -8.6124635,
+            "y": -11.274908
+          }
+        },
+        {
+          "type": "pcb_pad_pad_clearance_error",
+          "pcb_pad_pad_clearance_error_id": "pad_pad_clearance_pcb_plated_hole_5_pcb_smtpad_324",
+          "error_type": "pcb_pad_pad_clearance_error",
+          "message": "Pads BZ1._NEG and J_DATA.EH2 are too close (clearance: -0.6mm, minimum: 0.15mm)",
+          "pcb_pad_ids": [
+            "pcb_smtpad_324",
+            "pcb_plated_hole_5"
+          ],
+          "minimum_clearance": 0.15,
+          "actual_clearance": -0.5999988,
+          "center": {
+            "x": -0.6875365,
+            "y": -11.274908
+          }
+        },
+        {
+          "type": "pcb_courtyard_overlap_error",
+          "pcb_error_id": "pcb_courtyard_overlap_pcb_component_1_pcb_component_85",
+          "error_type": "pcb_courtyard_overlap_error",
+          "message": "Courtyard of J_DATA overlaps with courtyard of BZ1",
+          "pcb_component_ids": [
+            "pcb_component_1",
+            "pcb_component_85"
+          ]
+        }
+      ],
+      "pcb_smtpad_ids": [
+        "pcb_smtpad_20",
+        "pcb_smtpad_21",
+        "pcb_smtpad_22",
+        "pcb_smtpad_23",
+        "pcb_smtpad_323",
+        "pcb_smtpad_324"
+      ],
+      "pcb_plated_hole_ids": [
+        "pcb_plated_hole_5",
+        "pcb_plated_hole_6"
+      ]
+    },
+    {
+      "type": "pcb_footprint_overlap_error",
+      "pcb_footprint_overlap_error_id": "pcb_footprint_overlap_error_13",
+      "error_type": "pcb_footprint_overlap_error",
+      "pcb_error_id": "pcb_component_overlap_pcb_component_1_pcb_component_87",
+      "pcb_component_ids": [
+        "pcb_component_1",
+        "pcb_component_87"
+      ],
+      "message": "J_DATA overlaps D_BUZZER: 1 footprint overlap, 1 courtyard conflict. Move the components apart.",
+      "related_errors": [
+        {
+          "type": "pcb_footprint_overlap_error",
+          "pcb_error_id": "pcb_footprint_overlap_pcb_plated_hole_5_pcb_courtyard_outline_87",
+          "error_type": "pcb_footprint_overlap_error",
+          "message": "pcb_plated_hole J_DATA.EH2 overlaps with pcb_courtyard_outline unnamed courtyard outline",
+          "pcb_component_ids": [
+            "pcb_component_1",
+            "pcb_component_87"
+          ],
+          "pcb_plated_hole_ids": [
+            "pcb_plated_hole_5"
+          ]
+        },
+        {
+          "type": "pcb_courtyard_overlap_error",
+          "pcb_error_id": "pcb_courtyard_overlap_pcb_component_1_pcb_component_87",
+          "error_type": "pcb_courtyard_overlap_error",
+          "message": "Courtyard of J_DATA overlaps with courtyard of D_BUZZER",
+          "pcb_component_ids": [
+            "pcb_component_1",
+            "pcb_component_87"
+          ]
+        }
+      ],
+      "pcb_plated_hole_ids": [
+        "pcb_plated_hole_5"
+      ]
+    },
+    {
+      "type": "pcb_courtyard_overlap_error",
+      "pcb_courtyard_overlap_error_id": "pcb_courtyard_overlap_error_0",
+      "pcb_error_id": "pcb_courtyard_overlap_pcb_component_0_pcb_component_5",
+      "error_type": "pcb_courtyard_overlap_error",
+      "message": "Courtyard of J_PD overlaps with courtyard of R_PG",
+      "pcb_component_ids": [
+        "pcb_component_0",
+        "pcb_component_5"
+      ]
+    },
+    {
+      "type": "pcb_courtyard_overlap_error",
+      "pcb_courtyard_overlap_error_id": "pcb_courtyard_overlap_error_1",
+      "pcb_error_id": "pcb_courtyard_overlap_pcb_component_0_pcb_component_33",
+      "error_type": "pcb_courtyard_overlap_error",
+      "message": "Courtyard of J_PD overlaps with courtyard of R_USB_SENSE_L",
+      "pcb_component_ids": [
+        "pcb_component_0",
+        "pcb_component_33"
+      ]
+    },
+    {
+      "type": "pcb_courtyard_overlap_error",
+      "pcb_courtyard_overlap_error_id": "pcb_courtyard_overlap_error_2",
+      "pcb_error_id": "pcb_courtyard_overlap_pcb_component_1_pcb_component_30",
+      "error_type": "pcb_courtyard_overlap_error",
+      "message": "Courtyard of J_DATA overlaps with courtyard of R_CC1",
+      "pcb_component_ids": [
+        "pcb_component_1",
+        "pcb_component_30"
+      ]
+    },
+    {
+      "type": "pcb_courtyard_overlap_error",
+      "pcb_courtyard_overlap_error_id": "pcb_courtyard_overlap_error_3",
+      "pcb_error_id": "pcb_courtyard_overlap_pcb_component_1_pcb_component_70",
+      "error_type": "pcb_courtyard_overlap_error",
+      "message": "Courtyard of J_DATA overlaps with courtyard of U_ESD",
+      "pcb_component_ids": [
+        "pcb_component_1",
+        "pcb_component_70"
+      ]
+    }
+  ],
+  "placement": [
+    {
+      "type": "pcb_component_outside_board_error",
+      "error_type": "pcb_component_outside_board_error",
+      "pcb_component_outside_board_error_id": "pcb_component_outside_board_pcb_component_0",
+      "message": "Component J_PD extends outside board boundaries by 0.72mm. Try moving it 0.72mm down to fit within the board edge.",
+      "pcb_component_id": "pcb_component_0",
+      "pcb_board_id": "pcb_board_0",
+      "component_center": {
+        "x": 0.15000000000000036,
+        "y": 13.040610749999999
+      },
+      "component_bounds": {
+        "min_x": -5.02511079999997,
+        "max_x": 5.325110799999972,
+        "min_y": 9.541436400000078,
+        "max_y": 18.21558819999997
+      },
+      "subcircuit_id": "subcircuit_source_group_0",
+      "source_component_id": "source_component_0"
+    },
+    {
+      "type": "pcb_component_outside_board_error",
+      "error_type": "pcb_component_outside_board_error",
+      "pcb_component_outside_board_error_id": "pcb_component_outside_board_pcb_component_1",
+      "message": "Component J_DATA extends outside board boundaries by 0.72mm. Try moving it 0.72mm up to fit within the board edge.",
+      "pcb_component_id": "pcb_component_1",
+      "pcb_board_id": "pcb_board_0",
+      "component_center": {
+        "x": -4.55,
+        "y": -13.040610749999999
+      },
+      "component_bounds": {
+        "min_x": -9.725110799999971,
+        "max_x": 0.6251107999999705,
+        "min_y": -18.21558819999997,
+        "max_y": -9.541436400000078
+      },
+      "subcircuit_id": "subcircuit_source_group_0",
+      "source_component_id": "source_component_1"
+    },
+    {
+      "type": "pcb_footprint_overlap_error",
+      "pcb_error_id": "pcb_footprint_overlap_pcb_smtpad_4_pcb_smtpad_106",
+      "error_type": "pcb_footprint_overlap_error",
+      "message": "pcb_smtpad J_PD.DM1 overlaps with pcb_smtpad C_IO42.pin2",
+      "pcb_component_ids": [
+        "pcb_component_0",
+        "pcb_component_11"
+      ],
+      "pcb_smtpad_ids": [
+        "pcb_smtpad_4",
+        "pcb_smtpad_106"
+      ]
+    },
+    {
+      "type": "pcb_footprint_overlap_error",
+      "pcb_error_id": "pcb_footprint_overlap_pcb_smtpad_4_pcb_smtpad_107",
+      "error_type": "pcb_footprint_overlap_error",
+      "message": "pcb_smtpad J_PD.DM1 overlaps with pcb_smtpad C_IO42.pin1",
+      "pcb_component_ids": [
+        "pcb_component_0",
+        "pcb_component_11"
+      ],
+      "pcb_smtpad_ids": [
+        "pcb_smtpad_4",
+        "pcb_smtpad_107"
+      ]
+    },
+    {
+      "type": "pcb_footprint_overlap_error",
+      "pcb_error_id": "pcb_footprint_overlap_pcb_smtpad_5_pcb_smtpad_106",
+      "error_type": "pcb_footprint_overlap_error",
+      "message": "pcb_smtpad J_PD.DP2 overlaps with pcb_smtpad C_IO42.pin2",
+      "pcb_component_ids": [
+        "pcb_component_0",
+        "pcb_component_11"
+      ],
+      "pcb_smtpad_ids": [
+        "pcb_smtpad_5",
+        "pcb_smtpad_106"
+      ]
+    },
+    {
+      "type": "pcb_footprint_overlap_error",
+      "pcb_error_id": "pcb_footprint_overlap_pcb_smtpad_5_pcb_smtpad_107",
+      "error_type": "pcb_footprint_overlap_error",
+      "message": "pcb_smtpad J_PD.DP2 overlaps with pcb_smtpad C_IO42.pin1",
+      "pcb_component_ids": [
+        "pcb_component_0",
+        "pcb_component_11"
+      ],
+      "pcb_smtpad_ids": [
+        "pcb_smtpad_5",
+        "pcb_smtpad_107"
+      ]
+    },
+    {
+      "type": "pcb_footprint_overlap_error",
+      "pcb_error_id": "pcb_footprint_overlap_pcb_plated_hole_1_pcb_smtpad_108",
+      "error_type": "pcb_footprint_overlap_error",
+      "message": "pcb_plated_hole J_PD.EH2 overlaps with pcb_smtpad C_IO49.pin2",
+      "pcb_component_ids": [
+        "pcb_component_0",
+        "pcb_component_12"
+      ],
+      "pcb_smtpad_ids": [
+        "pcb_smtpad_108"
+      ],
+      "pcb_plated_hole_ids": [
+        "pcb_plated_hole_1"
+      ]
+    },
+    {
+      "type": "pcb_footprint_overlap_error",
+      "pcb_error_id": "pcb_footprint_overlap_pcb_plated_hole_1_pcb_smtpad_109",
+      "error_type": "pcb_footprint_overlap_error",
+      "message": "pcb_plated_hole J_PD.EH2 overlaps with pcb_smtpad C_IO49.pin1",
+      "pcb_component_ids": [
+        "pcb_component_0",
+        "pcb_component_12"
+      ],
+      "pcb_smtpad_ids": [
+        "pcb_smtpad_109"
+      ],
+      "pcb_plated_hole_ids": [
+        "pcb_plated_hole_1"
+      ]
+    },
+    {
+      "type": "pcb_footprint_overlap_error",
+      "pcb_error_id": "pcb_footprint_overlap_pcb_plated_hole_1_pcb_courtyard_outline_12",
+      "error_type": "pcb_footprint_overlap_error",
+      "message": "pcb_plated_hole J_PD.EH2 overlaps with pcb_courtyard_outline unnamed courtyard outline",
+      "pcb_component_ids": [
+        "pcb_component_0",
+        "pcb_component_12"
+      ],
+      "pcb_plated_hole_ids": [
+        "pcb_plated_hole_1"
+      ]
+    },
+    {
+      "type": "pcb_footprint_overlap_error",
+      "pcb_error_id": "pcb_footprint_overlap_pcb_plated_hole_1_pcb_smtpad_127",
+      "error_type": "pcb_footprint_overlap_error",
+      "message": "pcb_plated_hole J_PD.EH2 overlaps with pcb_smtpad U_FLASH.CLK",
+      "pcb_component_ids": [
+        "pcb_component_0",
+        "pcb_component_19"
+      ],
+      "pcb_smtpad_ids": [
+        "pcb_smtpad_127"
+      ],
+      "pcb_plated_hole_ids": [
+        "pcb_plated_hole_1"
+      ]
+    },
+    {
+      "type": "pcb_footprint_overlap_error",
+      "pcb_error_id": "pcb_footprint_overlap_pcb_plated_hole_1_pcb_smtpad_128",
+      "error_type": "pcb_footprint_overlap_error",
+      "message": "pcb_plated_hole J_PD.EH2 overlaps with pcb_smtpad U_FLASH.IO3",
+      "pcb_component_ids": [
+        "pcb_component_0",
+        "pcb_component_19"
+      ],
+      "pcb_smtpad_ids": [
+        "pcb_smtpad_128"
+      ],
+      "pcb_plated_hole_ids": [
+        "pcb_plated_hole_1"
+      ]
+    },
+    {
+      "type": "pcb_footprint_overlap_error",
+      "pcb_error_id": "pcb_footprint_overlap_pcb_plated_hole_1_pcb_smtpad_129",
+      "error_type": "pcb_footprint_overlap_error",
+      "message": "pcb_plated_hole J_PD.EH2 overlaps with pcb_smtpad U_FLASH.VCC",
+      "pcb_component_ids": [
+        "pcb_component_0",
+        "pcb_component_19"
+      ],
+      "pcb_smtpad_ids": [
+        "pcb_smtpad_129"
+      ],
+      "pcb_plated_hole_ids": [
+        "pcb_plated_hole_1"
+      ]
+    },
+    {
+      "type": "pcb_footprint_overlap_error",
+      "pcb_error_id": "pcb_footprint_overlap_pcb_plated_hole_1_pcb_courtyard_outline_19",
+      "error_type": "pcb_footprint_overlap_error",
+      "message": "pcb_plated_hole J_PD.EH2 overlaps with pcb_courtyard_outline unnamed courtyard outline",
+      "pcb_component_ids": [
+        "pcb_component_0",
+        "pcb_component_19"
+      ],
+      "pcb_plated_hole_ids": [
+        "pcb_plated_hole_1"
+      ]
+    },
+    {
+      "type": "pcb_footprint_overlap_error",
+      "pcb_error_id": "pcb_footprint_overlap_pcb_plated_hole_0_pcb_smtpad_135",
+      "error_type": "pcb_footprint_overlap_error",
+      "message": "pcb_plated_hole J_PD.EH1 overlaps with pcb_smtpad R_BOOT.pin2",
+      "pcb_component_ids": [
+        "pcb_component_0",
+        "pcb_component_22"
+      ],
+      "pcb_smtpad_ids": [
+        "pcb_smtpad_135"
+      ],
+      "pcb_plated_hole_ids": [
+        "pcb_plated_hole_0"
+      ]
+    },
+    {
+      "type": "pcb_footprint_overlap_error",
+      "pcb_error_id": "pcb_footprint_overlap_pcb_plated_hole_0_pcb_courtyard_outline_22",
+      "error_type": "pcb_footprint_overlap_error",
+      "message": "pcb_plated_hole J_PD.EH1 overlaps with pcb_courtyard_outline unnamed courtyard outline",
+      "pcb_component_ids": [
+        "pcb_component_0",
+        "pcb_component_22"
+      ],
+      "pcb_plated_hole_ids": [
+        "pcb_plated_hole_0"
+      ]
+    },
+    {
+      "type": "pcb_footprint_overlap_error",
+      "pcb_error_id": "pcb_footprint_overlap_pcb_smtpad_6_pcb_smtpad_149",
+      "error_type": "pcb_footprint_overlap_error",
+      "message": "pcb_smtpad J_PD.SBU1 overlaps with pcb_smtpad R_DM.pin2",
+      "pcb_component_ids": [
+        "pcb_component_0",
+        "pcb_component_28"
+      ],
+      "pcb_smtpad_ids": [
+        "pcb_smtpad_6",
+        "pcb_smtpad_149"
+      ]
+    },
+    {
+      "type": "pcb_footprint_overlap_error",
+      "pcb_error_id": "pcb_footprint_overlap_pcb_smtpad_6_pcb_smtpad_150",
+      "error_type": "pcb_footprint_overlap_error",
+      "message": "pcb_smtpad J_PD.SBU1 overlaps with pcb_smtpad R_DM.pin1",
+      "pcb_component_ids": [
+        "pcb_component_0",
+        "pcb_component_28"
+      ],
+      "pcb_smtpad_ids": [
+        "pcb_smtpad_6",
+        "pcb_smtpad_150"
+      ]
+    },
+    {
+      "type": "pcb_footprint_overlap_error",
+      "pcb_error_id": "pcb_footprint_overlap_pcb_smtpad_7_pcb_smtpad_149",
+      "error_type": "pcb_footprint_overlap_error",
+      "message": "pcb_smtpad J_PD.CC2 overlaps with pcb_smtpad R_DM.pin2",
+      "pcb_component_ids": [
+        "pcb_component_0",
+        "pcb_component_28"
+      ],
+      "pcb_smtpad_ids": [
+        "pcb_smtpad_7",
+        "pcb_smtpad_149"
+      ]
+    },
+    {
+      "type": "pcb_footprint_overlap_error",
+      "pcb_error_id": "pcb_footprint_overlap_pcb_smtpad_7_pcb_smtpad_150",
+      "error_type": "pcb_footprint_overlap_error",
+      "message": "pcb_smtpad J_PD.CC2 overlaps with pcb_smtpad R_DM.pin1",
+      "pcb_component_ids": [
+        "pcb_component_0",
+        "pcb_component_28"
+      ],
+      "pcb_smtpad_ids": [
+        "pcb_smtpad_7",
+        "pcb_smtpad_150"
+      ]
+    },
+    {
+      "type": "pcb_footprint_overlap_error",
+      "pcb_error_id": "pcb_footprint_overlap_pcb_smtpad_9_pcb_smtpad_151",
+      "error_type": "pcb_footprint_overlap_error",
+      "message": "pcb_smtpad J_PD.GND2 overlaps with pcb_smtpad R_DP.pin2",
+      "pcb_component_ids": [
+        "pcb_component_0",
+        "pcb_component_29"
+      ],
+      "pcb_smtpad_ids": [
+        "pcb_smtpad_9",
+        "pcb_smtpad_151"
+      ]
+    },
+    {
+      "type": "pcb_footprint_overlap_error",
+      "pcb_error_id": "pcb_footprint_overlap_pcb_smtpad_9_pcb_smtpad_152",
+      "error_type": "pcb_footprint_overlap_error",
+      "message": "pcb_smtpad J_PD.GND2 overlaps with pcb_smtpad R_DP.pin1",
+      "pcb_component_ids": [
+        "pcb_component_0",
+        "pcb_component_29"
+      ],
+      "pcb_smtpad_ids": [
+        "pcb_smtpad_9",
+        "pcb_smtpad_152"
+      ]
+    },
+    {
+      "type": "pcb_footprint_overlap_error",
+      "pcb_error_id": "pcb_footprint_overlap_pcb_smtpad_10_pcb_smtpad_151",
+      "error_type": "pcb_footprint_overlap_error",
+      "message": "pcb_smtpad J_PD.VBUS1 overlaps with pcb_smtpad R_DP.pin2",
+      "pcb_component_ids": [
+        "pcb_component_0",
+        "pcb_component_29"
+      ],
+      "pcb_smtpad_ids": [
+        "pcb_smtpad_10",
+        "pcb_smtpad_151"
+      ]
+    },
+    {
+      "type": "pcb_footprint_overlap_error",
+      "pcb_error_id": "pcb_footprint_overlap_pcb_smtpad_10_pcb_smtpad_152",
+      "error_type": "pcb_footprint_overlap_error",
+      "message": "pcb_smtpad J_PD.VBUS1 overlaps with pcb_smtpad R_DP.pin1",
+      "pcb_component_ids": [
+        "pcb_component_0",
+        "pcb_component_29"
+      ],
+      "pcb_smtpad_ids": [
+        "pcb_smtpad_10",
+        "pcb_smtpad_152"
+      ]
+    },
+    {
+      "type": "pcb_footprint_overlap_error",
+      "pcb_error_id": "pcb_footprint_overlap_pcb_plated_hole_0_pcb_smtpad_161",
+      "error_type": "pcb_footprint_overlap_error",
+      "message": "pcb_plated_hole J_PD.EH1 overlaps with pcb_smtpad R_VM_H.pin2",
+      "pcb_component_ids": [
+        "pcb_component_0",
+        "pcb_component_34"
+      ],
+      "pcb_smtpad_ids": [
+        "pcb_smtpad_161"
+      ],
+      "pcb_plated_hole_ids": [
+        "pcb_plated_hole_0"
+      ]
+    },
+    {
+      "type": "pcb_footprint_overlap_error",
+      "pcb_error_id": "pcb_footprint_overlap_pcb_plated_hole_0_pcb_courtyard_outline_34",
+      "error_type": "pcb_footprint_overlap_error",
+      "message": "pcb_plated_hole J_PD.EH1 overlaps with pcb_courtyard_outline unnamed courtyard outline",
+      "pcb_component_ids": [
+        "pcb_component_0",
+        "pcb_component_34"
+      ],
+      "pcb_plated_hole_ids": [
+        "pcb_plated_hole_0"
+      ]
+    },
+    {
+      "type": "pcb_footprint_overlap_error",
+      "pcb_error_id": "pcb_footprint_overlap_pcb_smtpad_0_pcb_smtpad_165",
+      "error_type": "pcb_footprint_overlap_error",
+      "message": "pcb_smtpad J_PD.SBU2 overlaps with pcb_smtpad C_VM_SENSE.pin2",
+      "pcb_component_ids": [
+        "pcb_component_0",
+        "pcb_component_36"
+      ],
+      "pcb_smtpad_ids": [
+        "pcb_smtpad_0",
+        "pcb_smtpad_165"
+      ]
+    },
+    {
+      "type": "pcb_footprint_overlap_error",
+      "pcb_error_id": "pcb_footprint_overlap_pcb_smtpad_1_pcb_smtpad_165",
+      "error_type": "pcb_footprint_overlap_error",
+      "message": "pcb_smtpad J_PD.CC1 overlaps with pcb_smtpad C_VM_SENSE.pin2",
+      "pcb_component_ids": [
+        "pcb_component_0",
+        "pcb_component_36"
+      ],
+      "pcb_smtpad_ids": [
+        "pcb_smtpad_1",
+        "pcb_smtpad_165"
+      ]
+    },
+    {
+      "type": "pcb_footprint_overlap_error",
+      "pcb_error_id": "pcb_footprint_overlap_pcb_smtpad_2_pcb_smtpad_166",
+      "error_type": "pcb_footprint_overlap_error",
+      "message": "pcb_smtpad J_PD.DM2 overlaps with pcb_smtpad C_VM_SENSE.pin1",
+      "pcb_component_ids": [
+        "pcb_component_0",
+        "pcb_component_36"
+      ],
+      "pcb_smtpad_ids": [
+        "pcb_smtpad_2",
+        "pcb_smtpad_166"
+      ]
+    },
+    {
+      "type": "pcb_footprint_overlap_error",
+      "pcb_error_id": "pcb_footprint_overlap_pcb_smtpad_3_pcb_smtpad_166",
+      "error_type": "pcb_footprint_overlap_error",
+      "message": "pcb_smtpad J_PD.DP1 overlaps with pcb_smtpad C_VM_SENSE.pin1",
+      "pcb_component_ids": [
+        "pcb_component_0",
+        "pcb_component_36"
+      ],
+      "pcb_smtpad_ids": [
+        "pcb_smtpad_3",
+        "pcb_smtpad_166"
+      ]
+    },
+    {
+      "type": "pcb_footprint_overlap_error",
+      "pcb_error_id": "pcb_footprint_overlap_pcb_plated_hole_2_pcb_courtyard_outline_45",
+      "error_type": "pcb_footprint_overlap_error",
+      "message": "pcb_plated_hole J_PD.EH3 overlaps with pcb_courtyard_outline unnamed courtyard outline",
+      "pcb_component_ids": [
+        "pcb_component_0",
+        "pcb_component_45"
+      ],
+      "pcb_plated_hole_ids": [
+        "pcb_plated_hole_2"
+      ]
+    },
+    {
+      "type": "pcb_footprint_overlap_error",
+      "pcb_error_id": "pcb_footprint_overlap_pcb_smtpad_0_pcb_smtpad_223",
+      "error_type": "pcb_footprint_overlap_error",
+      "message": "pcb_smtpad J_PD.SBU2 overlaps with pcb_smtpad C_DRV_LOGIC.pin1",
+      "pcb_component_ids": [
+        "pcb_component_0",
+        "pcb_component_49"
+      ],
+      "pcb_smtpad_ids": [
+        "pcb_smtpad_0",
+        "pcb_smtpad_223"
+      ]
+    },
+    {
+      "type": "pcb_footprint_overlap_error",
+      "pcb_error_id": "pcb_footprint_overlap_pcb_smtpad_1_pcb_smtpad_222",
+      "error_type": "pcb_footprint_overlap_error",
+      "message": "pcb_smtpad J_PD.CC1 overlaps with pcb_smtpad C_DRV_LOGIC.pin2",
+      "pcb_component_ids": [
+        "pcb_component_0",
+        "pcb_component_49"
+      ],
+      "pcb_smtpad_ids": [
+        "pcb_smtpad_1",
+        "pcb_smtpad_222"
+      ]
+    },
+    {
+      "type": "pcb_footprint_overlap_error",
+      "pcb_error_id": "pcb_footprint_overlap_pcb_smtpad_2_pcb_smtpad_222",
+      "error_type": "pcb_footprint_overlap_error",
+      "message": "pcb_smtpad J_PD.DM2 overlaps with pcb_smtpad C_DRV_LOGIC.pin2",
+      "pcb_component_ids": [
+        "pcb_component_0",
+        "pcb_component_49"
+      ],
+      "pcb_smtpad_ids": [
+        "pcb_smtpad_2",
+        "pcb_smtpad_222"
+      ]
+    },
+    {
+      "type": "pcb_footprint_overlap_error",
+      "pcb_error_id": "pcb_footprint_overlap_pcb_smtpad_11_pcb_smtpad_223",
+      "error_type": "pcb_footprint_overlap_error",
+      "message": "pcb_smtpad J_PD.VBUS2 overlaps with pcb_smtpad C_DRV_LOGIC.pin1",
+      "pcb_component_ids": [
+        "pcb_component_0",
+        "pcb_component_49"
+      ],
+      "pcb_smtpad_ids": [
+        "pcb_smtpad_11",
+        "pcb_smtpad_223"
+      ]
+    },
+    {
+      "type": "pcb_footprint_overlap_error",
+      "pcb_error_id": "pcb_footprint_overlap_pcb_smtpad_8_pcb_smtpad_244",
+      "error_type": "pcb_footprint_overlap_error",
+      "message": "pcb_smtpad J_PD.GND1 overlaps with pcb_smtpad R_IA.pin2",
+      "pcb_component_ids": [
+        "pcb_component_0",
+        "pcb_component_57"
+      ],
+      "pcb_smtpad_ids": [
+        "pcb_smtpad_8",
+        "pcb_smtpad_244"
+      ]
+    },
+    {
+      "type": "pcb_footprint_overlap_error",
+      "pcb_error_id": "pcb_footprint_overlap_pcb_smtpad_8_pcb_smtpad_245",
+      "error_type": "pcb_footprint_overlap_error",
+      "message": "pcb_smtpad J_PD.GND1 overlaps with pcb_smtpad R_IA.pin1",
+      "pcb_component_ids": [
+        "pcb_component_0",
+        "pcb_component_57"
+      ],
+      "pcb_smtpad_ids": [
+        "pcb_smtpad_8",
+        "pcb_smtpad_245"
+      ]
+    },
+    {
+      "type": "pcb_footprint_overlap_error",
+      "pcb_error_id": "pcb_footprint_overlap_pcb_plated_hole_2_pcb_smtpad_264",
+      "error_type": "pcb_footprint_overlap_error",
+      "message": "pcb_plated_hole J_PD.EH3 overlaps with pcb_smtpad R_REF_H.pin2",
+      "pcb_component_ids": [
+        "pcb_component_0",
+        "pcb_component_64"
+      ],
+      "pcb_smtpad_ids": [
+        "pcb_smtpad_264"
+      ],
+      "pcb_plated_hole_ids": [
+        "pcb_plated_hole_2"
+      ]
+    },
+    {
+      "type": "pcb_footprint_overlap_error",
+      "pcb_error_id": "pcb_footprint_overlap_pcb_plated_hole_2_pcb_courtyard_outline_64",
+      "error_type": "pcb_footprint_overlap_error",
+      "message": "pcb_plated_hole J_PD.EH3 overlaps with pcb_courtyard_outline unnamed courtyard outline",
+      "pcb_component_ids": [
+        "pcb_component_0",
+        "pcb_component_64"
+      ],
+      "pcb_plated_hole_ids": [
+        "pcb_plated_hole_2"
+      ]
+    },
+    {
+      "type": "pcb_footprint_overlap_error",
+      "pcb_error_id": "pcb_footprint_overlap_pcb_smtpad_20_pcb_smtpad_323",
+      "error_type": "pcb_footprint_overlap_error",
+      "message": "pcb_smtpad J_DATA.GND1 overlaps with pcb_smtpad BZ1._POS",
+      "pcb_component_ids": [
+        "pcb_component_1",
+        "pcb_component_85"
+      ],
+      "pcb_smtpad_ids": [
+        "pcb_smtpad_20",
+        "pcb_smtpad_323"
+      ]
+    },
+    {
+      "type": "pcb_footprint_overlap_error",
+      "pcb_error_id": "pcb_footprint_overlap_pcb_smtpad_21_pcb_smtpad_324",
+      "error_type": "pcb_footprint_overlap_error",
+      "message": "pcb_smtpad J_DATA.GND2 overlaps with pcb_smtpad BZ1._NEG",
+      "pcb_component_ids": [
+        "pcb_component_1",
+        "pcb_component_85"
+      ],
+      "pcb_smtpad_ids": [
+        "pcb_smtpad_21",
+        "pcb_smtpad_324"
+      ]
+    },
+    {
+      "type": "pcb_footprint_overlap_error",
+      "pcb_error_id": "pcb_footprint_overlap_pcb_smtpad_22_pcb_smtpad_324",
+      "error_type": "pcb_footprint_overlap_error",
+      "message": "pcb_smtpad J_DATA.VBUS1 overlaps with pcb_smtpad BZ1._NEG",
+      "pcb_component_ids": [
+        "pcb_component_1",
+        "pcb_component_85"
+      ],
+      "pcb_smtpad_ids": [
+        "pcb_smtpad_22",
+        "pcb_smtpad_324"
+      ]
+    },
+    {
+      "type": "pcb_footprint_overlap_error",
+      "pcb_error_id": "pcb_footprint_overlap_pcb_smtpad_23_pcb_smtpad_323",
+      "error_type": "pcb_footprint_overlap_error",
+      "message": "pcb_smtpad J_DATA.VBUS2 overlaps with pcb_smtpad BZ1._POS",
+      "pcb_component_ids": [
+        "pcb_component_1",
+        "pcb_component_85"
+      ],
+      "pcb_smtpad_ids": [
+        "pcb_smtpad_23",
+        "pcb_smtpad_323"
+      ]
+    },
+    {
+      "type": "pcb_footprint_overlap_error",
+      "pcb_error_id": "pcb_footprint_overlap_pcb_plated_hole_5_pcb_smtpad_324",
+      "error_type": "pcb_footprint_overlap_error",
+      "message": "pcb_plated_hole J_DATA.EH2 overlaps with pcb_smtpad BZ1._NEG",
+      "pcb_component_ids": [
+        "pcb_component_1",
+        "pcb_component_85"
+      ],
+      "pcb_smtpad_ids": [
+        "pcb_smtpad_324"
+      ],
+      "pcb_plated_hole_ids": [
+        "pcb_plated_hole_5"
+      ]
+    },
+    {
+      "type": "pcb_footprint_overlap_error",
+      "pcb_error_id": "pcb_footprint_overlap_pcb_plated_hole_5_pcb_courtyard_outline_85",
+      "error_type": "pcb_footprint_overlap_error",
+      "message": "pcb_plated_hole J_DATA.EH2 overlaps with pcb_courtyard_outline unnamed courtyard outline",
+      "pcb_component_ids": [
+        "pcb_component_1",
+        "pcb_component_85"
+      ],
+      "pcb_plated_hole_ids": [
+        "pcb_plated_hole_5"
+      ]
+    },
+    {
+      "type": "pcb_footprint_overlap_error",
+      "pcb_error_id": "pcb_footprint_overlap_pcb_plated_hole_6_pcb_smtpad_323",
+      "error_type": "pcb_footprint_overlap_error",
+      "message": "pcb_plated_hole J_DATA.EH3 overlaps with pcb_smtpad BZ1._POS",
+      "pcb_component_ids": [
+        "pcb_component_1",
+        "pcb_component_85"
+      ],
+      "pcb_smtpad_ids": [
+        "pcb_smtpad_323"
+      ],
+      "pcb_plated_hole_ids": [
+        "pcb_plated_hole_6"
+      ]
+    },
+    {
+      "type": "pcb_footprint_overlap_error",
+      "pcb_error_id": "pcb_footprint_overlap_pcb_plated_hole_6_pcb_courtyard_outline_85",
+      "error_type": "pcb_footprint_overlap_error",
+      "message": "pcb_plated_hole J_DATA.EH3 overlaps with pcb_courtyard_outline unnamed courtyard outline",
+      "pcb_component_ids": [
+        "pcb_component_1",
+        "pcb_component_85"
+      ],
+      "pcb_plated_hole_ids": [
+        "pcb_plated_hole_6"
+      ]
+    },
+    {
+      "type": "pcb_footprint_overlap_error",
+      "pcb_error_id": "pcb_footprint_overlap_pcb_plated_hole_5_pcb_courtyard_outline_87",
+      "error_type": "pcb_footprint_overlap_error",
+      "message": "pcb_plated_hole J_DATA.EH2 overlaps with pcb_courtyard_outline unnamed courtyard outline",
+      "pcb_component_ids": [
+        "pcb_component_1",
+        "pcb_component_87"
+      ],
+      "pcb_plated_hole_ids": [
+        "pcb_plated_hole_5"
+      ]
+    },
+    {
+      "type": "pcb_pad_pad_clearance_error",
+      "pcb_pad_pad_clearance_error_id": "pad_pad_clearance_pcb_smtpad_0_pcb_smtpad_223",
+      "error_type": "pcb_pad_pad_clearance_error",
+      "message": "Pads J_PD.SBU2 and C_DRV_LOGIC.pin1 are too close (clearance: 0mm, minimum: 0.15mm)",
+      "pcb_pad_ids": [
+        "pcb_smtpad_0",
+        "pcb_smtpad_223"
+      ],
+      "minimum_clearance": 0.15,
+      "actual_clearance": 0,
+      "center": {
+        "x": 2.0100879999999997,
+        "y": 10.095762
+      }
+    },
+    {
+      "type": "pcb_pad_pad_clearance_error",
+      "pcb_pad_pad_clearance_error_id": "pad_pad_clearance_pcb_smtpad_0_pcb_smtpad_165",
+      "error_type": "pcb_pad_pad_clearance_error",
+      "message": "Pads J_PD.SBU2 and C_VM_SENSE.pin2 are too close (clearance: 0mm, minimum: 0.15mm)",
+      "pcb_pad_ids": [
+        "pcb_smtpad_0",
+        "pcb_smtpad_165"
+      ],
+      "minimum_clearance": 0.15,
+      "actual_clearance": 0,
+      "center": {
+        "x": 1.7100879999999998,
+        "y": 10.670762
+      }
+    },
+    {
+      "type": "pcb_pad_pad_clearance_error",
+      "pcb_pad_pad_clearance_error_id": "pad_pad_clearance_pcb_smtpad_1_pcb_smtpad_222",
+      "error_type": "pcb_pad_pad_clearance_error",
+      "message": "Pads J_PD.CC1 and C_DRV_LOGIC.pin2 are too close (clearance: 0mm, minimum: 0.15mm)",
+      "pcb_pad_ids": [
+        "pcb_smtpad_1",
+        "pcb_smtpad_222"
+      ],
+      "minimum_clearance": 0.15,
+      "actual_clearance": 0,
+      "center": {
+        "x": 1.339909,
+        "y": 10.095762
+      }
+    },
+    {
+      "type": "pcb_pad_pad_clearance_error",
+      "pcb_pad_pad_clearance_error_id": "pad_pad_clearance_pcb_smtpad_1_pcb_smtpad_165",
+      "error_type": "pcb_pad_pad_clearance_error",
+      "message": "Pads J_PD.CC1 and C_VM_SENSE.pin2 are too close (clearance: 0mm, minimum: 0.15mm)",
+      "pcb_pad_ids": [
+        "pcb_smtpad_1",
+        "pcb_smtpad_165"
+      ],
+      "minimum_clearance": 0.15,
+      "actual_clearance": 0,
+      "center": {
+        "x": 1.460025,
+        "y": 10.670762
+      }
+    },
+    {
+      "type": "pcb_pad_pad_clearance_error",
+      "pcb_pad_pad_clearance_error_id": "pad_pad_clearance_pcb_smtpad_166_pcb_smtpad_2",
+      "error_type": "pcb_pad_pad_clearance_error",
+      "message": "Pads J_PD.DM2 and C_VM_SENSE.pin1 are too close (clearance: 0mm, minimum: 0.15mm)",
+      "pcb_pad_ids": [
+        "pcb_smtpad_2",
+        "pcb_smtpad_166"
+      ],
+      "minimum_clearance": 0.15,
+      "actual_clearance": 0,
+      "center": {
+        "x": 0.789973,
+        "y": 10.670762
+      }
+    },
+    {
+      "type": "pcb_pad_pad_clearance_error",
+      "pcb_pad_pad_clearance_error_id": "pad_pad_clearance_pcb_smtpad_2_pcb_smtpad_222",
+      "error_type": "pcb_pad_pad_clearance_error",
+      "message": "Pads J_PD.DM2 and C_DRV_LOGIC.pin2 are too close (clearance: 0mm, minimum: 0.15mm)",
+      "pcb_pad_ids": [
+        "pcb_smtpad_2",
+        "pcb_smtpad_222"
+      ],
+      "minimum_clearance": 0.15,
+      "actual_clearance": 0,
+      "center": {
+        "x": 1.0899729999999999,
+        "y": 10.095762
+      }
+    },
+    {
+      "type": "pcb_pad_pad_clearance_error",
+      "pcb_pad_pad_clearance_error_id": "pad_pad_clearance_pcb_smtpad_166_pcb_smtpad_3",
+      "error_type": "pcb_pad_pad_clearance_error",
+      "message": "Pads J_PD.DP1 and C_VM_SENSE.pin1 are too close (clearance: 0mm, minimum: 0.15mm)",
+      "pcb_pad_ids": [
+        "pcb_smtpad_3",
+        "pcb_smtpad_166"
+      ],
+      "minimum_clearance": 0.15,
+      "actual_clearance": 0,
+      "center": {
+        "x": 0.5399099999999999,
+        "y": 10.670762
+      }
+    },
+    {
+      "type": "pcb_pad_pad_clearance_error",
+      "pcb_pad_pad_clearance_error_id": "pad_pad_clearance_pcb_smtpad_107_pcb_smtpad_4",
+      "error_type": "pcb_pad_pad_clearance_error",
+      "message": "Pads J_PD.DM1 and C_IO42.pin1 are too close (clearance: 0mm, minimum: 0.15mm)",
+      "pcb_pad_ids": [
+        "pcb_smtpad_4",
+        "pcb_smtpad_107"
+      ],
+      "minimum_clearance": 0.15,
+      "actual_clearance": 0,
+      "center": {
+        "x": -0.24996800000000013,
+        "y": 10.085704
+      }
+    },
+    {
+      "type": "pcb_pad_pad_clearance_error",
+      "pcb_pad_pad_clearance_error_id": "pad_pad_clearance_pcb_smtpad_106_pcb_smtpad_4",
+      "error_type": "pcb_pad_pad_clearance_error",
+      "message": "Pads J_PD.DM1 and C_IO42.pin2 are too close (clearance: 0mm, minimum: 0.15mm)",
+      "pcb_pad_ids": [
+        "pcb_smtpad_4",
+        "pcb_smtpad_106"
+      ],
+      "minimum_clearance": 0.15,
+      "actual_clearance": 0,
+      "center": {
+        "x": -0.24996800000000013,
+        "y": 10.50582
+      }
+    },
+    {
+      "type": "pcb_pad_pad_clearance_error",
+      "pcb_pad_pad_clearance_error_id": "pad_pad_clearance_pcb_smtpad_107_pcb_smtpad_5",
+      "error_type": "pcb_pad_pad_clearance_error",
+      "message": "Pads J_PD.DP2 and C_IO42.pin1 are too close (clearance: 0mm, minimum: 0.15mm)",
+      "pcb_pad_ids": [
+        "pcb_smtpad_5",
+        "pcb_smtpad_107"
+      ],
+      "minimum_clearance": 0.15,
+      "actual_clearance": 0,
+      "center": {
+        "x": -0.5000310000000001,
+        "y": 10.085704
+      }
+    },
+    {
+      "type": "pcb_pad_pad_clearance_error",
+      "pcb_pad_pad_clearance_error_id": "pad_pad_clearance_pcb_smtpad_106_pcb_smtpad_5",
+      "error_type": "pcb_pad_pad_clearance_error",
+      "message": "Pads J_PD.DP2 and C_IO42.pin2 are too close (clearance: 0mm, minimum: 0.15mm)",
+      "pcb_pad_ids": [
+        "pcb_smtpad_5",
+        "pcb_smtpad_106"
+      ],
+      "minimum_clearance": 0.15,
+      "actual_clearance": 0,
+      "center": {
+        "x": -0.5000310000000001,
+        "y": 10.50582
+      }
+    },
+    {
+      "type": "pcb_pad_pad_clearance_error",
+      "pcb_pad_pad_clearance_error_id": "pad_pad_clearance_pcb_smtpad_150_pcb_smtpad_6",
+      "error_type": "pcb_pad_pad_clearance_error",
+      "message": "Pads J_PD.SBU1 and R_DM.pin1 are too close (clearance: 0mm, minimum: 0.15mm)",
+      "pcb_pad_ids": [
+        "pcb_smtpad_6",
+        "pcb_smtpad_150"
+      ],
+      "minimum_clearance": 0.15,
+      "actual_clearance": 0,
+      "center": {
+        "x": -1.29984,
+        "y": 10.104353999999999
+      }
+    },
+    {
+      "type": "pcb_pad_pad_clearance_error",
+      "pcb_pad_pad_clearance_error_id": "pad_pad_clearance_pcb_smtpad_149_pcb_smtpad_6",
+      "error_type": "pcb_pad_pad_clearance_error",
+      "message": "Pads J_PD.SBU1 and R_DM.pin2 are too close (clearance: 0mm, minimum: 0.15mm)",
+      "pcb_pad_ids": [
+        "pcb_smtpad_6",
+        "pcb_smtpad_149"
+      ],
+      "minimum_clearance": 0.15,
+      "actual_clearance": 0,
+      "center": {
+        "x": -1.29984,
+        "y": 10.53717
+      }
+    },
+    {
+      "type": "pcb_pad_pad_clearance_error",
+      "pcb_pad_pad_clearance_error_id": "pad_pad_clearance_pcb_smtpad_150_pcb_smtpad_7",
+      "error_type": "pcb_pad_pad_clearance_error",
+      "message": "Pads J_PD.CC2 and R_DM.pin1 are too close (clearance: 0mm, minimum: 0.15mm)",
+      "pcb_pad_ids": [
+        "pcb_smtpad_7",
+        "pcb_smtpad_150"
+      ],
+      "minimum_clearance": 0.15,
+      "actual_clearance": 0,
+      "center": {
+        "x": -1.55003,
+        "y": 10.104353999999999
+      }
+    },
+    {
+      "type": "pcb_pad_pad_clearance_error",
+      "pcb_pad_pad_clearance_error_id": "pad_pad_clearance_pcb_smtpad_149_pcb_smtpad_7",
+      "error_type": "pcb_pad_pad_clearance_error",
+      "message": "Pads J_PD.CC2 and R_DM.pin2 are too close (clearance: 0mm, minimum: 0.15mm)",
+      "pcb_pad_ids": [
+        "pcb_smtpad_7",
+        "pcb_smtpad_149"
+      ],
+      "minimum_clearance": 0.15,
+      "actual_clearance": 0,
+      "center": {
+        "x": -1.55003,
+        "y": 10.53717
+      }
+    },
+    {
+      "type": "pcb_pad_pad_clearance_error",
+      "pcb_pad_pad_clearance_error_id": "pad_pad_clearance_pcb_smtpad_245_pcb_smtpad_8",
+      "error_type": "pcb_pad_pad_clearance_error",
+      "message": "Pads J_PD.GND1 and R_IA.pin1 are too close (clearance: 0mm, minimum: 0.15mm)",
+      "pcb_pad_ids": [
+        "pcb_smtpad_8",
+        "pcb_smtpad_245"
+      ],
+      "minimum_clearance": 0.15,
+      "actual_clearance": 0,
+      "center": {
+        "x": 3.2749777499999997,
+        "y": 10.079353999999999
+      }
+    },
+    {
+      "type": "pcb_pad_pad_clearance_error",
+      "pcb_pad_pad_clearance_error_id": "pad_pad_clearance_pcb_smtpad_244_pcb_smtpad_8",
+      "error_type": "pcb_pad_pad_clearance_error",
+      "message": "Pads J_PD.GND1 and R_IA.pin2 are too close (clearance: 0mm, minimum: 0.15mm)",
+      "pcb_pad_ids": [
+        "pcb_smtpad_8",
+        "pcb_smtpad_244"
+      ],
+      "minimum_clearance": 0.15,
+      "actual_clearance": 0,
+      "center": {
+        "x": 3.2749777499999997,
+        "y": 10.51217
+      }
+    },
+    {
+      "type": "pcb_pad_pad_clearance_error",
+      "pcb_pad_pad_clearance_error_id": "pad_pad_clearance_pcb_smtpad_152_pcb_smtpad_9",
+      "error_type": "pcb_pad_pad_clearance_error",
+      "message": "Pads J_PD.GND2 and R_DP.pin1 are too close (clearance: 0mm, minimum: 0.15mm)",
+      "pcb_pad_ids": [
+        "pcb_smtpad_9",
+        "pcb_smtpad_152"
+      ],
+      "minimum_clearance": 0.15,
+      "actual_clearance": 0,
+      "center": {
+        "x": -2.8250031500000006,
+        "y": 10.1043032
+      }
+    },
+    {
+      "type": "pcb_pad_pad_clearance_error",
+      "pcb_pad_pad_clearance_error_id": "pad_pad_clearance_pcb_smtpad_151_pcb_smtpad_9",
+      "error_type": "pcb_pad_pad_clearance_error",
+      "message": "Pads J_PD.GND2 and R_DP.pin2 are too close (clearance: 0mm, minimum: 0.15mm)",
+      "pcb_pad_ids": [
+        "pcb_smtpad_9",
+        "pcb_smtpad_151"
+      ],
+      "minimum_clearance": 0.15,
+      "actual_clearance": 0,
+      "center": {
+        "x": -2.8250031500000006,
+        "y": 10.5371192
+      }
+    },
+    {
+      "type": "pcb_pad_pad_clearance_error",
+      "pcb_pad_pad_clearance_error_id": "pad_pad_clearance_pcb_smtpad_10_pcb_smtpad_152",
+      "error_type": "pcb_pad_pad_clearance_error",
+      "message": "Pads J_PD.VBUS1 and R_DP.pin1 are too close (clearance: 0mm, minimum: 0.15mm)",
+      "pcb_pad_ids": [
+        "pcb_smtpad_10",
+        "pcb_smtpad_152"
+      ],
+      "minimum_clearance": 0.15,
+      "actual_clearance": 0,
+      "center": {
+        "x": -2.4250801500000003,
+        "y": 10.1043032
+      }
+    },
+    {
+      "type": "pcb_pad_pad_clearance_error",
+      "pcb_pad_pad_clearance_error_id": "pad_pad_clearance_pcb_smtpad_10_pcb_smtpad_151",
+      "error_type": "pcb_pad_pad_clearance_error",
+      "message": "Pads J_PD.VBUS1 and R_DP.pin2 are too close (clearance: 0mm, minimum: 0.15mm)",
+      "pcb_pad_ids": [
+        "pcb_smtpad_10",
+        "pcb_smtpad_151"
+      ],
+      "minimum_clearance": 0.15,
+      "actual_clearance": 0,
+      "center": {
+        "x": -2.4250801500000003,
+        "y": 10.5371192
+      }
+    },
+    {
+      "type": "pcb_pad_pad_clearance_error",
+      "pcb_pad_pad_clearance_error_id": "pad_pad_clearance_pcb_smtpad_11_pcb_smtpad_223",
+      "error_type": "pcb_pad_pad_clearance_error",
+      "message": "Pads J_PD.VBUS2 and C_DRV_LOGIC.pin1 are too close (clearance: 0mm, minimum: 0.15mm)",
+      "pcb_pad_ids": [
+        "pcb_smtpad_11",
+        "pcb_smtpad_223"
+      ],
+      "minimum_clearance": 0.15,
+      "actual_clearance": 0,
+      "center": {
+        "x": 2.33503655,
+        "y": 10.095793749999999
+      }
+    },
+    {
+      "type": "pcb_pad_pad_clearance_error",
+      "pcb_pad_pad_clearance_error_id": "pad_pad_clearance_pcb_smtpad_11_pcb_smtpad_245",
+      "error_type": "pcb_pad_pad_clearance_error",
+      "message": "Pads J_PD.VBUS2 and R_IA.pin1 are too close (clearance: 0.08mm, minimum: 0.15mm)",
+      "pcb_pad_ids": [
+        "pcb_smtpad_11",
+        "pcb_smtpad_245"
+      ],
+      "minimum_clearance": 0.15,
+      "actual_clearance": 0.08005420000000107,
+      "center": {
+        "x": 2.87497855,
+        "y": 10.07938575
+      }
+    },
+    {
+      "type": "pcb_pad_pad_clearance_error",
+      "pcb_pad_pad_clearance_error_id": "pad_pad_clearance_pcb_smtpad_11_pcb_smtpad_244",
+      "error_type": "pcb_pad_pad_clearance_error",
+      "message": "Pads J_PD.VBUS2 and R_IA.pin2 are too close (clearance: 0.08mm, minimum: 0.15mm)",
+      "pcb_pad_ids": [
+        "pcb_smtpad_11",
+        "pcb_smtpad_244"
+      ],
+      "minimum_clearance": 0.15,
+      "actual_clearance": 0.08005420000000063,
+      "center": {
+        "x": 2.87497855,
+        "y": 10.51220175
+      }
+    },
+    {
+      "type": "pcb_pad_pad_clearance_error",
+      "pcb_pad_pad_clearance_error_id": "pad_pad_clearance_pcb_smtpad_20_pcb_smtpad_323",
+      "error_type": "pcb_pad_pad_clearance_error",
+      "message": "Pads J_DATA.GND1 and BZ1._POS are too close (clearance: 0mm, minimum: 0.15mm)",
+      "pcb_pad_ids": [
+        "pcb_smtpad_20",
+        "pcb_smtpad_323"
+      ],
+      "minimum_clearance": 0.15,
+      "actual_clearance": 0,
+      "center": {
+        "x": -8.049885249999999,
+        "y": -10.890732999999999
+      }
+    },
+    {
+      "type": "pcb_pad_pad_clearance_error",
+      "pcb_pad_pad_clearance_error_id": "pad_pad_clearance_pcb_smtpad_21_pcb_smtpad_324",
+      "error_type": "pcb_pad_pad_clearance_error",
+      "message": "Pads J_DATA.GND2 and BZ1._NEG are too close (clearance: 0mm, minimum: 0.15mm)",
+      "pcb_pad_ids": [
+        "pcb_smtpad_21",
+        "pcb_smtpad_324"
+      ],
+      "minimum_clearance": 0.15,
+      "actual_clearance": 0,
+      "center": {
+        "x": -1.2500893499999999,
+        "y": -10.8906822
+      }
+    },
+    {
+      "type": "pcb_pad_pad_clearance_error",
+      "pcb_pad_pad_clearance_error_id": "pad_pad_clearance_pcb_smtpad_22_pcb_smtpad_324",
+      "error_type": "pcb_pad_pad_clearance_error",
+      "message": "Pads J_DATA.VBUS1 and BZ1._NEG are too close (clearance: 0mm, minimum: 0.15mm)",
+      "pcb_pad_ids": [
+        "pcb_smtpad_22",
+        "pcb_smtpad_324"
+      ],
+      "minimum_clearance": 0.15,
+      "actual_clearance": 0,
+      "center": {
+        "x": -1.65001235,
+        "y": -10.8906822
+      }
+    },
+    {
+      "type": "pcb_pad_pad_clearance_error",
+      "pcb_pad_pad_clearance_error_id": "pad_pad_clearance_pcb_smtpad_23_pcb_smtpad_323",
+      "error_type": "pcb_pad_pad_clearance_error",
+      "message": "Pads J_DATA.VBUS2 and BZ1._POS are too close (clearance: 0mm, minimum: 0.15mm)",
+      "pcb_pad_ids": [
+        "pcb_smtpad_23",
+        "pcb_smtpad_323"
+      ],
+      "minimum_clearance": 0.15,
+      "actual_clearance": 0,
+      "center": {
+        "x": -7.649886049999999,
+        "y": -10.890764749999999
+      }
+    },
+    {
+      "type": "pcb_pad_pad_clearance_error",
+      "pcb_pad_pad_clearance_error_id": "pad_pad_clearance_pcb_plated_hole_1_pcb_smtpad_109",
+      "error_type": "pcb_pad_pad_clearance_error",
+      "message": "Pads C_IO49.pin1 and J_PD.EH2 are too close (clearance: -0.037mm, minimum: 0.15mm)",
+      "pcb_pad_ids": [
+        "pcb_smtpad_109",
+        "pcb_plated_hole_1"
+      ],
+      "minimum_clearance": 0.15,
+      "actual_clearance": -0.036666800116121334,
+      "center": {
+        "x": -3.8200509499999997,
+        "y": 11.70737855
+      }
+    },
+    {
+      "type": "pcb_pad_pad_clearance_error",
+      "pcb_pad_pad_clearance_error_id": "pad_pad_clearance_pcb_plated_hole_1_pcb_smtpad_127",
+      "error_type": "pcb_pad_pad_clearance_error",
+      "message": "Pads U_FLASH.CLK and J_PD.EH2 are too close (clearance: -0.09mm, minimum: 0.15mm)",
+      "pcb_pad_ids": [
+        "pcb_smtpad_127",
+        "pcb_plated_hole_1"
+      ],
+      "minimum_clearance": 0.15,
+      "actual_clearance": -0.08990195000000178,
+      "center": {
+        "x": -4.150955999999999,
+        "y": 10.679826125
+      }
+    },
+    {
+      "type": "pcb_pad_pad_clearance_error",
+      "pcb_pad_pad_clearance_error_id": "pad_pad_clearance_pcb_plated_hole_1_pcb_smtpad_128",
+      "error_type": "pcb_pad_pad_clearance_error",
+      "message": "Pads U_FLASH.IO3 and J_PD.EH2 are too close (clearance: -0.59mm, minimum: 0.15mm)",
+      "pcb_pad_ids": [
+        "pcb_smtpad_128",
+        "pcb_plated_hole_1"
+      ],
+      "minimum_clearance": 0.15,
+      "actual_clearance": -0.5897739500000017,
+      "center": {
+        "x": -4.150955999999999,
+        "y": 10.929762125
+      }
+    },
+    {
+      "type": "pcb_pad_pad_clearance_error",
+      "pcb_pad_pad_clearance_error_id": "pad_pad_clearance_pcb_plated_hole_1_pcb_smtpad_129",
+      "error_type": "pcb_pad_pad_clearance_error",
+      "message": "Pads U_FLASH.VCC and J_PD.EH2 are too close (clearance: -0.6mm, minimum: 0.15mm)",
+      "pcb_pad_ids": [
+        "pcb_smtpad_129",
+        "pcb_plated_hole_1"
+      ],
+      "minimum_clearance": 0.15,
+      "actual_clearance": -0.5999988,
+      "center": {
+        "x": -4.150955999999999,
+        "y": 11.179952125
+      }
+    },
+    {
+      "type": "pcb_pad_pad_clearance_error",
+      "pcb_pad_pad_clearance_error_id": "pad_pad_clearance_pcb_plated_hole_0_pcb_smtpad_135",
+      "error_type": "pcb_pad_pad_clearance_error",
+      "message": "Pads R_BOOT.pin2 and J_PD.EH1 are too close (clearance: -0.045mm, minimum: 0.15mm)",
+      "pcb_pad_ids": [
+        "pcb_smtpad_135",
+        "pcb_plated_hole_0"
+      ],
+      "minimum_clearance": 0.15,
+      "actual_clearance": -0.0451127999999994,
+      "center": {
+        "x": -4.587555999999999,
+        "y": 15.578441
+      }
+    },
+    {
+      "type": "pcb_pad_pad_clearance_error",
+      "pcb_pad_pad_clearance_error_id": "pad_pad_clearance_pcb_plated_hole_0_pcb_smtpad_161",
+      "error_type": "pcb_pad_pad_clearance_error",
+      "message": "Pads R_VM_H.pin2 and J_PD.EH1 are too close (clearance: -0.018mm, minimum: 0.15mm)",
+      "pcb_pad_ids": [
+        "pcb_smtpad_161",
+        "pcb_plated_hole_0"
+      ],
+      "minimum_clearance": 0.15,
+      "actual_clearance": -0.018455053864801507,
+      "center": {
+        "x": -4.587555999999999,
+        "y": 15.011257
+      }
+    },
+    {
+      "type": "pcb_pad_pad_clearance_error",
+      "pcb_pad_pad_clearance_error_id": "pad_pad_clearance_pcb_plated_hole_2_pcb_smtpad_264",
+      "error_type": "pcb_pad_pad_clearance_error",
+      "message": "Pads R_REF_H.pin2 and J_PD.EH3 are too close (clearance: -0.6mm, minimum: 0.15mm)",
+      "pcb_pad_ids": [
+        "pcb_smtpad_264",
+        "pcb_plated_hole_2"
+      ],
+      "minimum_clearance": 0.15,
+      "actual_clearance": -0.5999988,
+      "center": {
+        "x": 4.514238000000001,
+        "y": 11.554936999999999
+      }
+    },
+    {
+      "type": "pcb_pad_pad_clearance_error",
+      "pcb_pad_pad_clearance_error_id": "pad_pad_clearance_pcb_plated_hole_6_pcb_smtpad_323",
+      "error_type": "pcb_pad_pad_clearance_error",
+      "message": "Pads BZ1._POS and J_DATA.EH3 are too close (clearance: -0.6mm, minimum: 0.15mm)",
+      "pcb_pad_ids": [
+        "pcb_smtpad_323",
+        "pcb_plated_hole_6"
+      ],
+      "minimum_clearance": 0.15,
+      "actual_clearance": -0.5999988,
+      "center": {
+        "x": -8.6124635,
+        "y": -11.274908
+      }
+    },
+    {
+      "type": "pcb_pad_pad_clearance_error",
+      "pcb_pad_pad_clearance_error_id": "pad_pad_clearance_pcb_plated_hole_5_pcb_smtpad_324",
+      "error_type": "pcb_pad_pad_clearance_error",
+      "message": "Pads BZ1._NEG and J_DATA.EH2 are too close (clearance: -0.6mm, minimum: 0.15mm)",
+      "pcb_pad_ids": [
+        "pcb_smtpad_324",
+        "pcb_plated_hole_5"
+      ],
+      "minimum_clearance": 0.15,
+      "actual_clearance": -0.5999988,
+      "center": {
+        "x": -0.6875365,
+        "y": -11.274908
+      }
+    },
+    {
+      "type": "pcb_courtyard_overlap_error",
+      "pcb_error_id": "pcb_courtyard_overlap_pcb_component_0_pcb_component_5",
+      "error_type": "pcb_courtyard_overlap_error",
+      "message": "Courtyard of J_PD overlaps with courtyard of R_PG",
+      "pcb_component_ids": [
+        "pcb_component_0",
+        "pcb_component_5"
+      ]
+    },
+    {
+      "type": "pcb_courtyard_overlap_error",
+      "pcb_error_id": "pcb_courtyard_overlap_pcb_component_0_pcb_component_11",
+      "error_type": "pcb_courtyard_overlap_error",
+      "message": "Courtyard of J_PD overlaps with courtyard of C_IO42",
+      "pcb_component_ids": [
+        "pcb_component_0",
+        "pcb_component_11"
+      ]
+    },
+    {
+      "type": "pcb_courtyard_overlap_error",
+      "pcb_error_id": "pcb_courtyard_overlap_pcb_component_0_pcb_component_12",
+      "error_type": "pcb_courtyard_overlap_error",
+      "message": "Courtyard of J_PD overlaps with courtyard of C_IO49",
+      "pcb_component_ids": [
+        "pcb_component_0",
+        "pcb_component_12"
+      ]
+    },
+    {
+      "type": "pcb_courtyard_overlap_error",
+      "pcb_error_id": "pcb_courtyard_overlap_pcb_component_0_pcb_component_19",
+      "error_type": "pcb_courtyard_overlap_error",
+      "message": "Courtyard of J_PD overlaps with courtyard of U_FLASH",
+      "pcb_component_ids": [
+        "pcb_component_0",
+        "pcb_component_19"
+      ]
+    },
+    {
+      "type": "pcb_courtyard_overlap_error",
+      "pcb_error_id": "pcb_courtyard_overlap_pcb_component_0_pcb_component_22",
+      "error_type": "pcb_courtyard_overlap_error",
+      "message": "Courtyard of J_PD overlaps with courtyard of R_BOOT",
+      "pcb_component_ids": [
+        "pcb_component_0",
+        "pcb_component_22"
+      ]
+    },
+    {
+      "type": "pcb_courtyard_overlap_error",
+      "pcb_error_id": "pcb_courtyard_overlap_pcb_component_0_pcb_component_28",
+      "error_type": "pcb_courtyard_overlap_error",
+      "message": "Courtyard of J_PD overlaps with courtyard of R_DM",
+      "pcb_component_ids": [
+        "pcb_component_0",
+        "pcb_component_28"
+      ]
+    },
+    {
+      "type": "pcb_courtyard_overlap_error",
+      "pcb_error_id": "pcb_courtyard_overlap_pcb_component_0_pcb_component_29",
+      "error_type": "pcb_courtyard_overlap_error",
+      "message": "Courtyard of J_PD overlaps with courtyard of R_DP",
+      "pcb_component_ids": [
+        "pcb_component_0",
+        "pcb_component_29"
+      ]
+    },
+    {
+      "type": "pcb_courtyard_overlap_error",
+      "pcb_error_id": "pcb_courtyard_overlap_pcb_component_0_pcb_component_33",
+      "error_type": "pcb_courtyard_overlap_error",
+      "message": "Courtyard of J_PD overlaps with courtyard of R_USB_SENSE_L",
+      "pcb_component_ids": [
+        "pcb_component_0",
+        "pcb_component_33"
+      ]
+    },
+    {
+      "type": "pcb_courtyard_overlap_error",
+      "pcb_error_id": "pcb_courtyard_overlap_pcb_component_0_pcb_component_34",
+      "error_type": "pcb_courtyard_overlap_error",
+      "message": "Courtyard of J_PD overlaps with courtyard of R_VM_H",
+      "pcb_component_ids": [
+        "pcb_component_0",
+        "pcb_component_34"
+      ]
+    },
+    {
+      "type": "pcb_courtyard_overlap_error",
+      "pcb_error_id": "pcb_courtyard_overlap_pcb_component_0_pcb_component_36",
+      "error_type": "pcb_courtyard_overlap_error",
+      "message": "Courtyard of J_PD overlaps with courtyard of C_VM_SENSE",
+      "pcb_component_ids": [
+        "pcb_component_0",
+        "pcb_component_36"
+      ]
+    },
+    {
+      "type": "pcb_courtyard_overlap_error",
+      "pcb_error_id": "pcb_courtyard_overlap_pcb_component_0_pcb_component_45",
+      "error_type": "pcb_courtyard_overlap_error",
+      "message": "Courtyard of J_PD overlaps with courtyard of U_DRV",
+      "pcb_component_ids": [
+        "pcb_component_0",
+        "pcb_component_45"
+      ]
+    },
+    {
+      "type": "pcb_courtyard_overlap_error",
+      "pcb_error_id": "pcb_courtyard_overlap_pcb_component_0_pcb_component_49",
+      "error_type": "pcb_courtyard_overlap_error",
+      "message": "Courtyard of J_PD overlaps with courtyard of C_DRV_LOGIC",
+      "pcb_component_ids": [
+        "pcb_component_0",
+        "pcb_component_49"
+      ]
+    },
+    {
+      "type": "pcb_courtyard_overlap_error",
+      "pcb_error_id": "pcb_courtyard_overlap_pcb_component_0_pcb_component_57",
+      "error_type": "pcb_courtyard_overlap_error",
+      "message": "Courtyard of J_PD overlaps with courtyard of R_IA",
+      "pcb_component_ids": [
+        "pcb_component_0",
+        "pcb_component_57"
+      ]
+    },
+    {
+      "type": "pcb_courtyard_overlap_error",
+      "pcb_error_id": "pcb_courtyard_overlap_pcb_component_0_pcb_component_64",
+      "error_type": "pcb_courtyard_overlap_error",
+      "message": "Courtyard of J_PD overlaps with courtyard of R_REF_H",
+      "pcb_component_ids": [
+        "pcb_component_0",
+        "pcb_component_64"
+      ]
+    },
+    {
+      "type": "pcb_courtyard_overlap_error",
+      "pcb_error_id": "pcb_courtyard_overlap_pcb_component_1_pcb_component_30",
+      "error_type": "pcb_courtyard_overlap_error",
+      "message": "Courtyard of J_DATA overlaps with courtyard of R_CC1",
+      "pcb_component_ids": [
+        "pcb_component_1",
+        "pcb_component_30"
+      ]
+    },
+    {
+      "type": "pcb_courtyard_overlap_error",
+      "pcb_error_id": "pcb_courtyard_overlap_pcb_component_1_pcb_component_70",
+      "error_type": "pcb_courtyard_overlap_error",
+      "message": "Courtyard of J_DATA overlaps with courtyard of U_ESD",
+      "pcb_component_ids": [
+        "pcb_component_1",
+        "pcb_component_70"
+      ]
+    },
+    {
+      "type": "pcb_courtyard_overlap_error",
+      "pcb_error_id": "pcb_courtyard_overlap_pcb_component_1_pcb_component_85",
+      "error_type": "pcb_courtyard_overlap_error",
+      "message": "Courtyard of J_DATA overlaps with courtyard of BZ1",
+      "pcb_component_ids": [
+        "pcb_component_1",
+        "pcb_component_85"
+      ]
+    },
+    {
+      "type": "pcb_courtyard_overlap_error",
+      "pcb_error_id": "pcb_courtyard_overlap_pcb_component_1_pcb_component_87",
+      "error_type": "pcb_courtyard_overlap_error",
+      "message": "Courtyard of J_DATA overlaps with courtyard of D_BUZZER",
+      "pcb_component_ids": [
+        "pcb_component_1",
+        "pcb_component_87"
+      ]
+    }
+  ],
+  "selected": {
+    "checkPadPadClearance": [
+      {
+        "type": "pcb_pad_pad_clearance_error",
+        "pcb_pad_pad_clearance_error_id": "pad_pad_clearance_pcb_smtpad_0_pcb_smtpad_223",
+        "error_type": "pcb_pad_pad_clearance_error",
+        "message": "Pads J_PD.SBU2 and C_DRV_LOGIC.pin1 are too close (clearance: 0mm, minimum: 0.15mm)",
+        "pcb_pad_ids": [
+          "pcb_smtpad_0",
+          "pcb_smtpad_223"
+        ],
+        "minimum_clearance": 0.15,
+        "actual_clearance": 0,
+        "center": {
+          "x": 2.0100879999999997,
+          "y": 10.095762
+        }
+      },
+      {
+        "type": "pcb_pad_pad_clearance_error",
+        "pcb_pad_pad_clearance_error_id": "pad_pad_clearance_pcb_smtpad_0_pcb_smtpad_165",
+        "error_type": "pcb_pad_pad_clearance_error",
+        "message": "Pads J_PD.SBU2 and C_VM_SENSE.pin2 are too close (clearance: 0mm, minimum: 0.15mm)",
+        "pcb_pad_ids": [
+          "pcb_smtpad_0",
+          "pcb_smtpad_165"
+        ],
+        "minimum_clearance": 0.15,
+        "actual_clearance": 0,
+        "center": {
+          "x": 1.7100879999999998,
+          "y": 10.670762
+        }
+      },
+      {
+        "type": "pcb_pad_pad_clearance_error",
+        "pcb_pad_pad_clearance_error_id": "pad_pad_clearance_pcb_smtpad_1_pcb_smtpad_222",
+        "error_type": "pcb_pad_pad_clearance_error",
+        "message": "Pads J_PD.CC1 and C_DRV_LOGIC.pin2 are too close (clearance: 0mm, minimum: 0.15mm)",
+        "pcb_pad_ids": [
+          "pcb_smtpad_1",
+          "pcb_smtpad_222"
+        ],
+        "minimum_clearance": 0.15,
+        "actual_clearance": 0,
+        "center": {
+          "x": 1.339909,
+          "y": 10.095762
+        }
+      },
+      {
+        "type": "pcb_pad_pad_clearance_error",
+        "pcb_pad_pad_clearance_error_id": "pad_pad_clearance_pcb_smtpad_1_pcb_smtpad_165",
+        "error_type": "pcb_pad_pad_clearance_error",
+        "message": "Pads J_PD.CC1 and C_VM_SENSE.pin2 are too close (clearance: 0mm, minimum: 0.15mm)",
+        "pcb_pad_ids": [
+          "pcb_smtpad_1",
+          "pcb_smtpad_165"
+        ],
+        "minimum_clearance": 0.15,
+        "actual_clearance": 0,
+        "center": {
+          "x": 1.460025,
+          "y": 10.670762
+        }
+      },
+      {
+        "type": "pcb_pad_pad_clearance_error",
+        "pcb_pad_pad_clearance_error_id": "pad_pad_clearance_pcb_smtpad_166_pcb_smtpad_2",
+        "error_type": "pcb_pad_pad_clearance_error",
+        "message": "Pads J_PD.DM2 and C_VM_SENSE.pin1 are too close (clearance: 0mm, minimum: 0.15mm)",
+        "pcb_pad_ids": [
+          "pcb_smtpad_2",
+          "pcb_smtpad_166"
+        ],
+        "minimum_clearance": 0.15,
+        "actual_clearance": 0,
+        "center": {
+          "x": 0.789973,
+          "y": 10.670762
+        }
+      },
+      {
+        "type": "pcb_pad_pad_clearance_error",
+        "pcb_pad_pad_clearance_error_id": "pad_pad_clearance_pcb_smtpad_2_pcb_smtpad_222",
+        "error_type": "pcb_pad_pad_clearance_error",
+        "message": "Pads J_PD.DM2 and C_DRV_LOGIC.pin2 are too close (clearance: 0mm, minimum: 0.15mm)",
+        "pcb_pad_ids": [
+          "pcb_smtpad_2",
+          "pcb_smtpad_222"
+        ],
+        "minimum_clearance": 0.15,
+        "actual_clearance": 0,
+        "center": {
+          "x": 1.0899729999999999,
+          "y": 10.095762
+        }
+      },
+      {
+        "type": "pcb_pad_pad_clearance_error",
+        "pcb_pad_pad_clearance_error_id": "pad_pad_clearance_pcb_smtpad_166_pcb_smtpad_3",
+        "error_type": "pcb_pad_pad_clearance_error",
+        "message": "Pads J_PD.DP1 and C_VM_SENSE.pin1 are too close (clearance: 0mm, minimum: 0.15mm)",
+        "pcb_pad_ids": [
+          "pcb_smtpad_3",
+          "pcb_smtpad_166"
+        ],
+        "minimum_clearance": 0.15,
+        "actual_clearance": 0,
+        "center": {
+          "x": 0.5399099999999999,
+          "y": 10.670762
+        }
+      },
+      {
+        "type": "pcb_pad_pad_clearance_error",
+        "pcb_pad_pad_clearance_error_id": "pad_pad_clearance_pcb_smtpad_107_pcb_smtpad_4",
+        "error_type": "pcb_pad_pad_clearance_error",
+        "message": "Pads J_PD.DM1 and C_IO42.pin1 are too close (clearance: 0mm, minimum: 0.15mm)",
+        "pcb_pad_ids": [
+          "pcb_smtpad_4",
+          "pcb_smtpad_107"
+        ],
+        "minimum_clearance": 0.15,
+        "actual_clearance": 0,
+        "center": {
+          "x": -0.24996800000000013,
+          "y": 10.085704
+        }
+      },
+      {
+        "type": "pcb_pad_pad_clearance_error",
+        "pcb_pad_pad_clearance_error_id": "pad_pad_clearance_pcb_smtpad_106_pcb_smtpad_4",
+        "error_type": "pcb_pad_pad_clearance_error",
+        "message": "Pads J_PD.DM1 and C_IO42.pin2 are too close (clearance: 0mm, minimum: 0.15mm)",
+        "pcb_pad_ids": [
+          "pcb_smtpad_4",
+          "pcb_smtpad_106"
+        ],
+        "minimum_clearance": 0.15,
+        "actual_clearance": 0,
+        "center": {
+          "x": -0.24996800000000013,
+          "y": 10.50582
+        }
+      },
+      {
+        "type": "pcb_pad_pad_clearance_error",
+        "pcb_pad_pad_clearance_error_id": "pad_pad_clearance_pcb_smtpad_107_pcb_smtpad_5",
+        "error_type": "pcb_pad_pad_clearance_error",
+        "message": "Pads J_PD.DP2 and C_IO42.pin1 are too close (clearance: 0mm, minimum: 0.15mm)",
+        "pcb_pad_ids": [
+          "pcb_smtpad_5",
+          "pcb_smtpad_107"
+        ],
+        "minimum_clearance": 0.15,
+        "actual_clearance": 0,
+        "center": {
+          "x": -0.5000310000000001,
+          "y": 10.085704
+        }
+      },
+      {
+        "type": "pcb_pad_pad_clearance_error",
+        "pcb_pad_pad_clearance_error_id": "pad_pad_clearance_pcb_smtpad_106_pcb_smtpad_5",
+        "error_type": "pcb_pad_pad_clearance_error",
+        "message": "Pads J_PD.DP2 and C_IO42.pin2 are too close (clearance: 0mm, minimum: 0.15mm)",
+        "pcb_pad_ids": [
+          "pcb_smtpad_5",
+          "pcb_smtpad_106"
+        ],
+        "minimum_clearance": 0.15,
+        "actual_clearance": 0,
+        "center": {
+          "x": -0.5000310000000001,
+          "y": 10.50582
+        }
+      },
+      {
+        "type": "pcb_pad_pad_clearance_error",
+        "pcb_pad_pad_clearance_error_id": "pad_pad_clearance_pcb_smtpad_150_pcb_smtpad_6",
+        "error_type": "pcb_pad_pad_clearance_error",
+        "message": "Pads J_PD.SBU1 and R_DM.pin1 are too close (clearance: 0mm, minimum: 0.15mm)",
+        "pcb_pad_ids": [
+          "pcb_smtpad_6",
+          "pcb_smtpad_150"
+        ],
+        "minimum_clearance": 0.15,
+        "actual_clearance": 0,
+        "center": {
+          "x": -1.29984,
+          "y": 10.104353999999999
+        }
+      },
+      {
+        "type": "pcb_pad_pad_clearance_error",
+        "pcb_pad_pad_clearance_error_id": "pad_pad_clearance_pcb_smtpad_149_pcb_smtpad_6",
+        "error_type": "pcb_pad_pad_clearance_error",
+        "message": "Pads J_PD.SBU1 and R_DM.pin2 are too close (clearance: 0mm, minimum: 0.15mm)",
+        "pcb_pad_ids": [
+          "pcb_smtpad_6",
+          "pcb_smtpad_149"
+        ],
+        "minimum_clearance": 0.15,
+        "actual_clearance": 0,
+        "center": {
+          "x": -1.29984,
+          "y": 10.53717
+        }
+      },
+      {
+        "type": "pcb_pad_pad_clearance_error",
+        "pcb_pad_pad_clearance_error_id": "pad_pad_clearance_pcb_smtpad_150_pcb_smtpad_7",
+        "error_type": "pcb_pad_pad_clearance_error",
+        "message": "Pads J_PD.CC2 and R_DM.pin1 are too close (clearance: 0mm, minimum: 0.15mm)",
+        "pcb_pad_ids": [
+          "pcb_smtpad_7",
+          "pcb_smtpad_150"
+        ],
+        "minimum_clearance": 0.15,
+        "actual_clearance": 0,
+        "center": {
+          "x": -1.55003,
+          "y": 10.104353999999999
+        }
+      },
+      {
+        "type": "pcb_pad_pad_clearance_error",
+        "pcb_pad_pad_clearance_error_id": "pad_pad_clearance_pcb_smtpad_149_pcb_smtpad_7",
+        "error_type": "pcb_pad_pad_clearance_error",
+        "message": "Pads J_PD.CC2 and R_DM.pin2 are too close (clearance: 0mm, minimum: 0.15mm)",
+        "pcb_pad_ids": [
+          "pcb_smtpad_7",
+          "pcb_smtpad_149"
+        ],
+        "minimum_clearance": 0.15,
+        "actual_clearance": 0,
+        "center": {
+          "x": -1.55003,
+          "y": 10.53717
+        }
+      },
+      {
+        "type": "pcb_pad_pad_clearance_error",
+        "pcb_pad_pad_clearance_error_id": "pad_pad_clearance_pcb_smtpad_245_pcb_smtpad_8",
+        "error_type": "pcb_pad_pad_clearance_error",
+        "message": "Pads J_PD.GND1 and R_IA.pin1 are too close (clearance: 0mm, minimum: 0.15mm)",
+        "pcb_pad_ids": [
+          "pcb_smtpad_8",
+          "pcb_smtpad_245"
+        ],
+        "minimum_clearance": 0.15,
+        "actual_clearance": 0,
+        "center": {
+          "x": 3.2749777499999997,
+          "y": 10.079353999999999
+        }
+      },
+      {
+        "type": "pcb_pad_pad_clearance_error",
+        "pcb_pad_pad_clearance_error_id": "pad_pad_clearance_pcb_smtpad_244_pcb_smtpad_8",
+        "error_type": "pcb_pad_pad_clearance_error",
+        "message": "Pads J_PD.GND1 and R_IA.pin2 are too close (clearance: 0mm, minimum: 0.15mm)",
+        "pcb_pad_ids": [
+          "pcb_smtpad_8",
+          "pcb_smtpad_244"
+        ],
+        "minimum_clearance": 0.15,
+        "actual_clearance": 0,
+        "center": {
+          "x": 3.2749777499999997,
+          "y": 10.51217
+        }
+      },
+      {
+        "type": "pcb_pad_pad_clearance_error",
+        "pcb_pad_pad_clearance_error_id": "pad_pad_clearance_pcb_smtpad_152_pcb_smtpad_9",
+        "error_type": "pcb_pad_pad_clearance_error",
+        "message": "Pads J_PD.GND2 and R_DP.pin1 are too close (clearance: 0mm, minimum: 0.15mm)",
+        "pcb_pad_ids": [
+          "pcb_smtpad_9",
+          "pcb_smtpad_152"
+        ],
+        "minimum_clearance": 0.15,
+        "actual_clearance": 0,
+        "center": {
+          "x": -2.8250031500000006,
+          "y": 10.1043032
+        }
+      },
+      {
+        "type": "pcb_pad_pad_clearance_error",
+        "pcb_pad_pad_clearance_error_id": "pad_pad_clearance_pcb_smtpad_151_pcb_smtpad_9",
+        "error_type": "pcb_pad_pad_clearance_error",
+        "message": "Pads J_PD.GND2 and R_DP.pin2 are too close (clearance: 0mm, minimum: 0.15mm)",
+        "pcb_pad_ids": [
+          "pcb_smtpad_9",
+          "pcb_smtpad_151"
+        ],
+        "minimum_clearance": 0.15,
+        "actual_clearance": 0,
+        "center": {
+          "x": -2.8250031500000006,
+          "y": 10.5371192
+        }
+      },
+      {
+        "type": "pcb_pad_pad_clearance_error",
+        "pcb_pad_pad_clearance_error_id": "pad_pad_clearance_pcb_smtpad_10_pcb_smtpad_152",
+        "error_type": "pcb_pad_pad_clearance_error",
+        "message": "Pads J_PD.VBUS1 and R_DP.pin1 are too close (clearance: 0mm, minimum: 0.15mm)",
+        "pcb_pad_ids": [
+          "pcb_smtpad_10",
+          "pcb_smtpad_152"
+        ],
+        "minimum_clearance": 0.15,
+        "actual_clearance": 0,
+        "center": {
+          "x": -2.4250801500000003,
+          "y": 10.1043032
+        }
+      },
+      {
+        "type": "pcb_pad_pad_clearance_error",
+        "pcb_pad_pad_clearance_error_id": "pad_pad_clearance_pcb_smtpad_10_pcb_smtpad_151",
+        "error_type": "pcb_pad_pad_clearance_error",
+        "message": "Pads J_PD.VBUS1 and R_DP.pin2 are too close (clearance: 0mm, minimum: 0.15mm)",
+        "pcb_pad_ids": [
+          "pcb_smtpad_10",
+          "pcb_smtpad_151"
+        ],
+        "minimum_clearance": 0.15,
+        "actual_clearance": 0,
+        "center": {
+          "x": -2.4250801500000003,
+          "y": 10.5371192
+        }
+      },
+      {
+        "type": "pcb_pad_pad_clearance_error",
+        "pcb_pad_pad_clearance_error_id": "pad_pad_clearance_pcb_smtpad_11_pcb_smtpad_223",
+        "error_type": "pcb_pad_pad_clearance_error",
+        "message": "Pads J_PD.VBUS2 and C_DRV_LOGIC.pin1 are too close (clearance: 0mm, minimum: 0.15mm)",
+        "pcb_pad_ids": [
+          "pcb_smtpad_11",
+          "pcb_smtpad_223"
+        ],
+        "minimum_clearance": 0.15,
+        "actual_clearance": 0,
+        "center": {
+          "x": 2.33503655,
+          "y": 10.095793749999999
+        }
+      },
+      {
+        "type": "pcb_pad_pad_clearance_error",
+        "pcb_pad_pad_clearance_error_id": "pad_pad_clearance_pcb_smtpad_11_pcb_smtpad_245",
+        "error_type": "pcb_pad_pad_clearance_error",
+        "message": "Pads J_PD.VBUS2 and R_IA.pin1 are too close (clearance: 0.08mm, minimum: 0.15mm)",
+        "pcb_pad_ids": [
+          "pcb_smtpad_11",
+          "pcb_smtpad_245"
+        ],
+        "minimum_clearance": 0.15,
+        "actual_clearance": 0.08005420000000107,
+        "center": {
+          "x": 2.87497855,
+          "y": 10.07938575
+        }
+      },
+      {
+        "type": "pcb_pad_pad_clearance_error",
+        "pcb_pad_pad_clearance_error_id": "pad_pad_clearance_pcb_smtpad_11_pcb_smtpad_244",
+        "error_type": "pcb_pad_pad_clearance_error",
+        "message": "Pads J_PD.VBUS2 and R_IA.pin2 are too close (clearance: 0.08mm, minimum: 0.15mm)",
+        "pcb_pad_ids": [
+          "pcb_smtpad_11",
+          "pcb_smtpad_244"
+        ],
+        "minimum_clearance": 0.15,
+        "actual_clearance": 0.08005420000000063,
+        "center": {
+          "x": 2.87497855,
+          "y": 10.51220175
+        }
+      },
+      {
+        "type": "pcb_pad_pad_clearance_error",
+        "pcb_pad_pad_clearance_error_id": "pad_pad_clearance_pcb_smtpad_20_pcb_smtpad_323",
+        "error_type": "pcb_pad_pad_clearance_error",
+        "message": "Pads J_DATA.GND1 and BZ1._POS are too close (clearance: 0mm, minimum: 0.15mm)",
+        "pcb_pad_ids": [
+          "pcb_smtpad_20",
+          "pcb_smtpad_323"
+        ],
+        "minimum_clearance": 0.15,
+        "actual_clearance": 0,
+        "center": {
+          "x": -8.049885249999999,
+          "y": -10.890732999999999
+        }
+      },
+      {
+        "type": "pcb_pad_pad_clearance_error",
+        "pcb_pad_pad_clearance_error_id": "pad_pad_clearance_pcb_smtpad_21_pcb_smtpad_324",
+        "error_type": "pcb_pad_pad_clearance_error",
+        "message": "Pads J_DATA.GND2 and BZ1._NEG are too close (clearance: 0mm, minimum: 0.15mm)",
+        "pcb_pad_ids": [
+          "pcb_smtpad_21",
+          "pcb_smtpad_324"
+        ],
+        "minimum_clearance": 0.15,
+        "actual_clearance": 0,
+        "center": {
+          "x": -1.2500893499999999,
+          "y": -10.8906822
+        }
+      },
+      {
+        "type": "pcb_pad_pad_clearance_error",
+        "pcb_pad_pad_clearance_error_id": "pad_pad_clearance_pcb_smtpad_22_pcb_smtpad_324",
+        "error_type": "pcb_pad_pad_clearance_error",
+        "message": "Pads J_DATA.VBUS1 and BZ1._NEG are too close (clearance: 0mm, minimum: 0.15mm)",
+        "pcb_pad_ids": [
+          "pcb_smtpad_22",
+          "pcb_smtpad_324"
+        ],
+        "minimum_clearance": 0.15,
+        "actual_clearance": 0,
+        "center": {
+          "x": -1.65001235,
+          "y": -10.8906822
+        }
+      },
+      {
+        "type": "pcb_pad_pad_clearance_error",
+        "pcb_pad_pad_clearance_error_id": "pad_pad_clearance_pcb_smtpad_23_pcb_smtpad_323",
+        "error_type": "pcb_pad_pad_clearance_error",
+        "message": "Pads J_DATA.VBUS2 and BZ1._POS are too close (clearance: 0mm, minimum: 0.15mm)",
+        "pcb_pad_ids": [
+          "pcb_smtpad_23",
+          "pcb_smtpad_323"
+        ],
+        "minimum_clearance": 0.15,
+        "actual_clearance": 0,
+        "center": {
+          "x": -7.649886049999999,
+          "y": -10.890764749999999
+        }
+      },
+      {
+        "type": "pcb_pad_pad_clearance_error",
+        "pcb_pad_pad_clearance_error_id": "pad_pad_clearance_pcb_plated_hole_1_pcb_smtpad_109",
+        "error_type": "pcb_pad_pad_clearance_error",
+        "message": "Pads C_IO49.pin1 and J_PD.EH2 are too close (clearance: -0.037mm, minimum: 0.15mm)",
+        "pcb_pad_ids": [
+          "pcb_smtpad_109",
+          "pcb_plated_hole_1"
+        ],
+        "minimum_clearance": 0.15,
+        "actual_clearance": -0.036666800116121334,
+        "center": {
+          "x": -3.8200509499999997,
+          "y": 11.70737855
+        }
+      },
+      {
+        "type": "pcb_pad_pad_clearance_error",
+        "pcb_pad_pad_clearance_error_id": "pad_pad_clearance_pcb_plated_hole_1_pcb_smtpad_127",
+        "error_type": "pcb_pad_pad_clearance_error",
+        "message": "Pads U_FLASH.CLK and J_PD.EH2 are too close (clearance: -0.09mm, minimum: 0.15mm)",
+        "pcb_pad_ids": [
+          "pcb_smtpad_127",
+          "pcb_plated_hole_1"
+        ],
+        "minimum_clearance": 0.15,
+        "actual_clearance": -0.08990195000000178,
+        "center": {
+          "x": -4.150955999999999,
+          "y": 10.679826125
+        }
+      },
+      {
+        "type": "pcb_pad_pad_clearance_error",
+        "pcb_pad_pad_clearance_error_id": "pad_pad_clearance_pcb_plated_hole_1_pcb_smtpad_128",
+        "error_type": "pcb_pad_pad_clearance_error",
+        "message": "Pads U_FLASH.IO3 and J_PD.EH2 are too close (clearance: -0.59mm, minimum: 0.15mm)",
+        "pcb_pad_ids": [
+          "pcb_smtpad_128",
+          "pcb_plated_hole_1"
+        ],
+        "minimum_clearance": 0.15,
+        "actual_clearance": -0.5897739500000017,
+        "center": {
+          "x": -4.150955999999999,
+          "y": 10.929762125
+        }
+      },
+      {
+        "type": "pcb_pad_pad_clearance_error",
+        "pcb_pad_pad_clearance_error_id": "pad_pad_clearance_pcb_plated_hole_1_pcb_smtpad_129",
+        "error_type": "pcb_pad_pad_clearance_error",
+        "message": "Pads U_FLASH.VCC and J_PD.EH2 are too close (clearance: -0.6mm, minimum: 0.15mm)",
+        "pcb_pad_ids": [
+          "pcb_smtpad_129",
+          "pcb_plated_hole_1"
+        ],
+        "minimum_clearance": 0.15,
+        "actual_clearance": -0.5999988,
+        "center": {
+          "x": -4.150955999999999,
+          "y": 11.179952125
+        }
+      },
+      {
+        "type": "pcb_pad_pad_clearance_error",
+        "pcb_pad_pad_clearance_error_id": "pad_pad_clearance_pcb_plated_hole_0_pcb_smtpad_135",
+        "error_type": "pcb_pad_pad_clearance_error",
+        "message": "Pads R_BOOT.pin2 and J_PD.EH1 are too close (clearance: -0.045mm, minimum: 0.15mm)",
+        "pcb_pad_ids": [
+          "pcb_smtpad_135",
+          "pcb_plated_hole_0"
+        ],
+        "minimum_clearance": 0.15,
+        "actual_clearance": -0.0451127999999994,
+        "center": {
+          "x": -4.587555999999999,
+          "y": 15.578441
+        }
+      },
+      {
+        "type": "pcb_pad_pad_clearance_error",
+        "pcb_pad_pad_clearance_error_id": "pad_pad_clearance_pcb_plated_hole_0_pcb_smtpad_161",
+        "error_type": "pcb_pad_pad_clearance_error",
+        "message": "Pads R_VM_H.pin2 and J_PD.EH1 are too close (clearance: -0.018mm, minimum: 0.15mm)",
+        "pcb_pad_ids": [
+          "pcb_smtpad_161",
+          "pcb_plated_hole_0"
+        ],
+        "minimum_clearance": 0.15,
+        "actual_clearance": -0.018455053864801507,
+        "center": {
+          "x": -4.587555999999999,
+          "y": 15.011257
+        }
+      },
+      {
+        "type": "pcb_pad_pad_clearance_error",
+        "pcb_pad_pad_clearance_error_id": "pad_pad_clearance_pcb_plated_hole_2_pcb_smtpad_264",
+        "error_type": "pcb_pad_pad_clearance_error",
+        "message": "Pads R_REF_H.pin2 and J_PD.EH3 are too close (clearance: -0.6mm, minimum: 0.15mm)",
+        "pcb_pad_ids": [
+          "pcb_smtpad_264",
+          "pcb_plated_hole_2"
+        ],
+        "minimum_clearance": 0.15,
+        "actual_clearance": -0.5999988,
+        "center": {
+          "x": 4.514238000000001,
+          "y": 11.554936999999999
+        }
+      },
+      {
+        "type": "pcb_pad_pad_clearance_error",
+        "pcb_pad_pad_clearance_error_id": "pad_pad_clearance_pcb_plated_hole_6_pcb_smtpad_323",
+        "error_type": "pcb_pad_pad_clearance_error",
+        "message": "Pads BZ1._POS and J_DATA.EH3 are too close (clearance: -0.6mm, minimum: 0.15mm)",
+        "pcb_pad_ids": [
+          "pcb_smtpad_323",
+          "pcb_plated_hole_6"
+        ],
+        "minimum_clearance": 0.15,
+        "actual_clearance": -0.5999988,
+        "center": {
+          "x": -8.6124635,
+          "y": -11.274908
+        }
+      },
+      {
+        "type": "pcb_pad_pad_clearance_error",
+        "pcb_pad_pad_clearance_error_id": "pad_pad_clearance_pcb_plated_hole_5_pcb_smtpad_324",
+        "error_type": "pcb_pad_pad_clearance_error",
+        "message": "Pads BZ1._NEG and J_DATA.EH2 are too close (clearance: -0.6mm, minimum: 0.15mm)",
+        "pcb_pad_ids": [
+          "pcb_smtpad_324",
+          "pcb_plated_hole_5"
+        ],
+        "minimum_clearance": 0.15,
+        "actual_clearance": -0.5999988,
+        "center": {
+          "x": -0.6875365,
+          "y": -11.274908
+        }
+      }
+    ],
+    "checkPadTraceClearance": [],
+    "checkCopperToBoardEdgeClearance": [],
+    "checkDifferentNetViaSpacing": [],
+    "checkPcbCopperOverKeepout": []
+  }
+}

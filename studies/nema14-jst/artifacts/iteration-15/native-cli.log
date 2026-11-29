@@ -1,0 +1,53 @@
+Building 1 file(s)...
+Building candidate.tsx...
+Generating circuit JSON...
+Circuit JSON written to dist/candidate/circuit.json
+The "Y" prefix is being used with a <chip />, try using it with a <crystal />
+The "Q" prefix is being used with a <chip />, try using it with a <transistor />
+The "Q" prefix is being used with a <chip />, try using it with a <transistor />
+The "Q" prefix is being used with a <chip />, try using it with a <transistor />
+The "Q" prefix is being used with a <chip />, try using it with a <transistor />
+Y_MCU has no pin with requires_power=true
+D_TVS has no pin with requires_power=true
+D_TVS has no pin with requires_ground=true
+All pins on D_TVS are underspecified (no pinAttributes set)
+D_STATUS has no pin with requires_ground=true
+Q_STATUS_R has no pin with requires_power=true
+Q_STATUS_G has no pin with requires_power=true
+Q_STATUS_B has no pin with requires_power=true
+BZ1 has no pin with requires_ground=true
+Q_BUZZER has no pin with requires_power=true
+<testpoint#510(.NEMA14 JST>.TP_3V3) /> is missing a manufacturer part number and could not be resolved to a supplier part. Specify mpn, manufacturerPartNumber, or mfn, provide supplierPartNumbers, or configure a parts engine to select a part. If this part will not be assembled, mark it doNotPlace.
+<testpoint#512(.NEMA14 JST>.TP_GND) /> is missing a manufacturer part number and could not be resolved to a supplier part. Specify mpn, manufacturerPartNumber, or mfn, provide supplierPartNumbers, or configure a parts engine to select a part. If this part will not be assembled, mark it doNotPlace.
+<testpoint#514(.NEMA14 JST>.TP_SWCLK) /> is missing a manufacturer part number and could not be resolved to a supplier part. Specify mpn, manufacturerPartNumber, or mfn, provide supplierPartNumbers, or configure a parts engine to select a part. If this part will not be assembled, mark it doNotPlace.
+<testpoint#516(.NEMA14 JST>.TP_SWDIO) /> is missing a manufacturer part number and could not be resolved to a supplier part. Specify mpn, manufacturerPartNumber, or mfn, provide supplierPartNumbers, or configure a parts engine to select a part. If this part will not be assembled, mark it doNotPlace.
+<testpoint#518(.NEMA14 JST>.TP_RUN) /> is missing a manufacturer part number and could not be resolved to a supplier part. Specify mpn, manufacturerPartNumber, or mfn, provide supplierPartNumbers, or configure a parts engine to select a part. If this part will not be assembled, mark it doNotPlace.
+<testpoint#520(.NEMA14 JST>.TP_BOOT) /> is missing a manufacturer part number and could not be resolved to a supplier part. Specify mpn, manufacturerPartNumber, or mfn, provide supplierPartNumbers, or configure a parts engine to select a part. If this part will not be assembled, mark it doNotPlace.
+<testpoint#522(.NEMA14 JST>.TP_BOOT_GND) /> is missing a manufacturer part number and could not be resolved to a supplier part. Specify mpn, manufacturerPartNumber, or mfn, provide supplierPartNumbers, or configure a parts engine to select a part. If this part will not be assembled, mark it doNotPlace.
+Component J_PD extends outside board boundaries by 0.72mm. Try moving it 0.72mm down to fit within the board edge.
+Component J_DATA extends outside board boundaries by 0.72mm. Try moving it 0.72mm up to fit within the board edge.
+J_PD overlaps C_IO42: 4 footprint overlaps, 4 pad clearance violations, 1 courtyard conflict. Move the components apart.
+J_PD overlaps C_IO49: 3 footprint overlaps, 1 pad clearance violation, 1 courtyard conflict. Move the components apart.
+J_PD overlaps U_FLASH: 4 footprint overlaps, 3 pad clearance violations, 1 courtyard conflict. Move the components apart.
+J_PD overlaps R_BOOT: 2 footprint overlaps, 1 pad clearance violation, 1 courtyard conflict. Move the components apart.
+J_PD overlaps R_DM: 4 footprint overlaps, 4 pad clearance violations, 1 courtyard conflict. Move the components apart.
+J_PD overlaps R_DP: 4 footprint overlaps, 4 pad clearance violations, 1 courtyard conflict. Move the components apart.
+J_PD overlaps R_VM_H: 2 footprint overlaps, 1 pad clearance violation, 1 courtyard conflict. Move the components apart.
+J_PD overlaps C_VM_SENSE: 4 footprint overlaps, 4 pad clearance violations, 1 courtyard conflict. Move the components apart.
+J_PD overlaps U_DRV: 1 footprint overlap, 1 courtyard conflict. Move the components apart.
+J_PD overlaps C_DRV_LOGIC: 4 footprint overlaps, 4 pad clearance violations, 1 courtyard conflict. Move the components apart.
+J_PD overlaps R_IA: 2 footprint overlaps, 4 pad clearance violations, 1 courtyard conflict. Move the components apart.
+J_PD overlaps R_REF_H: 2 footprint overlaps, 1 pad clearance violation, 1 courtyard conflict. Move the components apart.
+J_DATA overlaps BZ1: 8 footprint overlaps, 6 pad clearance violations, 1 courtyard conflict. Move the components apart.
+J_DATA overlaps D_BUZZER: 1 footprint overlap, 1 courtyard conflict. Move the components apart.
+Courtyard of J_PD overlaps with courtyard of R_PG
+Courtyard of J_PD overlaps with courtyard of R_USB_SENSE_L
+Courtyard of J_DATA overlaps with courtyard of R_CC1
+Courtyard of J_DATA overlaps with courtyard of U_ESD
+
+Build complete
+  Circuits  0 passed 1 failed
+  Output    experiments/usb-edge/dist
+
+⚠ Build completed with errors
+Build exiting with code 1: circuit build errors occurred
