@@ -1,6 +1,6 @@
 """Independent placement-only USB edge audit; no routed/CAM/physical-fit claim."""
 from pathlib import Path
-import json,hashlib,math,sys,gzip,os
+import json,hashlib,math,sys,gzip,os,tempfile
 from collections import Counter,defaultdict
 from shapely.geometry import box,Point
 ROOT=Path(__file__).resolve().parents[2];sys.path.insert(0,str(ROOT/'scripts'))
@@ -11,7 +11,8 @@ def pad_shape(e,drill=False):
  return original_pad_shape({**e,'x':e.get('x',0),'y':e.get('y',0)},drill)
 mod.pad_shape=pad_shape;inspect=mod.inspect
 A=Path(os.environ.get('NEMA14_USB_ARTIFACTS',ROOT/'artifacts/iteration-15'))
-def load(p):return json.loads(p.read_bytes() if p.exists() else gzip.decompress(Path(str(p)+'.gz').read_bytes()))
+def raw_bytes(p):return p.read_bytes() if p.exists() else gzip.decompress(Path(str(p)+'.gz').read_bytes())
+def load(p):return json.loads(raw_bytes(p))
 def sources(j):return {e['source_component_id']:e['name'] for e in j if e['type']=='source_component'}
 def cadpoint(q,e):
  q=[q[k]-e['model_origin_position'][a] for k,a in enumerate('xyz')]
@@ -34,8 +35,11 @@ for mode in ['baseline','flush','outward049','datum']:
  path=A/(mode+'.circuit.json');j=load(path);sc=sources(j);pcs={e['pcb_component_id']:sc[e['source_component_id']] for e in j if e['type']=='pcb_component'};pp={e['pcb_port_id']:e for e in j if e['type']=='pcb_port'};sp={e['source_port_id']:e for e in j if e['type']=='source_port'};nets={e['subcircuit_connectivity_map_key']:e['name'] for e in j if e['type']=='source_net'}
  board=next(e for e in j if e['type']=='pcb_board');assert board==next(e for e in base if e['type']=='pcb_board');assert board['width']==board['height']==35 and board['min_board_edge_clearance']==.25
  for typ in ['pcb_component','pcb_smtpad','pcb_plated_hole','pcb_hole','pcb_keepout','cad_component']:assert keep(j,typ)==keep(base,typ),typ
- native=load(A/(mode+'-native.json'));ind=inspect(path);(A/(mode+'-independent.json')).write_text(json.dumps(ind,indent=2)+'\n')
- r={'input_sha256':hashlib.sha256(path.read_bytes()).hexdigest(),'unchanged_non_USB_physical_records':True,'traces':ind['pcb_traces'],'vias':ind['pcb_vias'],'native_source_errors':len(native['source_errors']),'native_placement':dict(Counter(e['type'] for e in native['placement'])),'native_selected':{k:len(v) for k,v in native['selected'].items()},'independent':{k:len(ind[k]) for k in ['shorts','clearance_violations','drill_spacing_violations','board_edge_violations','screw_keepout_violations','disconnected_nets']},'USB':{}}
+ native=load(A/(mode+'-native.json'));native_bytes=raw_bytes(path)
+ with tempfile.NamedTemporaryFile(suffix='.json') as f:
+  f.write(native_bytes);f.flush();ind=inspect(f.name)
+ (A/(mode+'-independent.json')).write_text(json.dumps(ind,indent=2)+'\n')
+ r={'input_sha256':hashlib.sha256(native_bytes).hexdigest(),'unchanged_non_USB_physical_records':True,'traces':ind['pcb_traces'],'vias':ind['pcb_vias'],'native_source_errors':len(native['source_errors']),'native_placement':dict(Counter(e['type'] for e in native['placement'])),'native_selected':{k:len(v) for k,v in native['selected'].items()},'independent':{k:len(ind[k]) for k in ['shorts','clearance_violations','drill_spacing_violations','board_edge_violations','screw_keepout_violations','disconnected_nets']},'USB':{}}
  assert r['traces']==r['vias']==0;assert not any(e.get('is_allowed_to_be_off_board') for e in j if e['type']=='pcb_component')
  groups=defaultdict(list)
  for e in ind['clearance_violations']:

@@ -3,7 +3,9 @@ from pathlib import Path
 import json,hashlib,math,gzip
 import cadquery as cq
 ROOT=Path(__file__).resolve().parents[2];A=ROOT/'artifacts/iteration-15'
-def read(p):return json.loads(p.read_bytes() if p.exists() else gzip.decompress(Path(str(p)+'.gz').read_bytes()))
+def raw_bytes(p):return p.read_bytes() if p.exists() else gzip.decompress(Path(str(p)+'.gz').read_bytes())
+def read(p):return json.loads(raw_bytes(p))
+plug=read(A/'jst-plug.json');assert plug['board_sha256']==hashlib.sha256(raw_bytes(A/'datum.circuit.json')).hexdigest(),'JST envelope does not match exact archived board'
 catalog=read(ROOT/'src/jlcpcb-catalog.json');cache={};fallback={};hashes={};objcache={}
 def cadpoint(q,e):
  q=[q[k]-e['model_origin_position'][a] for k,a in enumerate('xyz')]
@@ -44,7 +46,7 @@ def shapes(j):
 out={'scope':__doc__,'assumptions':['USB overmold screen only: 10 mm wide, 7 mm tall, 30 mm outward from the mating face, centered 1.6 mm above the board surface. No selected USB cable CAD was available. Intended metal insertion into its own socket is excluded.','JST catalog housing/withdrawal/grip use src/side-entry-plug.ts assumptions, not an actual cable solid.','All four 3.2 mm radius screw reserves are projected through the full body height; no smaller screw or tool has been substituted.','No NEMA14 enclosure CAD was available; wall aperture, recess, insertion force, rear magnet/motor and real handling remain unverified.'],'cases':{}}
 for mode in ['flush','outward049','datum']:
  print('mode',mode,flush=True)
- j=read(A/(mode+'.circuit.json'));ss=shapes(j);rows={'supplier_body_count':len(ss),'broadphase':'SHA-verified transformed OBJ vertices first; STEP only for USB and overlapping supplier bounds. Disjoint bounds cannot intersect. All USB screw/envelope distances use STEP.','USB':{},'screw_intersections':[]}
+ j=read(A/(mode+'.circuit.json'));ss=shapes(j);rows={'board_sha256':hashlib.sha256(raw_bytes(A/(mode+'.circuit.json'))).hexdigest(),'supplier_body_count':len(ss),'broadphase':'SHA-verified transformed OBJ vertices first; STEP only for USB and overlapping supplier bounds. Disjoint bounds cannot intersect. All USB screw/envelope distances use STEP.','USB':{},'screw_intersections':[]}
  for n in ['J_PD','J_DATA']:
   s=ss[n];b=bb(s);hits=[]
   for other,t in ss.items():
@@ -66,7 +68,7 @@ for mode in ['flush','outward049','datum']:
    r['assumed_USB_overmold_screen']={'bounds':eb,'intersections':collisions,'screw_reserve_min_clearance_mm':min(envelope.distance(cq.Workplane('XY').circle(3.2).extrude(100).val().translate((a,z,-50))) for a in [-13,13] for z in [-13,13]),'physical_fit_verified':False}
   rows['USB'][n]=r
  if mode=='datum':
-  plug=read(A/'jst-plug.json');assert plug['board_sha256']==hashlib.sha256((A/'datum.circuit.json').read_bytes()).hexdigest();rows['USB_vs_JST_envelopes']={}
+  rows['USB_vs_JST_envelopes']={}
   for label in ['seated_envelope','withdrawal_sweep','service_grip_envelope']:
    q=plug[label];shape=block(q['min']+q['max']);rows['USB_vs_JST_envelopes'][label]=[{ 'USB':n,'distance_mm':s.distance(shape),'intersection_volume_mm3':s.intersect(shape).Volume() if overlap(bb(s),bb(shape)) else 0} for n,s in ss.items() if n in ['J_PD','J_DATA']]
  out['cases'][mode]=rows
