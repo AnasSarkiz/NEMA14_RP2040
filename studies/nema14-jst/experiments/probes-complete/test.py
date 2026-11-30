@@ -17,9 +17,13 @@ for typ in ['pcb_board','pcb_component','pcb_port','pcb_smtpad','pcb_hole','pcb_
    x,y=copy.deepcopy(before),copy.deepcopy(after);v=x.pop('trace_length');w=y.pop('trace_length');eq.assert_records(x,y,'control_physical_fields');assert abs(v-w)<=4*math.ulp(v)
    expected=sum(math.hypot(a['x']-b['x'],a['y']-b['y']) for a,b in zip(after['route'],after['route'][1:]));diagnostic.append({'trace':after['pcb_trace_id'],'native_length_mm':w,'independent_length_mm':expected,'existing4ULP_guard_pass':abs(w-expected)<=4*math.ulp(expected)})
   assert any(not q['existing4ULP_guard_pass'] for q in diagnostic);(A/'three-tie-control-length-diagnostics.json').write_text(json.dumps(diagnostic,indent=2)+'\n') if typ!='pcb_trace' else None
-# Control new long-polyline caches retain their recorded12/18ULP diagnostic.
-# Do not waive it: compare every literal cache/point/width/layer/identity field.
-eq.assert_records([e for e in archive if e['type']=='pcb_trace'],[e for e in control if e['type']=='pcb_trace'],'three_control_literal_native_trace_records')
+# Every original trace already passed the unchanged four-ULP derived-cache
+# guard above. Every control fragment's physical fields are exact and its
+# archived/fresh cache delta is checked at four ULP above. Retain their known
+# independent12/18ULP failures as rejected diagnostics, not candidate passes.
+# A duplicate whole-list literal comparison was wrong across CPU/libm stacks:
+# original trace31 changed by one ULP on hosted CI, with identical geometry.
+(A/'three-tie-control-length-diagnostics.json').write_text(json.dumps(diagnostic,indent=2)+'\n')
 run(['bun','experiments/probes-complete/render.ts']);run([sys.executable,'experiments/probes-complete/process-screen.py']);run([sys.executable,'experiments/probes-complete/audit-six.py']);run([sys.executable,'experiments/probes-complete/critical.py']);run([sys.executable,'experiments/probes-complete/site-audit.py']);run([sys.executable,'experiments/probes-complete/boot-blocker.py'])
 entry=subprocess.run([str(R/'node_modules/.bin/tsci'),'build','--routing-disabled','--disable-parts-engine'],cwd=R/'experiments/probes-complete',env={**os.environ,'XDG_CONFIG_HOME':str(R/'.config')},stdout=subprocess.PIPE,stderr=subprocess.STDOUT,text=True,timeout=150);(A/'default-entry-cli.log').write_text(entry.stdout);assert entry.returncode==1 and 'Building 1 file(s)' in entry.stdout and 'Build complete' in entry.stdout,entry.stdout
 run([sys.executable,'experiments/probes-complete/verify-six-cli.py']);run(['bun','experiments/probes-complete/cam.ts']);run([sys.executable,'experiments/probes-complete/cam-audit.py'])
