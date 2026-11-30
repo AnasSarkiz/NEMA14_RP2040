@@ -1,0 +1,4 @@
+/** Actual digital CAM comparison only; not fabrication-ready manufacturing files. */
+import {readFileSync,mkdirSync,writeFileSync} from 'node:fs'
+import {convertCircuitJsonToGerberFiles} from 'circuit-json-to-gerber'
+for(const [label,path] of [['before','artifacts/iteration-21/candidate.circuit.json'],['after','artifacts/iteration-24/candidate.circuit.json']]){const root='artifacts/iteration-24/CAM-DO-NOT-FABRICATE/'+label;mkdirSync(root,{recursive:true});for(const [name,body] of Object.entries(convertCircuitJsonToGerberFiles(JSON.parse(readFileSync(path,'utf8')))))writeFileSync(root+'/'+name,body);writeFileSync(root+'/README-DO-NOT-FABRICATE.md','Digital probe routing comparison only: one inherited spacing failure,baseline61/candidate58 open nets,native reserve export review,VREG and two inherited star-via tolerance failures remain. No process/fabrication acceptance or order.\n')}

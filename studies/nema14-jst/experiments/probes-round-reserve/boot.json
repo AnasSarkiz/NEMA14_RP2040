@@ -1,0 +1,85 @@
+{
+  "via": {
+    "x": -15.583816,
+    "y": 15.8,
+    "net": "BOOT_PAD"
+  },
+  "paths": [
+    {
+      "name": "TP_BOOT_TOP",
+      "from": ".R_BOOT > .pin2",
+      "to": ".V_TP_BOOT > .top",
+      "anchor": ".V_TP_BOOT > .top",
+      "local_points": [
+        {
+          "x": 0.0,
+          "y": 0.9489999999999981,
+          "layer": "top"
+        },
+        {
+          "x": 0.0,
+          "y": 0.1999999999999993,
+          "layer": "top"
+        }
+      ],
+      "world_points_mm": [
+        [
+          -15.583816,
+          16.749
+        ],
+        [
+          -15.583816,
+          16.0
+        ]
+      ],
+      "width_mm": 0.16
+    },
+    {
+      "name": "TP_BOOT_BOTTOM",
+      "from": ".TP_BOOT > .pin1",
+      "to": ".V_TP_BOOT > .bottom",
+      "anchor": ".V_TP_BOOT > .bottom",
+      "local_points": [
+        {
+          "x": 3.066816000000001,
+          "y": -24.608,
+          "layer": "bottom"
+        },
+        {
+          "x": -1.2161840000000002,
+          "y": -24.608,
+          "layer": "bottom"
+        },
+        {
+          "x": -1.2161840000000002,
+          "y": 0.0,
+          "layer": "bottom"
+        },
+        {
+          "x": -0.1999999999999993,
+          "y": 0.0,
+          "layer": "bottom"
+        }
+      ],
+      "world_points_mm": [
+        [
+          -12.517,
+          -8.808
+        ],
+        [
+          -16.8,
+          -8.808
+        ],
+        [
+          -16.8,
+          15.8
+        ],
+        [
+          -15.783816,
+          15.8
+        ]
+      ],
+      "width_mm": 0.16
+    }
+  ]
+}

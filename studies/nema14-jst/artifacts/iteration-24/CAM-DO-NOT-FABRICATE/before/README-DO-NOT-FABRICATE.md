@@ -1,0 +1,1 @@
+Digital probe routing comparison only: one inherited spacing failure,baseline61/candidate58 open nets,native reserve export review,VREG and two inherited star-via tolerance failures remain. No process/fabrication acceptance or order.

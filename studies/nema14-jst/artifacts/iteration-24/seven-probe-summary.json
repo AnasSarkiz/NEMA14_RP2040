@@ -1,0 +1,797 @@
+{
+  "base_commit": "96793eb4a93fd594bc048e217970b4ad2986b2c6",
+  "full102_component_comparison": true,
+  "all_placement_original36traces20vias_and_7pads_mask_paste_logo_unchanged": true,
+  "traces_vias": [
+    52,
+    29
+  ],
+  "shorts_spacing_open_nets": [
+    0,
+    1,
+    58
+  ],
+  "control_three_tie_counts": [
+    0,
+    1,
+    60
+  ],
+  "placed_board_counts": [
+    0,
+    1,
+    61
+  ],
+  "verified_probe_connections": [
+    {
+      "testpoint": "TP_SWCLK",
+      "declared_net": "SWCLK",
+      "actual_endpoint": ".U_MCU > .SWCLK",
+      "drilled_layer_continuity": true,
+      "barrel_only_cut_controls_rejected": [
+        "V_TP_CLK",
+        "V_TP_CLK_PAD"
+      ]
+    },
+    {
+      "testpoint": "TP_SWDIO",
+      "declared_net": "SWDIO",
+      "actual_endpoint": ".U_MCU > .SWDIO",
+      "drilled_layer_continuity": true,
+      "barrel_only_cut_controls_rejected": [
+        "V_TP_DIO",
+        "V_TP_DIO_PAD"
+      ]
+    },
+    {
+      "testpoint": "TP_RUN",
+      "declared_net": "RUN",
+      "actual_endpoint": ".U_MCU > .RUN",
+      "drilled_layer_continuity": true,
+      "barrel_only_cut_controls_rejected": [
+        "V_TP_RUN",
+        "V_TP_RUN_PAD"
+      ]
+    },
+    {
+      "testpoint": "TP_3V3",
+      "declared_net": "V3V3",
+      "actual_endpoint": ".L_BUCK > .pin2",
+      "drilled_layer_continuity": true,
+      "barrel_only_cut_controls_rejected": [
+        "V_TP_3V3"
+      ]
+    },
+    {
+      "testpoint": "TP_GND",
+      "declared_net": "GND",
+      "actual_endpoint": ".U_DRV > .EP",
+      "drilled_layer_continuity": true,
+      "barrel_only_cut_controls_rejected": [
+        "V_STAR_A"
+      ]
+    },
+    {
+      "testpoint": "TP_BOOT_GND",
+      "declared_net": "GND",
+      "actual_endpoint": ".U_DRV > .EP",
+      "drilled_layer_continuity": true,
+      "barrel_only_cut_controls_rejected": [
+        "V_TP_BGND_PAD",
+        "V_STAR_A"
+      ]
+    },
+    {
+      "testpoint": "TP_BOOT",
+      "declared_net": "BOOT_PAD",
+      "actual_endpoint": ".R_BOOT > .pin2",
+      "drilled_layer_continuity": true,
+      "barrel_only_cut_controls_rejected": [
+        "V_TP_BOOT"
+      ]
+    }
+  ],
+  "remaining_isolated_probe": null,
+  "requires_export_representation_review": true,
+  "original_native4circle_control_fails_keepout": true,
+  "complete_net_routing_not_claimed": true,
+  "remaining_whole_net_opens": [
+    "GND",
+    "PD_CC1",
+    "PD_CC2",
+    "PD_VBUS",
+    "DATA_CC1",
+    "USB_DM",
+    "USB_DP",
+    "DATA_CC2",
+    "DATA_VBUS",
+    "PD_GOOD",
+    "PD_CFG",
+    "PD_VHV",
+    "V3V3",
+    "QSPI_SS",
+    "QSPI_SD1",
+    "QSPI_SD2",
+    "QSPI_SD0",
+    "QSPI_SCLK",
+    "QSPI_SD3",
+    "V1V1",
+    "MCU_DP",
+    "MCU_DM",
+    "DATA_PRESENT",
+    "VM_SENSE",
+    "I_B_ADC",
+    "I_A_ADC",
+    "LED_R",
+    "BUZZER_PWM",
+    "RUN",
+    "XOUT",
+    "XIN",
+    "SLEEP",
+    "ENABLE_N",
+    "DIR",
+    "STEP",
+    "TEMP_SCL",
+    "TEMP_SDA",
+    "LED_B",
+    "LED_G",
+    "XTAL_OUT",
+    "BUCK_BST",
+    "BUCK_SW",
+    "LOGIC_IN",
+    "A_MINUS",
+    "VREF",
+    "VCP",
+    "B_MINUS",
+    "I_A_RAW",
+    "I_B_RAW",
+    "PWR_LED_A",
+    "STATUS_B_K",
+    "STATUS_G_K",
+    "STATUS_R_K",
+    "STATUS_R_C",
+    "STATUS_G_C",
+    "STATUS_B_C",
+    "BUZZER_SINK",
+    "BUZZER_GATE"
+  ],
+  "native_routing_types": {
+    "pcb_port_not_connected_error": 290,
+    "pcb_trace_too_long_error": 1,
+    "pcb_pad_pad_clearance_error": 1
+  },
+  "native_placement_types": {
+    "pcb_component_outside_board_error": 2
+  },
+  "native_style_warnings_before_after": [
+    3,
+    0
+  ],
+  "all_new_and_existing_trace4ULP_guard_passed": true,
+  "ground_stubs_join_existing_return_only_at_actual_star": true,
+  "new_via_process_margins": [
+    {
+      "name": "automatic:pcb_via_20",
+      "pcb_via_id": "pcb_via_20",
+      "center_mm": [
+        -5.25,
+        -10.225
+      ],
+      "hole_pad_mm": [
+        0.3,
+        0.55
+      ],
+      "nominal_hole_edge_to_SMT_copper_mm": 0.45881543307241857,
+      "position_only_hole_SMT_clearance_mm": 0.38381543307241855,
+      "assumption_adjusted_hole_SMT_clearance_mm": 0.3438154330724186,
+      "nominal_annular_radial_width_mm": 0.12500000000000003,
+      "assumption_adjusted_annular_margin_mm": 0.010000000000000023,
+      "layers": {
+        "top": {
+          "nominal_drill_edge_to_foreign_copper_mm": 0.45881543307241857,
+          "nominal_annulus_to_foreign_copper_mm": 0.33381763422427746,
+          "position_only_drill_clearance_mm": 0.38381543307241855,
+          "assumption_adjusted_drill_clearance_mm": 0.3438154330724186,
+          "inner_via_rule_mm": null,
+          "nominal_inner_rule_pass": null,
+          "assumption_adjusted_inner_rule_pass": null
+        },
+        "inner1": {
+          "nominal_drill_edge_to_foreign_copper_mm": 2.744999999999999,
+          "nominal_annulus_to_foreign_copper_mm": 2.619999999999999,
+          "position_only_drill_clearance_mm": 2.669999999999999,
+          "assumption_adjusted_drill_clearance_mm": 2.629999999999999,
+          "inner_via_rule_mm": 0.2,
+          "nominal_inner_rule_pass": true,
+          "assumption_adjusted_inner_rule_pass": true
+        },
+        "inner2": {
+          "nominal_drill_edge_to_foreign_copper_mm": 3.002359463818959,
+          "nominal_annulus_to_foreign_copper_mm": 2.877361607931723,
+          "position_only_drill_clearance_mm": 2.927359463818959,
+          "assumption_adjusted_drill_clearance_mm": 2.887359463818959,
+          "inner_via_rule_mm": 0.2,
+          "nominal_inner_rule_pass": true,
+          "assumption_adjusted_inner_rule_pass": true
+        },
+        "bottom": {
+          "nominal_drill_edge_to_foreign_copper_mm": 3.002558725703364,
+          "nominal_annulus_to_foreign_copper_mm": 2.8775604539930835,
+          "position_only_drill_clearance_mm": 2.927558725703364,
+          "assumption_adjusted_drill_clearance_mm": 2.887558725703364,
+          "inner_via_rule_mm": null,
+          "nominal_inner_rule_pass": null,
+          "assumption_adjusted_inner_rule_pass": null
+        }
+      }
+    },
+    {
+      "name": "automatic:pcb_via_21",
+      "pcb_via_id": "pcb_via_21",
+      "center_mm": [
+        1.2,
+        15.9
+      ],
+      "hole_pad_mm": [
+        0.3,
+        0.55
+      ],
+      "nominal_hole_edge_to_SMT_copper_mm": 0.5419995999999998,
+      "position_only_hole_SMT_clearance_mm": 0.4669995999999998,
+      "assumption_adjusted_hole_SMT_clearance_mm": 0.4269995999999998,
+      "nominal_annular_radial_width_mm": 0.12500000000000003,
+      "assumption_adjusted_annular_margin_mm": 0.010000000000000023,
+      "layers": {
+        "top": {
+          "nominal_drill_edge_to_foreign_copper_mm": 0.6748892000000001,
+          "nominal_annulus_to_foreign_copper_mm": 0.5498892,
+          "position_only_drill_clearance_mm": 0.5998892000000001,
+          "assumption_adjusted_drill_clearance_mm": 0.5598892000000001,
+          "inner_via_rule_mm": null,
+          "nominal_inner_rule_pass": null,
+          "assumption_adjusted_inner_rule_pass": null
+        },
+        "inner1": {
+          "nominal_drill_edge_to_foreign_copper_mm": 0.6748892000000001,
+          "nominal_annulus_to_foreign_copper_mm": 0.5498892,
+          "position_only_drill_clearance_mm": 0.5998892000000001,
+          "assumption_adjusted_drill_clearance_mm": 0.5598892000000001,
+          "inner_via_rule_mm": 0.2,
+          "nominal_inner_rule_pass": true,
+          "assumption_adjusted_inner_rule_pass": true
+        },
+        "inner2": {
+          "nominal_drill_edge_to_foreign_copper_mm": 0.6748892000000001,
+          "nominal_annulus_to_foreign_copper_mm": 0.5498892,
+          "position_only_drill_clearance_mm": 0.5998892000000001,
+          "assumption_adjusted_drill_clearance_mm": 0.5598892000000001,
+          "inner_via_rule_mm": 0.2,
+          "nominal_inner_rule_pass": true,
+          "assumption_adjusted_inner_rule_pass": true
+        },
+        "bottom": {
+          "nominal_drill_edge_to_foreign_copper_mm": 0.6748892000000001,
+          "nominal_annulus_to_foreign_copper_mm": 0.5498892,
+          "position_only_drill_clearance_mm": 0.5998892000000001,
+          "assumption_adjusted_drill_clearance_mm": 0.5598892000000001,
+          "inner_via_rule_mm": null,
+          "nominal_inner_rule_pass": null,
+          "assumption_adjusted_inner_rule_pass": null
+        }
+      }
+    },
+    {
+      "name": "automatic:pcb_via_22",
+      "pcb_via_id": "pcb_via_22",
+      "center_mm": [
+        -1.9,
+        -9.5
+      ],
+      "hole_pad_mm": [
+        0.3,
+        0.55
+      ],
+      "nominal_hole_edge_to_SMT_copper_mm": 0.4640311562693647,
+      "position_only_hole_SMT_clearance_mm": 0.3890311562693647,
+      "assumption_adjusted_hole_SMT_clearance_mm": 0.3490311562693647,
+      "nominal_annular_radial_width_mm": 0.12500000000000003,
+      "assumption_adjusted_annular_margin_mm": 0.010000000000000023,
+      "layers": {
+        "top": {
+          "nominal_drill_edge_to_foreign_copper_mm": 0.4640311562693647,
+          "nominal_annulus_to_foreign_copper_mm": 0.33903126137920986,
+          "position_only_drill_clearance_mm": 0.3890311562693647,
+          "assumption_adjusted_drill_clearance_mm": 0.3490311562693647,
+          "inner_via_rule_mm": null,
+          "nominal_inner_rule_pass": null,
+          "assumption_adjusted_inner_rule_pass": null
+        },
+        "inner1": {
+          "nominal_drill_edge_to_foreign_copper_mm": 0.49499999999999916,
+          "nominal_annulus_to_foreign_copper_mm": 0.3699999999999992,
+          "position_only_drill_clearance_mm": 0.41999999999999915,
+          "assumption_adjusted_drill_clearance_mm": 0.37999999999999917,
+          "inner_via_rule_mm": 0.2,
+          "nominal_inner_rule_pass": true,
+          "assumption_adjusted_inner_rule_pass": true
+        },
+        "inner2": {
+          "nominal_drill_edge_to_foreign_copper_mm": 1.9927903326542984,
+          "nominal_annulus_to_foreign_copper_mm": 1.8677912519409545,
+          "position_only_drill_clearance_mm": 1.9177903326542984,
+          "assumption_adjusted_drill_clearance_mm": 1.8777903326542984,
+          "inner_via_rule_mm": 0.2,
+          "nominal_inner_rule_pass": true,
+          "assumption_adjusted_inner_rule_pass": true
+        },
+        "bottom": {
+          "nominal_drill_edge_to_foreign_copper_mm": 1.9927903326542984,
+          "nominal_annulus_to_foreign_copper_mm": 1.8677912519409545,
+          "position_only_drill_clearance_mm": 1.9177903326542984,
+          "assumption_adjusted_drill_clearance_mm": 1.8777903326542984,
+          "inner_via_rule_mm": null,
+          "nominal_inner_rule_pass": null,
+          "assumption_adjusted_inner_rule_pass": null
+        }
+      }
+    },
+    {
+      "name": "automatic:pcb_via_23",
+      "pcb_via_id": "pcb_via_23",
+      "center_mm": [
+        -0.3,
+        -13.2
+      ],
+      "hole_pad_mm": [
+        0.3,
+        0.55
+      ],
+      "nominal_hole_edge_to_SMT_copper_mm": 0.4585487014868618,
+      "position_only_hole_SMT_clearance_mm": 0.38354870148686177,
+      "assumption_adjusted_hole_SMT_clearance_mm": 0.3435487014868618,
+      "nominal_annular_radial_width_mm": 0.12500000000000003,
+      "assumption_adjusted_annular_margin_mm": 0.010000000000000023,
+      "layers": {
+        "top": {
+          "nominal_drill_edge_to_foreign_copper_mm": 0.4585487014868618,
+          "nominal_annulus_to_foreign_copper_mm": 0.3335489259120163,
+          "position_only_drill_clearance_mm": 0.38354870148686177,
+          "assumption_adjusted_drill_clearance_mm": 0.3435487014868618,
+          "inner_via_rule_mm": null,
+          "nominal_inner_rule_pass": null,
+          "assumption_adjusted_inner_rule_pass": null
+        },
+        "inner1": {
+          "nominal_drill_edge_to_foreign_copper_mm": 0.5284585684625628,
+          "nominal_annulus_to_foreign_copper_mm": 0.4034609215522387,
+          "position_only_drill_clearance_mm": 0.45345856846256277,
+          "assumption_adjusted_drill_clearance_mm": 0.4134585684625628,
+          "inner_via_rule_mm": 0.2,
+          "nominal_inner_rule_pass": true,
+          "assumption_adjusted_inner_rule_pass": true
+        },
+        "inner2": {
+          "nominal_drill_edge_to_foreign_copper_mm": 0.5284585684625628,
+          "nominal_annulus_to_foreign_copper_mm": 0.4034609215522387,
+          "position_only_drill_clearance_mm": 0.45345856846256277,
+          "assumption_adjusted_drill_clearance_mm": 0.4134585684625628,
+          "inner_via_rule_mm": 0.2,
+          "nominal_inner_rule_pass": true,
+          "assumption_adjusted_inner_rule_pass": true
+        },
+        "bottom": {
+          "nominal_drill_edge_to_foreign_copper_mm": 0.5284585684625628,
+          "nominal_annulus_to_foreign_copper_mm": 0.4034609215522387,
+          "position_only_drill_clearance_mm": 0.45345856846256277,
+          "assumption_adjusted_drill_clearance_mm": 0.4134585684625628,
+          "inner_via_rule_mm": null,
+          "nominal_inner_rule_pass": null,
+          "assumption_adjusted_inner_rule_pass": null
+        }
+      }
+    },
+    {
+      "name": "automatic:pcb_via_24",
+      "pcb_via_id": "pcb_via_24",
+      "center_mm": [
+        13.20000000000043,
+        0.6000000000002501
+      ],
+      "hole_pad_mm": [
+        0.3,
+        0.55
+      ],
+      "nominal_hole_edge_to_SMT_copper_mm": 1.3281164414351752,
+      "position_only_hole_SMT_clearance_mm": 1.2531164414351752,
+      "assumption_adjusted_hole_SMT_clearance_mm": 1.2131164414351752,
+      "nominal_annular_radial_width_mm": 0.12500000000000003,
+      "assumption_adjusted_annular_margin_mm": 0.010000000000000023,
+      "layers": {
+        "top": {
+          "nominal_drill_edge_to_foreign_copper_mm": 0.46999999999974984,
+          "nominal_annulus_to_foreign_copper_mm": 0.3449999999997498,
+          "position_only_drill_clearance_mm": 0.39499999999974983,
+          "assumption_adjusted_drill_clearance_mm": 0.35499999999974985,
+          "inner_via_rule_mm": null,
+          "nominal_inner_rule_pass": null,
+          "assumption_adjusted_inner_rule_pass": null
+        },
+        "inner1": {
+          "nominal_drill_edge_to_foreign_copper_mm": 1.3444682939000783,
+          "nominal_annulus_to_foreign_copper_mm": 1.2194686591410993,
+          "position_only_drill_clearance_mm": 1.2694682939000783,
+          "assumption_adjusted_drill_clearance_mm": 1.2294682939000783,
+          "inner_via_rule_mm": 0.2,
+          "nominal_inner_rule_pass": true,
+          "assumption_adjusted_inner_rule_pass": true
+        },
+        "inner2": {
+          "nominal_drill_edge_to_foreign_copper_mm": 0.5249999999995705,
+          "nominal_annulus_to_foreign_copper_mm": 0.3999999999995705,
+          "position_only_drill_clearance_mm": 0.44999999999957047,
+          "assumption_adjusted_drill_clearance_mm": 0.4099999999995705,
+          "inner_via_rule_mm": 0.2,
+          "nominal_inner_rule_pass": true,
+          "assumption_adjusted_inner_rule_pass": true
+        },
+        "bottom": {
+          "nominal_drill_edge_to_foreign_copper_mm": 1.0661127557102081,
+          "nominal_annulus_to_foreign_copper_mm": 0.9411130043582512,
+          "position_only_drill_clearance_mm": 0.9911127557102082,
+          "assumption_adjusted_drill_clearance_mm": 0.9511127557102081,
+          "inner_via_rule_mm": null,
+          "nominal_inner_rule_pass": null,
+          "assumption_adjusted_inner_rule_pass": null
+        }
+      }
+    },
+    {
+      "name": "automatic:pcb_via_25",
+      "pcb_via_id": "pcb_via_25",
+      "center_mm": [
+        -16.799999999999997,
+        -14.19999999999996
+      ],
+      "hole_pad_mm": [
+        0.3,
+        0.55
+      ],
+      "nominal_hole_edge_to_SMT_copper_mm": 0.5283983000000401,
+      "position_only_hole_SMT_clearance_mm": 0.45339830000004006,
+      "assumption_adjusted_hole_SMT_clearance_mm": 0.4133983000000401,
+      "nominal_annular_radial_width_mm": 0.12500000000000003,
+      "assumption_adjusted_annular_margin_mm": 0.010000000000000023,
+      "layers": {
+        "top": {
+          "nominal_drill_edge_to_foreign_copper_mm": 0.5283983000000401,
+          "nominal_annulus_to_foreign_copper_mm": 0.40339830000004007,
+          "position_only_drill_clearance_mm": 0.45339830000004006,
+          "assumption_adjusted_drill_clearance_mm": 0.4133983000000401,
+          "inner_via_rule_mm": null,
+          "nominal_inner_rule_pass": null,
+          "assumption_adjusted_inner_rule_pass": null
+        },
+        "inner1": {
+          "nominal_drill_edge_to_foreign_copper_mm": 7.175000000000109,
+          "nominal_annulus_to_foreign_copper_mm": 7.050000000000109,
+          "position_only_drill_clearance_mm": 7.100000000000109,
+          "assumption_adjusted_drill_clearance_mm": 7.060000000000109,
+          "inner_via_rule_mm": 0.2,
+          "nominal_inner_rule_pass": true,
+          "assumption_adjusted_inner_rule_pass": true
+        },
+        "inner2": {
+          "nominal_drill_edge_to_foreign_copper_mm": 7.175000000000109,
+          "nominal_annulus_to_foreign_copper_mm": 7.050000000000109,
+          "position_only_drill_clearance_mm": 7.100000000000109,
+          "assumption_adjusted_drill_clearance_mm": 7.060000000000109,
+          "inner_via_rule_mm": 0.2,
+          "nominal_inner_rule_pass": true,
+          "assumption_adjusted_inner_rule_pass": true
+        },
+        "bottom": {
+          "nominal_drill_edge_to_foreign_copper_mm": 5.16199999999996,
+          "nominal_annulus_to_foreign_copper_mm": 5.03699999999996,
+          "position_only_drill_clearance_mm": 5.08699999999996,
+          "assumption_adjusted_drill_clearance_mm": 5.04699999999996,
+          "inner_via_rule_mm": null,
+          "nominal_inner_rule_pass": null,
+          "assumption_adjusted_inner_rule_pass": null
+        }
+      }
+    },
+    {
+      "name": "automatic:pcb_via_26",
+      "pcb_via_id": "pcb_via_26",
+      "center_mm": [
+        15.200000000000458,
+        -7.699999999999868
+      ],
+      "hole_pad_mm": [
+        0.3,
+        0.55
+      ],
+      "nominal_hole_edge_to_SMT_copper_mm": 0.4770006999995413,
+      "position_only_hole_SMT_clearance_mm": 0.4020006999995413,
+      "assumption_adjusted_hole_SMT_clearance_mm": 0.3620006999995413,
+      "nominal_annular_radial_width_mm": 0.12500000000000003,
+      "assumption_adjusted_annular_margin_mm": 0.010000000000000023,
+      "layers": {
+        "top": {
+          "nominal_drill_edge_to_foreign_copper_mm": 0.4770006999995413,
+          "nominal_annulus_to_foreign_copper_mm": 0.3520006999995413,
+          "position_only_drill_clearance_mm": 0.4020006999995413,
+          "assumption_adjusted_drill_clearance_mm": 0.3620006999995413,
+          "inner_via_rule_mm": null,
+          "nominal_inner_rule_pass": null,
+          "assumption_adjusted_inner_rule_pass": null
+        },
+        "inner1": {
+          "nominal_drill_edge_to_foreign_copper_mm": 3.0697486678803165,
+          "nominal_annulus_to_foreign_copper_mm": 2.9447493787543517,
+          "position_only_drill_clearance_mm": 2.9947486678803164,
+          "assumption_adjusted_drill_clearance_mm": 2.9547486678803163,
+          "inner_via_rule_mm": 0.2,
+          "nominal_inner_rule_pass": true,
+          "assumption_adjusted_inner_rule_pass": true
+        },
+        "inner2": {
+          "nominal_drill_edge_to_foreign_copper_mm": 2.726740689910843,
+          "nominal_annulus_to_foreign_copper_mm": 2.6017430430005177,
+          "position_only_drill_clearance_mm": 2.651740689910843,
+          "assumption_adjusted_drill_clearance_mm": 2.611740689910843,
+          "inner_via_rule_mm": 0.2,
+          "nominal_inner_rule_pass": true,
+          "assumption_adjusted_inner_rule_pass": true
+        },
+        "bottom": {
+          "nominal_drill_edge_to_foreign_copper_mm": 3.0697486678803165,
+          "nominal_annulus_to_foreign_copper_mm": 2.9447493787543517,
+          "position_only_drill_clearance_mm": 2.9947486678803164,
+          "assumption_adjusted_drill_clearance_mm": 2.9547486678803163,
+          "inner_via_rule_mm": null,
+          "nominal_inner_rule_pass": null,
+          "assumption_adjusted_inner_rule_pass": null
+        }
+      }
+    },
+    {
+      "name": "automatic:pcb_via_27",
+      "pcb_via_id": "pcb_via_27",
+      "center_mm": [
+        -9.19999999999989,
+        -14.19999999999996
+      ],
+      "hole_pad_mm": [
+        0.3,
+        0.55
+      ],
+      "nominal_hole_edge_to_SMT_copper_mm": 0.46615707635616394,
+      "position_only_hole_SMT_clearance_mm": 0.3911570763561639,
+      "assumption_adjusted_hole_SMT_clearance_mm": 0.35115707635616394,
+      "nominal_annular_radial_width_mm": 0.12500000000000003,
+      "assumption_adjusted_annular_margin_mm": 0.010000000000000023,
+      "layers": {
+        "top": {
+          "nominal_drill_edge_to_foreign_copper_mm": 1.1404911267739115,
+          "nominal_annulus_to_foreign_copper_mm": 1.0154926383312697,
+          "position_only_drill_clearance_mm": 1.0654911267739116,
+          "assumption_adjusted_drill_clearance_mm": 1.0254911267739115,
+          "inner_via_rule_mm": null,
+          "nominal_inner_rule_pass": null,
+          "assumption_adjusted_inner_rule_pass": null
+        },
+        "inner1": {
+          "nominal_drill_edge_to_foreign_copper_mm": 1.3963455967290093,
+          "nominal_annulus_to_foreign_copper_mm": 1.2713455967290082,
+          "position_only_drill_clearance_mm": 1.3213455967290093,
+          "assumption_adjusted_drill_clearance_mm": 1.2813455967290093,
+          "inner_via_rule_mm": 0.2,
+          "nominal_inner_rule_pass": true,
+          "assumption_adjusted_inner_rule_pass": true
+        },
+        "inner2": {
+          "nominal_drill_edge_to_foreign_copper_mm": 5.178851411773755,
+          "nominal_annulus_to_foreign_copper_mm": 5.053852158008304,
+          "position_only_drill_clearance_mm": 5.103851411773755,
+          "assumption_adjusted_drill_clearance_mm": 5.063851411773755,
+          "inner_via_rule_mm": 0.2,
+          "nominal_inner_rule_pass": true,
+          "assumption_adjusted_inner_rule_pass": true
+        },
+        "bottom": {
+          "nominal_drill_edge_to_foreign_copper_mm": 5.178851411773755,
+          "nominal_annulus_to_foreign_copper_mm": 5.053852158008304,
+          "position_only_drill_clearance_mm": 5.103851411773755,
+          "assumption_adjusted_drill_clearance_mm": 5.063851411773755,
+          "inner_via_rule_mm": null,
+          "nominal_inner_rule_pass": null,
+          "assumption_adjusted_inner_rule_pass": null
+        }
+      }
+    },
+    {
+      "name": "automatic:pcb_via_28",
+      "pcb_via_id": "pcb_via_28",
+      "center_mm": [
+        -15.583816,
+        15.8
+      ],
+      "hole_pad_mm": [
+        0.3,
+        0.55
+      ],
+      "nominal_hole_edge_to_SMT_copper_mm": 0.5289979999999961,
+      "position_only_hole_SMT_clearance_mm": 0.45399799999999607,
+      "assumption_adjusted_hole_SMT_clearance_mm": 0.4139979999999961,
+      "nominal_annular_radial_width_mm": 0.12500000000000003,
+      "assumption_adjusted_annular_margin_mm": 0.010000000000000023,
+      "layers": {
+        "top": {
+          "nominal_drill_edge_to_foreign_copper_mm": 0.7101208850986876,
+          "nominal_annulus_to_foreign_copper_mm": 0.5851232381883619,
+          "position_only_drill_clearance_mm": 0.6351208850986877,
+          "assumption_adjusted_drill_clearance_mm": 0.5951208850986877,
+          "inner_via_rule_mm": null,
+          "nominal_inner_rule_pass": null,
+          "assumption_adjusted_inner_rule_pass": null
+        },
+        "inner1": {
+          "nominal_drill_edge_to_foreign_copper_mm": 5.958705200000001,
+          "nominal_annulus_to_foreign_copper_mm": 5.833705200000002,
+          "position_only_drill_clearance_mm": 5.8837052000000005,
+          "assumption_adjusted_drill_clearance_mm": 5.8437052000000005,
+          "inner_via_rule_mm": 0.2,
+          "nominal_inner_rule_pass": true,
+          "assumption_adjusted_inner_rule_pass": true
+        },
+        "inner2": {
+          "nominal_drill_edge_to_foreign_copper_mm": 5.958705200000001,
+          "nominal_annulus_to_foreign_copper_mm": 5.833705200000002,
+          "position_only_drill_clearance_mm": 5.8837052000000005,
+          "assumption_adjusted_drill_clearance_mm": 5.8437052000000005,
+          "inner_via_rule_mm": 0.2,
+          "nominal_inner_rule_pass": true,
+          "assumption_adjusted_inner_rule_pass": true
+        },
+        "bottom": {
+          "nominal_drill_edge_to_foreign_copper_mm": 5.958705200000001,
+          "nominal_annulus_to_foreign_copper_mm": 5.833705200000002,
+          "position_only_drill_clearance_mm": 5.8837052000000005,
+          "assumption_adjusted_drill_clearance_mm": 5.8437052000000005,
+          "inner_via_rule_mm": null,
+          "nominal_inner_rule_pass": null,
+          "assumption_adjusted_inner_rule_pass": null
+        }
+      }
+    }
+  ],
+  "existing2star_process_failures_retained": true,
+  "ordinary_new_vias_no_fill_cap_planarity_assumption": true,
+  "screw_circle_coverage_proof": "reserve-coverage.json",
+  "VREG_gate_retained": true,
+  "not_fabrication_ready": true,
+  "accepted_board_not_promoted": true,
+  "native_default_entry": "one circuit,exit1with2 retained USB body bounds",
+  "API_CLI_all_actual_Cu_placement_silk_paste_match": true,
+  "API_CLI_independent_Cu_counts": [
+    0,
+    1,
+    58
+  ],
+  "original4ULP_cache_guard_unmodified_and_all52_pass": true,
+  "new_trace_lengths": [
+    {
+      "trace": "pcb_trace_36",
+      "nodes": 4,
+      "cached_mm": 1.43874399578839,
+      "independent_mm": 1.4387439957883903,
+      "ULP_delta": 1.0
+    },
+    {
+      "trace": "pcb_trace_37",
+      "nodes": 4,
+      "cached_mm": 2.8371595,
+      "independent_mm": 2.8371595,
+      "ULP_delta": 0.0
+    },
+    {
+      "trace": "pcb_trace_38",
+      "nodes": 6,
+      "cached_mm": 7.8662432403567255,
+      "independent_mm": 7.866243240356725,
+      "ULP_delta": 1.0
+    },
+    {
+      "trace": "pcb_trace_39",
+      "nodes": 3,
+      "cached_mm": 2.573808037259491,
+      "independent_mm": 2.573808037259491,
+      "ULP_delta": 0.0
+    },
+    {
+      "trace": "pcb_trace_40",
+      "nodes": 5,
+      "cached_mm": 27.611281584499654,
+      "independent_mm": 27.611281584499654,
+      "ULP_delta": 0.0
+    },
+    {
+      "trace": "pcb_trace_41",
+      "nodes": 5,
+      "cached_mm": 24.17075538351846,
+      "independent_mm": 24.17075538351846,
+      "ULP_delta": 0.0
+    },
+    {
+      "trace": "pcb_trace_42",
+      "nodes": 3,
+      "cached_mm": 3.2946803743148223,
+      "independent_mm": 3.2946803743148223,
+      "ULP_delta": 0.0
+    },
+    {
+      "trace": "pcb_trace_43",
+      "nodes": 3,
+      "cached_mm": 22.933861812689287,
+      "independent_mm": 22.933861812689287,
+      "ULP_delta": 0.0
+    },
+    {
+      "trace": "pcb_trace_44",
+      "nodes": 3,
+      "cached_mm": 4.150000000000036,
+      "independent_mm": 4.150000000000036,
+      "ULP_delta": 0.0
+    },
+    {
+      "trace": "pcb_trace_45",
+      "nodes": 5,
+      "cached_mm": 20.449747468305866,
+      "independent_mm": 20.44974746830587,
+      "ULP_delta": 1.0
+    },
+    {
+      "trace": "pcb_trace_46",
+      "nodes": 3,
+      "cached_mm": 8.256675682618912,
+      "independent_mm": 8.256675682618912,
+      "ULP_delta": 0.0
+    },
+    {
+      "trace": "pcb_trace_47",
+      "nodes": 3,
+      "cached_mm": 17.845584412271823,
+      "independent_mm": 17.845584412271823,
+      "ULP_delta": 0.0
+    },
+    {
+      "trace": "pcb_trace_48",
+      "nodes": 3,
+      "cached_mm": 1.1884091629285751,
+      "independent_mm": 1.1884091629285751,
+      "ULP_delta": 0.0
+    },
+    {
+      "trace": "pcb_trace_49",
+      "nodes": 3,
+      "cached_mm": 27.687063486028485,
+      "independent_mm": 27.687063486028485,
+      "ULP_delta": 0.0
+    },
+    {
+      "trace": "pcb_trace_50",
+      "nodes": 2,
+      "cached_mm": 0.7489999999999988,
+      "independent_mm": 0.7489999999999988,
+      "ULP_delta": 0.0
+    },
+    {
+      "trace": "pcb_trace_51",
+      "nodes": 4,
+      "cached_mm": 29.907184,
+      "independent_mm": 29.907184,
+      "ULP_delta": 0.0
+    }
+  ],
+  "new_traces_max_nodes": 6
+}
