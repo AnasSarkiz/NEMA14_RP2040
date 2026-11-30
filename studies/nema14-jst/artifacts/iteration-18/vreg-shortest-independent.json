@@ -1,0 +1,102 @@
+{
+  "input_sha256": "a033a735d28aa3519f0965bacec5ac3f43d32e25cfeccb36a720e6ee5a5f4840",
+  "scope": "Independent Circuit JSON polygonal copper; not CAM, impedance, thermal or hardware validation",
+  "round_curve_quad_segments": 128,
+  "numerical_comparison_tolerance_mm": 1e-06,
+  "pcb_traces": 2,
+  "pcb_vias": 0,
+  "copper_primitives": 34,
+  "layers_checked": [
+    "top",
+    "inner1",
+    "inner2",
+    "bottom"
+  ],
+  "shorts": [
+    {
+      "a": "pcb_smtpad_17",
+      "b": "pcb_trace_1",
+      "a_ref": "U_DRV.RESET_N",
+      "b_ref": null,
+      "a_net": "V3V3",
+      "b_net": "GND",
+      "layer": "top",
+      "clearance_mm": 0.0,
+      "required_mm": 0.15
+    }
+  ],
+  "clearance_violations": [
+    {
+      "a": "pcb_smtpad_17",
+      "b": "pcb_trace_1",
+      "a_ref": "U_DRV.RESET_N",
+      "b_ref": null,
+      "a_net": "V3V3",
+      "b_net": "GND",
+      "layer": "top",
+      "clearance_mm": 0.0,
+      "required_mm": 0.15
+    }
+  ],
+  "drill_spacing_violations": [],
+  "hole_trace_violations": [],
+  "board_edge_violations": [],
+  "screw_keepout_violations": [],
+  "disconnected_nets": [
+    {
+      "net": "GND",
+      "islands": [
+        [
+          "C_VREG.pin2",
+          "U_DRV.EP"
+        ],
+        [
+          "U_DRV.GND18"
+        ],
+        [
+          "U_DRV.ROSC"
+        ],
+        [
+          "U_DRV.GND"
+        ]
+      ]
+    },
+    {
+      "net": "PD_VBUS",
+      "islands": [
+        [
+          "U_DRV.VBB2"
+        ],
+        [
+          "U_DRV.VBB1"
+        ]
+      ]
+    },
+    {
+      "net": "V3V3",
+      "islands": [
+        [
+          "U_DRV.VDD"
+        ],
+        [
+          "U_DRV.RESET_N"
+        ],
+        [
+          "U_DRV.MS3"
+        ],
+        [
+          "U_DRV.MS2"
+        ],
+        [
+          "U_DRV.MS1"
+        ]
+      ]
+    }
+  ],
+  "scoped_connections": [],
+  "scope_connected": null,
+  "unsupported": [],
+  "geometric_clearance_pass": false,
+  "full_board_connectivity_pass": false,
+  "manufacturing_qualified": false
+}

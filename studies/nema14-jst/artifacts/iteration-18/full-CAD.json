@@ -1,0 +1,186 @@
+{
+  "source": "artifacts/iteration-18/full-candidate.circuit.json",
+  "source_sha256": "d6bd4acae03eddbdfede8c1fe4038c640cfba4f0e224d7de0e0b89ec8eb0ca69",
+  "kernel": "CadQuery 2.6.1 / cadquery-ocp 7.8.1.1.post1",
+  "native_Euler_XYZ_applied_Z_then_Y_then_X": true,
+  "native_bare_testpoint_placeholders_without_supplier_body": [
+    "TP_3V3",
+    "TP_GND",
+    "TP_SWCLK",
+    "TP_SWDIO",
+    "TP_RUN",
+    "TP_BOOT",
+    "TP_BOOT_GND"
+  ],
+  "placed_bodies": 92,
+  "DNP_bodies_excluded": [],
+  "pinned_models": {
+    "J_PD": "3806dacd6082a75cfb24d3ba4b86b3d0c96213134c67e1385eb1599a89b2c461",
+    "J_DATA": "3806dacd6082a75cfb24d3ba4b86b3d0c96213134c67e1385eb1599a89b2c461",
+    "U_PD": "d18445242d4c9c099a3b99743d6cf639e9433f0b32efd8152de33d2d4984c8a7",
+    "R_PD": "a3e5d4a02bc66be2c69fddff5e8b86374b250660f3f7001a0bb9debcd5b9adbc",
+    "C_PD": "5f7216cf66690dab2ac39e25f5ad1bda3a067967e55809dd781fa60d385df110",
+    "R_PG": "a3e5d4a02bc66be2c69fddff5e8b86374b250660f3f7001a0bb9debcd5b9adbc",
+    "U_MCU": "174a866c06fe9b824f197259a77cb3b39625ba986ddd7214fb32f0d873eb4bbd",
+    "C_IO1": "b49e77a39a55d45c078607d8c791cc5521719fc0140e660f44a3e122fe57af14",
+    "C_IO10": "b49e77a39a55d45c078607d8c791cc5521719fc0140e660f44a3e122fe57af14",
+    "C_IO22": "b49e77a39a55d45c078607d8c791cc5521719fc0140e660f44a3e122fe57af14",
+    "C_IO33": "b49e77a39a55d45c078607d8c791cc5521719fc0140e660f44a3e122fe57af14",
+    "C_IO42": "b49e77a39a55d45c078607d8c791cc5521719fc0140e660f44a3e122fe57af14",
+    "C_IO49": "b49e77a39a55d45c078607d8c791cc5521719fc0140e660f44a3e122fe57af14",
+    "C_DV23": "b49e77a39a55d45c078607d8c791cc5521719fc0140e660f44a3e122fe57af14",
+    "C_DV50": "b49e77a39a55d45c078607d8c791cc5521719fc0140e660f44a3e122fe57af14",
+    "C_USB": "b49e77a39a55d45c078607d8c791cc5521719fc0140e660f44a3e122fe57af14",
+    "C_ADC": "b49e77a39a55d45c078607d8c791cc5521719fc0140e660f44a3e122fe57af14",
+    "C_VREG_IN": "b49e77a39a55d45c078607d8c791cc5521719fc0140e660f44a3e122fe57af14",
+    "C_VREG_OUT": "b49e77a39a55d45c078607d8c791cc5521719fc0140e660f44a3e122fe57af14",
+    "U_FLASH": "2dd22ac0001afff0442bc446a8b088ace9dc27630dd4d061bd9837e310011c20",
+    "C_FLASH": "b49e77a39a55d45c078607d8c791cc5521719fc0140e660f44a3e122fe57af14",
+    "R_FLASH_CS": "055d10977e0e0b859b0b263328e4e4bfd98261ad252688cb3736f72f67aa4729",
+    "R_BOOT": "055d10977e0e0b859b0b263328e4e4bfd98261ad252688cb3736f72f67aa4729",
+    "Y_MCU": "55aee3da5b1518e84230f692ed298823bc71771ac97e871a21b265f0b4f8232b",
+    "R_XOUT": "055d10977e0e0b859b0b263328e4e4bfd98261ad252688cb3736f72f67aa4729",
+    "C_XIN": "b49e77a39a55d45c078607d8c791cc5521719fc0140e660f44a3e122fe57af14",
+    "C_XOUT": "b49e77a39a55d45c078607d8c791cc5521719fc0140e660f44a3e122fe57af14",
+    "R_RUN": "055d10977e0e0b859b0b263328e4e4bfd98261ad252688cb3736f72f67aa4729",
+    "R_DM": "055d10977e0e0b859b0b263328e4e4bfd98261ad252688cb3736f72f67aa4729",
+    "R_DP": "055d10977e0e0b859b0b263328e4e4bfd98261ad252688cb3736f72f67aa4729",
+    "R_CC1": "055d10977e0e0b859b0b263328e4e4bfd98261ad252688cb3736f72f67aa4729",
+    "R_CC2": "055d10977e0e0b859b0b263328e4e4bfd98261ad252688cb3736f72f67aa4729",
+    "R_USB_SENSE_H": "055d10977e0e0b859b0b263328e4e4bfd98261ad252688cb3736f72f67aa4729",
+    "R_USB_SENSE_L": "055d10977e0e0b859b0b263328e4e4bfd98261ad252688cb3736f72f67aa4729",
+    "R_VM_H": "055d10977e0e0b859b0b263328e4e4bfd98261ad252688cb3736f72f67aa4729",
+    "R_VM_L": "055d10977e0e0b859b0b263328e4e4bfd98261ad252688cb3736f72f67aa4729",
+    "C_VM_SENSE": "b49e77a39a55d45c078607d8c791cc5521719fc0140e660f44a3e122fe57af14",
+    "U_BUCK": "4420c424f4a2941b36f28b622f6950c965439c7c9525e1961bb8384ef58a6dd9",
+    "L_BUCK": "602eb8887a3d6867e46f5d07ff979eb717ad6d2f6ffd317763873cddebdab782",
+    "C_BOOTSTRAP": "b49e77a39a55d45c078607d8c791cc5521719fc0140e660f44a3e122fe57af14",
+    "C_BUCK_IN": "a3b636a587c98bf5baa4dcd6af15732c43a5f396ec40d2b987bd6db5417c8265",
+    "C_BUCK_OUT1": "67f86cfc9ebba2ff889d65b12f5d49d5a90b265b73635a931d68c6a27d34e11f",
+    "C_BUCK_OUT2": "67f86cfc9ebba2ff889d65b12f5d49d5a90b265b73635a931d68c6a27d34e11f",
+    "D_PD": "f2468af30d27a00c11bf5070ed3293c491829997423ccad7906ca52893418de7",
+    "D_DATA": "f2468af30d27a00c11bf5070ed3293c491829997423ccad7906ca52893418de7",
+    "U_DRV": "578a8ff75c4016df2d5e6e332aba2899ef713bf2d1c439906bc57edf2a57e121",
+    "C_CP": "b49e77a39a55d45c078607d8c791cc5521719fc0140e660f44a3e122fe57af14",
+    "C_VCP": "b49e77a39a55d45c078607d8c791cc5521719fc0140e660f44a3e122fe57af14",
+    "C_VREG": "5f7216cf66690dab2ac39e25f5ad1bda3a067967e55809dd781fa60d385df110",
+    "C_DRV_LOGIC": "b49e77a39a55d45c078607d8c791cc5521719fc0140e660f44a3e122fe57af14",
+    "C_VM": "b49e77a39a55d45c078607d8c791cc5521719fc0140e660f44a3e122fe57af14",
+    "C_BULK": "3f7752a412a9f28abd4ba1fb513f336b1342c32f1ced0c14865dbb1ba2b22fe0",
+    "R_SA": "fc4726ad0364128aa67ad16e76bace8fa7a85fb80514f68d5fbf53d114860b6f",
+    "R_SB": "fc4726ad0364128aa67ad16e76bace8fa7a85fb80514f68d5fbf53d114860b6f",
+    "R_SHUNT_A": "fc4726ad0364128aa67ad16e76bace8fa7a85fb80514f68d5fbf53d114860b6f",
+    "U_IA": "5214bbca4ac829802d67878b1c6ca4197101a1db594bd882650feafb375a2ee7",
+    "C_IA": "b49e77a39a55d45c078607d8c791cc5521719fc0140e660f44a3e122fe57af14",
+    "R_IA": "055d10977e0e0b859b0b263328e4e4bfd98261ad252688cb3736f72f67aa4729",
+    "C_IADC_A": "b49e77a39a55d45c078607d8c791cc5521719fc0140e660f44a3e122fe57af14",
+    "R_SHUNT_B": "fc4726ad0364128aa67ad16e76bace8fa7a85fb80514f68d5fbf53d114860b6f",
+    "U_IB": "5214bbca4ac829802d67878b1c6ca4197101a1db594bd882650feafb375a2ee7",
+    "C_IB": "b49e77a39a55d45c078607d8c791cc5521719fc0140e660f44a3e122fe57af14",
+    "R_IB": "055d10977e0e0b859b0b263328e4e4bfd98261ad252688cb3736f72f67aa4729",
+    "C_IADC_B": "b49e77a39a55d45c078607d8c791cc5521719fc0140e660f44a3e122fe57af14",
+    "R_REF_H": "a3e5d4a02bc66be2c69fddff5e8b86374b250660f3f7001a0bb9debcd5b9adbc",
+    "R_REF_L": "055d10977e0e0b859b0b263328e4e4bfd98261ad252688cb3736f72f67aa4729",
+    "C_REF": "5f7216cf66690dab2ac39e25f5ad1bda3a067967e55809dd781fa60d385df110",
+    "R_ENABLE": "055d10977e0e0b859b0b263328e4e4bfd98261ad252688cb3736f72f67aa4729",
+    "R_SLEEP": "a3e5d4a02bc66be2c69fddff5e8b86374b250660f3f7001a0bb9debcd5b9adbc",
+    "J_MOTOR": "7ab88fac35e9f8410cfcc28ef434a9b1c4088593322226034be3398dcabf4f6d",
+    "U_ESD": "53901e8dbe77366e4c00f90fd3613933fd2db1f1453ddc9eee51d8a18d44dbff",
+    "D_TVS": "09d6262e2e56a71ebe143062f98e269803bdd3ebbb9d1202f29942ae90e5109f",
+    "U_TEMP": "2fa2e0f7cefa8b58279161303b6e060e28345b91cc712c9c548aa9b06a56d4b6",
+    "C_TEMP": "b49e77a39a55d45c078607d8c791cc5521719fc0140e660f44a3e122fe57af14",
+    "R_TEMP_SDA": "055d10977e0e0b859b0b263328e4e4bfd98261ad252688cb3736f72f67aa4729",
+    "R_TEMP_SCL": "055d10977e0e0b859b0b263328e4e4bfd98261ad252688cb3736f72f67aa4729",
+    "D_PWR": "fab2695222ffaa79870ed46cefbbc99c0c4f0c2752ed686b150d2720065b3be6",
+    "R_PWR_LED": "055d10977e0e0b859b0b263328e4e4bfd98261ad252688cb3736f72f67aa4729",
+    "D_STATUS": "4d884195af669a79ba1a7ccb92c3839d71d0b835ba2fb1ecc412eba220364593",
+    "R_STATUS_R": "055d10977e0e0b859b0b263328e4e4bfd98261ad252688cb3736f72f67aa4729",
+    "Q_STATUS_R": "a4302d82281bf18f6eca6b7d52994f13db2aa1063f54f05d7903ee5d99e83dac",
+    "R_STATUS_G": "055d10977e0e0b859b0b263328e4e4bfd98261ad252688cb3736f72f67aa4729",
+    "Q_STATUS_G": "a4302d82281bf18f6eca6b7d52994f13db2aa1063f54f05d7903ee5d99e83dac",
+    "R_STATUS_B": "055d10977e0e0b859b0b263328e4e4bfd98261ad252688cb3736f72f67aa4729",
+    "Q_STATUS_B": "a4302d82281bf18f6eca6b7d52994f13db2aa1063f54f05d7903ee5d99e83dac",
+    "BZ1": "81a27fbddd8542bc2416e6e89e649b873d2e609685470b69b577d834fc35a3c0",
+    "Q_BUZZER": "404e2c1e10e1ebdc38126eb298c04d95ad998039e4ddaf854293dcb8b285a876",
+    "D_BUZZER": "ed94c9291a5c2a228dca40b963994d7053f5da0a89bb9053fa76bc2b938a0393",
+    "R_BUZZER_GATE": "055d10977e0e0b859b0b263328e4e4bfd98261ad252688cb3736f72f67aa4729",
+    "R_BUZZER_PD": "055d10977e0e0b859b0b263328e4e4bfd98261ad252688cb3736f72f67aa4729",
+    "C_BUZZER": "5f7216cf66690dab2ac39e25f5ad1bda3a067967e55809dd781fa60d385df110",
+    "R_PD_CFG": "055d10977e0e0b859b0b263328e4e4bfd98261ad252688cb3736f72f67aa4729"
+  },
+  "broad_phase_pairs": [
+    [
+      "U_BUCK",
+      "Q_BUZZER"
+    ],
+    [
+      "U_BUCK",
+      "R_BUZZER_PD"
+    ],
+    [
+      "C_BUCK_IN",
+      "D_BUZZER"
+    ],
+    [
+      "D_DATA",
+      "D_BUZZER"
+    ],
+    [
+      "D_STATUS",
+      "Q_BUZZER"
+    ]
+  ],
+  "solid_intersections": [
+    {
+      "a": "U_BUCK",
+      "b": "Q_BUZZER",
+      "intersection_mm3": 0.23699782965164837
+    },
+    {
+      "a": "U_BUCK",
+      "b": "R_BUZZER_PD",
+      "intersection_mm3": 0.010251260303221715
+    },
+    {
+      "a": "C_BUCK_IN",
+      "b": "D_BUZZER",
+      "intersection_mm3": 0.7128774226894324
+    },
+    {
+      "a": "D_DATA",
+      "b": "D_BUZZER",
+      "intersection_mm3": 0.4456488383063551
+    },
+    {
+      "a": "D_STATUS",
+      "b": "Q_BUZZER",
+      "intersection_mm3": 0.21149438631432535
+    }
+  ],
+  "native_OBJ_bound_intersection_pairs": [
+    [
+      "U_BUCK",
+      "Q_BUZZER"
+    ],
+    [
+      "U_BUCK",
+      "R_BUZZER_PD"
+    ],
+    [
+      "C_BUCK_IN",
+      "D_BUZZER"
+    ],
+    [
+      "D_DATA",
+      "D_BUZZER"
+    ],
+    [
+      "D_STATUS",
+      "Q_BUZZER"
+    ]
+  ],
+  "native_OBJ_bounds_prove_no_mesh_intersections": false,
+  "volume_reporting_threshold_mm3": 1e-07,
+  "elapsed_seconds": 42.49883712399969,
+  "no_enclosure_plug_or_thermal_signoff": true
+}

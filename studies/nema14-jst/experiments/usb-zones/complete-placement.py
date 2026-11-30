@@ -33,7 +33,7 @@ for c in contract:
  a,z=ports[c['a'],c['pa']],ports[c['b'],c['pb']];old=sum(abs(x-y) for x,y in zip(a,z));hard=old<=c['limit']+1e-6 or (c['a'] in group and c['b'] in group) or c['a'].startswith(('D_BUZZER','Q_BUZZER','C_BUZZER','R_BUZZER')) or c['b'].startswith(('BZ1','Q_BUZZER'))
  p,z=pp(c['a'],c['pa']),pp(c['b'],c['pb']);ds=[]
  for k in range(2):
-  d=m.new_int_var(0,60000,'distance');m.add_abs_equality(d,p[k]-z[k]);ds.append(d)
+  signed=m.new_int_var(-60000,60000,'signed_distance');m.add(signed==p[k]-z[k]);d=m.new_int_var(0,60000,'distance');m.add_abs_equality(d,signed);ds.append(d)
  if '--diagnose-targets' in sys.argv:
   slack=m.new_int_var(0,60000,'unchanged_target_excess');m.add(slack>=sum(ds)-round(c['limit']*1000)+3);cost.append(slack*1000)
  elif hard and '--physical-only' not in sys.argv:

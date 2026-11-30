@@ -1,0 +1,6 @@
+import {plugin} from 'bun'
+import {Circuit} from '@tscircuit/core'
+import * as checks from '@tscircuit/checks'
+import {writeFileSync} from 'node:fs'
+plugin({name:'local-cad',setup(b){b.onLoad({filter:/\.(obj|step)$/},a=>({contents:'export default '+JSON.stringify(a.path),loader:'js'}))}})
+const {default:Candidate}=await import('./buzzer-coupon');const {default:old}=await import('../original-process/paths.json');const {default:vreg}=await import('../vreg-star/path.json');const {default:ground}=await import('../loop-check/path.json');const {bindEndpoints}=await import('../original-process/bind-endpoints');const c=new Circuit({platform:{partsEngineDisabled:true,schematicDisabled:true}});c.pcbRoutingDisabled=true;c.add(Candidate());await c.renderUntilSettled();bindEndpoints(c,[...old,vreg,ground]);const j=c.getCircuitJson();writeFileSync('artifacts/iteration-18/buzzer-coupon.circuit.json',JSON.stringify(j,null,2)+'\n');writeFileSync('artifacts/iteration-18/buzzer-coupon-native.json',JSON.stringify({placement:await checks.runAllPlacementChecks(j),routing:await checks.runAllRoutingChecks(j)},null,2)+'\n');console.log('local coupon',j.filter((e:any)=>e.type==='pcb_component').length,'parts',j.filter((e:any)=>e.type==='pcb_trace').length,'traces')

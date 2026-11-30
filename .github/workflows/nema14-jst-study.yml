@@ -45,6 +45,7 @@ jobs:
       - run: python3 experiments/usb-edge/test.py
       - run: python3 experiments/usb-clean/test.py
       - run: python3 experiments/usb-zones/test.py
+      - run: python3 experiments/usb-coupled/test.py
       - run: npm run source:check
       - run: npm run check:electrical
       - run: npm run check:placement

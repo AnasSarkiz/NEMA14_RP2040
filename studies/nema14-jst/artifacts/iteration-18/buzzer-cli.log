@@ -1,0 +1,19 @@
+Building 1 file(s)...
+Building buzzer-routed.tsx...
+Generating circuit JSON...
+trace: `key` is not a prop. Trying to access it will result in `undefined` being returned. If you need to access the same value within the child component, you should pass it as a different prop. (https://react.dev/link/special-props)
+Circuit JSON written to dist/buzzer-routed/circuit.json
+The "Y" prefix is being used with a <chip />, try using it with a <crystal />
+The "Q" prefix is being used with a <chip />, try using it with a <transistor />
+Y_MCU has no pin with requires_power=true
+BZ1 has no pin with requires_ground=true
+Q_BUZZER has no pin with requires_power=true
+Component J_PD extends outside board boundaries by 1.14mm. Try moving it 1.14mm down to fit within the board edge.
+Component J_DATA extends outside board boundaries by 1.14mm. Try moving it 1.14mm up to fit within the board edge.
+
+Build complete
+  Circuits  0 passed 1 failed
+  Output    experiments/usb-coupled/dist
+
+⚠ Build completed with errors
+Build exiting with code 1: circuit build errors occurred

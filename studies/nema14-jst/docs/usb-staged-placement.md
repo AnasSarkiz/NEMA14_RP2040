@@ -65,3 +65,7 @@ python experiments/usb-zones/test.py
 ```
 
 Optimizers may find different arrangements; the committed physical-poses.json and corrected-poses.json freeze this exact tested trial. Re-run the full geometry/electrical screens after any regeneration. The corrected-poses source and candidate.circuit.json.gz are the definitive delivered comparison; the archived physical and spacing controls preserve the preceding rejected trials.
+
+## Subsequent analysis correction
+
+See `usb-coupled-decision.md` and iteration-18. The OR-Tools affine absolute-value control makes earlier affected optimizer rejections inconclusive. The corrected helper uses an explicit signed intermediate; the frozen native PCB counts, poses and rejected controls above remain unchanged. No global infeasibility follows from the earlier finite searches.

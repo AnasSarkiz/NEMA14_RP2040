@@ -1,0 +1,177 @@
+{
+  "proof": {
+    "native_C_VREG_max_mm": 1,
+    "capacitance_F": 2.2e-07,
+    "EP_to_driver_courtyard_minimum_dilation_radius_mm": 1.5998702999999983,
+    "ground_pad_to_cap_courtyard_minimum_dilation_radius_mm": 0.24999999999989606,
+    "any_nonoverlapping_courtyard_orientation_pad_gap_lower_bound_mm": 1.8498702999998944,
+    "retained_trace_width_mm": 0.16,
+    "optimistic_two_round_endcaps_allowance_mm": 0.16,
+    "any_angle_wire_length_lower_bound_mm": 1.6898702999998945,
+    "incompatible_with_1mm_by_at_least_mm": 0.6898702999998945,
+    "proof": "Dilating each terminal pad by its measured inscribed courtyard margin remains inside its courtyard. Disjoint courtyards require the dilated terminal sets to remain disjoint. Thus pad separation is at least the sum of margins for every rigid angle; subtracting both wire endcaps is optimistic. Routing obstacles and barrel travel can only increase the required length.",
+    "scope": "Same physical driver/capacitor land patterns; disjoint top-side courtyards; direct end-to-EP return; retained .16mm copper; no endpoint substitution or trace fragmentation.",
+    "native_via_step_floor_mm": 1.6,
+    "datasheet": "https://www.allegromicro.com/-/media/files/datasheets/a4988-datasheet.pdf",
+    "datasheet_requires": "0.22uF ceramic VREG-to-ground; close, low-impedance star ground. No numeric1mm limit stated.",
+    "Core_default_source": "@tscircuit/core 0.0.2110 Capacitor_getAutomaticMaxDecouplingTraceLength / getMaxLengthFromConnectedComponents",
+    "Core_bundle_sha256": "24257b29c463a0c9abcddcfd4368481139d6867b688893ee33f62cd8e9ad08c7",
+    "no_rule_or_process_change": true
+  },
+  "native_modes": [
+    {
+      "mode": "existing",
+      "trace_width_mm": 0.16,
+      "actual_native_ground_wire_mm": 4.960966109587472,
+      "native_ground_max_mm": 1,
+      "ground_native_length_pass": false,
+      "shorts": 0,
+      "spacing": 0,
+      "placement_errors": 0,
+      "native_length_error_count": 1,
+      "full_ground_to_EP_contract_preserved": true,
+      "promoted": false
+    },
+    {
+      "mode": "shortest",
+      "trace_width_mm": 0.16,
+      "actual_native_ground_wire_mm": 1.700131100000002,
+      "native_ground_max_mm": 1,
+      "ground_native_length_pass": false,
+      "shorts": 1,
+      "spacing": 1,
+      "placement_errors": 0,
+      "native_length_error_count": 1,
+      "full_ground_to_EP_contract_preserved": true,
+      "promoted": false
+    },
+    {
+      "mode": "wide-diagnostic",
+      "trace_width_mm": 0.87,
+      "actual_native_ground_wire_mm": 0.990131100000001,
+      "native_ground_max_mm": 1,
+      "ground_native_length_pass": true,
+      "shorts": 1,
+      "spacing": 2,
+      "placement_errors": 0,
+      "native_length_error_count": 0,
+      "full_ground_to_EP_contract_preserved": true,
+      "promoted": false
+    },
+    {
+      "mode": "GND3-diagnostic",
+      "trace_width_mm": 0.16,
+      "actual_native_ground_wire_mm": 4.604766207372453,
+      "native_ground_max_mm": 1,
+      "ground_native_length_pass": false,
+      "shorts": 2,
+      "spacing": 4,
+      "placement_errors": 0,
+      "native_length_error_count": 1,
+      "full_ground_to_EP_contract_preserved": false,
+      "promoted": false
+    },
+    {
+      "mode": "GND18-diagnostic",
+      "trace_width_mm": 0.16,
+      "actual_native_ground_wire_mm": 3.2284397460872896,
+      "native_ground_max_mm": 1,
+      "ground_native_length_pass": false,
+      "shorts": 3,
+      "spacing": 4,
+      "placement_errors": 0,
+      "native_length_error_count": 1,
+      "full_ground_to_EP_contract_preserved": false,
+      "promoted": false
+    },
+    {
+      "mode": "clipped-existing",
+      "trace_width_mm": 0.16,
+      "actual_native_ground_wire_mm": 2.381483157694045,
+      "native_ground_max_mm": 1,
+      "ground_native_length_pass": false,
+      "shorts": 0,
+      "spacing": 0,
+      "placement_errors": 0,
+      "native_length_error_count": 1,
+      "full_ground_to_EP_contract_preserved": true,
+      "promoted": false
+    }
+  ],
+  "clipped_representation": {
+    "name": "VREG_clipped_existing",
+    "from": ".C_VREG > .pin2",
+    "to": ".U_DRV > .EP",
+    "anchor": ".U_DRV > .EP",
+    "width_mm": 0.16,
+    "world_points_mm": [
+      [
+        6.1849768,
+        10.99167766032977
+      ],
+      [
+        5.700000000000002,
+        10.439999999999905
+      ],
+      [
+        5.6800000000000015,
+        10.25999999999991
+      ],
+      [
+        5.6800000000000015,
+        9.519999999999925
+      ],
+      [
+        5.820000000000002,
+        9.29999999999993
+      ],
+      [
+        6.142450468284232,
+        8.964869799999999
+      ]
+    ],
+    "local_points": [
+      {
+        "x": 3.5416776603297704,
+        "y": 1.4150231999999994,
+        "layer": "top"
+      },
+      {
+        "x": 2.989999999999905,
+        "y": 1.8999999999999977,
+        "layer": "top"
+      },
+      {
+        "x": 2.809999999999909,
+        "y": 1.9199999999999982,
+        "layer": "top"
+      },
+      {
+        "x": 2.069999999999925,
+        "y": 1.9199999999999982,
+        "layer": "top"
+      },
+      {
+        "x": 1.8499999999999295,
+        "y": 1.7799999999999976,
+        "layer": "top"
+      },
+      {
+        "x": 1.5148697999999987,
+        "y": 1.4575495317157676,
+        "layer": "top"
+      }
+    ],
+    "wire_mm": 2.381483157694045,
+    "actual_terminal_copper_union_symmetric_difference_mm2": 6.279466873068376e-16,
+    "full_terminal_centerline_path_unchanged_mm": 4.960966109587472,
+    "diagnostic_not_approved": true,
+    "native_anchor_component_origin_mm": [
+      7.6,
+      7.45
+    ]
+  },
+  "controller_source_unchanged": true,
+  "design_decision_needed": true,
+  "no_fabrication_acceptance": true
+}

@@ -1,0 +1,10 @@
+"""Necessary anchor bounds at the frozen orthogonal passive poses; not sufficiency."""
+from pathlib import Path
+import json,gzip,hashlib
+R=Path(__file__).resolve().parents[2];A=R/'artifacts/iteration-18';f=R/'artifacts/iteration-17/candidate.circuit.json';data=f.read_bytes() if f.exists() else gzip.decompress(Path(str(f)+'.gz').read_bytes());j=json.loads(data);sc={e['source_component_id']:e['name'] for e in j if e['type']=='source_component'};sp={e['source_port_id']:e for e in j if e['type']=='source_port'};p={(sc.get(sp[e['source_port_id']]['source_component_id']),sp[e['source_port_id']]['name']):e for e in j if e['type']=='pcb_port'};targets=json.load(open(R/'artifacts/iteration-17/native-pad-locality.json'))
+def d(a,b):return abs(p[a]['x']-p[b]['x'])+abs(p[a]['y']-p[b]['y'])
+def limit(a,b):return next(t['limit'] for t in targets if {tuple([t['a'],t['pa']]),tuple([t['b'],t['pb']])}=={a,b})
+a=d(('U_IA','OUT'),('U_MCU','GPIO26'));ra=d(('R_IA','pin1'),('R_IA','pin2'));budget=limit(('U_IA','OUT'),('R_IA','pin1'))+ra+limit(('R_IA','pin2'),('C_IADC_A','pin1'))+limit(('C_IADC_A','pin1'),('U_MCU','GPIO26'))
+b=d(('U_BUCK','SW'),('C_BUCK_OUT2','pin1'));ls=d(('L_BUCK','pin1'),('L_BUCK','pin2'));bb=limit(('U_BUCK','SW'),('L_BUCK','pin1'))+ls+limit(('L_BUCK','pin2'),('C_BUCK_OUT2','pin1'))
+assert a>budget and b>bb
+report={'native_input_sha256':hashlib.sha256(data).hexdigest(),'INA_A':{'anchor_Manhattan_mm':a,'resistor_pad_span_mm':ra,'necessary_total_budget_mm':budget,'necessary_anchor_reduction_mm':a-budget},'buck':{'anchor_Manhattan_mm':b,'inductor_pad_span_mm':ls,'necessary_total_budget_mm':bb,'necessary_anchor_reduction_mm':b-bb,'input_bypass_gate_mm':limit(('C_BUCK_IN','pin1'),('U_BUCK','VIN'))},'scope':'Frozen anchor positions and studied orthogonal passive poses; necessary triangle-inequality bounds only, not global placement impossibility or route results. Channel B not ruled out.'};(A/'locality-bounds.json').write_text(json.dumps(report,indent=2)+'\n');print(json.dumps(report,indent=2))
