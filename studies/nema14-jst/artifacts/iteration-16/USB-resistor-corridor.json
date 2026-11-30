@@ -1,0 +1,57 @@
+{
+  "scope": "Optimistic orthogonal pad-distance bound; other parts/copper/screws are deliberately ignored.",
+  "fixed_MCU_courtyard": [
+    -7.1999414999999996,
+    0.8999314999999797,
+    0.9999414999999998,
+    9.10006850000002
+  ],
+  "fixed_Power_USB_courtyard": [
+    -5.02511079999997,
+    9.541436400000078,
+    5.325110799999972,
+    18.21558819999997
+  ],
+  "sides": [
+    "left",
+    "right",
+    "below",
+    "above"
+  ],
+  "rows": [
+    {
+      "part": "R_DM",
+      "MCU_pin": "USB_DM",
+      "engineering_limit_mm": 3,
+      "minimum_optimistic_orthogonal_pad_distance_mm": 3.2198954999999767,
+      "best_region": {
+        "rotation": 270,
+        "MCU_side": "right",
+        "USB_side": "below",
+        "optimistic_L1_mm": 3.2198954999999767
+      },
+      "north_strip_gap_mm": 0.4413679000000581,
+      "minimum_resistor_courtyard_height_mm": 1.0400039999999535,
+      "necessary_additional_north_strip_mm": 0.5986360999998954,
+      "all_other_parts_ignored": true,
+      "full_layout_solution": false
+    },
+    {
+      "part": "R_DP",
+      "MCU_pin": "USB_DP",
+      "engineering_limit_mm": 3,
+      "minimum_optimistic_orthogonal_pad_distance_mm": 3.6199454999999765,
+      "best_region": {
+        "rotation": 270,
+        "MCU_side": "right",
+        "USB_side": "below",
+        "optimistic_L1_mm": 3.6199454999999765
+      },
+      "north_strip_gap_mm": 0.4413679000000581,
+      "minimum_resistor_courtyard_height_mm": 1.0400039999999535,
+      "necessary_additional_north_strip_mm": 0.5986360999998954,
+      "all_other_parts_ignored": true,
+      "full_layout_solution": false
+    }
+  ]
+}

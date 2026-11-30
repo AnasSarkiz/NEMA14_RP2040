@@ -1,0 +1,340 @@
+{
+  "status": "INFEASIBLE",
+  "seconds": 24.392563214999882,
+  "solver_budget_seconds": 90,
+  "grid_mm": 0.2,
+  "movable": [
+    "BZ1",
+    "C_ADC",
+    "C_BOOTSTRAP",
+    "C_BUCK_IN",
+    "C_BUCK_OUT1",
+    "C_BUCK_OUT2",
+    "C_BULK",
+    "C_BUZZER",
+    "C_DV23",
+    "C_DV50",
+    "C_ENCODER",
+    "C_ENCODER_BULK",
+    "C_FLASH",
+    "C_IO1",
+    "C_IO10",
+    "C_IO22",
+    "C_IO33",
+    "C_IO42",
+    "C_IO49",
+    "C_PD",
+    "C_REF",
+    "C_TEMP",
+    "C_USB",
+    "C_VM_SENSE",
+    "C_VREG_IN",
+    "C_VREG_OUT",
+    "C_XIN",
+    "C_XOUT",
+    "D_BUZZER",
+    "D_DATA",
+    "D_PD",
+    "D_PWR",
+    "D_STATUS",
+    "D_TVS",
+    "L_BUCK",
+    "Q_BUZZER",
+    "Q_STATUS_B",
+    "Q_STATUS_G",
+    "Q_STATUS_R",
+    "R_BOOT",
+    "R_BUZZER_GATE",
+    "R_BUZZER_PD",
+    "R_CC1",
+    "R_CC2",
+    "R_DM",
+    "R_DP",
+    "R_ENABLE",
+    "R_FLASH_CS",
+    "R_PD",
+    "R_PD_CFG",
+    "R_PG",
+    "R_PWR_LED",
+    "R_REF_H",
+    "R_REF_L",
+    "R_RUN",
+    "R_SLEEP",
+    "R_STATUS_B",
+    "R_STATUS_G",
+    "R_STATUS_R",
+    "R_TEMP_SCL",
+    "R_TEMP_SDA",
+    "R_USB_SENSE_H",
+    "R_USB_SENSE_L",
+    "R_VM_H",
+    "R_VM_L",
+    "R_XOUT",
+    "TP_3V3",
+    "TP_BOOT",
+    "TP_BOOT_GND",
+    "TP_GND",
+    "TP_RUN",
+    "TP_SWCLK",
+    "TP_SWDIO",
+    "U_BUCK",
+    "U_ESD",
+    "U_FLASH",
+    "U_MCU",
+    "U_PD",
+    "U_TEMP",
+    "Y_MCU"
+  ],
+  "fixed": {
+    "C_VM": [
+      5.375,
+      3.28,
+      270
+    ],
+    "C_IADC_B": [
+      0.15,
+      0.35,
+      0
+    ],
+    "J_MOTOR": [
+      14.05,
+      -3.3,
+      90
+    ],
+    "C_IADC_A": [
+      3.2,
+      8.25,
+      270
+    ],
+    "R_SA": [
+      3.4,
+      5.5,
+      90
+    ],
+    "J_PD": [
+      -4.55,
+      12.6155672,
+      180
+    ],
+    "R_IA": [
+      3.2,
+      10.15,
+      90
+    ],
+    "R_SB": [
+      11.8,
+      6.2,
+      90
+    ],
+    "U_DRV": [
+      7.6,
+      7.45,
+      90
+    ],
+    "R_IB": [
+      0.3,
+      -1.5,
+      90
+    ],
+    "C_CP": [
+      11.5,
+      8.96,
+      90
+    ],
+    "U_IA": [
+      14.5,
+      5.7,
+      0
+    ],
+    "U_IB": [
+      5,
+      0.1,
+      90
+    ],
+    "C_IA": [
+      16.85,
+      6.6,
+      270
+    ],
+    "U_ENCODER": [
+      0,
+      0,
+      0
+    ],
+    "R_SHUNT_A": [
+      10.55,
+      2.2,
+      90
+    ],
+    "C_VREG": [
+      7.2,
+      11.35,
+      180
+    ],
+    "C_VCP": [
+      9.1,
+      11.6,
+      90
+    ],
+    "C_DRV_LOGIC": [
+      1.7,
+      9.75,
+      180
+    ],
+    "C_IB": [
+      3.9,
+      2.4,
+      0
+    ],
+    "J_DATA": [
+      4.55,
+      -12.6155672,
+      0
+    ],
+    "R_SHUNT_B": [
+      7.75,
+      2.8,
+      0
+    ]
+  },
+  "retained_previously_passed_locality": [
+    {
+      "a": "C_IO1",
+      "pa": "pin1",
+      "b": "U_MCU",
+      "pb": "IOVDD1",
+      "limit": 3.5,
+      "weight": 8
+    },
+    {
+      "a": "C_IO10",
+      "pa": "pin1",
+      "b": "U_MCU",
+      "pb": "IOVDD10",
+      "limit": 3.5,
+      "weight": 8
+    },
+    {
+      "a": "C_IO42",
+      "pa": "pin1",
+      "b": "U_MCU",
+      "pb": "IOVDD42",
+      "limit": 3.5,
+      "weight": 8
+    },
+    {
+      "a": "C_BULK",
+      "pa": "pin1",
+      "b": "U_DRV",
+      "pb": "VBB1",
+      "limit": 12,
+      "weight": 8
+    },
+    {
+      "a": "C_BUCK_IN",
+      "pa": "pin1",
+      "b": "U_BUCK",
+      "pb": "VIN",
+      "limit": 4,
+      "weight": 8
+    },
+    {
+      "a": "C_BOOTSTRAP",
+      "pa": "pin1",
+      "b": "U_BUCK",
+      "pb": "BST",
+      "limit": 3,
+      "weight": 8
+    },
+    {
+      "a": "C_BOOTSTRAP",
+      "pa": "pin2",
+      "b": "U_BUCK",
+      "pb": "SW",
+      "limit": 4,
+      "weight": 8
+    },
+    {
+      "a": "C_BUCK_OUT1",
+      "pa": "pin1",
+      "b": "L_BUCK",
+      "pb": "pin2",
+      "limit": 5,
+      "weight": 8
+    },
+    {
+      "a": "C_BUCK_OUT2",
+      "pa": "pin1",
+      "b": "L_BUCK",
+      "pb": "pin2",
+      "limit": 5,
+      "weight": 8
+    },
+    {
+      "a": "C_PD",
+      "pa": "pin1",
+      "b": "U_PD",
+      "pb": "VHV",
+      "limit": 4,
+      "weight": 5
+    },
+    {
+      "a": "C_FLASH",
+      "pa": "pin1",
+      "b": "U_FLASH",
+      "pb": "VCC",
+      "limit": 3,
+      "weight": 6
+    },
+    {
+      "a": "U_FLASH",
+      "pa": "CLK",
+      "b": "U_MCU",
+      "pb": "QSPI_SCLK",
+      "limit": 8,
+      "weight": 7
+    },
+    {
+      "a": "Y_MCU",
+      "pa": "pin1",
+      "b": "U_MCU",
+      "pb": "XIN",
+      "limit": 4,
+      "weight": 10
+    },
+    {
+      "a": "C_XOUT",
+      "pa": "pin1",
+      "b": "Y_MCU",
+      "pb": "pin3",
+      "limit": 3,
+      "weight": 8
+    },
+    {
+      "a": "R_DM",
+      "pa": "pin1",
+      "b": "U_MCU",
+      "pb": "USB_DM",
+      "limit": 3,
+      "weight": 8
+    },
+    {
+      "a": "R_DP",
+      "pa": "pin1",
+      "b": "U_MCU",
+      "pb": "USB_DP",
+      "limit": 3,
+      "weight": 8
+    },
+    {
+      "a": "C_TEMP",
+      "pa": "pin1",
+      "b": "U_TEMP",
+      "pb": "V_POS",
+      "limit": 3,
+      "weight": 6
+    }
+  ],
+  "native_routing_attempted": false,
+  "no_solution_is_not_impossibility_proof": true
+}
