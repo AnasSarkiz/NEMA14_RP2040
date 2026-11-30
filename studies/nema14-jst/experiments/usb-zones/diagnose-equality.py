@@ -1,5 +1,5 @@
 """Exact, field-level diagnostics. This does not normalize/suppress any pcb_trace difference."""
-import json
+import json,copy,math
 
 def first_diff(a,b,path=''):
  if type(a)!=type(b):return {'field':path,'archived':a,'fresh':b}
@@ -17,5 +17,14 @@ def first_diff(a,b,path=''):
  return None
 
 def assert_records(archived,fresh,typ):
+ # Geometry and every endpoint/net/width/layer field remain exact. Only redundant
+ # computed trace_length may differ by <=4 IEEE-754 ULP, independently rechecked.
+ if typ=='pcb_trace':
+  archived=copy.deepcopy(archived);fresh=copy.deepcopy(fresh)
+  for label,records in [('archived',archived),('fresh',fresh)]:
+   for e in records:
+    route=e['route'];assert all(n['route_type']=='wire' for n in route),'Unverified length semantics'
+    expected=sum(math.hypot(a['x']-b['x'],a['y']-b['y']) for a,b in zip(route,route[1:]))
+    actual=e.pop('trace_length');assert math.isfinite(actual) and abs(actual-expected)<=4*math.ulp(expected),(label,e['pcb_trace_id'],'derived_length',actual,expected)
  difference=first_diff(archived,fresh,typ)
  assert difference is None,json.dumps(difference,sort_keys=True)

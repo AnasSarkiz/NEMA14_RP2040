@@ -1,0 +1,83 @@
+{
+  "corridor": {
+    "C_REF_GND_via11_gap_mm": 0.08500097221473482,
+    "required_mm": 0.15,
+    "largest_C_REF_center_y_passing_same_X_rotation_mm": -1.6757667330879933,
+    "C_REF_current_y_mm": -1.45,
+    "additional_downward_cap_movement_mm": 0.22576673308799333,
+    "needed_additional_bulk_down_mm": 0.21680873308797866,
+    "remaining_bulk_to_Data_USB_courtyard_gap_mm": 0.05684690000012971,
+    "deficit_before_additional_margin_mm": 0.15996183308784895,
+    "only_same_X_rotation_and_bulk_down_local_option_ruled_out": true,
+    "not_global_board_infeasibility": true,
+    "no_approval_requested_for_extra_shell_overhang": true
+  },
+  "buzzer_unrouted_lower_bounds": [
+    {
+      "branch": "flyback_sink",
+      "a": [
+        "BZ1",
+        "_NEG"
+      ],
+      "b": [
+        "D_BUZZER",
+        "anode"
+      ],
+      "optimistic_pad_edge_lower_bound_mm": 6.915632920742539,
+      "actual_route_available": false
+    },
+    {
+      "branch": "flyback_supply",
+      "a": [
+        "D_BUZZER",
+        "cathode"
+      ],
+      "b": [
+        "BZ1",
+        "_POS"
+      ],
+      "optimistic_pad_edge_lower_bound_mm": 3.121572858937942,
+      "actual_route_available": false
+    },
+    {
+      "branch": "switch_supply",
+      "a": [
+        "C_BUZZER",
+        "pin1"
+      ],
+      "b": [
+        "BZ1",
+        "_POS"
+      ],
+      "optimistic_pad_edge_lower_bound_mm": 34.98787074347982,
+      "actual_route_available": false
+    },
+    {
+      "branch": "switch_drain",
+      "a": [
+        "BZ1",
+        "_NEG"
+      ],
+      "b": [
+        "Q_BUZZER",
+        "D"
+      ],
+      "optimistic_pad_edge_lower_bound_mm": 12.465177366256684,
+      "actual_route_available": false
+    },
+    {
+      "branch": "switch_return",
+      "a": [
+        "Q_BUZZER",
+        "S"
+      ],
+      "b": [
+        "C_BUZZER",
+        "pin2"
+      ],
+      "optimistic_pad_edge_lower_bound_mm": 27.344579078154133,
+      "actual_route_available": false
+    }
+  ],
+  "not_routed_loop_results": true
+}

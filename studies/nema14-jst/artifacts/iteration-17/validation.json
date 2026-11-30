@@ -1,0 +1,119 @@
+{
+  "tested_native_json_sha256": "43731af59fb9802eb7632559eec2ae37ccbd120dd6674969110127dc8a248e85",
+  "CLI_exit": 1,
+  "native_placement_by_type": {
+    "pcb_component_outside_board_error": 2
+  },
+  "native_all_routing_by_type": {
+    "pcb_port_not_connected_error": 302,
+    "pcb_trace_too_long_error": 1,
+    "pcb_pad_pad_clearance_error": 1
+  },
+  "native_selected_counts": {
+    "checkPadPadClearance": 0,
+    "checkPadTraceClearance": 0,
+    "checkCopperToBoardEdgeClearance": 0,
+    "checkDifferentNetViaSpacing": 0,
+    "checkPcbCopperOverKeepout": 0
+  },
+  "stress_summary": {
+    "vias": 20,
+    "negative_position_only_SMT_margins": 1,
+    "negative_assumption_adjusted_SMT_margins": 2,
+    "negative_assumption_adjusted_annular_margins": 0,
+    "assumption_adjusted_inner_via_rule_failures": 0,
+    "minimum_assumption_adjusted_SMT_margin_mm": -0.040063950000000195,
+    "minimum_assumption_adjusted_annular_margin_mm": 0.010000000000000023,
+    "width_plus_20_percent_shorts": 0,
+    "width_plus_20_percent_spacing_findings": 1
+  },
+  "old_routed_control_locality_pass": 42,
+  "candidate_locality_pass": 47,
+  "unchanged_total_targets": 59,
+  "regressions_from_routed_control": [
+    {
+      "a": "R_IA",
+      "pa": "pin1",
+      "b": "U_IA",
+      "pb": "OUT",
+      "limit": 12,
+      "weight": 2,
+      "distance_mm": 47.108806,
+      "pass": false,
+      "control_distance_mm": 11.414982
+    },
+    {
+      "a": "R_IA",
+      "pa": "pin2",
+      "b": "C_IADC_A",
+      "pb": "pin1",
+      "limit": 2,
+      "weight": 5,
+      "distance_mm": 24.3523,
+      "pass": false,
+      "control_distance_mm": 1.912700000000001
+    },
+    {
+      "a": "C_DRV_LOGIC",
+      "pa": "pin1",
+      "b": "U_DRV",
+      "pb": "VDD",
+      "limit": 4,
+      "weight": 8,
+      "distance_mm": 4.402866,
+      "pass": false,
+      "control_distance_mm": 3.778876
+    },
+    {
+      "a": "C_BULK",
+      "pa": "pin1",
+      "b": "U_DRV",
+      "pb": "VBB1",
+      "limit": 12,
+      "weight": 8,
+      "distance_mm": 12.856066,
+      "pass": false,
+      "control_distance_mm": 8.798943999999999
+    },
+    {
+      "a": "C_BUCK_IN",
+      "pa": "pin1",
+      "b": "U_BUCK",
+      "pb": "VIN",
+      "limit": 4,
+      "weight": 8,
+      "distance_mm": 11.788356,
+      "pass": false,
+      "control_distance_mm": 2.657356000000001
+    },
+    {
+      "a": "C_BUCK_OUT2",
+      "pa": "pin1",
+      "b": "L_BUCK",
+      "pb": "pin2",
+      "limit": 5,
+      "weight": 8,
+      "distance_mm": 33.09605,
+      "pass": false,
+      "control_distance_mm": 3.474953999999999
+    },
+    {
+      "a": "U_FLASH",
+      "pa": "CLK",
+      "b": "U_MCU",
+      "pb": "QSPI_SCLK",
+      "limit": 8,
+      "weight": 7,
+      "distance_mm": 11.28895675,
+      "pass": false,
+      "control_distance_mm": 1.75151725
+    }
+  ],
+  "accepted_controller_gate_previous_result": {
+    "pass": 25,
+    "total": 59,
+    "different_source": true
+  },
+  "prior_control_still_rejected": true,
+  "fresh_images_deliberately_not_captured": "one genuine spacing failure, locality regressions and unrouted buzzer remain; do not resend rejected images"
+}
