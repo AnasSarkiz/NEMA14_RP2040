@@ -34,7 +34,8 @@ with tempfile.TemporaryDirectory(prefix='nema14-jst-usb-copper-') as tmp:
  temp=Path(tmp)/'fresh.json';env={**os.environ,'NEMA14_USB_ROUTED_OUT':str(temp)}
  subprocess.run(['bun','experiments/usb-clean/render.ts'],cwd=R,env=env,check=True,stdout=subprocess.DEVNULL,timeout=75)
  fresh=json.load(open(temp))
- for typ in ['source_component','source_port','source_net','source_trace','pcb_board','pcb_component','pcb_port','pcb_smtpad','pcb_plated_hole','pcb_hole','pcb_keepout','pcb_courtyard_outline','pcb_trace','pcb_via','cad_component']:assert records(fresh,typ)==records(j,typ),typ
+ spec_diff=importlib.util.spec_from_file_location('field_diff',R/'experiments/usb-zones/diagnose-equality.py');field_diff=importlib.util.module_from_spec(spec_diff);spec_diff.loader.exec_module(field_diff)
+ for typ in ['source_component','source_port','source_net','source_trace','pcb_board','pcb_component','pcb_port','pcb_smtpad','pcb_plated_hole','pcb_hole','pcb_keepout','pcb_courtyard_outline','pcb_trace','pcb_via','cad_component']:field_diff.assert_records(records(j,typ),records(fresh,typ),typ)
  command=[str(R/'node_modules/.bin/tsci'),'build','experiments/usb-clean/candidate.tsx','--routing-disabled','--disable-parts-engine'];result=subprocess.run(command,cwd=R,env={**env,'XDG_CONFIG_HOME':str(R/'.config')},stdout=subprocess.PIPE,stderr=subprocess.STDOUT,text=True,timeout=90);assert result.returncode==1,result.stdout
  cli=load(R/'experiments/usb-clean/dist/candidate/circuit.json')
  for typ in ['pcb_board','pcb_component','pcb_port','pcb_smtpad','pcb_plated_hole','pcb_hole','pcb_keepout','pcb_courtyard_outline','pcb_via','cad_component']:assert records(cli,typ)==records(fresh,typ),('CLI',typ)
