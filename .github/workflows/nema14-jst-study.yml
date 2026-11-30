@@ -76,3 +76,4 @@ jobs:
       - run: python -m pip install -r requirements-geometry.txt -r requirements-cam.txt
       - run: python3 experiments/probes-complete/test.py
       - run: python3 experiments/probes-round-reserve/test.py
+      - run: bun experiments/boot-checker/repro.ts

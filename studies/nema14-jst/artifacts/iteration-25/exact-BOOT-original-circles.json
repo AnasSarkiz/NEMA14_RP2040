@@ -1,0 +1,160 @@
+[
+  {
+    "type": "pcb_board",
+    "pcb_board_id": "pcb_board_0",
+    "source_board_id": "source_board_0",
+    "subcircuit_id": "subcircuit_source_group_0",
+    "center": {
+      "x": 0,
+      "y": 0
+    },
+    "thickness": 1.6,
+    "num_layers": 4,
+    "width": 35,
+    "height": 35,
+    "material": "fr4",
+    "min_trace_width": 0.16,
+    "min_via_hole_diameter": 0.3,
+    "min_via_pad_diameter": 0.45,
+    "min_via_hole_edge_to_via_hole_edge_clearance": 0.2,
+    "min_trace_to_hole_edge_clearance": 0.2,
+    "min_trace_to_pad_edge_clearance": 0.15,
+    "min_pad_edge_to_pad_edge_clearance": 0.15,
+    "min_plated_hole_drill_edge_to_drill_edge_clearance": 0.45,
+    "min_board_edge_clearance": 0.25
+  },
+  {
+    "type": "pcb_keepout",
+    "pcb_keepout_id": "pcb_keepout_0",
+    "layers": [
+      "top",
+      "inner1",
+      "inner2",
+      "bottom"
+    ],
+    "shape": "circle",
+    "allow_placements": false,
+    "radius": 3.2,
+    "center": {
+      "x": -13,
+      "y": -13
+    },
+    "subcircuit_id": "subcircuit_source_group_0"
+  },
+  {
+    "type": "pcb_keepout",
+    "pcb_keepout_id": "pcb_keepout_1",
+    "layers": [
+      "top",
+      "inner1",
+      "inner2",
+      "bottom"
+    ],
+    "shape": "circle",
+    "allow_placements": false,
+    "radius": 3.2,
+    "center": {
+      "x": -13,
+      "y": 13
+    },
+    "subcircuit_id": "subcircuit_source_group_0"
+  },
+  {
+    "type": "pcb_keepout",
+    "pcb_keepout_id": "pcb_keepout_2",
+    "layers": [
+      "top",
+      "inner1",
+      "inner2",
+      "bottom"
+    ],
+    "shape": "circle",
+    "allow_placements": false,
+    "radius": 3.2,
+    "center": {
+      "x": 13,
+      "y": -13
+    },
+    "subcircuit_id": "subcircuit_source_group_0"
+  },
+  {
+    "type": "pcb_keepout",
+    "pcb_keepout_id": "pcb_keepout_3",
+    "layers": [
+      "top",
+      "inner1",
+      "inner2",
+      "bottom"
+    ],
+    "shape": "circle",
+    "allow_placements": false,
+    "radius": 3.2,
+    "center": {
+      "x": 13,
+      "y": 13
+    },
+    "subcircuit_id": "subcircuit_source_group_0"
+  },
+  {
+    "type": "pcb_trace",
+    "pcb_trace_id": "pcb_trace_50",
+    "route": [
+      {
+        "route_type": "wire",
+        "x": -15.583816,
+        "y": 16.749,
+        "width": 0.16,
+        "layer": "top"
+      },
+      {
+        "route_type": "wire",
+        "x": -15.583816,
+        "y": 16,
+        "width": 0.16,
+        "layer": "top"
+      }
+    ],
+    "is_antenna_trace": false,
+    "source_trace_id": "source_trace_378",
+    "subcircuit_id": "subcircuit_source_group_0",
+    "trace_length": 0.7489999999999988
+  },
+  {
+    "type": "pcb_trace",
+    "pcb_trace_id": "pcb_trace_51",
+    "route": [
+      {
+        "route_type": "wire",
+        "x": -12.517,
+        "y": -8.808,
+        "width": 0.16,
+        "layer": "bottom"
+      },
+      {
+        "route_type": "wire",
+        "x": -16.8,
+        "y": -8.808,
+        "width": 0.16,
+        "layer": "bottom"
+      },
+      {
+        "route_type": "wire",
+        "x": -16.8,
+        "y": 15.8,
+        "width": 0.16,
+        "layer": "bottom"
+      },
+      {
+        "route_type": "wire",
+        "x": -15.783816,
+        "y": 15.8,
+        "width": 0.16,
+        "layer": "bottom"
+      }
+    ],
+    "is_antenna_trace": false,
+    "source_trace_id": "source_trace_379",
+    "subcircuit_id": "subcircuit_source_group_0",
+    "trace_length": 29.907184
+  }
+]
