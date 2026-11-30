@@ -1,0 +1,3 @@
+import {readFileSync,mkdirSync,writeFileSync} from 'node:fs'
+import {convertCircuitJsonToGerberFiles} from 'circuit-json-to-gerber'
+for(const [label,path] of [['before','artifacts/iteration-20/candidate.circuit.json'],['after','artifacts/iteration-21/candidate.circuit.json']]){const root='artifacts/iteration-21/CAM-DO-NOT-FABRICATE/'+label;mkdirSync(root,{recursive:true});for(const [name,body] of Object.entries(convertCircuitJsonToGerberFiles(JSON.parse(readFileSync(path,'utf8')))))writeFileSync(root+'/'+name,body);writeFileSync(root+'/README-DO-NOT-FABRICATE.md','Native logo CAM readback only. Board retains61 open nets and inherited spacing, VREG, process and bounds failures. No fab approval.\n')}
