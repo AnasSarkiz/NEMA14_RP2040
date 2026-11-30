@@ -26,6 +26,14 @@ def compare(a,b,typ):
    route=e['route'];length=math.fsum(math.dist([x['x'],x['y']],[y['x'],y['y']]) for x,y in zip(route,route[1:]));n=max(1,len(route)-1);u=2**-53;gamma=(8*n*u)/(1-8*n*u);cached=e.pop('trace_length');assert math.isfinite(cached) and abs(cached-length)<=gamma*length+4*math.ulp(length),(e['pcb_trace_id'],cached,length)
   return q
  difference=eq.first_diff(physical(a),physical(b),typ);assert difference is None,json.dumps(difference,sort_keys=True)
+# A same-runner control is required for byte-level equality, including derived caches.
+# Archived-vs-fresh physical geometry still passes the existing four-ULP board gate.
+control_archived=json.loads(gzip.decompress((R/'artifacts/iteration-17/candidate.circuit.json.gz').read_bytes()))
+run(['bun','experiments/usb-zones/render.ts']);control_fresh=read(R/'artifacts/iteration-17/candidate.circuit.json')
+control_difference=eq.first_diff(records(control_archived,'pcb_trace'),records(control_fresh,'pcb_trace'),'pcb_trace')
+print('Archived/fresh control first field:',json.dumps(control_difference,sort_keys=True),flush=True)
+(A/'control-first-difference.json').write_text(json.dumps({'archived_fresh_first_field':control_difference,'same_runner_full_control_used_for_byte_equality':True,'existing_four_ULP_archive_gate_unchanged':True},indent=2)+'\n')
+for typ in ['pcb_trace','pcb_via']:eq.assert_records(records(control_archived,typ),records(control_fresh,typ),typ)
 archived=read(A/'buzzer-routed.circuit.json');run(['bun','experiments/usb-coupled/buzzer-render.ts']);run(['bun','experiments/usb-coupled/buzzer-routed-render.ts']);fresh=read(A/'buzzer-routed.circuit.json')
 for typ in ['source_component','source_port','source_net','source_trace','pcb_board','pcb_component','pcb_port','pcb_smtpad','pcb_plated_hole','pcb_hole','pcb_keepout','pcb_courtyard_outline','pcb_trace','pcb_via','cad_component']:compare(records(archived,typ),records(fresh,typ),typ)
 result=subprocess.run([str(R/'node_modules/.bin/tsci'),'build','experiments/usb-coupled/buzzer-routed.tsx','--routing-disabled','--disable-parts-engine'],cwd=R,env={**os.environ,'XDG_CONFIG_HOME':str(R/'.config')},stdout=subprocess.PIPE,stderr=subprocess.STDOUT,text=True,timeout=90);(A/'buzzer-cli.log').write_text(result.stdout);assert result.returncode==1,result.stdout
