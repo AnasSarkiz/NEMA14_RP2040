@@ -1,0 +1,301 @@
+{
+  "coupon_only": true,
+  "full_controller_not_promoted": true,
+  "parts_from_full_controller": 43,
+  "full_controller_source_parts": 102,
+  "native_traces": 49,
+  "native_vias": 24,
+  "shorts": 0,
+  "spacing": 0,
+  "open_nets_in_coupon": 22,
+  "full_controller_opens_unchanged": 61,
+  "courtyard_pairs": [],
+  "unchanged_native_fixed_trace_records": 36,
+  "unchanged_native_fixed_via_records": 20,
+  "native_fixed_records_byte_equivalent": true,
+  "physical_connections": [
+    {
+      "paths": [
+        "BUZ_SWITCH_RETURN__0",
+        "BUZ_SWITCH_RETURN__1",
+        "BUZ_SWITCH_RETURN__2"
+      ],
+      "physical_drill_subtracted_continuity": true,
+      "missing_barrels_rejected": [
+        "V_BUZ_GND_Q",
+        "V_BUZ_GND_C"
+      ]
+    },
+    {
+      "paths": [
+        "BUZ_PWM_ESCAPE",
+        "BUZ_PWM_INNER",
+        "BUZ_PWM_GATE"
+      ],
+      "physical_drill_subtracted_continuity": true,
+      "missing_barrels_rejected": [
+        "V_BUZ_PWM_MCU",
+        "V_BUZ_PWM_R"
+      ]
+    },
+    {
+      "paths": [
+        "BUZ_FLYBACK_SUPPLY"
+      ],
+      "physical_drill_subtracted_continuity": true
+    },
+    {
+      "paths": [
+        "BUZ_FLYBACK_SINK"
+      ],
+      "physical_drill_subtracted_continuity": true
+    },
+    {
+      "paths": [
+        "BUZ_SWITCH_DRAIN"
+      ],
+      "physical_drill_subtracted_continuity": true
+    },
+    {
+      "paths": [
+        "BUZ_SWITCH_SUPPLY"
+      ],
+      "physical_drill_subtracted_continuity": true
+    },
+    {
+      "paths": [
+        "BUZ_GATE_SERIES"
+      ],
+      "physical_drill_subtracted_continuity": true
+    },
+    {
+      "paths": [
+        "BUZ_GATE_PULLDOWN"
+      ],
+      "physical_drill_subtracted_continuity": true
+    },
+    {
+      "paths": [
+        "BUZ_PULLDOWN_GND"
+      ],
+      "physical_drill_subtracted_continuity": true
+    }
+  ],
+  "distinct_native_net_contract": {
+    "GND": [
+      ".Q_BUZZER > .pin2",
+      ".C_BUZZER > .pin2",
+      ".R_BUZZER_PD > .pin2"
+    ],
+    "V3V3": [
+      ".C_BUZZER > .pin1",
+      ".BZ1 > ._POS",
+      ".D_BUZZER > .cathode"
+    ],
+    "BUZZER_SINK": [
+      ".BZ1 > ._NEG",
+      ".D_BUZZER > .anode",
+      ".Q_BUZZER > .pin3"
+    ],
+    "BUZZER_GATE": [
+      ".Q_BUZZER > .pin1",
+      ".R_BUZZER_GATE > .pin2",
+      ".R_BUZZER_PD > .pin1"
+    ],
+    "BUZZER_PWM": [
+      ".U_MCU > .GPIO16",
+      ".R_BUZZER_GATE > .pin1"
+    ]
+  },
+  "MCU_locality_passed": 19,
+  "MCU_locality": [
+    {
+      "a": "C_IO1",
+      "pa": "pin1",
+      "b": "U_MCU",
+      "pb": "IOVDD1",
+      "limit": 3.5,
+      "weight": 8,
+      "actual_L1_mm": 2.2111090000000004
+    },
+    {
+      "a": "C_IO10",
+      "pa": "pin1",
+      "b": "U_MCU",
+      "pb": "IOVDD10",
+      "limit": 3.5,
+      "weight": 8,
+      "actual_L1_mm": 3.4950769999999993
+    },
+    {
+      "a": "C_IO22",
+      "pa": "pin1",
+      "b": "U_MCU",
+      "pb": "IOVDD22",
+      "limit": 3.5,
+      "weight": 8,
+      "actual_L1_mm": 2.836923
+    },
+    {
+      "a": "C_IO33",
+      "pa": "pin1",
+      "b": "U_MCU",
+      "pb": "IOVDD33",
+      "limit": 3.5,
+      "weight": 8,
+      "actual_L1_mm": 3.495077
+    },
+    {
+      "a": "C_IO42",
+      "pa": "pin1",
+      "b": "U_MCU",
+      "pb": "IOVDD42",
+      "limit": 3.5,
+      "weight": 8,
+      "actual_L1_mm": 3.495019
+    },
+    {
+      "a": "C_IO49",
+      "pa": "pin1",
+      "b": "U_MCU",
+      "pb": "IOVDD49",
+      "limit": 3.5,
+      "weight": 8,
+      "actual_L1_mm": 2.792951
+    },
+    {
+      "a": "C_DV23",
+      "pa": "pin1",
+      "b": "U_MCU",
+      "pb": "DVDD23",
+      "limit": 3.5,
+      "weight": 8,
+      "actual_L1_mm": 3.4948729999999997
+    },
+    {
+      "a": "C_DV50",
+      "pa": "pin1",
+      "b": "U_MCU",
+      "pb": "DVDD50",
+      "limit": 3.5,
+      "weight": 8,
+      "actual_L1_mm": 2.9649009999999993
+    },
+    {
+      "a": "C_ADC",
+      "pa": "pin1",
+      "b": "U_MCU",
+      "pb": "ADC_AVDD",
+      "limit": 3.5,
+      "weight": 8,
+      "actual_L1_mm": 3.2978769999999997
+    },
+    {
+      "a": "C_USB",
+      "pa": "pin1",
+      "b": "U_MCU",
+      "pb": "USB_VDD",
+      "limit": 3.5,
+      "weight": 8,
+      "actual_L1_mm": 2.4668729999999996
+    },
+    {
+      "a": "C_VREG_IN",
+      "pa": "pin1",
+      "b": "U_MCU",
+      "pb": "VREG_IN",
+      "limit": 3.5,
+      "weight": 8,
+      "actual_L1_mm": 3.4950530000000004
+    },
+    {
+      "a": "C_VREG_OUT",
+      "pa": "pin1",
+      "b": "U_MCU",
+      "pb": "VREG_OUT",
+      "limit": 3.5,
+      "weight": 8,
+      "actual_L1_mm": 2.837103
+    },
+    {
+      "a": "Y_MCU",
+      "pa": "pin1",
+      "b": "U_MCU",
+      "pb": "XIN",
+      "limit": 4,
+      "weight": 10,
+      "actual_L1_mm": 3.9149259999999995
+    },
+    {
+      "a": "R_XOUT",
+      "pa": "pin1",
+      "b": "U_MCU",
+      "pb": "XOUT",
+      "limit": 3,
+      "weight": 8,
+      "actual_L1_mm": 2.995272999999999
+    },
+    {
+      "a": "R_XOUT",
+      "pa": "pin2",
+      "b": "Y_MCU",
+      "pb": "pin3",
+      "limit": 3,
+      "weight": 8,
+      "actual_L1_mm": 2.926247
+    },
+    {
+      "a": "C_XIN",
+      "pa": "pin1",
+      "b": "Y_MCU",
+      "pb": "pin1",
+      "limit": 3,
+      "weight": 8,
+      "actual_L1_mm": 1.685799000000002
+    },
+    {
+      "a": "C_XOUT",
+      "pa": "pin1",
+      "b": "Y_MCU",
+      "pb": "pin3",
+      "limit": 3,
+      "weight": 8,
+      "actual_L1_mm": 2.994820999999999
+    },
+    {
+      "a": "R_DM",
+      "pa": "pin1",
+      "b": "U_MCU",
+      "pb": "USB_DM",
+      "limit": 3,
+      "weight": 8,
+      "actual_L1_mm": 2.757073
+    },
+    {
+      "a": "R_DP",
+      "pa": "pin1",
+      "b": "U_MCU",
+      "pb": "USB_DP",
+      "limit": 3,
+      "weight": 8,
+      "actual_L1_mm": 2.274750999999999
+    }
+  ],
+  "flyback_wire_mm": 6.907149038671202,
+  "old_flyback_wire_mm": 13.32463063909152,
+  "switch_wire_plus_two_finished_inner2_barrels_mm": 28.60833989682848,
+  "old_switch_same_convention_mm": 35.399209305372075,
+  "finished_top_to_inner2_depth_reference_mm": 1.4217,
+  "internal_package_paths_not_measured": true,
+  "width_plus20_shorts": 0,
+  "width_plus20_spacing": 0,
+  "native_placement_types": {
+    "pcb_component_outside_board_error": 2
+  },
+  "native_routing_types": {
+    "pcb_port_not_connected_error": 149,
+    "pcb_trace_too_long_error": 3
+  },
+  "source_sha256": "ef648f35c8221ed6bbd03d6cca113ea4ed04feae7c98f2260010078c62ac1520",
+  "no_fabrication_fit_or_electrical_hardware_qualification": true
+}

@@ -1,0 +1,188 @@
+{
+  "status": "OPTIMAL",
+  "seconds": 15.064221962999909,
+  "translation_quantization_mm": 0.001,
+  "rotations_deg": [
+    0,
+    90,
+    180,
+    270
+  ],
+  "parts": [
+    "U_MCU",
+    "Y_MCU",
+    "R_XOUT",
+    "C_XIN",
+    "C_XOUT",
+    "R_DM",
+    "R_DP",
+    "C_IO1",
+    "C_IO10",
+    "C_IO22",
+    "C_IO33",
+    "C_IO42",
+    "C_IO49",
+    "C_DV23",
+    "C_DV50",
+    "C_ADC",
+    "C_USB",
+    "C_VREG_IN",
+    "C_VREG_OUT"
+  ],
+  "targets": [
+    {
+      "a": "C_IO1",
+      "pa": "pin1",
+      "b": "U_MCU",
+      "pb": "IOVDD1",
+      "limit": 3.5,
+      "weight": 8
+    },
+    {
+      "a": "C_IO10",
+      "pa": "pin1",
+      "b": "U_MCU",
+      "pb": "IOVDD10",
+      "limit": 3.5,
+      "weight": 8
+    },
+    {
+      "a": "C_IO22",
+      "pa": "pin1",
+      "b": "U_MCU",
+      "pb": "IOVDD22",
+      "limit": 3.5,
+      "weight": 8
+    },
+    {
+      "a": "C_IO33",
+      "pa": "pin1",
+      "b": "U_MCU",
+      "pb": "IOVDD33",
+      "limit": 3.5,
+      "weight": 8
+    },
+    {
+      "a": "C_IO42",
+      "pa": "pin1",
+      "b": "U_MCU",
+      "pb": "IOVDD42",
+      "limit": 3.5,
+      "weight": 8
+    },
+    {
+      "a": "C_IO49",
+      "pa": "pin1",
+      "b": "U_MCU",
+      "pb": "IOVDD49",
+      "limit": 3.5,
+      "weight": 8
+    },
+    {
+      "a": "C_DV23",
+      "pa": "pin1",
+      "b": "U_MCU",
+      "pb": "DVDD23",
+      "limit": 3.5,
+      "weight": 8
+    },
+    {
+      "a": "C_DV50",
+      "pa": "pin1",
+      "b": "U_MCU",
+      "pb": "DVDD50",
+      "limit": 3.5,
+      "weight": 8
+    },
+    {
+      "a": "C_ADC",
+      "pa": "pin1",
+      "b": "U_MCU",
+      "pb": "ADC_AVDD",
+      "limit": 3.5,
+      "weight": 8
+    },
+    {
+      "a": "C_USB",
+      "pa": "pin1",
+      "b": "U_MCU",
+      "pb": "USB_VDD",
+      "limit": 3.5,
+      "weight": 8
+    },
+    {
+      "a": "C_VREG_IN",
+      "pa": "pin1",
+      "b": "U_MCU",
+      "pb": "VREG_IN",
+      "limit": 3.5,
+      "weight": 8
+    },
+    {
+      "a": "C_VREG_OUT",
+      "pa": "pin1",
+      "b": "U_MCU",
+      "pb": "VREG_OUT",
+      "limit": 3.5,
+      "weight": 8
+    },
+    {
+      "a": "Y_MCU",
+      "pa": "pin1",
+      "b": "U_MCU",
+      "pb": "XIN",
+      "limit": 4,
+      "weight": 10
+    },
+    {
+      "a": "R_XOUT",
+      "pa": "pin1",
+      "b": "U_MCU",
+      "pb": "XOUT",
+      "limit": 3,
+      "weight": 8
+    },
+    {
+      "a": "R_XOUT",
+      "pa": "pin2",
+      "b": "Y_MCU",
+      "pb": "pin3",
+      "limit": 3,
+      "weight": 8
+    },
+    {
+      "a": "C_XIN",
+      "pa": "pin1",
+      "b": "Y_MCU",
+      "pb": "pin1",
+      "limit": 3,
+      "weight": 8
+    },
+    {
+      "a": "C_XOUT",
+      "pa": "pin1",
+      "b": "Y_MCU",
+      "pb": "pin3",
+      "limit": 3,
+      "weight": 8
+    },
+    {
+      "a": "R_DM",
+      "pa": "pin1",
+      "b": "U_MCU",
+      "pb": "USB_DM",
+      "limit": 3,
+      "weight": 8
+    },
+    {
+      "a": "R_DP",
+      "pa": "pin1",
+      "b": "U_MCU",
+      "pb": "USB_DP",
+      "limit": 3,
+      "weight": 8
+    }
+  ],
+  "native_copper_checked": false,
+  "model_not_global_board_proof": true
+}

@@ -1,0 +1,47 @@
+Building 1 file(s)...
+Building full-candidate.tsx...
+Generating circuit JSON...
+trace: `key` is not a prop. Trying to access it will result in `undefined` being returned. If you need to access the same value within the child component, you should pass it as a different prop. (https://react.dev/link/special-props)
+Circuit JSON written to dist/full-candidate/circuit.json
+The "Y" prefix is being used with a <chip />, try using it with a <crystal />
+The "Q" prefix is being used with a <chip />, try using it with a <transistor />
+The "Q" prefix is being used with a <chip />, try using it with a <transistor />
+The "Q" prefix is being used with a <chip />, try using it with a <transistor />
+The "Q" prefix is being used with a <chip />, try using it with a <transistor />
+Y_MCU has no pin with requires_power=true
+D_TVS has no pin with requires_power=true
+D_TVS has no pin with requires_ground=true
+All pins on D_TVS are underspecified (no pinAttributes set)
+D_STATUS has no pin with requires_ground=true
+Q_STATUS_R has no pin with requires_power=true
+Q_STATUS_G has no pin with requires_power=true
+Q_STATUS_B has no pin with requires_power=true
+BZ1 has no pin with requires_ground=true
+Q_BUZZER has no pin with requires_power=true
+<testpoint#502(.NEMA14 JST>.TP_3V3) /> is missing a manufacturer part number and could not be resolved to a supplier part. Specify mpn, manufacturerPartNumber, or mfn, provide supplierPartNumbers, or configure a parts engine to select a part. If this part will not be assembled, mark it doNotPlace.
+<testpoint#504(.NEMA14 JST>.TP_GND) /> is missing a manufacturer part number and could not be resolved to a supplier part. Specify mpn, manufacturerPartNumber, or mfn, provide supplierPartNumbers, or configure a parts engine to select a part. If this part will not be assembled, mark it doNotPlace.
+<testpoint#506(.NEMA14 JST>.TP_SWCLK) /> is missing a manufacturer part number and could not be resolved to a supplier part. Specify mpn, manufacturerPartNumber, or mfn, provide supplierPartNumbers, or configure a parts engine to select a part. If this part will not be assembled, mark it doNotPlace.
+<testpoint#508(.NEMA14 JST>.TP_SWDIO) /> is missing a manufacturer part number and could not be resolved to a supplier part. Specify mpn, manufacturerPartNumber, or mfn, provide supplierPartNumbers, or configure a parts engine to select a part. If this part will not be assembled, mark it doNotPlace.
+<testpoint#510(.NEMA14 JST>.TP_RUN) /> is missing a manufacturer part number and could not be resolved to a supplier part. Specify mpn, manufacturerPartNumber, or mfn, provide supplierPartNumbers, or configure a parts engine to select a part. If this part will not be assembled, mark it doNotPlace.
+<testpoint#512(.NEMA14 JST>.TP_BOOT) /> is missing a manufacturer part number and could not be resolved to a supplier part. Specify mpn, manufacturerPartNumber, or mfn, provide supplierPartNumbers, or configure a parts engine to select a part. If this part will not be assembled, mark it doNotPlace.
+<testpoint#514(.NEMA14 JST>.TP_BOOT_GND) /> is missing a manufacturer part number and could not be resolved to a supplier part. Specify mpn, manufacturerPartNumber, or mfn, provide supplierPartNumbers, or configure a parts engine to select a part. If this part will not be assembled, mark it doNotPlace.
+Via hole at (-1.70mm, -10.10mm) overlaps SMD pad C_TEMP.pin2 at (-1.99mm, -10.41mm)
+Via hole at (-1.00mm, 0.50mm) overlaps SMD pad C_IADC_A.pin2 at (-0.81mm, 0.23mm)
+Component J_PD extends outside board boundaries by 1.14mm. Try moving it 1.14mm down to fit within the board edge.
+Component J_DATA extends outside board boundaries by 1.14mm. Try moving it 1.14mm up to fit within the board edge.
+U_BUCK overlaps Q_BUZZER: 2 footprint overlaps, 4 pad clearance violations, 1 courtyard conflict. Move the components apart.
+U_BUCK overlaps R_BUZZER_GATE: 3 footprint overlaps, 3 pad clearance violations, 1 courtyard conflict. Move the components apart.
+U_BUCK overlaps R_BUZZER_PD: 3 footprint overlaps, 3 pad clearance violations, 1 courtyard conflict. Move the components apart.
+C_BUCK_IN overlaps D_BUZZER: 1 footprint overlap, 1 pad clearance violation, 1 courtyard conflict. Move the components apart.
+D_DATA overlaps D_BUZZER: 1 footprint overlap, 1 pad clearance violation, 1 courtyard conflict. Move the components apart.
+D_STATUS overlaps Q_BUZZER: 2 footprint overlaps, 2 pad clearance violations, 1 courtyard conflict. Move the components apart.
+Courtyard of C_IO49 overlaps with courtyard of U_BUCK
+Courtyard of U_FLASH overlaps with courtyard of R_BUZZER_PD
+Courtyard of C_BOOTSTRAP overlaps with courtyard of R_BUZZER_GATE
+
+Build complete
+  Circuits  0 passed 1 failed
+  Output    experiments/usb-coupled/dist
+
+⚠ Build completed with errors
+Build exiting with code 1: circuit build errors occurred

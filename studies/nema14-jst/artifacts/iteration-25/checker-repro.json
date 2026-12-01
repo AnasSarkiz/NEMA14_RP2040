@@ -1,0 +1,1049 @@
+{
+  "scope": "Local diagnostic only, not revised board checker/router or manufacturing acceptance",
+  "packages": {
+    "checks": "0.0.283",
+    "core": "0.0.2110",
+    "math_utils": "0.0.36"
+  },
+  "input_geometry_source": "68340b7 unchanged geometry from bcf0bc5 original-reserve-control",
+  "exact_fixture_sha256": "4a0cbf4f007a8b35b7e3d1cc035c2ed83357ff91fca2f8f2a861ba2c0e45c6d9",
+  "pinned_checks_sha256": "8586d47befd95cce0aeb33eb7e1defc315e2cdc62168673ea80019aaacc4b880",
+  "pinned_Core_sha256": "24257b29c463a0c9abcddcfd4368481139d6867b688893ee33f62cd8e9ad08c7",
+  "unchanged_rule_mm": 0.15,
+  "trace_width_mm": 0.16,
+  "original_circle_centers_radii_layers_preserved": [
+    {
+      "type": "pcb_keepout",
+      "pcb_keepout_id": "pcb_keepout_0",
+      "layers": [
+        "top",
+        "inner1",
+        "inner2",
+        "bottom"
+      ],
+      "shape": "circle",
+      "allow_placements": false,
+      "radius": 3.2,
+      "center": {
+        "x": -13,
+        "y": -13
+      },
+      "subcircuit_id": "subcircuit_source_group_0"
+    },
+    {
+      "type": "pcb_keepout",
+      "pcb_keepout_id": "pcb_keepout_1",
+      "layers": [
+        "top",
+        "inner1",
+        "inner2",
+        "bottom"
+      ],
+      "shape": "circle",
+      "allow_placements": false,
+      "radius": 3.2,
+      "center": {
+        "x": -13,
+        "y": 13
+      },
+      "subcircuit_id": "subcircuit_source_group_0"
+    },
+    {
+      "type": "pcb_keepout",
+      "pcb_keepout_id": "pcb_keepout_2",
+      "layers": [
+        "top",
+        "inner1",
+        "inner2",
+        "bottom"
+      ],
+      "shape": "circle",
+      "allow_placements": false,
+      "radius": 3.2,
+      "center": {
+        "x": 13,
+        "y": -13
+      },
+      "subcircuit_id": "subcircuit_source_group_0"
+    },
+    {
+      "type": "pcb_keepout",
+      "pcb_keepout_id": "pcb_keepout_3",
+      "layers": [
+        "top",
+        "inner1",
+        "inner2",
+        "bottom"
+      ],
+      "shape": "circle",
+      "allow_placements": false,
+      "radius": 3.2,
+      "center": {
+        "x": 13,
+        "y": 13
+      },
+      "subcircuit_id": "subcircuit_source_group_0"
+    }
+  ],
+  "exact_two_original_BOOT_trace_records_preserved": true,
+  "cases": [
+    {
+      "name": "exact_board_BOOT_top_original_four_circles",
+      "native_error_count": 1,
+      "native_errors": [
+        {
+          "type": "pcb_trace_error",
+          "error_type": "pcb_trace_error",
+          "message": "PCB trace unnamed trace overlaps with pcb_keepout \"unnamed keepout\" (accidental contact)",
+          "pcb_trace_id": "pcb_trace_50",
+          "source_trace_id": "",
+          "pcb_trace_error_id": "overlap_pcb_trace_50_pcb_keepout_1",
+          "pcb_component_ids": [],
+          "center": {
+            "x": -15.583816,
+            "y": 16.2
+          },
+          "pcb_port_ids": []
+        }
+      ],
+      "circle_primitive_rule_failure": false,
+      "segments": [
+        {
+          "trace": "pcb_trace_50",
+          "keepout": "pcb_keepout_0",
+          "index": 0,
+          "layer": "top",
+          "points_mm": [
+            [
+              -15.583816,
+              16.749
+            ],
+            [
+              -15.583816,
+              16
+            ]
+          ],
+          "width_mm": 0.16,
+          "shared_layer": true,
+          "circle_gap_mm": 25.834877728093865,
+          "AABB_gap_mm": 25.720000000000002,
+          "circle_rule_failure": false,
+          "AABB_rule_failure": false
+        },
+        {
+          "trace": "pcb_trace_50",
+          "keepout": "pcb_keepout_1",
+          "index": 0,
+          "layer": "top",
+          "points_mm": [
+            [
+              -15.583816,
+              16.749
+            ],
+            [
+              -15.583816,
+              16
+            ]
+          ],
+          "width_mm": 0.16,
+          "shared_layer": true,
+          "circle_gap_mm": 0.6793061414667095,
+          "AABB_gap_mm": -0.08,
+          "circle_rule_failure": false,
+          "AABB_rule_failure": true
+        },
+        {
+          "trace": "pcb_trace_50",
+          "keepout": "pcb_keepout_2",
+          "index": 0,
+          "layer": "top",
+          "points_mm": [
+            [
+              -15.583816,
+              16.749
+            ],
+            [
+              -15.583816,
+              16
+            ]
+          ],
+          "width_mm": 0.16,
+          "shared_layer": true,
+          "circle_gap_mm": 37.43897023651084,
+          "AABB_gap_mm": 36.1136198068369,
+          "circle_rule_failure": false,
+          "AABB_rule_failure": false
+        },
+        {
+          "trace": "pcb_trace_50",
+          "keepout": "pcb_keepout_3",
+          "index": 0,
+          "layer": "top",
+          "points_mm": [
+            [
+              -15.583816,
+              16.749
+            ],
+            [
+              -15.583816,
+              16
+            ]
+          ],
+          "width_mm": 0.16,
+          "shared_layer": true,
+          "circle_gap_mm": 25.460816570199533,
+          "AABB_gap_mm": 25.303816000000005,
+          "circle_rule_failure": false,
+          "AABB_rule_failure": false
+        }
+      ]
+    },
+    {
+      "name": "exact_board_BOOT_bottom_original_four_circles",
+      "native_error_count": 1,
+      "native_errors": [
+        {
+          "type": "pcb_trace_error",
+          "error_type": "pcb_trace_error",
+          "message": "PCB trace unnamed trace overlaps with pcb_keepout \"unnamed keepout\" (accidental contact)",
+          "pcb_trace_id": "pcb_trace_51",
+          "source_trace_id": "",
+          "pcb_trace_error_id": "overlap_pcb_trace_51_pcb_keepout_1",
+          "pcb_component_ids": [],
+          "center": {
+            "x": -16.2,
+            "y": 15.8
+          },
+          "pcb_port_ids": []
+        }
+      ],
+      "circle_primitive_rule_failure": false,
+      "segments": [
+        {
+          "trace": "pcb_trace_51",
+          "keepout": "pcb_keepout_0",
+          "index": 0,
+          "layer": "bottom",
+          "points_mm": [
+            [
+              -12.517,
+              -8.808
+            ],
+            [
+              -16.8,
+              -8.808
+            ]
+          ],
+          "width_mm": 0.16,
+          "shared_layer": true,
+          "circle_gap_mm": 0.912,
+          "AABB_gap_mm": 0.9120000000000009,
+          "circle_rule_failure": false,
+          "AABB_rule_failure": false
+        },
+        {
+          "trace": "pcb_trace_51",
+          "keepout": "pcb_keepout_0",
+          "index": 1,
+          "layer": "bottom",
+          "points_mm": [
+            [
+              -16.8,
+              -8.808
+            ],
+            [
+              -16.8,
+              15.8
+            ]
+          ],
+          "width_mm": 0.16,
+          "shared_layer": true,
+          "circle_gap_mm": 2.3779911629482067,
+          "AABB_gap_mm": 1.0793377419889354,
+          "circle_rule_failure": false,
+          "AABB_rule_failure": false
+        },
+        {
+          "trace": "pcb_trace_51",
+          "keepout": "pcb_keepout_0",
+          "index": 2,
+          "layer": "bottom",
+          "points_mm": [
+            [
+              -16.8,
+              15.8
+            ],
+            [
+              -15.783816,
+              15.8
+            ]
+          ],
+          "width_mm": 0.16,
+          "shared_layer": true,
+          "circle_gap_mm": 25.654229409504865,
+          "AABB_gap_mm": 25.520000000000003,
+          "circle_rule_failure": false,
+          "AABB_rule_failure": false
+        },
+        {
+          "trace": "pcb_trace_51",
+          "keepout": "pcb_keepout_1",
+          "index": 0,
+          "layer": "bottom",
+          "points_mm": [
+            [
+              -12.517,
+              -8.808
+            ],
+            [
+              -16.8,
+              -8.808
+            ]
+          ],
+          "width_mm": 0.16,
+          "shared_layer": true,
+          "circle_gap_mm": 18.528000000000002,
+          "AABB_gap_mm": 18.528000000000002,
+          "circle_rule_failure": false,
+          "AABB_rule_failure": false
+        },
+        {
+          "trace": "pcb_trace_51",
+          "keepout": "pcb_keepout_1",
+          "index": 1,
+          "layer": "bottom",
+          "points_mm": [
+            [
+              -16.8,
+              -8.808
+            ],
+            [
+              -16.8,
+              15.8
+            ]
+          ],
+          "width_mm": 0.16,
+          "shared_layer": true,
+          "circle_gap_mm": 0.5200000000000006,
+          "AABB_gap_mm": 0.5200000000000015,
+          "circle_rule_failure": false,
+          "AABB_rule_failure": false
+        },
+        {
+          "trace": "pcb_trace_51",
+          "keepout": "pcb_keepout_1",
+          "index": 2,
+          "layer": "bottom",
+          "points_mm": [
+            [
+              -16.8,
+              15.8
+            ],
+            [
+              -15.783816,
+              15.8
+            ]
+          ],
+          "width_mm": 0.16,
+          "shared_layer": true,
+          "circle_gap_mm": 0.6683707427059079,
+          "AABB_gap_mm": -0.08,
+          "circle_rule_failure": false,
+          "AABB_rule_failure": true
+        },
+        {
+          "trace": "pcb_trace_51",
+          "keepout": "pcb_keepout_2",
+          "index": 0,
+          "layer": "bottom",
+          "points_mm": [
+            [
+              -12.517,
+              -8.808
+            ],
+            [
+              -16.8,
+              -8.808
+            ]
+          ],
+          "width_mm": 0.16,
+          "shared_layer": true,
+          "circle_gap_mm": 22.579043930509112,
+          "AABB_gap_mm": 22.259036528015262,
+          "circle_rule_failure": false,
+          "AABB_rule_failure": false
+        },
+        {
+          "trace": "pcb_trace_51",
+          "keepout": "pcb_keepout_2",
+          "index": 1,
+          "layer": "bottom",
+          "points_mm": [
+            [
+              -16.8,
+              -8.808
+            ],
+            [
+              -16.8,
+              15.8
+            ]
+          ],
+          "width_mm": 0.16,
+          "shared_layer": true,
+          "circle_gap_mm": 26.81340233340192,
+          "AABB_gap_mm": 26.538491016584697,
+          "circle_rule_failure": false,
+          "AABB_rule_failure": false
+        },
+        {
+          "trace": "pcb_trace_51",
+          "keepout": "pcb_keepout_2",
+          "index": 2,
+          "layer": "bottom",
+          "points_mm": [
+            [
+              -16.8,
+              15.8
+            ],
+            [
+              -15.783816,
+              15.8
+            ]
+          ],
+          "width_mm": 0.16,
+          "shared_layer": true,
+          "circle_gap_mm": 37.43790838834745,
+          "AABB_gap_mm": 36.11242518983573,
+          "circle_rule_failure": false,
+          "AABB_rule_failure": false
+        },
+        {
+          "trace": "pcb_trace_51",
+          "keepout": "pcb_keepout_3",
+          "index": 0,
+          "layer": "bottom",
+          "points_mm": [
+            [
+              -12.517,
+              -8.808
+            ],
+            [
+              -16.8,
+              -8.808
+            ]
+          ],
+          "width_mm": 0.16,
+          "shared_layer": true,
+          "circle_gap_mm": 30.28644385394438,
+          "AABB_gap_mm": 28.97694672535296,
+          "circle_rule_failure": false,
+          "AABB_rule_failure": false
+        },
+        {
+          "trace": "pcb_trace_51",
+          "keepout": "pcb_keepout_3",
+          "index": 1,
+          "layer": "bottom",
+          "points_mm": [
+            [
+              -16.8,
+              -8.808
+            ],
+            [
+              -16.8,
+              15.8
+            ]
+          ],
+          "width_mm": 0.16,
+          "shared_layer": true,
+          "circle_gap_mm": 26.520000000000003,
+          "AABB_gap_mm": 26.520000000000003,
+          "circle_rule_failure": false,
+          "AABB_rule_failure": false
+        },
+        {
+          "trace": "pcb_trace_51",
+          "keepout": "pcb_keepout_3",
+          "index": 2,
+          "layer": "bottom",
+          "points_mm": [
+            [
+              -16.8,
+              15.8
+            ],
+            [
+              -15.783816,
+              15.8
+            ]
+          ],
+          "width_mm": 0.16,
+          "shared_layer": true,
+          "circle_gap_mm": 25.639682977547597,
+          "AABB_gap_mm": 25.503816,
+          "circle_rule_failure": false,
+          "AABB_rule_failure": false
+        }
+      ]
+    },
+    {
+      "name": "exact_board_BOOT_both_original_four_circles",
+      "native_error_count": 2,
+      "native_errors": [
+        {
+          "type": "pcb_trace_error",
+          "error_type": "pcb_trace_error",
+          "message": "PCB trace unnamed trace overlaps with pcb_keepout \"unnamed keepout\" (accidental contact)",
+          "pcb_trace_id": "pcb_trace_50",
+          "source_trace_id": "",
+          "pcb_trace_error_id": "overlap_pcb_trace_50_pcb_keepout_1",
+          "pcb_component_ids": [],
+          "center": {
+            "x": -15.583816,
+            "y": 16.2
+          },
+          "pcb_port_ids": []
+        },
+        {
+          "type": "pcb_trace_error",
+          "error_type": "pcb_trace_error",
+          "message": "PCB trace unnamed trace overlaps with pcb_keepout \"unnamed keepout\" (accidental contact)",
+          "pcb_trace_id": "pcb_trace_51",
+          "source_trace_id": "",
+          "pcb_trace_error_id": "overlap_pcb_trace_51_pcb_keepout_1",
+          "pcb_component_ids": [],
+          "center": {
+            "x": -16.2,
+            "y": 15.8
+          },
+          "pcb_port_ids": []
+        }
+      ],
+      "circle_primitive_rule_failure": false,
+      "segments": [
+        {
+          "trace": "pcb_trace_50",
+          "keepout": "pcb_keepout_0",
+          "index": 0,
+          "layer": "top",
+          "points_mm": [
+            [
+              -15.583816,
+              16.749
+            ],
+            [
+              -15.583816,
+              16
+            ]
+          ],
+          "width_mm": 0.16,
+          "shared_layer": true,
+          "circle_gap_mm": 25.834877728093865,
+          "AABB_gap_mm": 25.720000000000002,
+          "circle_rule_failure": false,
+          "AABB_rule_failure": false
+        },
+        {
+          "trace": "pcb_trace_50",
+          "keepout": "pcb_keepout_1",
+          "index": 0,
+          "layer": "top",
+          "points_mm": [
+            [
+              -15.583816,
+              16.749
+            ],
+            [
+              -15.583816,
+              16
+            ]
+          ],
+          "width_mm": 0.16,
+          "shared_layer": true,
+          "circle_gap_mm": 0.6793061414667095,
+          "AABB_gap_mm": -0.08,
+          "circle_rule_failure": false,
+          "AABB_rule_failure": true
+        },
+        {
+          "trace": "pcb_trace_50",
+          "keepout": "pcb_keepout_2",
+          "index": 0,
+          "layer": "top",
+          "points_mm": [
+            [
+              -15.583816,
+              16.749
+            ],
+            [
+              -15.583816,
+              16
+            ]
+          ],
+          "width_mm": 0.16,
+          "shared_layer": true,
+          "circle_gap_mm": 37.43897023651084,
+          "AABB_gap_mm": 36.1136198068369,
+          "circle_rule_failure": false,
+          "AABB_rule_failure": false
+        },
+        {
+          "trace": "pcb_trace_50",
+          "keepout": "pcb_keepout_3",
+          "index": 0,
+          "layer": "top",
+          "points_mm": [
+            [
+              -15.583816,
+              16.749
+            ],
+            [
+              -15.583816,
+              16
+            ]
+          ],
+          "width_mm": 0.16,
+          "shared_layer": true,
+          "circle_gap_mm": 25.460816570199533,
+          "AABB_gap_mm": 25.303816000000005,
+          "circle_rule_failure": false,
+          "AABB_rule_failure": false
+        },
+        {
+          "trace": "pcb_trace_51",
+          "keepout": "pcb_keepout_0",
+          "index": 0,
+          "layer": "bottom",
+          "points_mm": [
+            [
+              -12.517,
+              -8.808
+            ],
+            [
+              -16.8,
+              -8.808
+            ]
+          ],
+          "width_mm": 0.16,
+          "shared_layer": true,
+          "circle_gap_mm": 0.912,
+          "AABB_gap_mm": 0.9120000000000009,
+          "circle_rule_failure": false,
+          "AABB_rule_failure": false
+        },
+        {
+          "trace": "pcb_trace_51",
+          "keepout": "pcb_keepout_0",
+          "index": 1,
+          "layer": "bottom",
+          "points_mm": [
+            [
+              -16.8,
+              -8.808
+            ],
+            [
+              -16.8,
+              15.8
+            ]
+          ],
+          "width_mm": 0.16,
+          "shared_layer": true,
+          "circle_gap_mm": 2.3779911629482067,
+          "AABB_gap_mm": 1.0793377419889354,
+          "circle_rule_failure": false,
+          "AABB_rule_failure": false
+        },
+        {
+          "trace": "pcb_trace_51",
+          "keepout": "pcb_keepout_0",
+          "index": 2,
+          "layer": "bottom",
+          "points_mm": [
+            [
+              -16.8,
+              15.8
+            ],
+            [
+              -15.783816,
+              15.8
+            ]
+          ],
+          "width_mm": 0.16,
+          "shared_layer": true,
+          "circle_gap_mm": 25.654229409504865,
+          "AABB_gap_mm": 25.520000000000003,
+          "circle_rule_failure": false,
+          "AABB_rule_failure": false
+        },
+        {
+          "trace": "pcb_trace_51",
+          "keepout": "pcb_keepout_1",
+          "index": 0,
+          "layer": "bottom",
+          "points_mm": [
+            [
+              -12.517,
+              -8.808
+            ],
+            [
+              -16.8,
+              -8.808
+            ]
+          ],
+          "width_mm": 0.16,
+          "shared_layer": true,
+          "circle_gap_mm": 18.528000000000002,
+          "AABB_gap_mm": 18.528000000000002,
+          "circle_rule_failure": false,
+          "AABB_rule_failure": false
+        },
+        {
+          "trace": "pcb_trace_51",
+          "keepout": "pcb_keepout_1",
+          "index": 1,
+          "layer": "bottom",
+          "points_mm": [
+            [
+              -16.8,
+              -8.808
+            ],
+            [
+              -16.8,
+              15.8
+            ]
+          ],
+          "width_mm": 0.16,
+          "shared_layer": true,
+          "circle_gap_mm": 0.5200000000000006,
+          "AABB_gap_mm": 0.5200000000000015,
+          "circle_rule_failure": false,
+          "AABB_rule_failure": false
+        },
+        {
+          "trace": "pcb_trace_51",
+          "keepout": "pcb_keepout_1",
+          "index": 2,
+          "layer": "bottom",
+          "points_mm": [
+            [
+              -16.8,
+              15.8
+            ],
+            [
+              -15.783816,
+              15.8
+            ]
+          ],
+          "width_mm": 0.16,
+          "shared_layer": true,
+          "circle_gap_mm": 0.6683707427059079,
+          "AABB_gap_mm": -0.08,
+          "circle_rule_failure": false,
+          "AABB_rule_failure": true
+        },
+        {
+          "trace": "pcb_trace_51",
+          "keepout": "pcb_keepout_2",
+          "index": 0,
+          "layer": "bottom",
+          "points_mm": [
+            [
+              -12.517,
+              -8.808
+            ],
+            [
+              -16.8,
+              -8.808
+            ]
+          ],
+          "width_mm": 0.16,
+          "shared_layer": true,
+          "circle_gap_mm": 22.579043930509112,
+          "AABB_gap_mm": 22.259036528015262,
+          "circle_rule_failure": false,
+          "AABB_rule_failure": false
+        },
+        {
+          "trace": "pcb_trace_51",
+          "keepout": "pcb_keepout_2",
+          "index": 1,
+          "layer": "bottom",
+          "points_mm": [
+            [
+              -16.8,
+              -8.808
+            ],
+            [
+              -16.8,
+              15.8
+            ]
+          ],
+          "width_mm": 0.16,
+          "shared_layer": true,
+          "circle_gap_mm": 26.81340233340192,
+          "AABB_gap_mm": 26.538491016584697,
+          "circle_rule_failure": false,
+          "AABB_rule_failure": false
+        },
+        {
+          "trace": "pcb_trace_51",
+          "keepout": "pcb_keepout_2",
+          "index": 2,
+          "layer": "bottom",
+          "points_mm": [
+            [
+              -16.8,
+              15.8
+            ],
+            [
+              -15.783816,
+              15.8
+            ]
+          ],
+          "width_mm": 0.16,
+          "shared_layer": true,
+          "circle_gap_mm": 37.43790838834745,
+          "AABB_gap_mm": 36.11242518983573,
+          "circle_rule_failure": false,
+          "AABB_rule_failure": false
+        },
+        {
+          "trace": "pcb_trace_51",
+          "keepout": "pcb_keepout_3",
+          "index": 0,
+          "layer": "bottom",
+          "points_mm": [
+            [
+              -12.517,
+              -8.808
+            ],
+            [
+              -16.8,
+              -8.808
+            ]
+          ],
+          "width_mm": 0.16,
+          "shared_layer": true,
+          "circle_gap_mm": 30.28644385394438,
+          "AABB_gap_mm": 28.97694672535296,
+          "circle_rule_failure": false,
+          "AABB_rule_failure": false
+        },
+        {
+          "trace": "pcb_trace_51",
+          "keepout": "pcb_keepout_3",
+          "index": 1,
+          "layer": "bottom",
+          "points_mm": [
+            [
+              -16.8,
+              -8.808
+            ],
+            [
+              -16.8,
+              15.8
+            ]
+          ],
+          "width_mm": 0.16,
+          "shared_layer": true,
+          "circle_gap_mm": 26.520000000000003,
+          "AABB_gap_mm": 26.520000000000003,
+          "circle_rule_failure": false,
+          "AABB_rule_failure": false
+        },
+        {
+          "trace": "pcb_trace_51",
+          "keepout": "pcb_keepout_3",
+          "index": 2,
+          "layer": "bottom",
+          "points_mm": [
+            [
+              -16.8,
+              15.8
+            ],
+            [
+              -15.783816,
+              15.8
+            ]
+          ],
+          "width_mm": 0.16,
+          "shared_layer": true,
+          "circle_gap_mm": 25.639682977547597,
+          "AABB_gap_mm": 25.503816,
+          "circle_rule_failure": false,
+          "AABB_rule_failure": false
+        }
+      ]
+    },
+    {
+      "name": "clear_corner_inside_AABB",
+      "native_error_count": 1,
+      "native_errors": [
+        {
+          "type": "pcb_trace_error",
+          "error_type": "pcb_trace_error",
+          "message": "PCB trace unnamed trace overlaps with pcb_keepout \"unnamed keepout\" (accidental contact)",
+          "pcb_trace_id": "clear_corner",
+          "source_trace_id": "",
+          "pcb_trace_error_id": "overlap_clear_corner_pcb_keepout_1",
+          "pcb_component_ids": [],
+          "center": {
+            "x": -15.9,
+            "y": 15.9
+          },
+          "pcb_port_ids": []
+        }
+      ],
+      "circle_primitive_rule_failure": false,
+      "segments": [
+        {
+          "trace": "clear_corner",
+          "keepout": "pcb_keepout_1",
+          "index": 0,
+          "layer": "top",
+          "points_mm": [
+            [
+              -15.9,
+              15.9
+            ],
+            [
+              -15.6,
+              15.9
+            ]
+          ],
+          "width_mm": 0.16,
+          "shared_layer": true,
+          "circle_gap_mm": 0.6148684188300894,
+          "AABB_gap_mm": -0.08,
+          "circle_rule_failure": false,
+          "AABB_rule_failure": true
+        }
+      ]
+    },
+    {
+      "name": "true_circle_penetration",
+      "native_error_count": 1,
+      "native_errors": [
+        {
+          "type": "pcb_trace_error",
+          "error_type": "pcb_trace_error",
+          "message": "PCB trace unnamed trace overlaps with pcb_keepout \"unnamed keepout\" (accidental contact)",
+          "pcb_trace_id": "true_penetration",
+          "source_trace_id": "",
+          "pcb_trace_error_id": "overlap_true_penetration_pcb_keepout_1",
+          "pcb_component_ids": [],
+          "center": {
+            "x": -16.2,
+            "y": 13
+          },
+          "pcb_port_ids": []
+        }
+      ],
+      "circle_primitive_rule_failure": true,
+      "segments": [
+        {
+          "trace": "true_penetration",
+          "keepout": "pcb_keepout_1",
+          "index": 0,
+          "layer": "top",
+          "points_mm": [
+            [
+              -16.4,
+              13
+            ],
+            [
+              -9.6,
+              13
+            ]
+          ],
+          "width_mm": 0.16,
+          "shared_layer": true,
+          "circle_gap_mm": -0.08,
+          "AABB_gap_mm": -0.08,
+          "circle_rule_failure": true,
+          "AABB_rule_failure": true
+        }
+      ]
+    },
+    {
+      "name": "layer_filter_same_penetration_top_vs_bottom_only",
+      "native_error_count": 0,
+      "native_errors": [],
+      "circle_primitive_rule_failure": false,
+      "segments": [
+        {
+          "trace": "filtered",
+          "keepout": "pcb_keepout_1",
+          "index": 0,
+          "layer": "top",
+          "points_mm": [
+            [
+              -16.4,
+              13
+            ],
+            [
+              -9.6,
+              13
+            ]
+          ],
+          "width_mm": 0.16,
+          "shared_layer": false,
+          "circle_gap_mm": -0.08,
+          "AABB_gap_mm": -0.08,
+          "circle_rule_failure": false,
+          "AABB_rule_failure": false
+        }
+      ]
+    },
+    {
+      "name": "bottom_layer_true_penetration",
+      "native_error_count": 1,
+      "native_errors": [
+        {
+          "type": "pcb_trace_error",
+          "error_type": "pcb_trace_error",
+          "message": "PCB trace unnamed trace overlaps with pcb_keepout \"unnamed keepout\" (accidental contact)",
+          "pcb_trace_id": "bottom_penetration",
+          "source_trace_id": "",
+          "pcb_trace_error_id": "overlap_bottom_penetration_pcb_keepout_1",
+          "pcb_component_ids": [],
+          "center": {
+            "x": -16.2,
+            "y": 13
+          },
+          "pcb_port_ids": []
+        }
+      ],
+      "circle_primitive_rule_failure": true,
+      "segments": [
+        {
+          "trace": "bottom_penetration",
+          "keepout": "pcb_keepout_1",
+          "index": 0,
+          "layer": "bottom",
+          "points_mm": [
+            [
+              -16.4,
+              13
+            ],
+            [
+              -9.6,
+              13
+            ]
+          ],
+          "width_mm": 0.16,
+          "shared_layer": true,
+          "circle_gap_mm": -0.08,
+          "AABB_gap_mm": -0.08,
+          "circle_rule_failure": true,
+          "AABB_rule_failure": true
+        }
+      ]
+    }
+  ],
+  "circle_primitive_semantics": "Distance is clamped at zero when the centerline intersects the circle; negative radius-adjusted values identify overlap, not penetration depth.",
+  "root_cause": "checks trace-overlap final generic segmentToBoundsMinDistance fallback sees a circular keepout as its AABB; existing segmentToCircleMinDistance establishes true circle clearance. Core independently converts native circles to rectangular SRJ obstacles (diameter x diameter). Correcting only checker geometry would not establish aggregate-router access.",
+  "no_Core_checker_router_patch": true,
+  "no_bands_promoted": true,
+  "original_six_tie_source_unchanged": true,
+  "no_upstream_PR": true
+}

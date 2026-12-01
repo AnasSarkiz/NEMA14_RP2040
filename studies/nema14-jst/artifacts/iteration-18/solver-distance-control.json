@@ -1,0 +1,45 @@
+{
+  "ortools": "9.12.4544",
+  "raw_abs_affine_reproducer": {
+    "x": -5720,
+    "offset": 5473,
+    "expected": 247,
+    "observed": 11193,
+    "negative_expression_offset_should_negate": true
+  },
+  "safe_signed_variable_cases": [
+    {
+      "a": -5720,
+      "b": -5473,
+      "expected": 247,
+      "safe_model": 247
+    },
+    {
+      "a": -100,
+      "b": 50,
+      "expected": 150,
+      "safe_model": 150
+    },
+    {
+      "a": 100,
+      "b": -50,
+      "expected": 150,
+      "safe_model": 150
+    },
+    {
+      "a": 0,
+      "b": 0,
+      "expected": 0,
+      "safe_model": 0
+    },
+    {
+      "a": 5720,
+      "b": 5473,
+      "expected": 247,
+      "safe_model": 247
+    }
+  ],
+  "impacted_optimizer_rejections_inconclusive": true,
+  "native_copper_checks_and_frozen_board_results_not_invalidated": true,
+  "no_dependency_or_rule_change": true
+}

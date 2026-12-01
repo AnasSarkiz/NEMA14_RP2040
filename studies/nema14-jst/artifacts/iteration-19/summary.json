@@ -1,0 +1,975 @@
+{
+  "base_geometry_commit": "415f55cad82385379e2a5220805174ba22614bd8",
+  "complete_board": true,
+  "dedicated_testpoints_TSX_and_native": 7,
+  "all_test_lands_and_role_marks_bottom": true,
+  "unrelated_component_placement_unchanged": true,
+  "all36_trace_and20_via_complete_native_records_unchanged": true,
+  "new_transition_vias": 0,
+  "new_copper_shorts": 0,
+  "new_spacing_findings": 0,
+  "total_shorts": 0,
+  "total_spacing": 1,
+  "total_open_nets": 61,
+  "full_locality_unchanged": "47/59; accepted controller25/59",
+  "native_placement_types": {
+    "pcb_component_outside_board_error": 2
+  },
+  "native_routing_types": {
+    "pcb_port_not_connected_error": 302,
+    "pcb_trace_too_long_error": 1,
+    "pcb_pad_pad_clearance_error": 1
+  },
+  "testpoints": [
+    {
+      "name": "TP_3V3",
+      "declared_net": "V3V3",
+      "copper_layer": "bottom",
+      "pad_center_mm": [
+        10.363,
+        -7.833
+      ],
+      "diameter_mm": 1.1,
+      "exposed_mask_open": true,
+      "physical_island": [
+        "TP_3V3.pin1"
+      ],
+      "connected_to_upstream_copper": false,
+      "existing_upstream_open_preserved": true,
+      "transition_required_for_existing_trace": false,
+      "upstream_other_islands": [
+        [
+          "R_PG.pin1"
+        ],
+        [
+          "U_MCU.IOVDD49"
+        ],
+        [
+          "U_MCU.USB_VDD"
+        ],
+        [
+          "U_MCU.VREG_IN"
+        ],
+        [
+          "U_MCU.ADC_AVDD"
+        ],
+        [
+          "U_MCU.IOVDD42"
+        ],
+        [
+          "U_MCU.IOVDD33"
+        ],
+        [
+          "U_MCU.IOVDD22"
+        ],
+        [
+          "U_MCU.IOVDD10"
+        ],
+        [
+          "U_MCU.IOVDD1"
+        ],
+        [
+          "C_IO1.pin1"
+        ],
+        [
+          "C_IO10.pin1"
+        ],
+        [
+          "C_IO22.pin1"
+        ],
+        [
+          "C_IO33.pin1"
+        ],
+        [
+          "C_IO42.pin1"
+        ],
+        [
+          "C_IO49.pin1"
+        ],
+        [
+          "C_USB.pin1"
+        ],
+        [
+          "C_ADC.pin1"
+        ],
+        [
+          "C_VREG_IN.pin1"
+        ],
+        [
+          "U_FLASH.VCC"
+        ],
+        [
+          "C_FLASH.pin1"
+        ],
+        [
+          "R_FLASH_CS.pin1"
+        ],
+        [
+          "R_RUN.pin1"
+        ],
+        [
+          "U_BUCK.FB"
+        ],
+        [
+          "L_BUCK.pin2"
+        ],
+        [
+          "C_BUCK_OUT1.pin1"
+        ],
+        [
+          "C_BUCK_OUT2.pin1"
+        ],
+        [
+          "U_DRV.VDD"
+        ],
+        [
+          "U_DRV.RESET_N"
+        ],
+        [
+          "U_DRV.MS3"
+        ],
+        [
+          "U_DRV.MS2"
+        ],
+        [
+          "U_DRV.MS1"
+        ],
+        [
+          "C_DRV_LOGIC.pin1"
+        ],
+        [
+          "U_IA.REF1"
+        ],
+        [
+          "U_IA.VS"
+        ],
+        [
+          "C_IA.pin1"
+        ],
+        [
+          "U_IB.REF1"
+        ],
+        [
+          "U_IB.VS"
+        ],
+        [
+          "C_IB.pin1"
+        ],
+        [
+          "R_REF_H.pin1"
+        ],
+        [
+          "R_ENABLE.pin1"
+        ],
+        [
+          "U_TEMP.V_POS"
+        ],
+        [
+          "C_TEMP.pin1"
+        ],
+        [
+          "R_TEMP_SDA.pin2"
+        ],
+        [
+          "R_TEMP_SCL.pin2"
+        ],
+        [
+          "R_PWR_LED.pin1"
+        ],
+        [
+          "BZ1._POS"
+        ],
+        [
+          "D_BUZZER.cathode"
+        ],
+        [
+          "C_BUZZER.pin1"
+        ],
+        [
+          "U_ENCODER.VDD5V"
+        ],
+        [
+          "U_ENCODER.VDD3V3"
+        ],
+        [
+          "C_ENCODER.pin1"
+        ],
+        [
+          "C_ENCODER_BULK.pin1"
+        ]
+      ],
+      "land_to_board_edge_mm": 6.586999999999999,
+      "land_to_screw_reserve_mm": 2.051074564948077,
+      "courtyard_to_encoder_mm": 7.664277512179185,
+      "courtyard_to_screw_reserve_mm": 1.668937674863993,
+      "courtyard_to_board_edge_mm": 6.437000000000001,
+      "bottom_courtyard_conflicts": [],
+      "mark_layer": "bottom",
+      "mark_text": "3V3",
+      "mark_to_bottom_copper_mm": 0.5813610842923261,
+      "mark_to_board_edge_mm": 6.067628281157697,
+      "mark_to_screw_reserve_mm": 0.6827487735057197,
+      "approach_scope": "Retained1.4mm courtyard; actual probe shaft/enclosure/motor envelope not supplied"
+    },
+    {
+      "name": "TP_GND",
+      "declared_net": "GND",
+      "copper_layer": "bottom",
+      "pad_center_mm": [
+        16.608,
+        10.601
+      ],
+      "diameter_mm": 1.1,
+      "exposed_mask_open": true,
+      "physical_island": [
+        "TP_GND.pin1"
+      ],
+      "connected_to_upstream_copper": false,
+      "existing_upstream_open_preserved": true,
+      "transition_required_for_existing_trace": false,
+      "upstream_other_islands": [
+        [
+          "J_PD.EH1"
+        ],
+        [
+          "J_PD.EH2"
+        ],
+        [
+          "J_PD.EH3"
+        ],
+        [
+          "J_PD.EH4"
+        ],
+        [
+          "J_PD.GND1"
+        ],
+        [
+          "J_PD.GND2"
+        ],
+        [
+          "J_DATA.EH1"
+        ],
+        [
+          "J_DATA.EH2"
+        ],
+        [
+          "J_DATA.EH3"
+        ],
+        [
+          "J_DATA.EH4"
+        ],
+        [
+          "J_DATA.GND1"
+        ],
+        [
+          "J_DATA.GND2"
+        ],
+        [
+          "U_PD.GND"
+        ],
+        [
+          "C_PD.pin2"
+        ],
+        [
+          "U_MCU.GND"
+        ],
+        [
+          "U_MCU.TESTEN"
+        ],
+        [
+          "C_IO1.pin2"
+        ],
+        [
+          "C_IO10.pin2"
+        ],
+        [
+          "C_IO22.pin2"
+        ],
+        [
+          "C_IO33.pin2"
+        ],
+        [
+          "C_IO42.pin2"
+        ],
+        [
+          "C_IO49.pin2"
+        ],
+        [
+          "C_DV23.pin2"
+        ],
+        [
+          "C_DV50.pin2"
+        ],
+        [
+          "C_USB.pin2"
+        ],
+        [
+          "C_ADC.pin2"
+        ],
+        [
+          "C_VREG_IN.pin2"
+        ],
+        [
+          "C_VREG_OUT.pin2"
+        ],
+        [
+          "U_FLASH.GND"
+        ],
+        [
+          "U_FLASH.EP"
+        ],
+        [
+          "C_FLASH.pin2"
+        ],
+        [
+          "Y_MCU.pin2"
+        ],
+        [
+          "Y_MCU.pin4"
+        ],
+        [
+          "C_XIN.pin2"
+        ],
+        [
+          "C_XOUT.pin2"
+        ],
+        [
+          "R_CC1.pin2"
+        ],
+        [
+          "R_CC2.pin2"
+        ],
+        [
+          "R_USB_SENSE_L.pin2"
+        ],
+        [
+          "R_VM_L.pin2"
+        ],
+        [
+          "C_VM_SENSE.pin2"
+        ],
+        [
+          "U_BUCK.GND"
+        ],
+        [
+          "C_BUCK_IN.pin2"
+        ],
+        [
+          "C_BUCK_OUT1.pin2"
+        ],
+        [
+          "C_BUCK_OUT2.pin2"
+        ],
+        [
+          "C_VREG.pin2",
+          "R_SA.pin2",
+          "R_SB.pin2",
+          "U_DRV.EP",
+          "U_DRV.GND",
+          "U_DRV.GND18"
+        ],
+        [
+          "U_DRV.ROSC"
+        ],
+        [
+          "C_DRV_LOGIC.pin2"
+        ],
+        [
+          "C_VM.pin2"
+        ],
+        [
+          "C_BULK.pin2"
+        ],
+        [
+          "U_IA.GND"
+        ],
+        [
+          "U_IA.REF2"
+        ],
+        [
+          "C_IA.pin2"
+        ],
+        [
+          "C_IADC_A.pin2"
+        ],
+        [
+          "U_IB.GND"
+        ],
+        [
+          "U_IB.REF2"
+        ],
+        [
+          "C_IB.pin2"
+        ],
+        [
+          "C_IADC_B.pin2"
+        ],
+        [
+          "R_REF_L.pin2"
+        ],
+        [
+          "C_REF.pin2"
+        ],
+        [
+          "R_SLEEP.pin2"
+        ],
+        [
+          "U_ESD.GND"
+        ],
+        [
+          "D_TVS.pin1"
+        ],
+        [
+          "U_TEMP.GND"
+        ],
+        [
+          "U_TEMP.ADD0"
+        ],
+        [
+          "C_TEMP.pin2"
+        ],
+        [
+          "D_PWR.cathode"
+        ],
+        [
+          "Q_STATUS_R.pin1"
+        ],
+        [
+          "Q_STATUS_G.pin1"
+        ],
+        [
+          "Q_STATUS_B.pin1"
+        ],
+        [
+          "Q_BUZZER.pin2"
+        ],
+        [
+          "R_BUZZER_PD.pin2"
+        ],
+        [
+          "C_BUZZER.pin2"
+        ],
+        [
+          "TP_BOOT_GND.pin1"
+        ],
+        [
+          "U_ENCODER.GND"
+        ],
+        [
+          "U_ENCODER.DIR"
+        ],
+        [
+          "C_ENCODER.pin2"
+        ],
+        [
+          "C_ENCODER_BULK.pin2"
+        ],
+        [
+          "R_PD_CFG.pin2"
+        ]
+      ],
+      "land_to_board_edge_mm": 0.34199999999999875,
+      "land_to_screw_reserve_mm": 0.5828045227160173,
+      "courtyard_to_encoder_mm": 14.494876299772084,
+      "courtyard_to_screw_reserve_mm": 0.16796370883504214,
+      "courtyard_to_board_edge_mm": 0.19200000000000017,
+      "bottom_courtyard_conflicts": [],
+      "mark_layer": "bottom",
+      "mark_text": "GND",
+      "mark_to_bottom_copper_mm": 0.8261090925377478,
+      "mark_to_board_edge_mm": 0.35883870924657657,
+      "mark_to_screw_reserve_mm": 1.3099213115083463,
+      "approach_scope": "Retained1.4mm courtyard; actual probe shaft/enclosure/motor envelope not supplied"
+    },
+    {
+      "name": "TP_SWCLK",
+      "declared_net": "SWCLK",
+      "copper_layer": "bottom",
+      "pad_center_mm": [
+        16.1,
+        1.07
+      ],
+      "diameter_mm": 1.1,
+      "exposed_mask_open": true,
+      "physical_island": [
+        "TP_SWCLK.pin1"
+      ],
+      "connected_to_upstream_copper": false,
+      "existing_upstream_open_preserved": true,
+      "transition_required_for_existing_trace": false,
+      "upstream_other_islands": [
+        [
+          "U_MCU.SWCLK"
+        ]
+      ],
+      "land_to_board_edge_mm": 0.849999999999998,
+      "land_to_screw_reserve_mm": 8.57622024364212,
+      "courtyard_to_encoder_mm": 12.699992199999908,
+      "courtyard_to_screw_reserve_mm": 8.28360085912681,
+      "courtyard_to_board_edge_mm": 0.6999999999999993,
+      "bottom_courtyard_conflicts": [],
+      "mark_layer": "bottom",
+      "mark_text": "CLK",
+      "mark_to_bottom_copper_mm": 0.8746504185365993,
+      "mark_to_board_edge_mm": 0.7687988325710933,
+      "mark_to_screw_reserve_mm": 6.954221856465973,
+      "approach_scope": "Retained1.4mm courtyard; actual probe shaft/enclosure/motor envelope not supplied"
+    },
+    {
+      "name": "TP_SWDIO",
+      "declared_net": "SWDIO",
+      "copper_layer": "bottom",
+      "pad_center_mm": [
+        -15.35,
+        -16.7
+      ],
+      "diameter_mm": 1.1,
+      "exposed_mask_open": true,
+      "physical_island": [
+        "TP_SWDIO.pin1"
+      ],
+      "connected_to_upstream_copper": false,
+      "existing_upstream_open_preserved": true,
+      "transition_required_for_existing_trace": false,
+      "upstream_other_islands": [
+        [
+          "U_MCU.SWDIO"
+        ]
+      ],
+      "land_to_board_edge_mm": 0.25,
+      "land_to_screw_reserve_mm": 0.6332269701220158,
+      "courtyard_to_encoder_mm": 16.98478283178054,
+      "courtyard_to_screw_reserve_mm": 0.22381590268043192,
+      "courtyard_to_board_edge_mm": 0.10000000000000142,
+      "bottom_courtyard_conflicts": [],
+      "mark_layer": "bottom",
+      "mark_text": "DIO",
+      "mark_to_bottom_copper_mm": 0.4983250846748609,
+      "mark_to_board_edge_mm": 0.479687999851361,
+      "mark_to_screw_reserve_mm": 0.276119544695309,
+      "approach_scope": "Retained1.4mm courtyard; actual probe shaft/enclosure/motor envelope not supplied"
+    },
+    {
+      "name": "TP_RUN",
+      "declared_net": "RUN",
+      "copper_layer": "bottom",
+      "pad_center_mm": [
+        16.525,
+        -15.325
+      ],
+      "diameter_mm": 1.1,
+      "exposed_mask_open": true,
+      "physical_island": [
+        "TP_RUN.pin1"
+      ],
+      "connected_to_upstream_copper": false,
+      "existing_upstream_open_preserved": true,
+      "transition_required_for_existing_trace": false,
+      "upstream_other_islands": [
+        [
+          "U_MCU.RUN"
+        ],
+        [
+          "R_RUN.pin2"
+        ]
+      ],
+      "land_to_board_edge_mm": 0.4250000000000007,
+      "land_to_screw_reserve_mm": 0.4727770140948374,
+      "courtyard_to_encoder_mm": 16.930565228381905,
+      "courtyard_to_screw_reserve_mm": 0.05908584150827674,
+      "courtyard_to_board_edge_mm": 0.27500000000000213,
+      "bottom_courtyard_conflicts": [],
+      "mark_layer": "bottom",
+      "mark_text": "RUN",
+      "mark_to_bottom_copper_mm": 1.0114439660216314,
+      "mark_to_board_edge_mm": 0.43759761962976995,
+      "mark_to_screw_reserve_mm": 0.38954337042126297,
+      "approach_scope": "Retained1.4mm courtyard; actual probe shaft/enclosure/motor envelope not supplied"
+    },
+    {
+      "name": "TP_BOOT",
+      "declared_net": "BOOT_PAD",
+      "copper_layer": "bottom",
+      "pad_center_mm": [
+        -12.517,
+        -8.808
+      ],
+      "diameter_mm": 1.1,
+      "exposed_mask_open": true,
+      "physical_island": [
+        "TP_BOOT.pin1"
+      ],
+      "connected_to_upstream_copper": false,
+      "existing_upstream_open_preserved": true,
+      "transition_required_for_existing_trace": false,
+      "upstream_other_islands": [
+        [
+          "R_BOOT.pin2"
+        ]
+      ],
+      "land_to_board_edge_mm": 4.433,
+      "land_to_screw_reserve_mm": 0.4697969826129541,
+      "courtyard_to_encoder_mm": 10.028657568445869,
+      "courtyard_to_screw_reserve_mm": 0.2920000000000016,
+      "courtyard_to_board_edge_mm": 4.283,
+      "bottom_courtyard_conflicts": [],
+      "mark_layer": "bottom",
+      "mark_text": "BOOT",
+      "mark_to_bottom_copper_mm": 0.6022561328541992,
+      "mark_to_board_edge_mm": 6.127538200000002,
+      "mark_to_screw_reserve_mm": 1.122602540017566,
+      "approach_scope": "Retained1.4mm courtyard; actual probe shaft/enclosure/motor envelope not supplied"
+    },
+    {
+      "name": "TP_BOOT_GND",
+      "declared_net": "GND",
+      "copper_layer": "bottom",
+      "pad_center_mm": [
+        -9.071,
+        -15.359
+      ],
+      "diameter_mm": 1.1,
+      "exposed_mask_open": true,
+      "physical_island": [
+        "TP_BOOT_GND.pin1"
+      ],
+      "connected_to_upstream_copper": false,
+      "existing_upstream_open_preserved": true,
+      "transition_required_for_existing_trace": false,
+      "upstream_other_islands": [
+        [
+          "J_PD.EH1"
+        ],
+        [
+          "J_PD.EH2"
+        ],
+        [
+          "J_PD.EH3"
+        ],
+        [
+          "J_PD.EH4"
+        ],
+        [
+          "J_PD.GND1"
+        ],
+        [
+          "J_PD.GND2"
+        ],
+        [
+          "J_DATA.EH1"
+        ],
+        [
+          "J_DATA.EH2"
+        ],
+        [
+          "J_DATA.EH3"
+        ],
+        [
+          "J_DATA.EH4"
+        ],
+        [
+          "J_DATA.GND1"
+        ],
+        [
+          "J_DATA.GND2"
+        ],
+        [
+          "U_PD.GND"
+        ],
+        [
+          "C_PD.pin2"
+        ],
+        [
+          "U_MCU.GND"
+        ],
+        [
+          "U_MCU.TESTEN"
+        ],
+        [
+          "C_IO1.pin2"
+        ],
+        [
+          "C_IO10.pin2"
+        ],
+        [
+          "C_IO22.pin2"
+        ],
+        [
+          "C_IO33.pin2"
+        ],
+        [
+          "C_IO42.pin2"
+        ],
+        [
+          "C_IO49.pin2"
+        ],
+        [
+          "C_DV23.pin2"
+        ],
+        [
+          "C_DV50.pin2"
+        ],
+        [
+          "C_USB.pin2"
+        ],
+        [
+          "C_ADC.pin2"
+        ],
+        [
+          "C_VREG_IN.pin2"
+        ],
+        [
+          "C_VREG_OUT.pin2"
+        ],
+        [
+          "U_FLASH.GND"
+        ],
+        [
+          "U_FLASH.EP"
+        ],
+        [
+          "C_FLASH.pin2"
+        ],
+        [
+          "Y_MCU.pin2"
+        ],
+        [
+          "Y_MCU.pin4"
+        ],
+        [
+          "C_XIN.pin2"
+        ],
+        [
+          "C_XOUT.pin2"
+        ],
+        [
+          "R_CC1.pin2"
+        ],
+        [
+          "R_CC2.pin2"
+        ],
+        [
+          "R_USB_SENSE_L.pin2"
+        ],
+        [
+          "R_VM_L.pin2"
+        ],
+        [
+          "C_VM_SENSE.pin2"
+        ],
+        [
+          "U_BUCK.GND"
+        ],
+        [
+          "C_BUCK_IN.pin2"
+        ],
+        [
+          "C_BUCK_OUT1.pin2"
+        ],
+        [
+          "C_BUCK_OUT2.pin2"
+        ],
+        [
+          "C_VREG.pin2",
+          "R_SA.pin2",
+          "R_SB.pin2",
+          "U_DRV.EP",
+          "U_DRV.GND",
+          "U_DRV.GND18"
+        ],
+        [
+          "U_DRV.ROSC"
+        ],
+        [
+          "C_DRV_LOGIC.pin2"
+        ],
+        [
+          "C_VM.pin2"
+        ],
+        [
+          "C_BULK.pin2"
+        ],
+        [
+          "U_IA.GND"
+        ],
+        [
+          "U_IA.REF2"
+        ],
+        [
+          "C_IA.pin2"
+        ],
+        [
+          "C_IADC_A.pin2"
+        ],
+        [
+          "U_IB.GND"
+        ],
+        [
+          "U_IB.REF2"
+        ],
+        [
+          "C_IB.pin2"
+        ],
+        [
+          "C_IADC_B.pin2"
+        ],
+        [
+          "R_REF_L.pin2"
+        ],
+        [
+          "C_REF.pin2"
+        ],
+        [
+          "R_SLEEP.pin2"
+        ],
+        [
+          "U_ESD.GND"
+        ],
+        [
+          "D_TVS.pin1"
+        ],
+        [
+          "U_TEMP.GND"
+        ],
+        [
+          "U_TEMP.ADD0"
+        ],
+        [
+          "C_TEMP.pin2"
+        ],
+        [
+          "D_PWR.cathode"
+        ],
+        [
+          "Q_STATUS_R.pin1"
+        ],
+        [
+          "Q_STATUS_G.pin1"
+        ],
+        [
+          "Q_STATUS_B.pin1"
+        ],
+        [
+          "Q_BUZZER.pin2"
+        ],
+        [
+          "R_BUZZER_PD.pin2"
+        ],
+        [
+          "C_BUZZER.pin2"
+        ],
+        [
+          "TP_GND.pin1"
+        ],
+        [
+          "U_ENCODER.GND"
+        ],
+        [
+          "U_ENCODER.DIR"
+        ],
+        [
+          "C_ENCODER.pin2"
+        ],
+        [
+          "C_ENCODER_BULK.pin2"
+        ],
+        [
+          "R_PD_CFG.pin2"
+        ]
+      ],
+      "land_to_board_edge_mm": 1.5909999999999993,
+      "land_to_screw_reserve_mm": 0.8327913203068377,
+      "courtyard_to_encoder_mm": 12.135380559090281,
+      "courtyard_to_screw_reserve_mm": 0.43030283749560483,
+      "courtyard_to_board_edge_mm": 1.440999999999999,
+      "bottom_courtyard_conflicts": [],
+      "mark_layer": "bottom",
+      "mark_text": "BGND",
+      "mark_to_bottom_copper_mm": 0.5501333688103972,
+      "mark_to_board_edge_mm": 0.4796885238560158,
+      "mark_to_screw_reserve_mm": 1.3445841839413053,
+      "approach_scope": "Retained1.4mm courtyard; actual probe shaft/enclosure/motor envelope not supplied"
+    }
+  ],
+  "remaining_clearance": [
+    {
+      "a": "pcb_smtpad_268",
+      "b": "pcb_via_11",
+      "a_ref": "C_REF.pin2",
+      "b_ref": null,
+      "a_net": "GND",
+      "b_net": "B_DRV_PLUS",
+      "layer": "top",
+      "clearance_mm": 0.08500097221473482,
+      "required_mm": 0.15
+    }
+  ],
+  "existing_full_board_open_nets": [
+    "GND",
+    "PD_CC1",
+    "PD_CC2",
+    "PD_VBUS",
+    "DATA_CC1",
+    "USB_DM",
+    "USB_DP",
+    "DATA_CC2",
+    "DATA_VBUS",
+    "PD_GOOD",
+    "PD_CFG",
+    "PD_VHV",
+    "V3V3",
+    "QSPI_SS",
+    "QSPI_SD1",
+    "QSPI_SD2",
+    "QSPI_SD0",
+    "QSPI_SCLK",
+    "QSPI_SD3",
+    "V1V1",
+    "MCU_DP",
+    "MCU_DM",
+    "DATA_PRESENT",
+    "VM_SENSE",
+    "I_B_ADC",
+    "I_A_ADC",
+    "LED_R",
+    "BUZZER_PWM",
+    "RUN",
+    "SWDIO",
+    "SWCLK",
+    "XOUT",
+    "XIN",
+    "SLEEP",
+    "ENABLE_N",
+    "DIR",
+    "STEP",
+    "TEMP_SCL",
+    "TEMP_SDA",
+    "LED_B",
+    "LED_G",
+    "BOOT_PAD",
+    "XTAL_OUT",
+    "BUCK_BST",
+    "BUCK_SW",
+    "LOGIC_IN",
+    "A_MINUS",
+    "VREF",
+    "VCP",
+    "B_MINUS",
+    "I_A_RAW",
+    "I_B_RAW",
+    "PWR_LED_A",
+    "STATUS_B_K",
+    "STATUS_G_K",
+    "STATUS_R_K",
+    "STATUS_R_C",
+    "STATUS_G_C",
+    "STATUS_B_C",
+    "BUZZER_SINK",
+    "BUZZER_GATE"
+  ],
+  "encoder_remains_bottom_DNP_with_footprint_reserved": true,
+  "all92_supplier_body_transforms_unchanged_from_CAD_checked_full_control": true,
+  "actual_motor_shaft_magnet_probe_and_enclosure_envelopes_not_available": true,
+  "not_fabrication_ready": true,
+  "source_sha256": "b92f24eee991583bd5aa23eb331ece64988e55bf2e7db90164dfb9065db71bad"
+}

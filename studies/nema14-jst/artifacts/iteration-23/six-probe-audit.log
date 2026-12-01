@@ -1,0 +1,106 @@
+{
+  "base_commit": "96793eb4a93fd594bc048e217970b4ad2986b2c6",
+  "full102_component_comparison": true,
+  "all_placement_original36traces20vias_and_7pads_mask_paste_logo_unchanged": true,
+  "traces_vias": [
+    50,
+    28
+  ],
+  "shorts_spacing_open_nets": [
+    0,
+    1,
+    59
+  ],
+  "control_three_tie_counts": [
+    0,
+    1,
+    60
+  ],
+  "placed_board_counts": [
+    0,
+    1,
+    61
+  ],
+  "verified_probe_connections": [
+    {
+      "testpoint": "TP_SWCLK",
+      "declared_net": "SWCLK",
+      "actual_endpoint": ".U_MCU > .SWCLK",
+      "drilled_layer_continuity": true,
+      "barrel_only_cut_controls_rejected": [
+        "V_TP_CLK",
+        "V_TP_CLK_PAD"
+      ]
+    },
+    {
+      "testpoint": "TP_SWDIO",
+      "declared_net": "SWDIO",
+      "actual_endpoint": ".U_MCU > .SWDIO",
+      "drilled_layer_continuity": true,
+      "barrel_only_cut_controls_rejected": [
+        "V_TP_DIO",
+        "V_TP_DIO_PAD"
+      ]
+    },
+    {
+      "testpoint": "TP_RUN",
+      "declared_net": "RUN",
+      "actual_endpoint": ".U_MCU > .RUN",
+      "drilled_layer_continuity": true,
+      "barrel_only_cut_controls_rejected": [
+        "V_TP_RUN",
+        "V_TP_RUN_PAD"
+      ]
+    },
+    {
+      "testpoint": "TP_3V3",
+      "declared_net": "V3V3",
+      "actual_endpoint": ".L_BUCK > .pin2",
+      "drilled_layer_continuity": true,
+      "barrel_only_cut_controls_rejected": [
+        "V_TP_3V3"
+      ]
+    },
+    {
+      "testpoint": "TP_GND",
+      "declared_net": "GND",
+      "actual_endpoint": ".U_DRV > .EP",
+      "drilled_layer_continuity": true,
+      "barrel_only_cut_controls_rejected": [
+        "V_STAR_A"
+      ]
+    },
+    {
+      "testpoint": "TP_BOOT_GND",
+      "declared_net": "GND",
+      "actual_endpoint": ".U_DRV > .EP",
+      "drilled_layer_continuity": true,
+      "barrel_only_cut_controls_rejected": [
+        "V_TP_BGND_PAD",
+        "V_STAR_A"
+      ]
+    }
+  ],
+  "remaining_isolated_probe": "TP_BOOT",
+  "complete_net_routing_not_claimed": true,
+  "native_routing_types": {
+    "pcb_port_not_connected_error": 292,
+    "pcb_trace_too_long_error": 1,
+    "pcb_pad_pad_clearance_error": 1
+  },
+  "native_placement_types": {
+    "pcb_component_outside_board_error": 2
+  },
+  "native_style_warnings_before_after": [
+    3,
+    0
+  ],
+  "all_new_and_existing_trace4ULP_guard_passed": true,
+  "ground_stubs_join_existing_return_only_at_actual_star": true,
+  "existing2star_process_failures_retained": true,
+  "ordinary_new_vias_no_fill_cap_planarity_assumption": true,
+  "BOOTPocket_blocker": "BOOT-blocker.json",
+  "VREG_gate_retained": true,
+  "not_fabrication_ready": true,
+  "accepted_board_not_promoted": true
+}

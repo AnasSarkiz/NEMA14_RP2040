@@ -1,0 +1,70 @@
+{
+  "source": "artifacts/iteration-18/full-candidate.circuit.json",
+  "source_sha256": "d6bd4acae03eddbdfede8c1fe4038c640cfba4f0e224d7de0e0b89ec8eb0ca69",
+  "kernel": "CadQuery 2.6.1 / cadquery-ocp 7.8.1.1.post1",
+  "native_Euler_XYZ_applied_Z_then_Y_then_X": true,
+  "native_bare_testpoint_placeholders_without_supplier_body": [
+    "TP_3V3",
+    "TP_GND",
+    "TP_SWCLK",
+    "TP_SWDIO",
+    "TP_RUN",
+    "TP_BOOT",
+    "TP_BOOT_GND"
+  ],
+  "placed_bodies": 92,
+  "DNP_bodies_excluded": [],
+  "solid_intersections": [
+    {
+      "a": "U_BUCK",
+      "b": "Q_BUZZER",
+      "intersection_mm3": 0.23699782965164837
+    },
+    {
+      "a": "U_BUCK",
+      "b": "R_BUZZER_PD",
+      "intersection_mm3": 0.010251260303221715
+    },
+    {
+      "a": "C_BUCK_IN",
+      "b": "D_BUZZER",
+      "intersection_mm3": 0.7128774226894324
+    },
+    {
+      "a": "D_DATA",
+      "b": "D_BUZZER",
+      "intersection_mm3": 0.4456488383063551
+    },
+    {
+      "a": "D_STATUS",
+      "b": "Q_BUZZER",
+      "intersection_mm3": 0.21149438631432535
+    }
+  ],
+  "native_OBJ_bound_intersection_pairs": [
+    [
+      "U_BUCK",
+      "Q_BUZZER"
+    ],
+    [
+      "U_BUCK",
+      "R_BUZZER_PD"
+    ],
+    [
+      "C_BUCK_IN",
+      "D_BUZZER"
+    ],
+    [
+      "D_DATA",
+      "D_BUZZER"
+    ],
+    [
+      "D_STATUS",
+      "Q_BUZZER"
+    ]
+  ],
+  "native_OBJ_bounds_prove_no_mesh_intersections": false,
+  "volume_reporting_threshold_mm3": 1e-07,
+  "elapsed_seconds": 42.49883712399969,
+  "no_enclosure_plug_or_thermal_signoff": true
+}

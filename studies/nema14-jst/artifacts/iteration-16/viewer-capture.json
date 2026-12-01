@@ -1,0 +1,93 @@
+{
+  "tested_source_sha256": "51e1808c797785ee42041b6e57e29435bb44d544895936f0165eb6a59c96de6a",
+  "viewer_input_sha256": "4db64376eba90ed34e7277f70bfcf8c2a252564e0d92159075f07b064c7ab7d8",
+  "renderer": "actual pinned tscircuit dev viewer 3D tab",
+  "synthetic_or_CAD_renderer": false,
+  "images": [
+    {
+      "side": "top",
+      "file": "nema14-jst-rejected-control-top.png",
+      "sha256": "5611575572f39c90fa2e54e713863fbbb8ac61149b8659e24b013159ed3aca77",
+      "width": 1500,
+      "height": 1100,
+      "native_viewer": "tscircuit 3D @0.0.652",
+      "visually_verified": true
+    },
+    {
+      "side": "bottom",
+      "file": "nema14-jst-rejected-control-bottom.png",
+      "sha256": "1263fcd82ce9aeaced9b0c535c63b9d53fb18de4003366a763c8bb6b2ed61eaa",
+      "width": 1500,
+      "height": 1100,
+      "native_viewer": "tscircuit 3D @0.0.652",
+      "visually_verified": true
+    }
+  ],
+  "encoder_bottom_body_omitted_because_source_DNP": true,
+  "manifold_version": "3.5.1",
+  "manifold_assets_locally_served_without_modification": {
+    "manifold.js": "860b5c9702a807d1f93b9eb5b4fce15dd1de1af35c508301791986bc4e70c552",
+    "manifold.wasm": "73e3b419ad31294f6b1cc478173944e50efc4a34bfdeeff0107bdfc12975f11c"
+  },
+  "browser_errors": [
+    "TypeError: Failed to fetch",
+    "TypeError: Failed to fetch",
+    "TypeError: Failed to fetch",
+    "TypeError: Failed to fetch",
+    "TypeError: Failed to fetch",
+    "TypeError: Failed to fetch"
+  ],
+  "geometry_resource_request_failures": [],
+  "ancillary_network_failures_retained": [
+    {
+      "host": "cdn.tailwindcss.com",
+      "failure": {
+        "errorText": "net::ERR_EMPTY_RESPONSE"
+      }
+    },
+    {
+      "host": "postpig.tscircuit.com",
+      "failure": {
+        "errorText": "net::ERR_EMPTY_RESPONSE"
+      }
+    },
+    {
+      "host": "data.jsdelivr.com",
+      "failure": {
+        "errorText": "net::ERR_EMPTY_RESPONSE"
+      }
+    },
+    {
+      "host": "postpig.tscircuit.com",
+      "failure": {
+        "errorText": "net::ERR_EMPTY_RESPONSE"
+      }
+    },
+    {
+      "host": "data.jsdelivr.com",
+      "failure": {
+        "errorText": "net::ERR_EMPTY_RESPONSE"
+      }
+    },
+    {
+      "host": "postpig.tscircuit.com",
+      "failure": {
+        "errorText": "net::ERR_EMPTY_RESPONSE"
+      }
+    },
+    {
+      "host": "postpig.tscircuit.com",
+      "failure": {
+        "errorText": "net::ERR_EMPTY_RESPONSE"
+      }
+    },
+    {
+      "host": "cdn.jsdelivr.net",
+      "failure": {
+        "errorText": "net::ERR_EMPTY_RESPONSE"
+      }
+    }
+  ],
+  "source_design_status": "REJECTED:48shorts/62spacing/59open_nets;45retainedtraces22vias",
+  "screenshot_contents": "native rendered board and existing copper; bottom encoder footprint remains DNP; no fit or fab qualification"
+}

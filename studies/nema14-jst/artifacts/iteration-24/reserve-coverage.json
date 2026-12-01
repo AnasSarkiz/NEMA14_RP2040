@@ -1,0 +1,127 @@
+{
+  "separate_representation_diagnostic_not_accepted_source": true,
+  "component_placement_unchanged": true,
+  "original4_circle_centers_radius_and_layers_reference": [
+    {
+      "type": "pcb_keepout",
+      "pcb_keepout_id": "pcb_keepout_0",
+      "layers": [
+        "top",
+        "inner1",
+        "inner2",
+        "bottom"
+      ],
+      "shape": "circle",
+      "allow_placements": false,
+      "radius": 3.2,
+      "center": {
+        "x": -13,
+        "y": -13
+      },
+      "subcircuit_id": "subcircuit_source_group_0"
+    },
+    {
+      "type": "pcb_keepout",
+      "pcb_keepout_id": "pcb_keepout_1",
+      "layers": [
+        "top",
+        "inner1",
+        "inner2",
+        "bottom"
+      ],
+      "shape": "circle",
+      "allow_placements": false,
+      "radius": 3.2,
+      "center": {
+        "x": -13,
+        "y": 13
+      },
+      "subcircuit_id": "subcircuit_source_group_0"
+    },
+    {
+      "type": "pcb_keepout",
+      "pcb_keepout_id": "pcb_keepout_2",
+      "layers": [
+        "top",
+        "inner1",
+        "inner2",
+        "bottom"
+      ],
+      "shape": "circle",
+      "allow_placements": false,
+      "radius": 3.2,
+      "center": {
+        "x": 13,
+        "y": -13
+      },
+      "subcircuit_id": "subcircuit_source_group_0"
+    },
+    {
+      "type": "pcb_keepout",
+      "pcb_keepout_id": "pcb_keepout_3",
+      "layers": [
+        "top",
+        "inner1",
+        "inner2",
+        "bottom"
+      ],
+      "shape": "circle",
+      "allow_placements": false,
+      "radius": 3.2,
+      "center": {
+        "x": 13,
+        "y": 13
+      },
+      "subcircuit_id": "subcircuit_source_group_0"
+    }
+  ],
+  "native_change": "Only NW circle is exported as128 outward rectangular bands. Other3 circles unchanged. No Core or clearance-threshold change.",
+  "analytic_circle_entirely_covered": true,
+  "finite_grid_exhaustion_not_used": true,
+  "circle_area_mm2": 32.169908772759484,
+  "native_cover_area_mm2": 32.46642598686795,
+  "extra_reserved_area_mm2": 0.2965172141084622,
+  "maximum_outward_radial_extra_mm": 0.049231836441463894,
+  "original_bbox_area_mm2": 40.96000000000001,
+  "coverage_shrink_negative_control_rejected": true,
+  "all_original_holes_pads_mask_paste_and_silk_unchanged": true,
+  "same52trace29via_records_between_native_original_and_cover_controls": true,
+  "new_Cu_under_widthstress_to_original_four_circles_mm": 0.18000000000047933,
+  "native_original_circle_control_keepout_failures": [
+    {
+      "type": "pcb_trace_error",
+      "error_type": "pcb_trace_error",
+      "message": "PCB trace .R_BOOT > .pin2 to .V_TP_BOOT > .top overlaps with pcb_keepout \"unnamed keepout\" (accidental contact)",
+      "pcb_trace_id": "pcb_trace_50",
+      "source_trace_id": "",
+      "pcb_trace_error_id": "overlap_pcb_trace_50_pcb_keepout_1",
+      "pcb_component_ids": [],
+      "center": {
+        "x": -15.583816,
+        "y": 16.2
+      },
+      "pcb_port_ids": [
+        "pcb_port_144"
+      ]
+    },
+    {
+      "type": "pcb_trace_error",
+      "error_type": "pcb_trace_error",
+      "message": "PCB trace .TP_BOOT > .pin1 to .V_TP_BOOT > .bottom overlaps with pcb_keepout \"unnamed keepout\" (accidental contact)",
+      "pcb_trace_id": "pcb_trace_51",
+      "source_trace_id": "",
+      "pcb_trace_error_id": "overlap_pcb_trace_51_pcb_keepout_1",
+      "pcb_component_ids": [],
+      "center": {
+        "x": -16.2,
+        "y": 15.8
+      },
+      "pcb_port_ids": [
+        "pcb_port_351"
+      ]
+    }
+  ],
+  "native_cover_keepout_failures": 0,
+  "new_Cu_under_widthstress_to_all_native_bounds_mm": 0.18000000000047933,
+  "requires_explicit_export_representation_review_before_promoting": true
+}

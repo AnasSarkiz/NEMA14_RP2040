@@ -1,0 +1,72 @@
+{
+  "trace_count": 36,
+  "via_count": 20,
+  "shorts": 0,
+  "spacing": 1,
+  "drill": 0,
+  "copper_edge": 0,
+  "screw_copper": 0,
+  "open_nets": 61,
+  "top_courtyard_pairs": [],
+  "courtyard_screw_incursions": [],
+  "changed_retained_trace_geometry_width_layer_net": [],
+  "removed_trace_names": [
+    "BUZ_SWITCH_SUPPLY__0",
+    "BUZ_SWITCH_SUPPLY__1",
+    "BUZ_SWITCH_SUPPLY__2",
+    "BUZ_FLYBACK_SINK",
+    "BUZ_FLYBACK_SUPPLY",
+    "BUZ_SWITCH_RETURN",
+    "BUZ_SWITCH_DRAIN",
+    "BUZ_GATE_SERIES",
+    "BUZ_GATE_PULLDOWN"
+  ],
+  "changed_retained_vias": [],
+  "locality_passed": 47,
+  "locality_total": 59,
+  "routing_not_extended": true,
+  "not_accepted": true
+}
+native placement [
+  {
+    "type": "pcb_component_outside_board_error",
+    "error_type": "pcb_component_outside_board_error",
+    "pcb_component_outside_board_error_id": "pcb_component_outside_board_pcb_component_0",
+    "message": "Component J_PD extends outside board boundaries by 1.14mm. Try moving it 1.14mm down to fit within the board edge.",
+    "pcb_component_id": "pcb_component_0",
+    "pcb_board_id": "pcb_board_0",
+    "component_center": {
+      "x": -4.55,
+      "y": 13.46501465
+    },
+    "component_bounds": {
+      "min_x": -9.725110799999971,
+      "max_x": 0.6251107999999714,
+      "min_y": 9.965840300000078,
+      "max_y": 18.63999209999997
+    },
+    "subcircuit_id": "subcircuit_source_group_0",
+    "source_component_id": "source_component_0"
+  },
+  {
+    "type": "pcb_component_outside_board_error",
+    "error_type": "pcb_component_outside_board_error",
+    "pcb_component_outside_board_error_id": "pcb_component_outside_board_pcb_component_1",
+    "message": "Component J_DATA extends outside board boundaries by 1.14mm. Try moving it 1.14mm up to fit within the board edge.",
+    "pcb_component_id": "pcb_component_1",
+    "pcb_board_id": "pcb_board_0",
+    "component_center": {
+      "x": 4.55,
+      "y": -13.46501465
+    },
+    "component_bounds": {
+      "min_x": -0.6251107999999705,
+      "max_x": 9.725110799999971,
+      "min_y": -18.63999209999997,
+      "max_y": -9.965840300000078
+    },
+    "subcircuit_id": "subcircuit_source_group_0",
+    "source_component_id": "source_component_1"
+  }
+]
+short examples []

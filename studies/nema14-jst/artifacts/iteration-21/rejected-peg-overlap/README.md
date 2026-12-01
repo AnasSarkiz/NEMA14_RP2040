@@ -1,0 +1,1 @@
+REJECTED control f54c242: badge ink crosses USB locating NPTH pcb_hole_5 by0.282735mm². Do not use this image as current geometry or manufacturing acceptance. Corrected badge moves+1.2mm inX; Cu/placement unchanged.

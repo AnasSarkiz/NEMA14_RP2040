@@ -1,0 +1,557 @@
+{
+  "scope": "Supplier STEP-body and assumed cable-envelope screen. Not enclosure or physical fit.",
+  "assumptions": [
+    "USB overmold screen only: 10 mm wide, 7 mm tall, 30 mm outward from the mating face, centered 1.6 mm above the board surface. No selected USB cable CAD was available. Intended metal insertion into its own socket is excluded.",
+    "JST catalog housing/withdrawal/grip use src/side-entry-plug.ts assumptions, not an actual cable solid.",
+    "All four 3.2 mm radius screw reserves are projected through the full body height; no smaller screw or tool has been substituted.",
+    "No NEMA14 enclosure CAD was available; wall aperture, recess, insertion force, rear magnet/motor and real handling remain unverified."
+  ],
+  "cases": {
+    "flush": {
+      "board_sha256": "3b6d5395ceafcaa531c38ecfddbe5b349489bbe0dd8a4b78a53e6649a7de755b",
+      "supplier_body_count": 92,
+      "broadphase": "SHA-verified transformed OBJ vertices first; STEP only for USB and overlapping supplier bounds. Disjoint bounds cannot intersect. All USB screw/envelope distances use STEP.",
+      "USB": {
+        "J_PD": {
+          "bounds": [
+            -4.3200001000000015,
+            9.599999999999993,
+            -0.05001099999999947,
+            4.6200001,
+            17.500000000000004,
+            4.050989100000001
+          ],
+          "other_fitted_body_intersections": [
+            {
+              "part": "R_PG",
+              "volume_mm3": 0.5069036159146378,
+              "geometry": "STEP or documented OBJ fallback"
+            },
+            {
+              "part": "C_IO42",
+              "volume_mm3": 0.10022696509821799,
+              "geometry": "STEP or documented OBJ fallback"
+            },
+            {
+              "part": "C_IO49",
+              "volume_mm3": 0.112362321240071,
+              "geometry": "STEP or documented OBJ fallback"
+            },
+            {
+              "part": "U_FLASH",
+              "volume_mm3": 0.10508844684623511,
+              "geometry": "STEP or documented OBJ fallback"
+            },
+            {
+              "part": "R_USB_SENSE_L",
+              "volume_mm3": 0.010282666666666714,
+              "geometry": "STEP or documented OBJ fallback"
+            },
+            {
+              "part": "C_VM_SENSE",
+              "volume_mm3": 0.2108591423912996,
+              "geometry": "STEP or documented OBJ fallback"
+            },
+            {
+              "part": "C_DRV_LOGIC",
+              "volume_mm3": 0.030689383283727084,
+              "geometry": "STEP or documented OBJ fallback"
+            },
+            {
+              "part": "R_REF_H",
+              "volume_mm3": 0.36407575631995603,
+              "geometry": "STEP or documented OBJ fallback"
+            }
+          ],
+          "screw_reserves": [
+            {
+              "center": [
+                -13,
+                -13
+              ],
+              "distance_mm": 21.40356935487207,
+              "intersection_volume_mm3": 0
+            },
+            {
+              "center": [
+                -13,
+                13
+              ],
+              "distance_mm": 5.48,
+              "intersection_volume_mm3": 0
+            },
+            {
+              "center": [
+                13,
+                -13
+              ],
+              "distance_mm": 21.28653966978593,
+              "intersection_volume_mm3": 0
+            },
+            {
+              "center": [
+                13,
+                13
+              ],
+              "distance_mm": 5.1800000000000015,
+              "intersection_volume_mm3": 0
+            }
+          ],
+          "assumed_USB_overmold_screen": {
+            "bounds": [
+              -4.8500000000000005,
+              17.500000000000004,
+              -1.1,
+              5.1499999999999995,
+              47.5,
+              5.9
+            ],
+            "intersections": [],
+            "screw_reserve_min_clearance_mm": 5.848342389631374,
+            "physical_fit_verified": false
+          }
+        },
+        "J_DATA": {
+          "bounds": [
+            -9.020000099999997,
+            -17.500000000000004,
+            -0.05001099999999947,
+            -0.0799998999999985,
+            -9.599999999999993,
+            4.050989100000001
+          ],
+          "other_fitted_body_intersections": [
+            {
+              "part": "BZ1",
+              "volume_mm3": 35.46493285082815,
+              "geometry": "STEP or documented OBJ fallback"
+            }
+          ],
+          "screw_reserves": [
+            {
+              "center": [
+                -13,
+                -13
+              ],
+              "distance_mm": 0.7800000000000011,
+              "intersection_volume_mm3": 0
+            },
+            {
+              "center": [
+                -13,
+                13
+              ],
+              "distance_mm": 19.95190326949385,
+              "intersection_volume_mm3": 0
+            },
+            {
+              "center": [
+                13,
+                -13
+              ],
+              "distance_mm": 9.88,
+              "intersection_volume_mm3": 0
+            },
+            {
+              "center": [
+                13,
+                13
+              ],
+              "distance_mm": 23.444051060909366,
+              "intersection_volume_mm3": 0
+            }
+          ],
+          "assumed_USB_overmold_screen": {
+            "bounds": [
+              -9.549999999999997,
+              -47.5,
+              -1.1,
+              0.45000000000000195,
+              -17.500000000000004,
+              5.9
+            ],
+            "intersections": [],
+            "screw_reserve_min_clearance_mm": 2.470317451430741,
+            "physical_fit_verified": false
+          }
+        }
+      },
+      "screw_intersections": []
+    },
+    "outward049": {
+      "board_sha256": "e0a160887d463a2a8c31bf42173e0e5f85a09bd6c7e664f7e11b62f9cb1cdc29",
+      "supplier_body_count": 92,
+      "broadphase": "SHA-verified transformed OBJ vertices first; STEP only for USB and overlapping supplier bounds. Disjoint bounds cannot intersect. All USB screw/envelope distances use STEP.",
+      "USB": {
+        "J_PD": {
+          "bounds": [
+            -4.3200001000000015,
+            10.089999999999991,
+            -0.05001099999999947,
+            4.6200001,
+            17.990000000000002,
+            4.050989100000001
+          ],
+          "other_fitted_body_intersections": [
+            {
+              "part": "R_PG",
+              "volume_mm3": 0.5069036212430792,
+              "geometry": "STEP or documented OBJ fallback"
+            },
+            {
+              "part": "C_IO42",
+              "volume_mm3": 0.02045203303225716,
+              "geometry": "STEP or documented OBJ fallback"
+            },
+            {
+              "part": "C_IO49",
+              "volume_mm3": 0.09807197378022199,
+              "geometry": "STEP or documented OBJ fallback"
+            },
+            {
+              "part": "U_FLASH",
+              "volume_mm3": 0.07152116955311766,
+              "geometry": "STEP or documented OBJ fallback"
+            },
+            {
+              "part": "C_VM_SENSE",
+              "volume_mm3": 0.16855238587572888,
+              "geometry": "STEP or documented OBJ fallback"
+            },
+            {
+              "part": "R_REF_H",
+              "volume_mm3": 0.37987690226300974,
+              "geometry": "STEP or documented OBJ fallback"
+            }
+          ],
+          "screw_reserves": [
+            {
+              "center": [
+                -13,
+                -13
+              ],
+              "distance_mm": 21.854415279547037,
+              "intersection_volume_mm3": 0
+            },
+            {
+              "center": [
+                -13,
+                13
+              ],
+              "distance_mm": 5.48,
+              "intersection_volume_mm3": 0
+            },
+            {
+              "center": [
+                13,
+                -13
+              ],
+              "distance_mm": 21.73950129814147,
+              "intersection_volume_mm3": 0
+            },
+            {
+              "center": [
+                13,
+                13
+              ],
+              "distance_mm": 5.1800000000000015,
+              "intersection_volume_mm3": 0
+            }
+          ],
+          "assumed_USB_overmold_screen": {
+            "bounds": [
+              -4.8500000000000005,
+              17.990000000000002,
+              -1.1,
+              5.1499999999999995,
+              47.99,
+              5.9
+            ],
+            "intersections": [],
+            "screw_reserve_min_clearance_mm": 6.101752523046397,
+            "physical_fit_verified": false
+          }
+        },
+        "J_DATA": {
+          "bounds": [
+            -9.020000099999997,
+            -17.990000000000002,
+            -0.05001099999999947,
+            -0.0799998999999985,
+            -10.089999999999991,
+            4.050989100000001
+          ],
+          "other_fitted_body_intersections": [
+            {
+              "part": "BZ1",
+              "volume_mm3": 23.420911833156985,
+              "geometry": "STEP or documented OBJ fallback"
+            }
+          ],
+          "screw_reserves": [
+            {
+              "center": [
+                -13,
+                -13
+              ],
+              "distance_mm": 0.7800000000000011,
+              "intersection_volume_mm3": 0
+            },
+            {
+              "center": [
+                -13,
+                13
+              ],
+              "distance_mm": 20.43046180251245,
+              "intersection_volume_mm3": 0
+            },
+            {
+              "center": [
+                13,
+                -13
+              ],
+              "distance_mm": 9.88,
+              "intersection_volume_mm3": 0
+            },
+            {
+              "center": [
+                13,
+                13
+              ],
+              "distance_mm": 23.86776172866903,
+              "intersection_volume_mm3": 0
+            }
+          ],
+          "assumed_USB_overmold_screen": {
+            "bounds": [
+              -9.549999999999997,
+              -47.99,
+              -1.1,
+              0.45000000000000195,
+              -17.990000000000002,
+              5.9
+            ],
+            "intersections": [],
+            "screw_reserve_min_clearance_mm": 2.866514650110065,
+            "physical_fit_verified": false
+          }
+        }
+      },
+      "screw_intersections": []
+    },
+    "datum": {
+      "board_sha256": "05a389c352b262b056331341bbef447bbbed0ad564e81038dfcd535d58bb02a9",
+      "supplier_body_count": 92,
+      "broadphase": "SHA-verified transformed OBJ vertices first; STEP only for USB and overlapping supplier bounds. Disjoint bounds cannot intersect. All USB screw/envelope distances use STEP.",
+      "USB": {
+        "J_PD": {
+          "bounds": [
+            -4.3200001000000015,
+            10.065596100000041,
+            -0.05001099999999947,
+            4.6200001,
+            17.965596100000052,
+            4.050989100000001
+          ],
+          "other_fitted_body_intersections": [
+            {
+              "part": "R_PG",
+              "volume_mm3": 0.5069036209777027,
+              "geometry": "STEP or documented OBJ fallback"
+            },
+            {
+              "part": "C_IO42",
+              "volume_mm3": 0.021285550689510793,
+              "geometry": "STEP or documented OBJ fallback"
+            },
+            {
+              "part": "C_IO49",
+              "volume_mm3": 0.09927394275999653,
+              "geometry": "STEP or documented OBJ fallback"
+            },
+            {
+              "part": "U_FLASH",
+              "volume_mm3": 0.07399572501311259,
+              "geometry": "STEP or documented OBJ fallback"
+            },
+            {
+              "part": "R_USB_SENSE_L",
+              "volume_mm3": 0.009869201771993153,
+              "geometry": "STEP or documented OBJ fallback"
+            },
+            {
+              "part": "C_VM_SENSE",
+              "volume_mm3": 0.1738316876366325,
+              "geometry": "STEP or documented OBJ fallback"
+            },
+            {
+              "part": "R_REF_H",
+              "volume_mm3": 0.3775392603503811,
+              "geometry": "STEP or documented OBJ fallback"
+            }
+          ],
+          "screw_reserves": [
+            {
+              "center": [
+                -13,
+                -13
+              ],
+              "distance_mm": 21.831926582832924,
+              "intersection_volume_mm3": 0
+            },
+            {
+              "center": [
+                -13,
+                13
+              ],
+              "distance_mm": 5.48,
+              "intersection_volume_mm3": 0
+            },
+            {
+              "center": [
+                13,
+                -13
+              ],
+              "distance_mm": 21.716908886303244,
+              "intersection_volume_mm3": 0
+            },
+            {
+              "center": [
+                13,
+                13
+              ],
+              "distance_mm": 5.1800000000000015,
+              "intersection_volume_mm3": 0
+            }
+          ],
+          "assumed_USB_overmold_screen": {
+            "bounds": [
+              -4.8500000000000005,
+              17.965596100000052,
+              -1.1,
+              5.1499999999999995,
+              47.965596100000056,
+              5.9
+            ],
+            "intersections": [],
+            "screw_reserve_min_clearance_mm": 6.088683686526082,
+            "physical_fit_verified": false
+          }
+        },
+        "J_DATA": {
+          "bounds": [
+            -9.020000099999997,
+            -17.965596100000052,
+            -0.05001099999999947,
+            -0.0799998999999985,
+            -10.065596100000041,
+            4.050989100000001
+          ],
+          "other_fitted_body_intersections": [
+            {
+              "part": "BZ1",
+              "volume_mm3": 24.00101799248256,
+              "geometry": "STEP or documented OBJ fallback"
+            }
+          ],
+          "screw_reserves": [
+            {
+              "center": [
+                -13,
+                -13
+              ],
+              "distance_mm": 0.7800000000000011,
+              "intersection_volume_mm3": 0
+            },
+            {
+              "center": [
+                -13,
+                13
+              ],
+              "distance_mm": 20.406616624335168,
+              "intersection_volume_mm3": 0
+            },
+            {
+              "center": [
+                13,
+                -13
+              ],
+              "distance_mm": 9.88,
+              "intersection_volume_mm3": 0
+            },
+            {
+              "center": [
+                13,
+                13
+              ],
+              "distance_mm": 23.8469471188217,
+              "intersection_volume_mm3": 0
+            }
+          ],
+          "assumed_USB_overmold_screen": {
+            "bounds": [
+              -9.549999999999997,
+              -47.965596100000056,
+              -1.1,
+              0.45000000000000195,
+              -17.965596100000052,
+              5.9
+            ],
+            "intersections": [],
+            "screw_reserve_min_clearance_mm": 2.8464571964362557,
+            "physical_fit_verified": false
+          }
+        }
+      },
+      "screw_intersections": [],
+      "USB_vs_JST_envelopes": {
+        "seated_envelope": [
+          {
+            "USB": "J_PD",
+            "distance_mm": 14.280996285473952,
+            "intersection_volume_mm3": 0
+          },
+          {
+            "USB": "J_DATA",
+            "distance_mm": 14.206722838590688,
+            "intersection_volume_mm3": 0
+          }
+        ],
+        "withdrawal_sweep": [
+          {
+            "USB": "J_PD",
+            "distance_mm": 14.280996285473952,
+            "intersection_volume_mm3": 0
+          },
+          {
+            "USB": "J_DATA",
+            "distance_mm": 14.206722838590688,
+            "intersection_volume_mm3": 0
+          }
+        ],
+        "service_grip_envelope": [
+          {
+            "USB": "J_PD",
+            "distance_mm": 15.996055200651725,
+            "intersection_volume_mm3": 0
+          },
+          {
+            "USB": "J_DATA",
+            "distance_mm": 17.816472390204613,
+            "intersection_volume_mm3": 0
+          }
+        ]
+      }
+    }
+  },
+  "supplier_STEP_sha256": {
+    "../../imports/supplier/TYPE_C_31_M_12/TYPE_C_31_M_12.step": "3806dacd6082a75cfb24d3ba4b86b3d0c96213134c67e1385eb1599a89b2c461",
+    "../../imports/supplier/A_0603WAF0000T5E/A_0603WAF0000T5E.step": "a3e5d4a02bc66be2c69fddff5e8b86374b250660f3f7001a0bb9debcd5b9adbc",
+    "../../imports/supplier/A_0402CG150J500NT/A_0402CG150J500NT.step": "b49e77a39a55d45c078607d8c791cc5521719fc0140e660f44a3e122fe57af14",
+    "../../imports/supplier/GD25Q16EEIGR/GD25Q16EEIGR.step": "2dd22ac0001afff0442bc446a8b088ace9dc27630dd4d061bd9837e310011c20",
+    "../../imports/supplier/A_0402WGF1000TCE/A_0402WGF1000TCE.step": "055d10977e0e0b859b0b263328e4e4bfd98261ad252688cb3736f72f67aa4729",
+    "../../imports/supplier/HYG_8503A/HYG_8503A.step": "81a27fbddd8542bc2416e6e89e649b873d2e609685470b69b577d834fc35a3c0"
+  },
+  "unreadable_STEP_using_conservative_OBJ_bounds": {},
+  "physical_fit_verified": false
+}

@@ -1,0 +1,157 @@
+{
+  "input_sha256": "b6e3819d9acdbb398a1477eaaec64b5bc96118427e6985fa8eaf9334af6c228d",
+  "scope": "Independent Circuit JSON polygonal copper; not CAM, impedance, thermal or hardware validation",
+  "round_curve_quad_segments": 128,
+  "numerical_comparison_tolerance_mm": 1e-06,
+  "pcb_traces": 2,
+  "pcb_vias": 0,
+  "copper_primitives": 34,
+  "layers_checked": [
+    "top",
+    "inner1",
+    "inner2",
+    "bottom"
+  ],
+  "shorts": [
+    {
+      "a": "pcb_smtpad_12",
+      "b": "pcb_trace_1",
+      "a_ref": "U_DRV.REF",
+      "b_ref": null,
+      "a_net": "VREF",
+      "b_net": "GND",
+      "layer": "top",
+      "clearance_mm": 0.0,
+      "required_mm": 0.15
+    },
+    {
+      "a": "pcb_smtpad_13",
+      "b": "pcb_trace_1",
+      "a_ref": "U_DRV.STEP",
+      "b_ref": null,
+      "a_net": "STEP",
+      "b_net": "GND",
+      "layer": "top",
+      "clearance_mm": 0.0,
+      "required_mm": 0.15
+    },
+    {
+      "a": "pcb_smtpad_15",
+      "b": "pcb_trace_1",
+      "a_ref": "U_DRV.SLEEP",
+      "b_ref": null,
+      "a_net": "SLEEP",
+      "b_net": "GND",
+      "layer": "top",
+      "clearance_mm": 0.0,
+      "required_mm": 0.15
+    }
+  ],
+  "clearance_violations": [
+    {
+      "a": "pcb_smtpad_12",
+      "b": "pcb_trace_1",
+      "a_ref": "U_DRV.REF",
+      "b_ref": null,
+      "a_net": "VREF",
+      "b_net": "GND",
+      "layer": "top",
+      "clearance_mm": 0.0,
+      "required_mm": 0.15
+    },
+    {
+      "a": "pcb_smtpad_13",
+      "b": "pcb_trace_1",
+      "a_ref": "U_DRV.STEP",
+      "b_ref": null,
+      "a_net": "STEP",
+      "b_net": "GND",
+      "layer": "top",
+      "clearance_mm": 0.0,
+      "required_mm": 0.15
+    },
+    {
+      "a": "pcb_smtpad_14",
+      "b": "pcb_trace_1",
+      "a_ref": "U_DRV.VDD",
+      "b_ref": null,
+      "a_net": "V3V3",
+      "b_net": "GND",
+      "layer": "top",
+      "clearance_mm": 0.07428575883757028,
+      "required_mm": 0.15
+    },
+    {
+      "a": "pcb_smtpad_15",
+      "b": "pcb_trace_1",
+      "a_ref": "U_DRV.SLEEP",
+      "b_ref": null,
+      "a_net": "SLEEP",
+      "b_net": "GND",
+      "layer": "top",
+      "clearance_mm": 0.0,
+      "required_mm": 0.15
+    }
+  ],
+  "drill_spacing_violations": [],
+  "hole_trace_violations": [],
+  "board_edge_violations": [],
+  "screw_keepout_violations": [],
+  "disconnected_nets": [
+    {
+      "net": "GND",
+      "islands": [
+        [
+          "U_DRV.EP"
+        ],
+        [
+          "C_VREG.pin2",
+          "U_DRV.GND18"
+        ],
+        [
+          "U_DRV.ROSC"
+        ],
+        [
+          "U_DRV.GND"
+        ]
+      ]
+    },
+    {
+      "net": "PD_VBUS",
+      "islands": [
+        [
+          "U_DRV.VBB2"
+        ],
+        [
+          "U_DRV.VBB1"
+        ]
+      ]
+    },
+    {
+      "net": "V3V3",
+      "islands": [
+        [
+          "U_DRV.VDD"
+        ],
+        [
+          "U_DRV.RESET_N"
+        ],
+        [
+          "U_DRV.MS3"
+        ],
+        [
+          "U_DRV.MS2"
+        ],
+        [
+          "U_DRV.MS1"
+        ]
+      ]
+    }
+  ],
+  "scoped_connections": [],
+  "scope_connected": null,
+  "unsupported": [],
+  "geometric_clearance_pass": false,
+  "full_board_connectivity_pass": false,
+  "manufacturing_qualified": false
+}
