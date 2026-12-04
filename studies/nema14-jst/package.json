@@ -4,12 +4,12 @@
   "description": "NEMA14 JST guarded top-side layout study",
   "main": "controller.tsx",
   "scripts": {
-    "source:check": "XDG_CONFIG_HOME=.config tsci build controller.tsx --routing-disabled && bun scripts/capture-native.ts",
+    "source:check": "bun run compact:build",
     "check:electrical": "python3 scripts/check-jst-revision.py artifacts/final-source.circuit.json",
     "check:placement": "python3 scripts/check-revision-placement.py artifacts/final-source.circuit.json --report artifacts/placement-screen.json",
     "check:locality": "python3 scripts/measure-locality.py artifacts/final-source.circuit.json artifacts/locality-screen.json",
     "check:plug": "bun scripts/describe-plug.ts artifacts/final-source.circuit.json artifacts/side-entry-plug.json && python3 scripts/check-plug-solids.py artifacts/final-source.circuit.json artifacts/side-entry-plug.json artifacts/plug-clearance.json",
-    "check": "npm run source:check && npm run check:electrical && npm run check:placement && npm run check:locality && npm run check:critical-placement && npm run check:plug",
+    "check": "bun run compact:check",
     "test": "npm run check",
     "autoroute": "npm run check && XDG_CONFIG_HOME=.config tsci build controller.tsx && bun scripts/capture-native.ts && npm run check:independent && npm run check:critical-routing",
     "typecheck": "tsc --noEmit",
@@ -26,7 +26,11 @@
     "test:reachability": "mkdir -p .config/reachability && bun experiments/reachability/render.ts .config/reachability/test-authored.circuit.json && bun experiments/integrated/check-native.ts .config/reachability/test-authored.circuit.json .config/reachability/test-native.json && ${PYTHON:-python3} scripts/verify-reachability.py artifacts/iteration-3/authored.circuit.json .config/reachability/test-authored.circuit.json artifacts/iteration-4/normal-attempt.circuit.json .config/reachability/test-native.json .config/reachability/test-verification.json",
     "test:width-ownership": "bun scripts/test-width-ownership.ts && ${PYTHON:-python3} scripts/verify-width-coupons.py",
     "test:compact": "mkdir -p .config/compact && bun experiments/compact/render.ts .config/compact/replay.circuit.json --scope && ${PYTHON:-python3} experiments/compact/verify.py .config/compact/replay.circuit.json",
-    "test:anchored": "${PYTHON:-python3} experiments/anchored/test.py"
+    "test:anchored": "${PYTHON:-python3} experiments/anchored/test.py",
+    "compact:build": "bun mechanical/compact/build.ts",
+    "compact:check": "bun run compact:build && python3 scripts/check-jst-revision.py mechanical/compact/board.circuit.json && python3 mechanical/compact/check.py && bun mechanical/compact/coupon-check.ts && bun mechanical/compact/view-check.ts",
+    "compact:cad": "python3 mechanical/compact/review.py && python3 mechanical/compact/visual.py && bun mechanical/compact/view-check.ts",
+    "check:legacy": "npm run check:electrical && npm run check:placement && npm run check:locality && npm run check:critical-placement && npm run check:plug"
   },
   "repository": {
     "type": "git",
@@ -56,7 +60,8 @@
     "@tscircuit/core": "0.0.2110",
     "@tscircuit/checks": "0.0.283",
     "@tscircuit/capacity-autorouter": "0.0.958",
-    "circuit-json": "0.0.562"
+    "circuit-json": "0.0.562",
+    "circuit-json-to-gltf": "0.0.148"
   },
   "devDependencies": {
     "bun": "1.4.2"

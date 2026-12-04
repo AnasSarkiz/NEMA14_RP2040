@@ -1,5 +1,11 @@
 # NEMA14 JST
 
+The active controller and assembled CAD use a 31.4 mm PCB in a 35 mm case with a small service-tool opening for the motor harness. This is an unrouted development review. [Dimensioned comparison, measurements, assembly and coupon](mechanical/compact/README.md)
+
+![Motor service access](mechanical/compact/compact-access.png)
+
+## Earlier 35 mm PCB study
+
 This isolated engineering study adds two inline 50 mΩ winding shunts and two INA240A1PW current-sense channels to RP2040 GPIO26/27, keeps the optional DNP encoder on the bottom at (0, 0), moves its DNP capacitors to the top, and uses a side-facing SM04B-SRSS-TB header. The original board entry point and saved boards at the repository root remain unchanged.
 
 **Layout status: mechanically clear placement study; routing blocked by electrical locality.** There is no completed routed board or manufacturing release here.

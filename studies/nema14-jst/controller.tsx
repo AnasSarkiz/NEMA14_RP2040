@@ -1,2 +1,2 @@
-// NEMA14 JST engineering study. Routing is gated by npm run autoroute.
-export { default, mechanical } from "./src/board"
+// NEMA14 JST development placement. Physical routing is incomplete.
+export { default, mechanical } from "./src/compact/board"
