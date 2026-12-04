@@ -2,7 +2,9 @@
 
 The active controller and assembled CAD use a 31.4 mm PCB in a 35 mm case with a small service-tool opening for the motor harness. This is an unrouted development review. [Dimensioned comparison, measurements, assembly and coupon](mechanical/compact/README.md)
 
-![Motor service access](mechanical/compact/compact-access.png)
+[Motorcontrol flat-top adaptation, prints and cross-checks](mechanical/compact/flat-top.md)
+
+![Matched NEMA17 and NEMA14 JST views](mechanical/compact/flat-top-comparison.png)
 
 ## Earlier 35 mm PCB study
 

@@ -1,5 +1,7 @@
 # NEMA14 JST compact service study
 
+[Flat-top enclosure, matched Motorcontrol reference views and print checks](flat-top.md)
+
 ![Dimensioned motor access comparison](compact-access.png)
 
 The standard SHR-04V-S housing seats 0.47 mm inside the +X face. The board-mounted SM04B-SRSS-TB points outwards at (12.62, −4.00) mm. With the lid installed, two smooth parallel tips grip 1.65 mm of plastic, draw the housing straight out 10 mm, and push on its rear shoulders for reinsertion. This design requires a suitable service tool. Extraction force, available friction on the unmodified housing and the installed harness slack need a bench test. [JST SH catalog and drawings](https://www.jst.com/wp-content/uploads/2025/06/eSH.pdf#page=2)
@@ -10,7 +12,7 @@ The standard SHR-04V-S housing seats 0.47 mm inside the +X face. The board-mount
 | Standard throat with two fingertip scallops | 5.8 × 3.6 mm center with two 5.8 × 7.3 mm scallops | 98.51 mm² |
 | Selected service-tool relief | 5.8 × 3.6 mm R0.20 throat, expanding to 7.4 × 2.2 mm R0.15 across the tips | 24.35 mm² |
 
-The nominal housing proxy is 5 × 5 × 2.8 mm. With a 0.10 mm loss on each cut edge and ±0.20 mm independent Y/Z error, the rounded throat leaves **0.059 mm** at the limiting housing corner and **0.100 mm** for the open jaws. Tips are 0.55 × 1.20 mm with 0.25 mm release travel per side. The modeled shoulders clear the wires by 0.25 mm. Fixed-component bounds give 0.35 mm to the nearest header feature and 1.85 mm from the moving housing to its nearest other fitted part. The wall retains 2.95 mm above the opening, 7.65 mm below and 9.8/17.8 mm to the adjacent ends. These are geometric margins. Test the actual parts, wall process and tool before selecting production dimensions.
+The nominal housing proxy is 5 × 5 × 2.8 mm. With a 0.10 mm loss on each cut edge and ±0.20 mm independent Y/Z error, the rounded throat leaves **0.059 mm** at the limiting housing corner and **0.100 mm** for the open jaws. Tips are 0.55 × 1.20 mm with 0.25 mm release travel per side. The modeled shoulders clear the wires by 0.25 mm. Fixed-component bounds give 0.35 mm to the nearest header feature and 1.85 mm from the moving housing to its nearest other fitted part. The wall retains 4.55 mm to the crown, 1.10 mm to the local cover seam below and 9.8/17.8 mm to the adjacent ends. These are geometric margins. Test the actual parts, wall process and tool before selecting production dimensions.
 
 A finger-operated window gives up most of the wall area saved. A permanent pull aid adds a part and needs a verified retention feature. The optional SHR-04V-S-B housing has approximately 7 mm-wide grip tabs, with a different profile. The design and coupon assume the plain housing. Tab vertical position, withdrawal clearance, mating harness availability and tool compatibility require separate verification.
 
