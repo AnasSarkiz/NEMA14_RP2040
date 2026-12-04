@@ -35,14 +35,22 @@ native={x['cad_component_id'][19:-4]:from_native(x) for x in read('assembly.circ
 case=union(native[k] for k in ('base','lid','receiver','short','long','sleeves'))
 bounds=read('fitted-bounds.json')
 X=[sum(bounds[k][0])/2 for k in ('J_PD','J_DATA')]
-mouth=bounds['J_PD'][1][1]
+# The reviewed plug has a 6.65 mm metal pilot in front of its shoulder.
+# Include every shoulder position from the deeper preview pose through the
+# supplier shell face, then extend by the requested withdrawal distance.
+mouth=native['usb-pd'].bounding_box()[1]+6.65
+assert abs(native['usb-data'].bounding_box()[1]+6.65-mouth)<1e-5
+shell_front=bounds['J_PD'][1][1]
+assert abs(shell_front-bounds['J_DATA'][1][1])<1e-5
+seat_range=shell_front-mouth
+assert 0 <= seat_range < 1
 z=9.5
 pitch=X[1]-X[0]
 assert math.isclose(pitch,15.1,abs_tol=.00001)
 cables={'36902':(12.7,7.3,30.8,4.8,48),'36903':(13.0,7.75,41,5.4,27),
         'control':(12.7,7.8,41,5.4,48)}
 def usb(x,cable,stroke,loc,extra_grip=False):
-    # Extrusion over t=[0,stroke] exactly bounds straight motion of each prism.
+    stroke += seat_range
     # The cable prism contains any straight/upward planar bend within the example routing limit.
     w,h,d,od,r=cable
     a=(w+.1)/2+loc; b=(h+.1)/2+loc
@@ -109,6 +117,8 @@ def rounded_margin(y,z,w,h,r):
     return round(r-min(max(a,b),0)-math.hypot(max(a,0),max(b,0)),4)
 out={'units':'mm; intersection volumes in mm^3','intersections':results,'oversize_negative_control_mm3':reject,
      'measured_shell_sections':sections,
+     'USB_preview_shoulder_y':round(mouth,4),'USB_native_shell_front_y':round(shell_front,4),
+     'USB_extra_seating_range_screened':round(seat_range,4),
      'former_JST_under_original_budget':rounded_margin(2.7,1.6,5.6,3.4,.2),
      'former_JST_under_expanded_budget':rounded_margin(2.9,1.8,5.5,3.3,.2),
      'next_smaller_6.4x4.2_under_expanded_budget':rounded_margin(2.9,1.8,6.1,3.9,.2),

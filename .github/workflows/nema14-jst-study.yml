@@ -49,13 +49,50 @@ jobs:
       - run: python3 experiments/testpoints-bottom/test.py
       - run: python3 experiments/testpoints-bottom/test-cam.py
       - run: python3 experiments/bottom-brand/test.py
-      - run: npm run source:check
       - run: npm run check:electrical
       - run: npm run check:placement
       # This intentionally remains a blocking gate while the draft layout
       # fails the documented locality targets.
       - name: Electrical locality gate (currently blocks routing)
         run: npm run check:locality
+
+  compact-development:
+    name: Compact source and closed-case connector access
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: studies/nema14-jst
+    steps:
+      - uses: actions/checkout@v4
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: '1.4.2'
+      - run: bun install --frozen-lockfile
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install solid geometry tools
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends openscad
+          python -m pip install -r mechanical/compact/requirements-flat.txt
+      - name: Build the compact board and check native placement
+        run: npm run source:check
+      - uses: actions/cache@v4
+        with:
+          path: ~/.cache/nema14-jst-obj
+          key: nema14-jst-obj-${{ hashFiles('studies/nema14-jst/mechanical/compact/model-hashes.json') }}
+      - name: Fit verified supplier models to the generated board
+        working-directory: studies/nema14-jst/mechanical/compact
+        run: python mesh.py --model-cache ~/.cache/nema14-jst-obj
+      - name: Rebuild fastened assembly and test cover, ports and tool travel
+        run: |
+          python mechanical/compact/review.py --solids-only
+          python mechanical/compact/flat-check.py
+          python mechanical/compact/reach-check.py
+      - name: Check compact electrical intent, development copper, coupon and native 3D
+        run: npm run compact:verify
 
   probe-comparison:
     name: Fixed-placement probe comparison (not board acceptance)

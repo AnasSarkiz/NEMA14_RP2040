@@ -5,6 +5,14 @@ root=Path("mechanical/compact")
 read=lambda f:json.loads(Path(f).read_text())
 board=read(root/"board.circuit.json")
 def types(j,k):return [r for r in j if r["type"]==k]
+# This development entrypoint contains just its two reviewed V3V3 seeds.
+pcb, = types(board,'pcb_board')
+assert (pcb['width'],pcb['height'],pcb['num_layers']) == (31.4,31.4,4)
+expected_seeds=sorted(seed['id'] for seed in read(root/'seed-geometry.json'))
+assert len(expected_seeds)==2
+assert sorted(trace['pcb_trace_id'] for trace in types(board,'pcb_trace'))==expected_seeds
+assert not types(board,'pcb_via')
+print("31.4 mm four-layer development board: two reviewed copper seeds, zero vias; full routing remains open.")
 def bom(j):
     return {e['name']:{k:e[k]for k in ('manufacturer_part_number','resistance','capacitance','inductance','supplier_part_numbers') if k in e} for e in types(j,'source_component')}
 def logical(j):

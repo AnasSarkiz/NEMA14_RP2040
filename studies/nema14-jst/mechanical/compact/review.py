@@ -1,6 +1,6 @@
 """Rebuild compact enclosure meshes, the native assembly, review views, and coupon."""
 from pathlib import Path
-import json,math,platform,re,shutil,subprocess,tempfile
+import argparse,json,math,platform,re,shutil,subprocess,tempfile
 from concurrent.futures import ThreadPoolExecutor
 study=Path(__file__).resolve().parent
 mac=Path("/Applications/OpenSCAD.app/Contents/MacOS/OpenSCAD")
@@ -15,7 +15,10 @@ def define(k,v):return ["-D",f"{k}={json.dumps(v)}"]
 def view(item):
     name,travel,tools,old=item
     invoke(["--imgsize=920,690","--projection=o","--colorscheme=Tomorrow","--camera=7,-1,6,70,0,107,110",*define("mode","assembled"),*define("opening_style","old" if old else "tool"),*define("show_grip",tools),*define("service_travel",travel),"-o",str(study/(name+".png"))])
-with ThreadPoolExecutor(max_workers=2)as pool:list(pool.map(view,[("large-window",0,False,True),("compact-seated",0,False,False),("compact-gripped",0,True,False),("compact-withdrawn",10,True,False)]))
+parser=argparse.ArgumentParser(description=__doc__)
+parser.add_argument("--solids-only",action="store_true",help="Build and test all solids without rendering presentation PNGs")
+if not parser.parse_args().solids_only:
+    with ThreadPoolExecutor(max_workers=2)as pool:list(pool.map(view,[("large-window",0,False,True),("compact-seated",0,False,False),("compact-gripped",0,True,False),("compact-withdrawn",10,True,False)]))
 j=json.loads((study/"board.circuit.json").read_text());solid_results={}
 empty_modes={"interference","board-fit","cover-approach","registration","usb-travel"}
 fitted=list(json.loads((study/"fitted-bounds.json").read_text()).values())

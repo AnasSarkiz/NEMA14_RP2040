@@ -19,7 +19,7 @@ leds=["D_PWR","D_STATUS"]
 assert np.allclose(variable("led_xy"),[[mid(n,0),mid(n,1)] for n in leds])
 assert np.allclose(variable("usb"),[mid(n,0)for n in ["J_PD","J_DATA"]])
 for n in ["J_PD","J_DATA"]:
-    assert abs(bounds[n][1][1]-variable("mouth"))<1e-5
+    assert abs(bounds[n][1][1]-variable("shell_front_y"))<1e-5
     assert abs(np.diff(bounds[n][0]).item()-variable("usb_shell_w"))<1e-5
     assert abs(np.diff(bounds[n][2]).item()-variable("usb_shell_h"))<1e-5
 @lru_cache(maxsize=2)
