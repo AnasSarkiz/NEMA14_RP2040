@@ -24,11 +24,12 @@ with tempfile.TemporaryDirectory() as tmp:
         dest=Path(tmp)/(mode+".stl");invoke(["--export-format","asciistl",*define("mode",mode),*define("actual_bounds",fitted),"-o",str(dest)],empty=mode in empty_modes)
         if mode in empty_modes:return mode,[]
         if mode in {"base","lid"}:shutil.copy(dest,study/("spacer-tray.stl" if mode=="base" else "flat-cover.stl"))
+        if mode in {"reach-tray","reach-cover"}:shutil.copy(dest,study/(mode+".stl"))
         if mode=="service-coupon":shutil.copy(dest,study/"wall-coupon.stl")
         pts=[list(map(float,m.split()))for m in re.findall(r"vertex\s+([^\n]+)",dest.read_text())]
         return mode,[pts[i:i+3]for i in range(0,len(pts),3)]
-    colors={"base":[.39,.45,.52],"lid":[.23,.27,.32],"receiver":[.45,.48,.50],"sleeves":[.59,.46,.65],"short":[.69,.40,.18],"long":[.18,.43,.52],"housing":[.94,.92,.85]}
-    with ThreadPoolExecutor(max_workers=2)as pool:results=dict(pool.map(mesh,[*colors,"control",*sorted(empty_modes),"service-coupon"]))
+    colors={"base":[.39,.45,.52],"lid":[.23,.27,.32],"receiver":[.45,.48,.50],"sleeves":[.59,.46,.65],"short":[.69,.40,.18],"long":[.18,.43,.52],"housing":[.94,.92,.85],"usb-pd":[.25,.49,.61],"usb-data":[.81,.53,.33]}
+    with ThreadPoolExecutor(max_workers=2)as pool:results=dict(pool.map(mesh,[*colors,"control",*sorted(empty_modes),"service-coupon","reach-tray","reach-cover"]))
     def vol(tris):
         return abs(sum(sum(a[i]*(b[(i+1)%3]*c[(i+2)%3]-b[(i+2)%3]*c[(i+1)%3])for i in range(3))for a,b,c in tris)/6)
     assert abs(vol(results["control"])-.512)<.0005 and not results["interference"]

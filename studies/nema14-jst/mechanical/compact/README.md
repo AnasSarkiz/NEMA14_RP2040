@@ -1,6 +1,6 @@
 # NEMA14 JST compact service study
 
-[Flat-top enclosure, matched Motorcontrol reference views and print checks](flat-top.md)
+[Closed-case access, tolerances and fit gauge](reach.md) · [Flat-top enclosure, matched Motorcontrol reference views and print checks](flat-top.md)
 
 ![Dimensioned motor access comparison](compact-access.png)
 
@@ -9,16 +9,16 @@ The standard SHR-04V-S housing seats 0.47 mm inside the +X face. The board-mount
 | Access choice | Opening | Area removed |
 |---|---|---:|
 | Previous finger window | 15.5 × 7.3 mm | 112.29 mm² |
-| Standard throat with two fingertip scallops | 5.8 × 3.6 mm center with two 5.8 × 7.3 mm scallops | 98.51 mm² |
-| Selected service-tool relief | 5.8 × 3.6 mm R0.20 throat, expanding to 7.4 × 2.2 mm R0.15 across the tips | 24.35 mm² |
+| Standard throat with two fingertip scallops | 6.5 × 4.3 mm center with two 5.8 × 7.3 mm scallops | 101.24 mm² |
+| Selected service-tool relief | 6.5 × 4.3 mm R0.20 throat, expanding to 8.1 × 2.5 mm R0.15 across the tips | 31.90 mm² |
 
-The nominal housing proxy is 5 × 5 × 2.8 mm. With a 0.10 mm loss on each cut edge and ±0.20 mm independent Y/Z error, the rounded throat leaves **0.059 mm** at the limiting housing corner and **0.100 mm** for the open jaws. Tips are 0.55 × 1.20 mm with 0.25 mm release travel per side. The modeled shoulders clear the wires by 0.25 mm. Fixed-component bounds give 0.35 mm to the nearest header feature and 1.85 mm from the moving housing to its nearest other fitted part. The wall retains 4.55 mm to the crown, 1.10 mm to the local cover seam below and 9.8/17.8 mm to the adjacent ends. These are geometric margins. Test the actual parts, wall process and tool before selecting production dimensions.
+The nominal housing proxy is 5 × 5 × 2.8 mm. With the expanded print, plug and registration allowances, the rounded throat leaves **0.200 mm** at the limiting housing corner and **0.150 mm** for the open jaws. Tips are 0.55 × 1.20 mm with 0.25 mm release travel per side. The modeled shoulders clear the wires by 0.25 mm. Fixed-component bounds give 0.35 mm to the nearest header feature and 1.85 mm from the moving housing to its nearest other fitted part. The wall retains 4.20 mm to the crown, 1.10 mm to the local cover seam below and 9.45/17.45 mm to the adjacent ends. These are geometric margins. Test the actual parts, wall process and tool before selecting production dimensions.
 
 A finger-operated window gives up most of the wall area saved. A permanent pull aid adds a part and needs a verified retention feature. The optional SHR-04V-S-B housing has approximately 7 mm-wide grip tabs, with a different profile. The design and coupon assume the plain housing. Tab vertical position, withdrawal clearance, mating harness availability and tool compatibility require separate verification.
 
 ### Enclosure and PCB
 
-The case is 35.0 × 35.0 mm outside with 1.5 mm nominal walls. The four-layer, 1.6 mm PCB is 31.4 × 31.4 mm with 0.30 mm nominal side clearance. Two short A screws attach the base to the receiver. Two long B screws on the opposite diagonal pass through lid, the PCB's two Ø4.4 holes, rigid sleeves and base. The 26 mm bolt square is centered. B positions are (−13,+13) and (+13,−13). PCB edge stops and underside ribs react plug loads. The center relief reserves space for the optional bottom encoder. The two C165948 USB-C receptacles face +Y at 15.1 mm pitch. Equal 12.0/12.7 mm overmold proxies leave 3.1/2.4 mm between seated bodies against the provisional 2.0 mm screen. Panel openings are 13.4 mm apiece with a 1.7 mm web. Actual kit plug width, shoulder setback and fully-seated profile remain unmeasured.
+The case is 35.0 × 35.0 mm outside with 1.5 mm nominal walls. The four-layer, 1.6 mm PCB is 31.4 × 31.4 mm with 0.30 mm nominal side clearance. Two short A screws attach the base to the receiver. Two long B screws on the opposite diagonal pass through lid, the PCB's two Ø4.4 holes, rigid sleeves and base. The 26 mm bolt square is centered. B positions are (−13,+13) and (+13,−13). PCB edge stops and underside ribs react plug loads. The center relief reserves space for the optional bottom encoder. The two C165948 USB-C receptacles face +Y at 15.1 mm pitch. Equal 12.0/12.7 mm overmold proxies leave 3.1/2.4 mm between seated bodies against the provisional 2.0 mm screen. Panel openings are 14.1 × 9.1 mm with a 1.0 mm center web and 2.7 mm backing. Actual kit plug width, shoulder setback and fully-seated profile remain unmeasured.
 
 The gray receiver is a **bench fixture**. The 14HM11-0404S C14 drawing verifies four M3 threads on the shaft face at 26 ±0.2 mm pitch. To mount on the rear, measure hole centers against the shaft axis, thread size and usable depth, cap screws or protrusions, encoder/shaft boss diameter and height, and lead-exit position and direction. The lead proxy uses 7 mm straight and a 6 mm centerline bend. Reserve about 12.93 mm beyond +X seated and 22.93 mm when unplugged, plus space to operate the actual tool.
 

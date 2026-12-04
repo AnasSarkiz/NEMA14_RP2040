@@ -16,9 +16,9 @@ for i,(name,title)in enumerate([("large-window","Previous opening"),("compact-se
 def rect(w,h,r,color):
     k=31;d.rounded_rectangle((355-w*k/2,844-h*k/2,355+w*k/2,844+h*k/2),radius=r*k,fill=color)
 d.line((55,674,1745,674),fill="#b9c8c3",width=2)
-rect(15.5,7.3,1,"#dce4e1");rect(5.8,3.6,.2,"#317082");rect(7.4,2.2,.15,"#317082");rect(5,2.8,.05,"#dfcfb7")
-txt(670,715,"5.8 × 3.6 mm throat",32,True)
-txt(670,768,"Two tool reliefs widen only the central 2.2 mm to 7.4 mm.",24)
-txt(670,829,"78% less open area",32,True);txt(670,880,"Tan is the standard plug end. Gray shows the earlier 15.5 × 7.3 mm opening.",23)
+rect(15.5,7.3,1,"#dce4e1");rect(6.5,4.3,.2,"#317082");rect(8.1,2.5,.15,"#317082");rect(5,2.8,.05,"#dfcfb7")
+txt(670,715,"6.5 × 4.3 mm throat",32,True)
+txt(670,768,"Two tool reliefs widen only the central 2.5 mm to 8.1 mm.",24)
+txt(670,829,"72% less open area",32,True);txt(670,880,"Tan is the standard plug end. Gray shows the earlier 15.5 × 7.3 mm opening.",23)
 txt(55,992,"35 × 35 mm case  ·  1.65 mm grip on plastic  ·  Confirm tool slip, extraction force and motor clearance on the coupon.",22)
 im.save(base/"compact-access.png")

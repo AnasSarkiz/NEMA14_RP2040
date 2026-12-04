@@ -19,7 +19,7 @@ for (const element of assembly) {
   const bounds = (["x", "z", "y"] as const).map(axis => [mesh.boundingBox.min[axis], mesh.boundingBox.max[axis]])
   meshes.push({ part: element.cad_component_id, bounds, triangles: mesh.triangles.length })
 }
-if (meshes.length !== 7) throw Error("Missing assembly bodies")
+if (meshes.length !== 9) throw Error("Missing assembly bodies")
 const base = meshes.find(r => r.part === "compact_mechanical_base_cad")
 if (!base || Math.abs(base.bounds[0][0] + 17.5) > .002 || Math.abs(base.bounds[2][0] + 7.1) > .002)
   throw Error("Unexpected case bounds")
