@@ -79,13 +79,9 @@ jobs:
           python -m pip install -r mechanical/compact/requirements-flat.txt
       - name: Build the compact board and check native placement
         run: npm run source:check
-      - uses: actions/cache@v4
-        with:
-          path: ~/.cache/nema14-jst-obj
-          key: nema14-jst-obj-${{ hashFiles('studies/nema14-jst/mechanical/compact/model-hashes.json') }}
       - name: Fit verified supplier models to the generated board
         working-directory: studies/nema14-jst/mechanical/compact
-        run: python mesh.py --model-cache ~/.cache/nema14-jst-obj
+        run: python mesh.py --supplier-dirs ../../../../imports/supplier ../../imports/supplier
       - name: Rebuild fastened assembly and test cover, ports and tool travel
         run: |
           python mechanical/compact/review.py --solids-only
