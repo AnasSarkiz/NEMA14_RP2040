@@ -20,9 +20,11 @@ The full GLB comes from `assembly.circuit.json` through the project’s `circuit
 | BUCK_BST | U_BUCK.BST | C_BOOTSTRAP.pin1 | Top | 0.20 mm | 1.406 mm |
 | KELVIN_A_POS | R_SHUNT_A.pin1 | U_IA.IN_POS | Top | 0.16 mm | 3.211 mm |
 
-The four-layer native PCB and the independently read Gerber plots connect 45 of 70 named nets across all 336 assigned terminals. There are 25 open nets and 64 outstanding island joins. The board contains 361 trace records and 156 through vias. The native copper and plotted terminal-region checks report zero different-net shorts and zero clearance violations at 0.15 mm. [Copper connectivity](copper-audit.json) · [Gerber and drill readback](cam-readback.json)
+The four-layer native PCB and the independently read Gerber plots connect 46 of 70 named nets across all 336 assigned terminals. There are 24 open nets and 63 outstanding island joins. The board contains 361 trace records and 154 through vias. The native copper and plotted terminal-region checks report zero different-net shorts and zero clearance violations at 0.15 mm. [Copper connectivity](copper-audit.json) · [Gerber and drill readback](cam-readback.json)
 
 C_REF now sits on the bottom at (9.6, −6.8) mm. Its reference pad is 3.378 mm in plan from U_DRV.REF, versus 10.391 mm previously. A 2.164 mm trace joins C_REF to the VREF divider. A 3.199 mm trace joins its ground terminal to the local ground network. The driver REF pin is still isolated. One through via was removed. Three other trial branches approached the screw-head keepout and were discarded.
+
+The 0.30 mm buzzer sink branch now connects the transistor, buzzer and flyback diode. Q_BUZZER and its gate pull-down share the underside near the buzzer. The pull-down attaches to the bottom gate junction locally, retiring a 19.342 mm bottom detour, an 11.758 mm inner2 segment and two through vias. The USB shell and PD configuration resistor retain their shared ground. The MCU PWM drive is still open.
 
 The buck output now feeds U_DRV.VDD, C_DRV_LOGIC and the reference divider through a 10.835 mm, 0.16 mm inner2 logic-supply branch. R_PD_CFG now sits below its controller at (−10.92, 8.12) mm. The bottom configuration trace shortened from 27.300 to 0.909 mm. Its other land joins the main ground island. The separate winding supply and current returns remain open.
 
@@ -52,9 +54,9 @@ The fastened enclosure check tests the case, installed screws, seated plugs and 
 
 ## Manufacturing plot readback
 
-The compact Gerber and Excellon plots reproduce 45 connected nets and 25 open nets across 336 assigned terminals. There are zero shorts or sub-0.15 mm gaps between copper regions identified by different assigned nets. The plots contain 164 distinct plated drills and slots and six non-plated holes at the expected coordinates and dimensions. Each of the 156 tented via drills is covered on both sides. The seven bottom test points are paste-free. Thirty-eight copper regions have no assigned terminal, so their net identity needs review. [CAM report](cam-readback.json)
+The compact Gerber and Excellon plots reproduce 46 connected nets and 24 open nets across 336 assigned terminals. There are zero shorts or sub-0.15 mm gaps between copper regions identified by different assigned nets. The plots contain 162 distinct plated drills and slots and six non-plated holes at the expected coordinates and dimensions. Each of the 154 tented via drills is covered on both sides. The seven bottom test points are paste-free. Thirty-eight copper regions have no assigned terminal, so their net identity needs review. [CAM report](cam-readback.json)
 
-The corrected development stencil has 296 top and 67 bottom apertures. The production plots now cover all 28 A4988 perimeter leads, all eight leads on each INA240, and all four D_STATUS lands. They exclude the four DNP encoder capacitor lands. The additional openings follow the installed rounded copper lands at 1:1. The existing A4988 exposed-pad aperture is unchanged. Stencil foil thickness, exposed-pad coverage, paste transfer and the assembler's process still require review.
+The corrected development stencil has 293 top and 70 bottom apertures. The production plots now cover all 28 A4988 perimeter leads, all eight leads on each INA240, and all four D_STATUS lands. They exclude the four DNP encoder capacitor lands. The additional openings follow the installed rounded copper lands at 1:1. The existing A4988 exposed-pad aperture is unchanged. Stencil foil thickness, exposed-pad coverage, paste transfer and the assembler's process still require review.
 
 Run `python3 mechanical/compact/check-cam-export.py /tmp/nema14-cam-review` from the study root with Bun dependencies, Shapely and the pinned Gerbonara reader installed. A new output directory receives the actual review plots and measured report. The command returns a failing release result while opens or fitted stencil omissions remain.
 
