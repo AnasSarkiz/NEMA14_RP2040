@@ -10,9 +10,11 @@ The native board build calls the same functional-sheet preparation used by the [
 
 ## Copper and placement
 
-The four-layer native PCB and the independently read Gerber plots connect 46 of 70 named nets across all 336 assigned terminals. There are 24 open nets and 62 outstanding island joins. The board contains 363 trace records and 154 through vias. The native copper and plotted terminal-region checks report zero different-net shorts and zero clearance violations at 0.15 mm. [Copper connectivity](copper-audit.json) · [Gerber and drill readback](cam-readback.json)
+The four-layer native PCB and the independently read Gerber plots connect 47 of 70 named nets across all 336 assigned terminals. There are 23 open nets and 61 outstanding island joins. The board contains 366 trace records and 155 through vias. The native copper and plotted terminal-region checks report zero different-net shorts and zero clearance violations at 0.15 mm. [Copper connectivity](copper-audit.json) · [Gerber and drill readback](cam-readback.json)
 
 C_REF now sits on the bottom at (9.6, −6.8) mm. Its reference pad is 3.378 mm in plan from U_DRV.REF, versus 10.391 mm previously. A 2.164 mm trace joins C_REF to the VREF divider. A 3.199 mm trace joins its ground terminal to the local ground network. The driver REF pin is still isolated. One through via was removed. Three other trial branches approached the screw-head keepout and were discarded.
+
+SENSE1 now joins the A4988 SENSE1 land to R_SA.pin1 through 1.673 mm of 0.45 mm top copper. Its modeled minimum clearance to foreign copper is 0.1605 mm. Both native copper and the Gerber readback show those terminals in one island. C_VM moved 0.354 mm and retains ground through a 0.35 mm branch to its existing ground lead. Its two supply-pin placement distances are 3.456 mm and 4.701 mm against 4 mm and 5 mm targets. C_VM.pin1 still needs its motor-supply connection. The green status collector stays connected through inner2 and one additional 0.60/0.30 mm through via. SENSE2 and the two independent driver ground returns still need routing.
 
 The 0.30 mm driver logic supply branch now runs 3.768 mm on the bottom between existing vias. Its previous 5.899 mm top trace crossed the motor sense escape area. Native copper and independently read Gerbers both retain all 61 previously connected terminal groups, covering 265 assigned terminals. Removing this branch in a test split a 35-terminal supply island into groups of 32 and three. The three isolated pins were C_DRV_LOGIC.pin1, R_REF_H.pin1 and U_DRV.VDD. Both checks rejected that test board. The [reference terminal groups](connected-terminal-groups.json) come from commit 650622f. The existing endpoint check also covers all 336 assigned pins.
 
@@ -39,7 +41,7 @@ From this study directory, run `npm run source:check`, `python3 mechanical/compa
 
 ## Independent KiCad export checks
 
-KiCad 10.0.8 checked the PCB and project emitted by circuit-json-to-kicad 0.0.230. It reported zero shorting items in both runs. The converter’s cached fill produced 85 unconnected items. Refilling the same zones produced 62. Each KiCad item counts an outstanding physical connection, so this count uses a different unit from the 24 open logical nets in the native check.
+KiCad 10.0.8 checked the PCB and project emitted by circuit-json-to-kicad 0.0.230. It reported zero shorting items in both runs. The converter’s cached fill produced 84 unconnected items. Refilling the same zones produced 61. Each KiCad item counts an outstanding physical connection, so this count uses a different unit from the 23 open logical nets in the native check.
 
 The refilled export still reports 45 copper-to-edge errors and three keepout errors. The source specifies 0.25 mm edge clearance. The emitted project omits that setting, and KiCad reports a 0.50 mm requirement. The keepout findings identify the power USB footprint and two non-plated holes. Silkscreen and dangling-via findings also require review. No rule overrides or DRC exclusions were applied. [Exported rules and finding counts](kicad-drc-summary.json)
 
@@ -49,7 +51,7 @@ From the study directory, run `python mechanical/compact/check-kicad-export.py /
 
 KiCad reported 45 copper-to-edge violations at the pinned exporter's 0.50 mm default. Applying the source's 0.25 mm rule to identical board geometry cleared those findings. The remaining three keepout items were the J_PD footprint and the two mounting-hole pads. Changing only the pad and footprint permissions on the two screw rule areas cleared all three. Tracks, vias and copper pours stayed prohibited inside both areas. [Edge comparison](edge-rule-comparison.json) · [Placement-flag comparison](keepout-export-comparison.json)
 
-The 0.0.284 diagnostic export reproduced these settings directly and reported 62 unconnected items, zero shorting items and zero error-severity violations after refill. Silkscreen, footprint-library and dangling-copper warnings remain. The same isolated control and direct re-export on commit `26c8bd0` retained its 75 unconnected items. Run the pinned check with `--compare-source-edge --compare-placement-flags` to reproduce the controls. The checks leave the original export and project dependencies intact.
+The 0.0.284 diagnostic export reproduced these settings directly and reported 61 unconnected items, zero shorting items and zero error-severity violations after refill. Silkscreen, footprint-library and dangling-copper warnings remain. The same isolated control and direct re-export on commit `26c8bd0` retained its 75 unconnected items. Run the pinned check with `--compare-source-edge --compare-placement-flags` to reproduce the controls. The checks leave the original export and project dependencies intact.
 
 The frozen WAGO MCU-side D− escape uses two vias with 0.45 mm lands and 0.30 mm drills. Its D+ branch stays on top. Transforming those routes into the compact MCU frame encounters fixed lands and existing copper with the current 0.60 mm via lands. A separate paired trial connected D+ and D− but split the flash SD3 and ground connections. Neither trial was adopted.
 

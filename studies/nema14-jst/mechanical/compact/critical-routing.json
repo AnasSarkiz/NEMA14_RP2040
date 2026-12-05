@@ -1,5 +1,5 @@
 {
-  "board_sha256": "8967034d4b7c57335d07df07612b6617ec94a0bfc9dca928591b727395ec1e9f",
+  "board_sha256": "57919dde4384397649ba131f568be6b6620274f67ad5b2cab9affabdee54a483",
   "placement_only": false,
   "usb_return_path": {
     "routed_traces": 14,
@@ -305,41 +305,46 @@
           -11.75
         ],
         [
-          -0.10336400000000012,
-          -12.1
+          0.396636,
+          -11.75
         ]
       ],
       "inner1_path": [
         [
-          -0.10336400000000012,
-          -12.1
+          0.396636,
+          -11.75
         ],
         [
-          -0.10336400000000012,
-          -12.1
+          0.396636,
+          -11.75
         ],
         [
           5.182382199999999,
-          -12.1
+          -11.75
         ]
       ],
       "via_centers": [
         [
-          -0.10336400000000012,
-          -12.1
+          0.396636,
+          -11.75
         ],
         [
           5.182382199999999,
-          -12.1
+          -11.75
         ]
       ],
       "reserved_width_mm": 0.6,
       "via_pad_diameter_mm": 0.45,
       "via_hole_diameter_mm": 0.3,
-      "path_length_mm": 6.440085838061519,
+      "path_length_mm": 5.385746199999999,
       "engineering_length_target_mm": 5,
-      "conflicts": [],
-      "corridor_geometry_pass": true,
+      "conflicts": [
+        "compact_routed_trace_225",
+        "compact_routed_trace_266",
+        "compact_routed_trace_350",
+        "compact_routed_via_130"
+      ],
+      "corridor_geometry_pass": false,
       "locality_pass": false,
       "placement_corridor_pass": false,
       "routed_width_and_continuity_verified": false,
@@ -406,13 +411,13 @@
   "bypass_ordering": [
     {
       "supply_pin": "VBB1",
-      "ceramic_distance_mm": 3.056146,
+      "ceramic_distance_mm": 3.4561460000000004,
       "bulk_distance_mm": 19.643985,
       "ceramic_closer_than_bulk": true
     },
     {
       "supply_pin": "VBB2",
-      "ceramic_distance_mm": 4.401388000000001,
+      "ceramic_distance_mm": 4.701388,
       "bulk_distance_mm": 22.646265,
       "ceramic_closer_than_bulk": true
     }
