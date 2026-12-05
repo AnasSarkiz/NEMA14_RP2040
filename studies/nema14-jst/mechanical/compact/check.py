@@ -11,8 +11,10 @@ assert (pcb['width'],pcb['height'],pcb['num_layers']) == (31.4,31.4,4)
 expected_seeds=sorted(seed['id'] for seed in read(root/'seed-geometry.json'))
 assert len(expected_seeds)==2
 physical = types(board,'pcb_trace')
+saved=read(root/'reviewed-copper.json')
+authored=[t for t in physical if not t['pcb_trace_id'].startswith('compact_routed_trace_')]
 source = {t['source_trace_id']:t for t in types(board,'source_trace')}
-named = {source[t['source_trace_id']].get('name'):t for t in physical if t['pcb_trace_id'] not in expected_seeds}
+named = {source[t['source_trace_id']].get('name'):t for t in authored if t['pcb_trace_id'] not in expected_seeds}
 assert set(expected_seeds).issubset(t['pcb_trace_id'] for t in physical)
 signals = read('src/compact/routed-signals.json')
 pickup=named['KELVIN_A_POS']
@@ -22,7 +24,8 @@ ends=[next(p for p in types(board,'pcb_port') if p['pcb_port_id']==pid) for pid 
 assert set(source[pickup['source_trace_id']]['connected_source_port_ids'])=={p['source_port_id'] for p in ends}
 assert all(math.hypot(end['x']-pt['x'],end['y']-pt['y'])<1e-5 for end,pt in zip(ends,[pickup_route[0],pickup_route[-1]]))
 assert all(pt['route_type']=='wire' and pt['layer']=='top' and abs(pt['width']-.16)<1e-6 for pt in pickup_route)
-assert len(physical)==len(expected_seeds)+len(signals)+1
+assert len(authored)==len(expected_seeds)+len(signals)+1
+assert len(physical)==len(authored)+len(saved['tracks'])
 # Build physical connected components from actual native endpoints, including
 # three-terminal nets that need two separate copper branches.
 nets_by_name={n['name']:n['source_net_id'] for n in types(board,'source_net')}
@@ -55,8 +58,23 @@ for name,edges in links.items():
         for edge in edges:
             if reached & edge:reached.update(edge)
     assert reached==intended and all(edge<=reached for edge in edges),f"Open or misassigned copper on {name}"
-assert not types(board,'pcb_via')
-print(f"31.4 mm development board: {len(links)} complete named nets, one shunt sense branch, two local V3V3 segments and zero vias.")
+# Reconcile the reviewed layer assignment and barrel stack with native records.
+layered={r['pcb_trace_id']:r for r in physical}
+for i,t in enumerate(saved['tracks']):
+    r=layered[f'compact_routed_trace_{i}']
+    assert r['source_net_id']==nets_by_name[t['net']]
+    assert all(p['route_type']=='wire' and p['layer']==t['layer'] and p['width']==t['width'] for p in r['route'])
+    assert [[p['x'],p['y']] for p in r['route']]==t['points']
+vias=types(board,'pcb_via')
+assert len(vias)==len(saved['vias'])
+for v,w in zip(vias,saved['vias']):
+    assert [v['x'],v['y']]==w['at'] and v['source_net_id']==nets_by_name[w['net']]
+    assert (v['hole_diameter'],v['outer_diameter'])==(.3,.6)
+    assert v['layers']==['top','inner1','inner2','bottom'] and v['through_hole']
+plane=types(board,'pcb_copper_pour')
+assert plane and len(plane)==len(saved['plane'])
+assert all(p['layer']=='inner1' and p['source_net_id']==nets_by_name['GND'] and p['shape']=='brep' for p in plane)
+print(f"31.4 mm development board: {len(physical)} traces and {len(vias)} through vias. The independent copper audit measures net closure.")
 def bom(j):
     return {e['name']:{k:e[k]for k in ('manufacturer_part_number','resistance','capacitance','inductance','supplier_part_numbers') if k in e} for e in types(j,'source_component')}
 def logical(j):

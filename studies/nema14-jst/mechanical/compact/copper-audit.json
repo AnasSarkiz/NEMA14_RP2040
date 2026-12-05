@@ -1,11 +1,11 @@
 {
-  "input_sha256": "ee7d9b44cc6312e508f1acf5148676e1d9e33cf6ebb3f0a2e45b39c923d61bd0",
+  "input_sha256": "94fbe252178885a36ed2dc941e7bfb2063665f502cc217ac2c3c91ce4d99f7f5",
   "scope": "Independent Circuit JSON polygonal copper; not CAM, impedance, thermal or hardware validation",
   "round_curve_quad_segments": 128,
   "numerical_comparison_tolerance_mm": 1e-06,
-  "pcb_traces": 11,
-  "pcb_vias": 0,
-  "copper_primitives": 428,
+  "pcb_traces": 287,
+  "pcb_vias": 139,
+  "copper_primitives": 1958,
   "layers_checked": [
     "top",
     "inner1",
@@ -23,268 +23,116 @@
       "net": "GND",
       "islands": [
         [
-          "J_PD.EH1"
-        ],
-        [
-          "J_PD.EH2"
-        ],
-        [
-          "J_PD.EH3"
-        ],
-        [
-          "J_PD.EH4"
-        ],
-        [
-          "J_PD.GND1"
-        ],
-        [
-          "J_PD.GND2"
-        ],
-        [
-          "J_DATA.EH1"
-        ],
-        [
-          "J_DATA.EH2"
-        ],
-        [
-          "J_DATA.EH3"
-        ],
-        [
-          "J_DATA.EH4"
-        ],
-        [
-          "J_DATA.GND1"
-        ],
-        [
-          "J_DATA.GND2"
+          "C_ADC.pin2",
+          "C_BUCK_IN.pin2",
+          "C_BUCK_OUT1.pin2",
+          "C_BUCK_OUT2.pin2",
+          "C_BULK.pin2",
+          "C_BUZZER.pin2",
+          "C_DV23.pin2",
+          "C_ENCODER.pin2",
+          "C_ESD.pin2",
+          "C_FLASH.pin2",
+          "C_IADC_A.pin2",
+          "C_IB.pin2",
+          "C_IO1.pin2",
+          "C_IO10.pin2",
+          "C_IO22.pin2",
+          "C_IO49.pin2",
+          "C_PD.pin2",
+          "C_REF.pin2",
+          "C_TEMP.pin2",
+          "C_USB.pin2",
+          "C_VM.pin2",
+          "C_VM_SENSE.pin2",
+          "C_VREG.pin2",
+          "C_VREG_IN.pin2",
+          "C_XIN.pin2",
+          "C_XOUT.pin2",
+          "D_PWR.cathode",
+          "D_TVS.pin1",
+          "J_DATA.EH1",
+          "J_DATA.EH2",
+          "J_DATA.EH3",
+          "J_DATA.EH4",
+          "J_DATA.GND1",
+          "J_DATA.GND2",
+          "J_PD.EH1",
+          "J_PD.EH2",
+          "J_PD.EH3",
+          "J_PD.EH4",
+          "J_PD.GND1",
+          "J_PD.GND2",
+          "Q_BUZZER.pin3",
+          "Q_STATUS_B.pin3",
+          "Q_STATUS_G.pin3",
+          "Q_STATUS_R.pin3",
+          "R_BUZZER_PD.pin2",
+          "R_CC1.pin2",
+          "R_REF_L.pin2",
+          "R_SA.pin2",
+          "R_SB.pin2",
+          "R_SLEEP.pin2",
+          "R_STATUS_PD_B.pin2",
+          "R_STATUS_PD_G.pin2",
+          "R_STATUS_PD_R.pin2",
+          "R_USB_SENSE_L.pin2",
+          "R_VM_L.pin2",
+          "TP_BOOT_GND.pin1",
+          "TP_GND.pin1",
+          "U_DRV.EP",
+          "U_DRV.GND",
+          "U_DRV.GND18",
+          "U_DRV.ROSC",
+          "U_ENCODER.DIR",
+          "U_ENCODER.GND",
+          "U_FLASH.EP",
+          "U_FLASH.GND",
+          "U_IA.GND",
+          "U_IA.REF2",
+          "U_IB.GND",
+          "U_IB.REF2",
+          "U_MCU.GND",
+          "U_MCU.TESTEN",
+          "U_TEMP.ADD0",
+          "Y_MCU.pin2",
+          "Y_MCU.pin4"
         ],
         [
           "U_PD.GND"
         ],
         [
-          "C_PD.pin2"
-        ],
-        [
-          "U_MCU.GND"
-        ],
-        [
-          "U_MCU.TESTEN"
-        ],
-        [
-          "C_IO1.pin2"
-        ],
-        [
-          "C_IO10.pin2"
-        ],
-        [
-          "C_IO22.pin2"
-        ],
-        [
+          "C_ENCODER_BULK.pin2",
           "C_IO33.pin2"
         ],
         [
           "C_IO42.pin2"
         ],
         [
-          "C_IO49.pin2"
-        ],
-        [
-          "C_DV23.pin2"
-        ],
-        [
           "C_DV50.pin2"
-        ],
-        [
-          "C_USB.pin2"
-        ],
-        [
-          "C_ADC.pin2"
-        ],
-        [
-          "C_VREG_IN.pin2"
         ],
         [
           "C_VREG_OUT.pin2"
         ],
         [
-          "U_FLASH.GND"
-        ],
-        [
-          "U_FLASH.EP"
-        ],
-        [
-          "C_FLASH.pin2"
-        ],
-        [
-          "Y_MCU.pin2"
-        ],
-        [
-          "Y_MCU.pin4"
-        ],
-        [
-          "C_XIN.pin2"
-        ],
-        [
-          "C_XOUT.pin2"
-        ],
-        [
-          "R_CC1.pin2"
-        ],
-        [
           "R_CC2.pin2"
-        ],
-        [
-          "R_USB_SENSE_L.pin2"
-        ],
-        [
-          "R_VM_L.pin2"
-        ],
-        [
-          "C_VM_SENSE.pin2"
         ],
         [
           "U_BUCK.GND"
         ],
         [
-          "C_BUCK_IN.pin2"
-        ],
-        [
-          "C_BUCK_OUT1.pin2"
-        ],
-        [
-          "C_BUCK_OUT2.pin2"
-        ],
-        [
-          "U_DRV.EP"
-        ],
-        [
-          "U_DRV.GND18"
-        ],
-        [
-          "U_DRV.ROSC"
-        ],
-        [
-          "U_DRV.GND"
-        ],
-        [
-          "C_VREG.pin2"
-        ],
-        [
           "C_DRV_LOGIC.pin2"
         ],
         [
-          "C_VM.pin2"
-        ],
-        [
-          "C_BULK.pin2"
-        ],
-        [
-          "R_SA.pin2"
-        ],
-        [
-          "R_SB.pin2"
-        ],
-        [
-          "U_IA.GND"
-        ],
-        [
-          "U_IA.REF2"
-        ],
-        [
-          "C_IA.pin2"
-        ],
-        [
-          "C_IADC_A.pin2"
-        ],
-        [
-          "U_IB.GND"
-        ],
-        [
-          "U_IB.REF2"
-        ],
-        [
-          "C_IB.pin2"
-        ],
-        [
-          "C_IADC_B.pin2"
-        ],
-        [
-          "R_REF_L.pin2"
-        ],
-        [
-          "C_REF.pin2"
-        ],
-        [
-          "R_SLEEP.pin2"
-        ],
-        [
+          "C_IA.pin2",
+          "C_IADC_B.pin2",
           "U_ESD.GND"
-        ],
-        [
-          "D_TVS.pin1"
         ],
         [
           "U_TEMP.GND"
         ],
         [
-          "U_TEMP.ADD0"
-        ],
-        [
-          "C_TEMP.pin2"
-        ],
-        [
-          "D_PWR.cathode"
-        ],
-        [
-          "Q_STATUS_R.pin3"
-        ],
-        [
-          "R_STATUS_PD_R.pin2"
-        ],
-        [
-          "Q_STATUS_G.pin3"
-        ],
-        [
-          "R_STATUS_PD_G.pin2"
-        ],
-        [
-          "Q_STATUS_B.pin3"
-        ],
-        [
-          "R_STATUS_PD_B.pin2"
-        ],
-        [
-          "Q_BUZZER.pin3"
-        ],
-        [
-          "R_BUZZER_PD.pin2"
-        ],
-        [
-          "C_BUZZER.pin2"
-        ],
-        [
-          "TP_GND.pin1"
-        ],
-        [
-          "TP_BOOT_GND.pin1"
-        ],
-        [
-          "U_ENCODER.GND"
-        ],
-        [
-          "U_ENCODER.DIR"
-        ],
-        [
-          "C_ENCODER.pin2"
-        ],
-        [
-          "C_ENCODER_BULK.pin2"
-        ],
-        [
           "R_PD_CFG.pin2"
-        ],
-        [
-          "C_ESD.pin2"
         ]
       ]
     },
@@ -301,9 +149,11 @@
           "U_PD.VBUS"
         ],
         [
+          "C_VM.pin1",
           "R_PD.pin1"
         ],
         [
+          "C_BULK.pin1",
           "R_VM_H.pin1"
         ],
         [
@@ -319,24 +169,7 @@
           "C_VCP.pin2"
         ],
         [
-          "C_VM.pin1"
-        ],
-        [
-          "C_BULK.pin1"
-        ],
-        [
           "D_TVS.pin2"
-        ]
-      ]
-    },
-    {
-      "net": "DATA_CC1",
-      "islands": [
-        [
-          "J_DATA.CC1"
-        ],
-        [
-          "R_CC1.pin1"
         ]
       ]
     },
@@ -344,50 +177,13 @@
       "net": "USB_DM",
       "islands": [
         [
-          "J_DATA.DM2"
-        ],
-        [
-          "J_DATA.DM1"
-        ],
-        [
-          "R_DM.pin2"
-        ],
-        [
+          "J_DATA.DM1",
+          "J_DATA.DM2",
+          "R_DM.pin2",
           "U_ESD.DM1"
         ],
         [
           "U_ESD.DM2"
-        ]
-      ]
-    },
-    {
-      "net": "USB_DP",
-      "islands": [
-        [
-          "J_DATA.DP1"
-        ],
-        [
-          "J_DATA.DP2"
-        ],
-        [
-          "R_DP.pin2"
-        ],
-        [
-          "U_ESD.DP1"
-        ],
-        [
-          "U_ESD.DP2"
-        ]
-      ]
-    },
-    {
-      "net": "DATA_CC2",
-      "islands": [
-        [
-          "J_DATA.CC2"
-        ],
-        [
-          "R_CC2.pin1"
         ]
       ]
     },
@@ -401,58 +197,15 @@
           "J_DATA.VBUS2"
         ],
         [
+          "C_ESD.pin1",
+          "D_DATA.anode",
           "R_USB_SENSE_H.pin1"
-        ],
-        [
-          "D_DATA.anode"
         ],
         [
           "U_ESD.VBUS"
         ],
         [
           "D_STATUS._POS"
-        ],
-        [
-          "C_ESD.pin1"
-        ]
-      ]
-    },
-    {
-      "net": "PD_GOOD",
-      "islands": [
-        [
-          "U_PD.PG"
-        ],
-        [
-          "R_PG.pin2"
-        ],
-        [
-          "U_MCU.GPIO10"
-        ]
-      ]
-    },
-    {
-      "net": "PD_CFG",
-      "islands": [
-        [
-          "U_PD.CFG1"
-        ],
-        [
-          "R_PD_CFG.pin1"
-        ]
-      ]
-    },
-    {
-      "net": "PD_VHV",
-      "islands": [
-        [
-          "U_PD.VHV"
-        ],
-        [
-          "R_PD.pin2"
-        ],
-        [
-          "C_PD.pin1"
         ]
       ]
     },
@@ -463,64 +216,53 @@
           "R_PG.pin1"
         ],
         [
-          "U_MCU.IOVDD49"
-        ],
-        [
+          "U_MCU.IOVDD49",
           "U_MCU.USB_VDD"
         ],
         [
+          "C_ADC.pin1",
+          "U_ENCODER.VDD3V3",
+          "U_ENCODER.VDD5V",
+          "U_MCU.ADC_AVDD",
+          "U_MCU.IOVDD42",
           "U_MCU.VREG_IN"
         ],
         [
-          "U_MCU.ADC_AVDD"
-        ],
-        [
-          "U_MCU.IOVDD42"
-        ],
-        [
+          "C_IO10.pin1",
+          "C_IO22.pin1",
+          "C_IO42.pin1",
+          "U_IA.REF1",
+          "U_IA.VS",
+          "U_MCU.IOVDD1",
+          "U_MCU.IOVDD10",
           "U_MCU.IOVDD33"
         ],
         [
           "U_MCU.IOVDD22"
         ],
         [
-          "U_MCU.IOVDD10"
-        ],
-        [
-          "U_MCU.IOVDD1"
-        ],
-        [
           "C_IO1.pin1"
-        ],
-        [
-          "C_IO10.pin1"
-        ],
-        [
-          "C_IO22.pin1"
         ],
         [
           "C_IO33.pin1"
         ],
         [
-          "C_IO42.pin1"
-        ],
-        [
           "C_IO49.pin1"
         ],
         [
-          "C_USB.pin1"
-        ],
-        [
-          "C_ADC.pin1"
+          "BZ1.pin1",
+          "C_TEMP.pin1",
+          "C_USB.pin1",
+          "D_BUZZER.cathode",
+          "TP_3V3.pin1",
+          "U_TEMP.V_POS"
         ],
         [
           "C_VREG_IN.pin1"
         ],
         [
+          "C_FLASH.pin1",
           "U_FLASH.VCC"
-        ],
-        [
-          "C_FLASH.pin1"
         ],
         [
           "R_FLASH_CS.pin1"
@@ -532,7 +274,8 @@
           "U_BUCK.FB"
         ],
         [
-          "L_BUCK.pin2"
+          "L_BUCK.pin2",
+          "R_PWR_LED.pin1"
         ],
         [
           "C_BUCK_OUT1.pin1"
@@ -544,23 +287,13 @@
           "U_DRV.VDD"
         ],
         [
+          "U_DRV.MS1",
+          "U_DRV.MS2",
+          "U_DRV.MS3",
           "U_DRV.RESET_N"
         ],
         [
-          "U_DRV.MS3"
-        ],
-        [
-          "U_DRV.MS2"
-        ],
-        [
-          "U_DRV.MS1"
-        ],
-        [
           "C_DRV_LOGIC.pin1"
-        ],
-        [
-          "U_IA.REF1",
-          "U_IA.VS"
         ],
         [
           "C_IA.pin1"
@@ -581,80 +314,19 @@
           "R_ENABLE.pin1"
         ],
         [
-          "U_TEMP.V_POS"
-        ],
-        [
-          "C_TEMP.pin1"
-        ],
-        [
           "R_TEMP_SDA.pin2"
         ],
         [
           "R_TEMP_SCL.pin2"
         ],
         [
-          "R_PWR_LED.pin1"
-        ],
-        [
-          "BZ1.pin1"
-        ],
-        [
-          "D_BUZZER.cathode"
-        ],
-        [
           "C_BUZZER.pin1"
-        ],
-        [
-          "TP_3V3.pin1"
-        ],
-        [
-          "U_ENCODER.VDD3V3",
-          "U_ENCODER.VDD5V"
         ],
         [
           "C_ENCODER.pin1"
         ],
         [
           "C_ENCODER_BULK.pin1"
-        ]
-      ]
-    },
-    {
-      "net": "QSPI_SS",
-      "islands": [
-        [
-          "U_MCU.QSPI_SS"
-        ],
-        [
-          "U_FLASH.CS"
-        ],
-        [
-          "R_FLASH_CS.pin2"
-        ],
-        [
-          "R_BOOT.pin1"
-        ]
-      ]
-    },
-    {
-      "net": "QSPI_SD1",
-      "islands": [
-        [
-          "U_MCU.QSPI_SD1"
-        ],
-        [
-          "U_FLASH.IO1"
-        ]
-      ]
-    },
-    {
-      "net": "QSPI_SD2",
-      "islands": [
-        [
-          "U_MCU.QSPI_SD2"
-        ],
-        [
-          "U_FLASH.IO2"
         ]
       ]
     },
@@ -670,47 +342,17 @@
       ]
     },
     {
-      "net": "QSPI_SCLK",
-      "islands": [
-        [
-          "U_MCU.QSPI_SCLK"
-        ],
-        [
-          "U_FLASH.CLK"
-        ]
-      ]
-    },
-    {
-      "net": "QSPI_SD3",
-      "islands": [
-        [
-          "U_MCU.QSPI_SD3"
-        ],
-        [
-          "U_FLASH.IO3"
-        ]
-      ]
-    },
-    {
       "net": "V1V1",
       "islands": [
         [
-          "U_MCU.DVDD50"
-        ],
-        [
+          "C_DV23.pin1",
+          "C_DV50.pin1",
+          "C_VREG_OUT.pin1",
+          "U_MCU.DVDD50",
           "U_MCU.VREG_OUT"
         ],
         [
           "U_MCU.DVDD23"
-        ],
-        [
-          "C_DV23.pin1"
-        ],
-        [
-          "C_DV50.pin1"
-        ],
-        [
-          "C_VREG_OUT.pin1"
         ]
       ]
     },
@@ -737,29 +379,13 @@
       ]
     },
     {
-      "net": "DATA_PRESENT",
-      "islands": [
-        [
-          "U_MCU.GPIO29"
-        ],
-        [
-          "R_USB_SENSE_H.pin2"
-        ],
-        [
-          "R_USB_SENSE_L.pin1"
-        ]
-      ]
-    },
-    {
       "net": "VM_SENSE",
       "islands": [
         [
           "U_MCU.GPIO28"
         ],
         [
-          "R_VM_H.pin2"
-        ],
-        [
+          "R_VM_H.pin2",
           "R_VM_L.pin1"
         ],
         [
@@ -782,20 +408,6 @@
       ]
     },
     {
-      "net": "LED_R",
-      "islands": [
-        [
-          "U_MCU.GPIO25"
-        ],
-        [
-          "Q_STATUS_R.pin1"
-        ],
-        [
-          "R_STATUS_PD_R.pin1"
-        ]
-      ]
-    },
-    {
       "net": "BUZZER_PWM",
       "islands": [
         [
@@ -810,10 +422,8 @@
       "net": "RUN",
       "islands": [
         [
+          "R_RUN.pin2",
           "U_MCU.RUN"
-        ],
-        [
-          "R_RUN.pin2"
         ],
         [
           "TP_RUN.pin1"
@@ -832,56 +442,6 @@
       ]
     },
     {
-      "net": "SWCLK",
-      "islands": [
-        [
-          "U_MCU.SWCLK"
-        ],
-        [
-          "TP_SWCLK.pin1"
-        ]
-      ]
-    },
-    {
-      "net": "XOUT",
-      "islands": [
-        [
-          "U_MCU.XOUT"
-        ],
-        [
-          "R_XOUT.pin1"
-        ]
-      ]
-    },
-    {
-      "net": "XIN",
-      "islands": [
-        [
-          "U_MCU.XIN"
-        ],
-        [
-          "Y_MCU.pin1"
-        ],
-        [
-          "C_XIN.pin1"
-        ]
-      ]
-    },
-    {
-      "net": "SLEEP",
-      "islands": [
-        [
-          "U_MCU.GPIO9"
-        ],
-        [
-          "U_DRV.SLEEP"
-        ],
-        [
-          "R_SLEEP.pin1"
-        ]
-      ]
-    },
-    {
       "net": "ENABLE_N",
       "islands": [
         [
@@ -896,41 +456,17 @@
       ]
     },
     {
-      "net": "DIR",
-      "islands": [
-        [
-          "U_MCU.GPIO7"
-        ],
-        [
-          "U_DRV.DIR"
-        ]
-      ]
-    },
-    {
-      "net": "STEP",
-      "islands": [
-        [
-          "U_MCU.GPIO6"
-        ],
-        [
-          "U_DRV.STEP"
-        ]
-      ]
-    },
-    {
       "net": "TEMP_SCL",
       "islands": [
         [
           "U_MCU.GPIO5"
         ],
         [
+          "U_ENCODER.SCL",
           "U_TEMP.SCL"
         ],
         [
           "R_TEMP_SCL.pin1"
-        ],
-        [
-          "U_ENCODER.SCL"
         ]
       ]
     },
@@ -966,75 +502,14 @@
       ]
     },
     {
-      "net": "LED_G",
-      "islands": [
-        [
-          "U_MCU.GPIO2"
-        ],
-        [
-          "Q_STATUS_G.pin1"
-        ],
-        [
-          "R_STATUS_PD_G.pin1"
-        ]
-      ]
-    },
-    {
-      "net": "BOOT_PAD",
-      "islands": [
-        [
-          "R_BOOT.pin2"
-        ],
-        [
-          "TP_BOOT.pin1"
-        ]
-      ]
-    },
-    {
-      "net": "XTAL_OUT",
-      "islands": [
-        [
-          "Y_MCU.pin3"
-        ],
-        [
-          "R_XOUT.pin2"
-        ],
-        [
-          "C_XOUT.pin1"
-        ]
-      ]
-    },
-    {
       "net": "BUCK_SW",
       "islands": [
         [
+          "C_BOOTSTRAP.pin2",
           "U_BUCK.SW"
         ],
         [
           "L_BUCK.pin1"
-        ],
-        [
-          "C_BOOTSTRAP.pin2"
-        ]
-      ]
-    },
-    {
-      "net": "LOGIC_IN",
-      "islands": [
-        [
-          "U_BUCK.VIN"
-        ],
-        [
-          "U_BUCK.EN"
-        ],
-        [
-          "C_BUCK_IN.pin1"
-        ],
-        [
-          "D_PD.cathode"
-        ],
-        [
-          "D_DATA.cathode"
         ]
       ]
     },
@@ -1087,63 +562,17 @@
       ]
     },
     {
-      "net": "A_MINUS",
-      "islands": [
-        [
-          "U_DRV.OUT1B"
-        ],
-        [
-          "J_MOTOR.A_MINUS"
-        ]
-      ]
-    },
-    {
       "net": "VREF",
       "islands": [
         [
           "U_DRV.REF"
         ],
         [
-          "R_REF_H.pin2"
-        ],
-        [
+          "R_REF_H.pin2",
           "R_REF_L.pin1"
         ],
         [
           "C_REF.pin1"
-        ]
-      ]
-    },
-    {
-      "net": "VREG",
-      "islands": [
-        [
-          "U_DRV.VREG"
-        ],
-        [
-          "C_VREG.pin1"
-        ]
-      ]
-    },
-    {
-      "net": "VCP",
-      "islands": [
-        [
-          "U_DRV.VCP"
-        ],
-        [
-          "C_VCP.pin1"
-        ]
-      ]
-    },
-    {
-      "net": "B_MINUS",
-      "islands": [
-        [
-          "U_DRV.OUT2B"
-        ],
-        [
-          "J_MOTOR.B_MINUS"
         ]
       ]
     },
@@ -1162,42 +591,6 @@
       ]
     },
     {
-      "net": "I_A_RAW",
-      "islands": [
-        [
-          "U_IA.OUT"
-        ],
-        [
-          "R_IA.pin1"
-        ]
-      ]
-    },
-    {
-      "net": "B_PLUS",
-      "islands": [
-        [
-          "R_SHUNT_B.pin2"
-        ],
-        [
-          "U_IB.IN_NEG"
-        ],
-        [
-          "J_MOTOR.B_PLUS"
-        ]
-      ]
-    },
-    {
-      "net": "PWR_LED_A",
-      "islands": [
-        [
-          "D_PWR.anode"
-        ],
-        [
-          "R_PWR_LED.pin2"
-        ]
-      ]
-    },
-    {
       "net": "STATUS_B_K",
       "islands": [
         [
@@ -1205,17 +598,6 @@
         ],
         [
           "R_STATUS_B.pin1"
-        ]
-      ]
-    },
-    {
-      "net": "STATUS_G_K",
-      "islands": [
-        [
-          "D_STATUS.G_NEG"
-        ],
-        [
-          "R_STATUS_G.pin1"
         ]
       ]
     },
@@ -1242,17 +624,6 @@
       ]
     },
     {
-      "net": "STATUS_G_C",
-      "islands": [
-        [
-          "R_STATUS_G.pin2"
-        ],
-        [
-          "Q_STATUS_G.pin2"
-        ]
-      ]
-    },
-    {
       "net": "STATUS_B_C",
       "islands": [
         [
@@ -1267,27 +638,11 @@
       "net": "BUZZER_SINK",
       "islands": [
         [
-          "BZ1.pin2"
+          "BZ1.pin2",
+          "D_BUZZER.anode"
         ],
         [
           "Q_BUZZER.pin2"
-        ],
-        [
-          "D_BUZZER.anode"
-        ]
-      ]
-    },
-    {
-      "net": "BUZZER_GATE",
-      "islands": [
-        [
-          "Q_BUZZER.pin1"
-        ],
-        [
-          "R_BUZZER_GATE.pin2"
-        ],
-        [
-          "R_BUZZER_PD.pin1"
         ]
       ]
     }

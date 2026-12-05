@@ -18,11 +18,11 @@
 | BUCK_BST | U_BUCK.BST | C_BOOTSTRAP.pin1 | Top | 0.20 mm | 1.406 mm |
 | KELVIN_A_POS | R_SHUNT_A.pin1 | U_IA.IN_POS | Top | 0.16 mm | 3.211 mm |
 
-Seven of the 70 named nets have verified copper between all their assigned pads. The three-terminal I_B_ADC net joins the 100 Ω filter resistor to GPIO27 and the 10 nF capacitor. The capacitor branch is 10.778 mm long. Filter grounding, noise and ADC settling still need review. KELVIN_A_POS ends on the amplifier input. Phase A still needs its negative pickup and winding power path. The board has 336 logical pin assignments, eleven physical traces including two local V3V3 segments, and zero vias.
+The independent copper check connects every assigned pad on 40 of 70 named nets. 30 nets still contain separate copper islands. The native board contains 287 trace records and 139 through vias, with a clipped GND reference on inner1. Each via uses a 0.60 mm land and a 0.30 mm drill. [Copper continuity and every open pad group](copper-audit.json)
 
-The straight CC1 escape crossed CC2 near (−10.648, 8.743) mm. A 0.10 mm top-layer search compared route orders around the full pad field and all four screw reserves. Starting with CC1 left no CC2 path in that search. Keeping the previous CC2 allowed an 11.116 mm CC1. The selected pair keeps that inward CC1 escape and shortens CC2 from 5.590 to 5.313 mm. The emitted CC lines have 0.628 mm minimum edge-to-edge clearance and at least 0.942 mm to the 6.4 mm square screw reserves. Every new route begins and ends on physical top pad copper.
+Trace records by layer are 179 top, 39 inner2 and 62 bottom. The independent check measures intersections of copper polygons, plated barrels and pads. The thirteen pinned native clearance checks also pass. [Native checks](check-copper.ts)
 
-A 0.45 mm top-layer search found no clear direct winding return for A_MINUS or B_MINUS, or regulation path for SENSE1 or SENSE2. Each phase-B differential pickup could escape alone. Neither order yielded both within 1.5 times their direct lengths in the local search. These paths, USB data, ground returns and motor power remain open. The source build checks trace, pad, hole, screw reserve, outline and cutout clearance. Two 0.72 mm USB courtyard overhangs remain. [Native placement report](placement.json) · [Endpoint and connectivity checks](check.py)
+The 31.4 mm board passes 25 of 59 electrical placement-distance targets. The assembly check moved the crystal clear of the USB center web. Both driver sense resistors pass the 4 mm pad-distance target. Their proposed wide return paths to the driver exposed pad still measure 5.386 and 6.083 mm against the 5 mm target. The critical routing gate also requires the two wide ground returns, Kelvin pickups and a continuous USB reference. Fabricator stackup, impedance and CAM checks remain open. [Placement distances](locality.json) · [Critical routing results](critical-routing.json)
 
 ## Motor and harness
 
