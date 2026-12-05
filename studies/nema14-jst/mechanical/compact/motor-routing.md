@@ -20,9 +20,11 @@ The full GLB comes from `assembly.circuit.json` through the project’s `circuit
 | BUCK_BST | U_BUCK.BST | C_BOOTSTRAP.pin1 | Top | 0.20 mm | 1.406 mm |
 | KELVIN_A_POS | R_SHUNT_A.pin1 | U_IA.IN_POS | Top | 0.16 mm | 3.211 mm |
 
-The four-layer native PCB and the independently read Gerber plots connect 45 of 70 named nets across all 336 assigned terminals. There are 25 open nets and 67 outstanding island joins. The board contains 358 trace records and 156 through vias. The native copper and plotted terminal-region checks report zero different-net shorts and zero clearance violations at 0.15 mm. [Copper connectivity](copper-audit.json) · [Gerber and drill readback](cam-readback.json)
+The four-layer native PCB and the independently read Gerber plots connect 45 of 70 named nets across all 336 assigned terminals. There are 25 open nets and 66 outstanding island joins. The board contains 359 trace records and 156 through vias. The native copper and plotted terminal-region checks report zero different-net shorts and zero clearance violations at 0.15 mm. [Copper connectivity](copper-audit.json) · [Gerber and drill readback](cam-readback.json)
 
 C_REF now sits on the bottom at (9.6, −6.8) mm. Its reference pad is 3.378 mm in plan from U_DRV.REF, versus 10.391 mm previously. A 2.164 mm trace joins C_REF to the VREF divider. A 3.199 mm trace joins its ground terminal to the local ground network. The driver REF pin is still isolated. One through via was removed. Three other trial branches approached the screw-head keepout and were discarded.
+
+C_ADC now sits on the bottom at (4.76, −0.84) mm. Both capacitor lands connect to the main ground and MCU ADC supply islands. Its supply land is 2.036 mm from ADC_AVDD in plan and meets the 3.5 mm Manhattan placement target at 2.735 mm. The bypass loop inductance has not been qualified.
 
 The power-good pull-up R_PG now reaches the main 3.3 V island through two 0.30 mm traces and a tented 0.60/0.30 mm through via at (−11.40, −13.72) mm. This location sits over the short base screw in plan. The modeled 4.50 mm head top is 1.80 mm below the 6.30 mm PCB underside. Verify the as-built screw seating and standoff on the fit fixture.
 
@@ -33,6 +35,8 @@ Both USB data nets now connect the two reversible receptacle contacts, the prote
 Only 12 of 23 screened top USB segments have a full-width reference beneath them. The 11 inner2 and 13 bottom segments lack a verified reference. The USB pair needs rerouting and a verified impedance stack. Wide driver returns and complete Kelvin pickup branches also remain open. [Critical paths](critical-routing.json)
 
 The rebuilt assembly passes six interference and registration checks, 37 connector-motion sweeps and all 13 native copper checks. Native placement reports the two intended 0.72 mm USB mating-edge overhangs. The 96 fitted bodies have zero modeled volumetric overlaps. [Enclosure results](solid-checks.json) · [Motion results](reach-checks.json)
+
+At the authored 0.15 mm clearance, the widest single top-layer trace that can escape the package’s foreign lands from the exposed pad is approximately 0.421 mm. The 0.60 mm return therefore needs a layer transition, even if surrounding parts move. [Footprint calculation](return-via-window.json)
 
 A 0.60 mm ground return can reach a via beside the A4988 exposed pad only within a small pocket between driver pins. At 0.15 mm foreign-copper clearance, the best via center is 0.226 mm from the nearest solder land. With a 0.30 mm drill, a 0.60 mm via land overlaps a solder land by at least 0.074 mm. Shrinking the via land to 0.45 mm leaves only 0.001 mm nominal separation. This calculation excludes neighboring components and board traces, so their placement cannot improve the bound. A filled, copper-capped exposed-pad via requires fabricator and assembler approval for the selected stackup and paste pattern. [Measured via window](return-via-window.json) · [Reproduce the measurement](measure-return-via.py) · [Exposed-pad process options](../../experiments/ep-process/fab-review-notes.md)
 
@@ -48,7 +52,7 @@ The fastened enclosure check tests the case, installed screws, seated plugs and 
 
 The compact Gerber and Excellon plots reproduce 45 connected nets and 25 open nets across 336 assigned terminals. There are zero shorts or sub-0.15 mm gaps between copper regions identified by different assigned nets. The plots contain 164 distinct plated drills and slots and six non-plated holes at the expected coordinates and dimensions. Each of the 156 tented via drills is covered on both sides. The seven bottom test points are paste-free. Thirty-eight copper regions have no assigned terminal, so their net identity needs review. [CAM report](cam-readback.json)
 
-The corrected development stencil has 298 top and 65 bottom apertures. The production plots now cover all 28 A4988 perimeter leads, all eight leads on each INA240, and all four D_STATUS lands. They exclude the four DNP encoder capacitor lands. The additional openings follow the installed rounded copper lands at 1:1. The existing A4988 exposed-pad aperture is unchanged. Stencil foil thickness, exposed-pad coverage, paste transfer and the assembler's process still require review.
+The corrected development stencil has 296 top and 67 bottom apertures. The production plots now cover all 28 A4988 perimeter leads, all eight leads on each INA240, and all four D_STATUS lands. They exclude the four DNP encoder capacitor lands. The additional openings follow the installed rounded copper lands at 1:1. The existing A4988 exposed-pad aperture is unchanged. Stencil foil thickness, exposed-pad coverage, paste transfer and the assembler's process still require review.
 
 Run `python3 mechanical/compact/check-cam-export.py /tmp/nema14-cam-review` from the study root with Bun dependencies, Shapely and the pinned Gerbonara reader installed. A new output directory receives the actual review plots and measured report. The command returns a failing release result while opens or fitted stencil omissions remain.
 

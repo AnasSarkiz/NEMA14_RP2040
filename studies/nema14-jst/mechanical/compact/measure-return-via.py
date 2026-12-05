@@ -45,18 +45,31 @@ def measure(board):
 
     # Expand foreign lands by half the return width plus the board clearance.
     # Each remaining connected region can carry the return centreline.
-    barriers = unary_union([
-        land.buffer(clearance + width / 2, quad_segs=128)
-        for pin, land in lands if pin.get("subcircuit_connectivity_map_key") != ground
+    foreign_lands = unary_union([
+        land for pin, land in lands if pin.get("subcircuit_connectivity_map_key") != ground
     ])
     half_x, half_y = pcb["width"] / 2, pcb["height"] / 2
     frame = box(-half_x, -half_y, half_x, half_y)
-    free = frame.difference(barriers)
-    areas = [free] if free.geom_type == "Polygon" else free.geoms
-    ep_access = ep.buffer(width / 2 - 1e-6)
-    available = unary_union([
-        area for area in areas if area.intersection(ep_access).area > 1e-9
-    ])
+
+    def reachable_from_ep(trace_width):
+        free = frame.difference(foreign_lands.buffer(clearance + trace_width / 2, quad_segs=128))
+        areas = [free] if free.geom_type == "Polygon" else free.geoms
+        ep_access = ep.buffer(trace_width / 2 - 1e-6)
+        return unary_union([area for area in areas if area.intersection(ep_access).area > 1e-9])
+
+    available = reachable_from_ep(width)
+    # Find the width at which the perimeter lands close the final planar exit.
+    # Ground pins are legal copper for this route. Other board copper is absent.
+    escape_bracket = None
+    if not available.intersects(frame.boundary):
+        escape_low, escape_high = 0.0, width
+        for _ in range(18):
+            mid = (escape_low + escape_high) / 2
+            if reachable_from_ep(mid).intersects(frame.boundary):
+                escape_low = mid
+            else:
+                escape_high = mid
+        escape_bracket = [escape_low, escape_high]
 
     def off_land_centres(radius):
         expanded = unary_union([land.buffer(radius, quad_segs=128) for _, land in lands])
@@ -79,6 +92,7 @@ def measure(board):
         "different_net_clearance_mm": clearance,
         "drill_mm": drill,
         "reaches_board_edge": available.intersects(frame.boundary),
+        "maximum_planar_exit_width_bracket_mm": escape_bracket,
         "best_centre_to_nearest_land_mm": round(low, 5),
         "best_drill_edge_to_land_mm": round(low - drill / 2, 5),
         "via_lands": [
