@@ -1,6 +1,6 @@
 # NEMA14 JST
 
-The active controller and assembled CAD use a 31.4 mm PCB in a 35 mm case with a small service-tool opening for the motor harness. The first copper pass adds PD_CC2, I_B_RAW and the phase-A positive Kelvin pickup. Full routing remains open. [Dimensioned comparison, measurements, assembly and coupon](mechanical/compact/README.md)
+The active controller and assembled CAD use a 31.4 mm PCB in a 35 mm case with a small service-tool opening for the motor harness. The power-port CC1 and CC2 lines and the phase-B raw and ADC sense nets have pad-to-pad copper. The phase-A positive Kelvin pickup is also routed. Full routing remains open. [Dimensioned comparison, measurements, assembly and coupon](mechanical/compact/README.md)
 
 [Motor assembly, 3D download and routed copper](mechanical/compact/motor-routing.md)
 

@@ -5,7 +5,7 @@ root=Path("mechanical/compact")
 read=lambda f:json.loads(Path(f).read_text())
 board=read(root/"board.circuit.json")
 def types(j,k):return [r for r in j if r["type"]==k]
-# This development entrypoint contains just its two reviewed V3V3 seeds.
+# Check the compact board, including the two reviewed V3V3 segments.
 pcb, = types(board,'pcb_board')
 assert (pcb['width'],pcb['height'],pcb['num_layers']) == (31.4,31.4,4)
 expected_seeds=sorted(seed['id'] for seed in read(root/'seed-geometry.json'))
@@ -23,18 +23,40 @@ assert set(source[pickup['source_trace_id']]['connected_source_port_ids'])=={p['
 assert all(math.hypot(end['x']-pt['x'],end['y']-pt['y'])<1e-5 for end,pt in zip(ends,[pickup_route[0],pickup_route[-1]]))
 assert all(pt['route_type']=='wire' and pt['layer']=='top' and abs(pt['width']-.16)<1e-6 for pt in pickup_route)
 assert len(physical)==len(expected_seeds)+len(signals)+1
+# Build physical connected components from actual native endpoints, including
+# three-terminal nets that need two separate copper branches.
+nets_by_name={n['name']:n['source_net_id'] for n in types(board,'source_net')}
+pin_by_id={p['source_port_id']:p for p in types(board,'source_port')}
+part_by_id={p['source_component_id']:p['name'] for p in types(board,'source_component')}
+def selector(port):
+    pin=pin_by_id[port['source_port_id']]
+    return f".{part_by_id[pin['source_component_id']]} > .{pin['name']}"
+links={}
 for signal in signals:
-    trace=named['ROUTE_'+signal['net']]
+    trace=named['ROUTE_'+signal.get('branch',signal['net'])]
     route=trace['route']
     ends=[route[0]['start_pcb_port_id'],route[-1]['end_pcb_port_id']]
     ports=[next(p for p in types(board,'pcb_port') if p['pcb_port_id']==pid) for pid in ends]
     assert all(p['route_type']=='wire' and p['layer']=='top' and abs(p['width']-signal['width'])<1e-6 for p in route)
     assert all(math.hypot(port['x']-point['x'],port['y']-point['y'])<1e-5 for port,point in zip(ports,[route[0],route[-1]]))
-    net=next(n for n in types(board,'source_net') if n['name']==signal['net'])
-    intended={pid for t in source.values() if net['source_net_id'] in t.get('connected_source_net_ids',[]) for pid in t['connected_source_port_ids']}
-    assert len(intended)==2 and {p['source_port_id'] for p in ports}==intended
+    for port,point in zip(ports,[route[0],route[-1]]):
+        assert point['layer'] in port['layers']
+        assert any(pad.get('pcb_port_id')==port['pcb_port_id'] and
+                   (pad.get('layer')==point['layer'] or point['layer'] in pad.get('layers',[]))
+                   for pad in types(board,'pcb_smtpad')+types(board,'pcb_plated_hole'))
+    assert [selector(p) for p in ports]==[signal['from'],signal['to']]
+    pair={p['source_port_id'] for p in ports}
+    assert pair==set(source[trace['source_trace_id']]['connected_source_port_ids'])
+    links.setdefault(signal['net'],[]).append(pair)
+for name,edges in links.items():
+    intended={p for t in source.values() if nets_by_name[name] in t.get('connected_source_net_ids',[]) for p in t['connected_source_port_ids']}
+    reached={next(iter(edges[0]))}
+    for _ in edges:
+        for edge in edges:
+            if reached & edge:reached.update(edge)
+    assert reached==intended and all(edge<=reached for edge in edges),f"Open or misassigned copper on {name}"
 assert not types(board,'pcb_via')
-print(f"31.4 mm development board: {len(signals)} complete two-terminal nets, one shunt sense branch, two local V3V3 seeds and zero vias.")
+print(f"31.4 mm development board: {len(links)} complete named nets, one shunt sense branch, two local V3V3 segments and zero vias.")
 def bom(j):
     return {e['name']:{k:e[k]for k in ('manufacturer_part_number','resistance','capacitance','inductance','supplier_part_numbers') if k in e} for e in types(j,'source_component')}
 def logical(j):

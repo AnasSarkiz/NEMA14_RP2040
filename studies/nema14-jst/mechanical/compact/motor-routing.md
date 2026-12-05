@@ -1,4 +1,4 @@
-# NEMA14 JST motor assembly and first routed copper
+# NEMA14 JST motor assembly and routed copper
 
 ![Motor assembly, shaft face and native routed copper](motor-routing.png)
 
@@ -8,13 +8,18 @@
 
 | Net or branch | From | To | Layer | Width | Native length |
 |---|---|---|---|---:|---:|
-| PD_CC2 | J_PD.CC2 | U_PD.CC2 | Top | 0.20 mm | 5.590 mm |
+| PD_CC1 | U_PD.CC1 | J_PD.CC1 | Top | 0.20 mm | 11.116 mm |
+| PD_CC2 | J_PD.CC2 | U_PD.CC2 | Top | 0.20 mm | 5.313 mm |
 | I_B_RAW | U_IB.OUT | R_IB.pin1 | Top | 0.20 mm | 13.858 mm |
+| I_B_ADC | R_IB.pin2 | U_MCU.GPIO27 | Top | 0.20 mm | 8.378 mm |
+| I_B_ADC | R_IB.pin2 | C_IADC_B.pin1 | Top | 0.20 mm | 10.778 mm |
 | KELVIN_A_POS | R_SHUNT_A.pin1 | U_IA.IN_POS | Top | 0.16 mm | 3.211 mm |
 
-The two named two-terminal nets have copper from pad to pad. KELVIN_A_POS connects one input of the differential current-sense channel. Its return and the high-current branch at the shunt remain open, so Kelvin performance is unverified. The board has 70 named nets, 336 logical pin assignments, five physical traces including the two earlier V3V3 segments, and zero vias. Complete motor power paths, the other sense pickups, PD_CC1, USB data routing and returns still need work. A PD_CC1 candidate intersected a screw keepout. The first top-side phase-A negative sense candidate required a wide detour around other copper and was left out.
+Four of the 70 named nets have verified copper between all their assigned pads. The three-terminal I_B_ADC net joins the 100 Ω filter resistor to GPIO27 and the 10 nF capacitor. The capacitor branch is 10.778 mm long. Filter grounding, noise and ADC settling still need review. KELVIN_A_POS ends on the amplifier input. Phase A still needs its negative pickup and winding power path. The board has 336 logical pin assignments, eight physical traces including two local V3V3 segments, and zero vias.
 
-The TSX entrypoint owns the three new paths. The existing build checks trace, pad, hole, keepout, edge and cutout clearance against the full compact board. The compact verification also checks both endpoints of each added path and its native width and layer. Two existing 0.72 mm USB courtyard overhangs remain. [Native placement report](placement.json) · [Build checks](check.py)
+The straight CC1 escape crossed CC2 near (−10.648, 8.743) mm. A 0.10 mm top-layer search compared route orders around the full pad field and all four screw reserves. Starting with CC1 left no CC2 path in that search. Keeping the previous CC2 allowed an 11.116 mm CC1. The selected pair keeps that inward CC1 escape and shortens CC2 from 5.590 to 5.313 mm. The emitted CC lines have 0.628 mm minimum edge-to-edge clearance and at least 0.942 mm to the 6.4 mm square screw reserves. Every new route begins and ends on physical top pad copper.
+
+A 0.45 mm top-layer search found no clear direct winding return for A_MINUS or B_MINUS, or regulation path for SENSE1 or SENSE2. Each phase-B differential pickup could escape alone. Neither order yielded both within 1.5 times their direct lengths in the local search. These paths, USB data, ground returns and motor power remain open. The source build checks trace, pad, hole, screw reserve, outline and cutout clearance. Two 0.72 mm USB courtyard overhangs remain. [Native placement report](placement.json) · [Endpoint and connectivity checks](check.py)
 
 ## Motor and harness
 
