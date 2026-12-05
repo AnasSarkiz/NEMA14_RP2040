@@ -1,6 +1,8 @@
 # NEMA14 JST
 
-The active controller and assembled CAD use a 31.4 mm PCB in a 35 mm case with a small service-tool opening for the motor harness. This is an unrouted development review. [Dimensioned comparison, measurements, assembly and coupon](mechanical/compact/README.md)
+The active controller and assembled CAD use a 31.4 mm PCB in a 35 mm case with a small service-tool opening for the motor harness. The first copper pass adds PD_CC2, I_B_RAW and the phase-A positive Kelvin pickup. Full routing remains open. [Dimensioned comparison, measurements, assembly and coupon](mechanical/compact/README.md)
+
+[Motor assembly, 3D download and routed copper](mechanical/compact/motor-routing.md)
 
 [Motorcontrol flat-top adaptation, prints and cross-checks](mechanical/compact/flat-top.md)
 

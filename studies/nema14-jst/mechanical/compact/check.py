@@ -10,9 +10,31 @@ pcb, = types(board,'pcb_board')
 assert (pcb['width'],pcb['height'],pcb['num_layers']) == (31.4,31.4,4)
 expected_seeds=sorted(seed['id'] for seed in read(root/'seed-geometry.json'))
 assert len(expected_seeds)==2
-assert sorted(trace['pcb_trace_id'] for trace in types(board,'pcb_trace'))==expected_seeds
+physical = types(board,'pcb_trace')
+source = {t['source_trace_id']:t for t in types(board,'source_trace')}
+named = {source[t['source_trace_id']].get('name'):t for t in physical if t['pcb_trace_id'] not in expected_seeds}
+assert set(expected_seeds).issubset(t['pcb_trace_id'] for t in physical)
+signals = read('src/compact/routed-signals.json')
+pickup=named['KELVIN_A_POS']
+pickup_route=pickup['route']
+pickup_ports=[pickup_route[0]['start_pcb_port_id'],pickup_route[-1]['end_pcb_port_id']]
+ends=[next(p for p in types(board,'pcb_port') if p['pcb_port_id']==pid) for pid in pickup_ports]
+assert set(source[pickup['source_trace_id']]['connected_source_port_ids'])=={p['source_port_id'] for p in ends}
+assert all(math.hypot(end['x']-pt['x'],end['y']-pt['y'])<1e-5 for end,pt in zip(ends,[pickup_route[0],pickup_route[-1]]))
+assert all(pt['route_type']=='wire' and pt['layer']=='top' and abs(pt['width']-.16)<1e-6 for pt in pickup_route)
+assert len(physical)==len(expected_seeds)+len(signals)+1
+for signal in signals:
+    trace=named['ROUTE_'+signal['net']]
+    route=trace['route']
+    ends=[route[0]['start_pcb_port_id'],route[-1]['end_pcb_port_id']]
+    ports=[next(p for p in types(board,'pcb_port') if p['pcb_port_id']==pid) for pid in ends]
+    assert all(p['route_type']=='wire' and p['layer']=='top' and abs(p['width']-signal['width'])<1e-6 for p in route)
+    assert all(math.hypot(port['x']-point['x'],port['y']-point['y'])<1e-5 for port,point in zip(ports,[route[0],route[-1]]))
+    net=next(n for n in types(board,'source_net') if n['name']==signal['net'])
+    intended={pid for t in source.values() if net['source_net_id'] in t.get('connected_source_net_ids',[]) for pid in t['connected_source_port_ids']}
+    assert len(intended)==2 and {p['source_port_id'] for p in ports}==intended
 assert not types(board,'pcb_via')
-print("31.4 mm four-layer development board: two reviewed copper seeds, zero vias; full routing remains open.")
+print(f"31.4 mm development board: {len(signals)} complete two-terminal nets, one shunt sense branch, two local V3V3 seeds and zero vias.")
 def bom(j):
     return {e['name']:{k:e[k]for k in ('manufacturer_part_number','resistance','capacitance','inductance','supplier_part_numbers') if k in e} for e in types(j,'source_component')}
 def logical(j):

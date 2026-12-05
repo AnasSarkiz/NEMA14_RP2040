@@ -32,7 +32,19 @@ def from_native(element):
     return solid(trimesh.Trimesh(vertices=pts,faces=np.arange(len(pts)).reshape(-1,3)))
 native={x['cad_component_id'][19:-4]:from_native(x) for x in read('assembly.circuit.json')
         if x.get('cad_component_id','').startswith('compact_mechanical_')}
-case=union(native[k] for k in ('base','lid','receiver','short','long','sleeves'))
+fixture=union(native[k] for k in ('base','lid','receiver','short','long','sleeves'))
+motor=union([native['motor-frame'],native['motor-shaft']])
+leads=union(native[k] for k in ('lead-a-plus','lead-a-minus','lead-b-plus','lead-b-minus'))
+case=fixture+motor
+assert abs(fixture.min_gap(motor,2)-1)<.002
+assert np.allclose(native['motor-shaft'].bounding_box(),[-2.5,-2.5,-58.2,2.5,2.5,-34.2],atol=.002)
+assert np.allclose(native['motor-frame'].bounding_box(),[-17.6,-17.6,-36.2,17.6,17.6,-6],atol=.002)
+# At each mounting position the shaft face has a bore and the rear stays solid.
+frame=native['motor-frame']
+for x in (-13,13):
+    for y in (-13,13):
+        assert volume(box(x-.25,x+.25,y-.25,y+.25,-34.1,-30.3),frame)==0
+        assert abs(volume(box(x-.25,x+.25,y-.25,y+.25,-6.5,-6.1),frame)-.1)<1e-5
 bounds=read('fitted-bounds.json')
 X=[sum(bounds[k][0])/2 for k in ('J_PD','J_DATA')]
 # The reviewed plug has a 6.65 mm metal pilot in front of its shoulder.
@@ -74,6 +86,7 @@ with tempfile.TemporaryDirectory() as tmp:
         return solid(trimesh.load_mesh(dest))
     jst=union([export('housing-travel'),export('tool-travel')])
     results={'motor_housing_harness_tool_vs_fastened_shell':expect_clear('jst',jst,case)}
+    results['installed_leads_vs_enclosure_and_screws']=expect_clear('installed harness',leads,fixture)
     # At the panel alone apply .30 assembled offset and .15 cut-edge loss to the grown part.
     shell_band=box(15.99,17.51,-11,3,5,14)
     jst_panel=union([box(11.58,27.49,-7.05,-.95,7.5,11.4),
@@ -82,7 +95,7 @@ with tempfile.TemporaryDirectory() as tmp:
     for name,cable in cables.items():
         for i,label in enumerate(['J_PD','J_DATA']):
             moving=usb(X[i],cable,12,.45,True)
-            results[name+' '+label+' approach/seating/removal vs shell,hardware,fixture']=expect_clear(label,moving,case)
+            results[name+' '+label+' approach/seating/removal vs shell,hardware,fixture']=expect_clear(label,moving,case+leads)
             other_parts=[box(*b[0],*b[1],*b[2]) for n,b in bounds.items() if n!=label]
             other_parts.append(box(-15.7,15.7,-15.7,15.7,6.3,7.9))
             results[name+' '+label+' vs board/neighbors']=expect_clear(label+' PCB',usb(X[i],cable,12,.1,True),union(other_parts))

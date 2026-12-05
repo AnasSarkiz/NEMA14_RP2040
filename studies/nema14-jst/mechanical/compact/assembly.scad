@@ -9,6 +9,7 @@ show_grip=false;
 include <service-motion.scad>
 include <flat-shell.scad>
 include <reach-plugs.scad>
+include <motor.scad>
 module board(){difference(){
  block(-pcb/2,-pcb/2,bottom,pcb,pcb,thick);
  B()translate([0,0,bottom-.01])cylinder(d=4.4,h=thick+.02);
@@ -55,6 +56,16 @@ else if(mode=="housing-travel")motion_envelope();
 else if(mode=="tool-travel")service_tool_sweep();
 else if(mode=="reach-tray")intersection(){base();coupon_strip();}
 else if(mode=="reach-cover")intersection(){lid();coupon_strip();}
+else if(mode=="motor-frame")motor_frame();
+else if(mode=="motor-shaft")motor_shaft();
+else if(mode=="lead-a-plus")installed_lead(0);
+else if(mode=="lead-a-minus")installed_lead(1);
+else if(mode=="lead-b-plus")installed_lead(2);
+else if(mode=="lead-b-minus")installed_lead(3);
+else if(mode=="motor-fit")intersection(){
+ union(){motor_frame();motor_shaft();}
+ union(){receiver();base();lid();short();long();sleeves();motion_envelope();service_tool_sweep();access_ports();}
+}
 else if(mode=="receiver")receiver();else if(mode=="sleeves")sleeves();
 else if(mode=="short")short();else if(mode=="long")long();else if(mode=="housing")motor_grip_plastic();
 else if(mode=="base")base();else if(mode=="lid")lid();
@@ -66,6 +77,7 @@ else{
  if(mode!="top"){
  color("#d8dfdc")translate([0,0,e?34:0])lid();
  color("#347389")translate([0,0,e?40:0])long();}
- if(!e)service_motion(service_travel,show_grip);
+ if(mode=="motor-assembly"){installed_motor();motor_grip_plastic();}
+ else if(!e)service_motion(service_travel,show_grip);
  if(show_plugs && !e)access_ports();
 }

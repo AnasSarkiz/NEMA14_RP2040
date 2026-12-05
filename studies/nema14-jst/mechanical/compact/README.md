@@ -1,6 +1,6 @@
 # NEMA14 JST compact service study
 
-[Closed-case access, tolerances and fit gauge](reach.md) · [Flat-top enclosure, matched Motorcontrol reference views and print checks](flat-top.md)
+[Motor assembly and first routed copper](motor-routing.md) · [Closed-case access, tolerances and fit gauge](reach.md) · [Flat-top enclosure, matched Motorcontrol reference views and print checks](flat-top.md)
 
 ![Dimensioned motor access comparison](compact-access.png)
 
@@ -26,7 +26,7 @@ The gray receiver is a **bench fixture**. The 14HM11-0404S C14 drawing verifies 
 
 The controller derives from the [frozen NEMA14 WAGO source](https://github.com/AnasSarkiz/NEMA14_RP2040_V2/tree/1bedc87e95d88da2487e9e01c44a7dc101105816). The compact access predecessor was local commit `38178b2`. The four motor pins remain 1 black A+, 2 green A−, 3 red B+, 4 blue B−. Two 50 mΩ shunts, both INA240A1 PW channels, 100 Ω/10 nF filters, GPIO26/27 sensing and eight authored power/Kelvin branches remain present. The optional bottom encoder, its top DNP capacitors, seven paste-free bottom probe points and mirrored square bottom ts logo remain in the board. [Electrical and mechanical comparison against the earlier project entry](checks.json)
 
-The native output contains 70 named nets and 336 connected pin/net assignments. Two checked local V3V3 traces and zero vias are present. Routing, physical Kelvin pickup, copper connectivity and fabrication checks remain open. Native placement reports two USB courtyard overhangs of 0.72 mm. The swept housing, tool and cable clear the fastened enclosure in the nominal geometry. An intentional 0.512 mm³ intersection verifies that the collision test detects contact. [Native placement](placement.json) · [Solid checks](solid-checks.json) · [Native 3D loader checks](viewer-check.json)
+The native output contains 70 named nets and 336 connected pin/net assignments. Three new routed paths and the two local V3V3 segments are present, with zero vias. Routing, physical Kelvin pickup, copper connectivity and fabrication checks remain open. Native placement reports two USB courtyard overhangs of 0.72 mm. The swept housing, tool and cable clear the fastened enclosure in the nominal geometry. An intentional 0.512 mm³ intersection verifies that the collision test detects contact. [Native placement](placement.json) · [Solid checks](solid-checks.json) · [Native 3D loader checks](viewer-check.json)
 
 ### Reproduce and inspect
 
