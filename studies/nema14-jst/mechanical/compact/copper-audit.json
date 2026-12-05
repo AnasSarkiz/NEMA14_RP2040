@@ -1,11 +1,11 @@
 {
-  "input_sha256": "50dc5e14e06cdc7b1b797994ac4a9fcc81109082b8c30f90d804728b8cc7b82a",
+  "input_sha256": "e21093a8162276ed1ea12ead6af80ec7c0558d7af485cfeeee4b6ebfa5ad4ab9",
   "scope": "Independent Circuit JSON polygonal copper; not CAM, impedance, thermal or hardware validation",
   "round_curve_quad_segments": 128,
   "numerical_comparison_tolerance_mm": 1e-06,
-  "pcb_traces": 359,
+  "pcb_traces": 361,
   "pcb_vias": 156,
-  "copper_primitives": 2230,
+  "copper_primitives": 2219,
   "layers_checked": [
     "top",
     "inner1",
@@ -72,6 +72,7 @@
           "Q_STATUS_R.pin3",
           "R_BUZZER_PD.pin2",
           "R_CC1.pin2",
+          "R_PD_CFG.pin2",
           "R_REF_L.pin2",
           "R_SA.pin2",
           "R_SB.pin2",
@@ -122,9 +123,6 @@
         ],
         [
           "U_BUCK.GND"
-        ],
-        [
-          "R_PD_CFG.pin2"
         ]
       ]
     },
@@ -189,6 +187,7 @@
         [
           "BZ1.pin1",
           "C_ADC.pin1",
+          "C_DRV_LOGIC.pin1",
           "C_IA.pin1",
           "C_IO10.pin1",
           "C_IO22.pin1",
@@ -201,9 +200,11 @@
           "R_FLASH_CS.pin1",
           "R_PG.pin1",
           "R_PWR_LED.pin1",
+          "R_REF_H.pin1",
           "R_RUN.pin1",
           "R_TEMP_SDA.pin2",
           "TP_3V3.pin1",
+          "U_DRV.VDD",
           "U_ENCODER.VDD3V3",
           "U_ENCODER.VDD5V",
           "U_IA.REF1",
@@ -240,11 +241,6 @@
         ],
         [
           "C_BUCK_OUT2.pin1"
-        ],
-        [
-          "C_DRV_LOGIC.pin1",
-          "R_REF_H.pin1",
-          "U_DRV.VDD"
         ],
         [
           "U_DRV.MS1",

@@ -20,9 +20,11 @@ The full GLB comes from `assembly.circuit.json` through the project’s `circuit
 | BUCK_BST | U_BUCK.BST | C_BOOTSTRAP.pin1 | Top | 0.20 mm | 1.406 mm |
 | KELVIN_A_POS | R_SHUNT_A.pin1 | U_IA.IN_POS | Top | 0.16 mm | 3.211 mm |
 
-The four-layer native PCB and the independently read Gerber plots connect 45 of 70 named nets across all 336 assigned terminals. There are 25 open nets and 66 outstanding island joins. The board contains 359 trace records and 156 through vias. The native copper and plotted terminal-region checks report zero different-net shorts and zero clearance violations at 0.15 mm. [Copper connectivity](copper-audit.json) · [Gerber and drill readback](cam-readback.json)
+The four-layer native PCB and the independently read Gerber plots connect 45 of 70 named nets across all 336 assigned terminals. There are 25 open nets and 64 outstanding island joins. The board contains 361 trace records and 156 through vias. The native copper and plotted terminal-region checks report zero different-net shorts and zero clearance violations at 0.15 mm. [Copper connectivity](copper-audit.json) · [Gerber and drill readback](cam-readback.json)
 
 C_REF now sits on the bottom at (9.6, −6.8) mm. Its reference pad is 3.378 mm in plan from U_DRV.REF, versus 10.391 mm previously. A 2.164 mm trace joins C_REF to the VREF divider. A 3.199 mm trace joins its ground terminal to the local ground network. The driver REF pin is still isolated. One through via was removed. Three other trial branches approached the screw-head keepout and were discarded.
+
+The buck output now feeds U_DRV.VDD, C_DRV_LOGIC and the reference divider through a 10.835 mm, 0.16 mm inner2 logic-supply branch. R_PD_CFG now sits below its controller at (−10.92, 8.12) mm. The bottom configuration trace shortened from 27.300 to 0.909 mm. Its other land joins the main ground island. The separate winding supply and current returns remain open.
 
 C_ADC now sits on the bottom at (4.76, −0.84) mm. Both capacitor lands connect to the main ground and MCU ADC supply islands. Its supply land is 2.036 mm from ADC_AVDD in plan and meets the 3.5 mm Manhattan placement target at 2.735 mm. The bypass loop inductance has not been qualified.
 
