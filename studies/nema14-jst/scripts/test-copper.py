@@ -23,6 +23,33 @@ class GeometryRegression(unittest.TestCase):
   b=fixture();b.append({'type':'pcb_via','pcb_via_id':'V','x':2,'y':0,'outer_diameter':.45,'hole_diameter':.3,'layers':['inner1','inner2'],'subcircuit_connectivity_map_key':'N'});self.assertFalse(self.run_board(b)['full_board_connectivity_pass'])
  def test_independent_screen_rejects_via_pad_gap_below_rule(self):
   b=fixture();b=[e for e in b if e['type']!='pcb_trace'];next(e for e in b if e.get('pcb_smtpad_id')=='0')['width']=2;b.append({'type':'source_net','subcircuit_connectivity_map_key':'OTHER','name':'CP2'});b.append({'type':'pcb_via','pcb_via_id':'V','x':1.331,'y':0,'outer_diameter':.45,'hole_diameter':.3,'layers':['top','inner1','inner2','bottom'],'subcircuit_connectivity_map_key':'OTHER'});r=self.run_board(b);self.assertFalse(r['geometric_clearance_pass']);self.assertEqual(len(r['clearance_violations']),1);self.assertAlmostEqual(r['clearance_violations'][0]['clearance_mm'],.106,places=5)
+ def test_missing_assigned_solder_land_fails_connectivity(self):
+  b=[row for row in fixture() if row.get('pcb_smtpad_id')!='1']
+  r=self.run_board(b)
+  self.assertEqual(r['missing_terminals'],[{'net':'GND','pin':'TEST.P1','pcb_port_id':'1','reason':'missing copper land'}])
+  self.assertFalse(r['full_board_connectivity_pass'])
+ def test_missing_assigned_pcb_port_fails_connectivity(self):
+  b=[row for row in fixture() if not (row['type'] in {'pcb_port','pcb_smtpad'} and row.get('pcb_port_id')=='1')]
+  r=self.run_board(b)
+  self.assertEqual(r['missing_terminals'],[{'net':'GND','pin':'TEST.P1','reason':'missing PCB port'}])
+  self.assertFalse(r['full_board_connectivity_pass'])
+ def test_edge_touch_between_different_nets_is_a_short(self):
+  b=[row for row in fixture() if row['type']!='pcb_trace']
+  b.append({'type':'source_net','subcircuit_connectivity_map_key':'P','name':'POWER'})
+  next(r for r in b if r.get('source_port_id')=='1' and r['type']=='source_port')['subcircuit_connectivity_map_key']='P'
+  pad=next(r for r in b if r.get('pcb_smtpad_id')=='1')
+  pad.update(x=1.0,layer='top')
+  r=self.run_board(b)
+  self.assertEqual(len(r['shorts']),1)
+  self.assertFalse(r['full_board_connectivity_pass'])
+  pad.update(layer='bottom')
+  self.assertEqual(self.run_board(b)['shorts'],[])
+ def test_scope_with_only_an_absent_port_cannot_pass(self):
+  with tempfile.TemporaryDirectory() as tmp:
+   board=Path(tmp)/'board.json';scope=Path(tmp)/'scope.json'
+   board.write_text(json.dumps(fixture()))
+   scope.write_text(json.dumps({'connections':[{'name':'missing','pointsToConnect':[{'pcb_port_id':'absent'}]}]}))
+   self.assertFalse(m.inspect(board,scope)['scope_connected'])
 class NativeAuthoredIdentityRegression(unittest.TestCase):
  def test_native_authored_trace_resolves_through_source_id_without_mutating_input(self):
   b=[{'type':'source_trace','source_trace_id':'S','subcircuit_connectivity_map_key':'N'},{'type':'pcb_trace','pcb_trace_id':'T','source_trace_id':'S','route':[]},{'type':'pcb_via','pcb_via_id':'V','pcb_trace_id':'T'}]

@@ -1,11 +1,11 @@
 {
-  "input_sha256": "b762bd8b721e5e6094e6f1018dcf291f17dc244c44f1ee444216364355f97564",
+  "input_sha256": "210aab3e8b3bc8893c7f791624e88183da0e66689f76903b31dc489b4f6f9843",
   "scope": "Independent Circuit JSON polygonal copper; not CAM, impedance, thermal or hardware validation",
   "round_curve_quad_segments": 128,
   "numerical_comparison_tolerance_mm": 1e-06,
-  "pcb_traces": 288,
-  "pcb_vias": 140,
-  "copper_primitives": 1960,
+  "pcb_traces": 293,
+  "pcb_vias": 142,
+  "copper_primitives": 1981,
   "layers_checked": [
     "top",
     "inner1",
@@ -219,24 +219,20 @@
         ],
         [
           "C_ADC.pin1",
-          "U_ENCODER.VDD3V3",
-          "U_ENCODER.VDD5V",
-          "U_MCU.ADC_AVDD",
-          "U_MCU.IOVDD42",
-          "U_MCU.VREG_IN"
-        ],
-        [
           "C_IO10.pin1",
           "C_IO22.pin1",
           "C_IO42.pin1",
+          "U_ENCODER.VDD3V3",
+          "U_ENCODER.VDD5V",
           "U_IA.REF1",
           "U_IA.VS",
+          "U_MCU.ADC_AVDD",
           "U_MCU.IOVDD1",
           "U_MCU.IOVDD10",
-          "U_MCU.IOVDD33"
-        ],
-        [
-          "U_MCU.IOVDD22"
+          "U_MCU.IOVDD22",
+          "U_MCU.IOVDD33",
+          "U_MCU.IOVDD42",
+          "U_MCU.VREG_IN"
         ],
         [
           "C_IO1.pin1"
@@ -443,13 +439,11 @@
       "net": "ENABLE_N",
       "islands": [
         [
+          "R_ENABLE.pin2",
           "U_MCU.GPIO8"
         ],
         [
           "U_DRV.ENABLE_N"
-        ],
-        [
-          "R_ENABLE.pin2"
         ]
       ]
     },
@@ -649,6 +643,8 @@
   "scope_connected": null,
   "unsupported": [],
   "geometric_clearance_pass": true,
+  "missing_terminals": [],
+  "endpoint_coverage_pass": true,
   "full_board_connectivity_pass": false,
   "manufacturing_qualified": false
 }
