@@ -28,3 +28,9 @@ KiCad 10.0.3 checked the PCB and project emitted by circuit-json-to-kicad 0.0.23
 The refilled export still reports 48 copper-to-edge errors and three keepout errors. The source specifies 0.25 mm edge clearance. The emitted project omits that setting, and KiCad reports a 0.50 mm requirement. The keepout findings identify the power USB footprint and two non-plated holes. Silkscreen and dangling-via findings also require review. No rule overrides or DRC exclusions were applied. [Exported rules and finding counts](kicad-drc-summary.json)
 
 From the study directory, run `python mechanical/compact/check-kicad-export.py /path/to/new-review-directory` with Bun, the locked project dependencies and KiCad CLI installed. This creates the review PCB, project, two full DRC reports and a summary. The command returns a failing status while findings remain.
+
+### Copper-to-edge rule transfer
+
+On the exact 42-net board, the pinned converter omits the authored 0.25 mm edge rule. The refilled export reports 48 violations at KiCad’s 0.50 mm default. A byte-identical copy of the PCB with only the project edge rule set to 0.25 mm reports zero edge violations. Exporter 0.0.259 independently transfers 0.25 mm from the native board and also reports zero edge violations. Both refilled checks still report 76 unconnected items, three keepout findings and zero shorting items. KiCad 10.0.3 and 10.0.8 agreed on those counts. Manufacturing edge tolerances require a separate process review. [Controlled DRC comparison](edge-rule-comparison.json) · [Exporter release](https://github.com/tscircuit/circuit-json-to-kicad/releases/tag/v0.0.259)
+
+Add `--compare-source-edge` to the KiCad check command to reproduce the isolated control. The original export and its release result are preserved.

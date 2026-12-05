@@ -7,6 +7,7 @@ import argparse
 from collections import Counter
 import hashlib
 import json
+import shutil
 from pathlib import Path
 import subprocess
 
@@ -56,9 +57,33 @@ def run_drc(directory, refill):
     }
 
 
+def compare_source_edge(directory, source_rule):
+    diagnostic = directory / "authored-edge"
+    diagnostic.mkdir()
+    pcb = "compact.kicad_pcb"
+    shutil.copyfile(directory / pcb, diagnostic / pcb)
+    project = json.loads((directory / "compact.kicad_pro").read_text())
+    rules = project["board"]["design_settings"]["rules"]
+    previous = rules.get("min_copper_edge_clearance")
+    rules["min_copper_edge_clearance"] = source_rule
+    (diagnostic / "compact.kicad_pro").write_text(json.dumps(project, indent=2) + "\n")
+    result = {
+        "previous_project_rule_mm": previous,
+        "authored_rule_mm": source_rule,
+        "as_exported": run_drc(diagnostic, False),
+        "refilled": run_drc(diagnostic, True),
+    }
+    original = (directory / pcb).read_bytes()
+    if (diagnostic / pcb).read_bytes() != original:
+        raise ValueError("The diagnostic changed the emitted PCB geometry")
+    result["identical_pcb_sha256"] = hashlib.sha256(original).hexdigest()
+    return result
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("new_output_directory", type=Path)
+    parser.add_argument("--compare-source-edge", action="store_true", help="Also check an identical PCB with its authored edge rule")
     args = parser.parse_args()
     output = args.new_output_directory.resolve()
     output.mkdir(parents=True, exist_ok=False)
@@ -74,6 +99,8 @@ def main():
         "as_exported": run_drc(output, False), "refilled": run_drc(output, True),
         "scope": "Review of the emitted KiCad PCB and project with their own rules. Counts reflect KiCad reporting limits.",
     }
+    if args.compare_source_edge:
+        report["authored_edge_control"] = compare_source_edge(output, board["min_board_edge_clearance"])
     (output / "summary.json").write_text(json.dumps(report, indent=2) + "\n")
     return int(any(report[k]["unconnected_items"] or any(report[k]["findings"].values()) for k in ("as_exported", "refilled")))
 
