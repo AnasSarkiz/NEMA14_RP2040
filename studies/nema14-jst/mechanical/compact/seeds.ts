@@ -28,7 +28,7 @@ export function addReviewedSeeds(board:AnyCircuitElement[]) {
   const seedTrace:PcbTrace={type:"pcb_trace",pcb_trace_id:seed.id,source_net_id:net.source_net_id,source_trace_id:ends[0].trace.source_trace_id,
     subcircuit_connectivity_map_key:ends[0].trace.subcircuit_connectivity_map_key,pcb_port_ids:ends.map(e=>e.pad.pcb_port_id),route}
   const combined=[...board,seedTrace]
-  const findings=[...checkPadTraceClearance(combined,{minClearance:.15}),...checkHoleTraceClearance(combined,{minClearance:.15}),...checkEachPcbTraceNonOverlapping(combined,{minClearance:.15}),...checkPcbCopperOverKeepout(combined),...checkPcbTracesOutOfBoard(combined),...checkCopperToBoardEdgeClearance(combined),...checkCopperToCutoutClearance(combined),...checkPcbTraceSelfShorts(combined)]
+  const findings=[...checkPadTraceClearance(combined,{minClearance:.15}),...checkHoleTraceClearance(combined,{minClearance:.2}),...checkEachPcbTraceNonOverlapping(combined,{minClearance:.15}),...checkPcbCopperOverKeepout(combined),...checkPcbTracesOutOfBoard(combined),...checkCopperToBoardEdgeClearance(combined),...checkCopperToCutoutClearance(combined),...checkPcbTraceSelfShorts(combined)]
   if(findings.length) throw Error(JSON.stringify(findings))
   board.push(seedTrace)
  }

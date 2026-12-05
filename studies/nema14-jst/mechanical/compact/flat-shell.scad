@@ -2,7 +2,7 @@
 include <flat-interfaces.scad>
 side=35; wall=1.5; pcb=31.4; bottom=6.3; thick=1.6; ceiling=14.2;
 crown=15.8; seat=13.45; boss_bottom=12.70; seam=bottom+thick; split_gap=.2;
-jst_seam=6.45; key_height=1; panel_open=13.4; pitch=usb[1]-usb[0];
+jst_seam=6.10; key_height=1; panel_open=14.1; panel_h=9.1; recess=mouth-.75; pitch=usb[1]-usb[0];
 b=mirror_b?13:-13;
 $fn=48;
 module block(x,y,z,w,d,h){translate([x,y,z])cube([w,d,h]);}
@@ -46,17 +46,17 @@ module connector_openings(){
   // Inner slot passes the measured shell and its downward approach over the PCB.
   block(x-usb_shell_w/2-.25,14.50,axis_z-usb_shell_h/2-.25,usb_shell_w+.5,4,usb_shell_h+.5);
   // Recess passes an overmold during the full translation; central panel web remains.
-  block(x-panel_open/2,mouth-.22,axis_z-4,panel_open,4,8);
+  block(x-panel_open/2,recess,axis_z-panel_h/2,panel_open,4,panel_h);
  }
- // The outboard overmold reaches X16.70. Terminate its recess cleanly at +X;
+ // The 13.0 mm outboard overmold reaches X16.85 nominal. Terminate its recess cleanly at +X;
  // the full-depth return behind the plug plane and the top/bottom rails carry the edge.
- block(16.20,mouth-.22,axis_z-4,3,4,8);
+ block(16.20,recess,axis_z-panel_h/2,3,4,panel_h);
  motor_window();
 }
 module base(){
  difference(){union(){
   intersection(){enclosure_skin();lower_mask();}
-  block(2.1,13,2,1.4,3.1,bottom-2);block(2.1,15.75,2,1.4,.5,1.6+bottom-2);
+  block(1.45,13,2,2.7,3.1,bottom-2);block(1.45,15.75,2,2.7,.5,1.6+bottom-2);
   block(-3,-16.1,2,6,.36,5.78);block(-16.1,-6.5,2,.35,5,5.9);
   for(y=[-13.25,3.8])block(15.75,y,2,.35,1.45,5.9);
   for(y=[-6.5,-2.9])block(13.8,y,2,1.6,1.4,bottom-2);
@@ -69,6 +69,7 @@ module base(){
 module lid(){
  difference(){
   union(){difference(){enclosure_skin();lower_mask(split_gap);}
+   block(1.45,14.75,seam+.1,2.70,1.6,ceiling+.05-seam-.1);
    B()translate([0,0,boss_bottom])cylinder(d=7.15,h=ceiling-boss_bottom+.05);}
   connector_openings();
   B(){translate([0,0,boss_bottom-.02])cylinder(d=3.4,h=4);

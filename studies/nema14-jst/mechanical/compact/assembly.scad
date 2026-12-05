@@ -8,6 +8,8 @@ service_travel=0; // mm outward along +X, 10 shows the withdrawn position
 show_grip=false;
 include <service-motion.scad>
 include <flat-shell.scad>
+include <reach-plugs.scad>
+include <motor.scad>
 module board(){difference(){
  block(-pcb/2,-pcb/2,bottom,pcb,pcb,thick);
  B()translate([0,0,bottom-.01])cylinder(d=4.4,h=thick+.02);
@@ -25,10 +27,6 @@ module receiver(){difference(){
  roundat(0,0,-5.01,12,5.02);
 }} // Bench fixture only. Pilot bores symbolize tapped receivers.
 module connectorboard(){color("seagreen")board();color("#364950")import("electronics.stl");color("silver")for(x=usb)translate([x,0,0])import("usb.stl");color("ivory")import("jst.stl");}
-module plugs(){for(x=usb){
- color([.32,.46,.52,.75])block(x-plug_width/2,mouth,axis_z-plug_height/2,plug_width,25,plug_height);
- color("silver")block(x-4.125,mouth-6.65,axis_z-1.2,8.25,6.65,2.4);
-}}
 e=mode=="exploded";
 actual_bounds=[];
 module fitted_boxes(sweep=false){
@@ -52,6 +50,22 @@ else if(mode=="interference" || mode=="control"){
 else if(mode=="coupon")intersection(){base();block(-17.51,8,-.01,35.02,10,ceiling+.02);}
 else if(mode=="service-coupon") intersection(){union(){base();lid();}block(13.6,-14,0,4,20,crown+.01);}
 else if(mode=="shells") {color("#607089")base();color("#364453")lid();}
+else if(mode=="usb-pd")usb_plug(0);
+else if(mode=="usb-data")usb_plug(1);
+else if(mode=="housing-travel")motion_envelope();
+else if(mode=="tool-travel")service_tool_sweep();
+else if(mode=="reach-tray")intersection(){base();coupon_strip();}
+else if(mode=="reach-cover")intersection(){lid();coupon_strip();}
+else if(mode=="motor-frame")motor_frame();
+else if(mode=="motor-shaft")motor_shaft();
+else if(mode=="lead-a-plus")installed_lead(0);
+else if(mode=="lead-a-minus")installed_lead(1);
+else if(mode=="lead-b-plus")installed_lead(2);
+else if(mode=="lead-b-minus")installed_lead(3);
+else if(mode=="motor-fit")intersection(){
+ union(){motor_frame();motor_shaft();}
+ union(){receiver();base();lid();short();long();sleeves();motion_envelope();service_tool_sweep();access_ports();}
+}
 else if(mode=="receiver")receiver();else if(mode=="sleeves")sleeves();
 else if(mode=="short")short();else if(mode=="long")long();else if(mode=="housing")motor_grip_plastic();
 else if(mode=="base")base();else if(mode=="lid")lid();
@@ -63,6 +77,7 @@ else{
  if(mode!="top"){
  color("#d8dfdc")translate([0,0,e?34:0])lid();
  color("#347389")translate([0,0,e?40:0])long();}
- if(!e)service_motion(service_travel,show_grip);
- if(show_plugs && !e)plugs();
+ if(mode=="motor-assembly"){installed_motor();motor_grip_plastic();}
+ else if(!e)service_motion(service_travel,show_grip);
+ if(show_plugs && !e)access_ports();
 }

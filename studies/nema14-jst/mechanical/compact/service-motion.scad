@@ -1,8 +1,8 @@
 include <harness-paths.scad>
 // Local tool dimensions are millimetres. +X is the direction of withdrawal.
 opening_style="tool"; // tool or fingers
-throat_w=5.8; throat_h=3.6; throat_r=.20;
-relief_w=7.40; relief_h=2.20; relief_r=.15;
+throat_w=6.5; throat_h=4.3; throat_r=.20;
+relief_w=8.10; relief_h=2.50; relief_r=.15;
 jaw_t=.55; jaw_h=1.20; jaw_open=.25; bite=1.65;
 module opening(w,h,r,y=0){
  hull()for(a=[-1,1],b=[-1,1])
