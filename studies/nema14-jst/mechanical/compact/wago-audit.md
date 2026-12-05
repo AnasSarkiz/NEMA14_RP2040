@@ -10,7 +10,7 @@ The native board build calls the same functional-sheet preparation used by the [
 
 ## Copper and placement
 
-The independent copper check connects every assigned pad on 40 of 70 named nets. 30 nets still contain separate copper islands. The native board contains 287 trace records and 139 through vias, with a clipped GND reference on inner1. Each via uses a 0.60 mm land and a 0.30 mm drill. [Copper continuity and every open pad group](copper-audit.json)
+The independent copper check connects every assigned pad on 40 of 70 named nets. 30 nets still contain separate copper islands. The native board contains 288 trace records and 140 through vias, with a clipped GND reference on inner1. Each via uses a 0.60 mm land and a 0.30 mm drill. [Copper continuity and every open pad group](copper-audit.json)
 
 An independent polygon check finds no shorts, copper-spacing failures, drill-spacing failures, board-edge violations or screw keepout incursions. The 96 fitted body bounding boxes have zero volumetric overlaps. Both USB receptacles have the expected 0.72 mm native courtyard overhang at the mating edge. The closed-case connector and service-tool tests cover 37 collision-free sweeps. Physical kit fit and the motor rear attachment still require measurement. [Native placement](placement.json) · [Service motion](reach-checks.json)
 

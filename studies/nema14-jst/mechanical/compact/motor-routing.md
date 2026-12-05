@@ -20,9 +20,11 @@ The full GLB comes from `assembly.circuit.json` through the project’s `circuit
 | BUCK_BST | U_BUCK.BST | C_BOOTSTRAP.pin1 | Top | 0.20 mm | 1.406 mm |
 | KELVIN_A_POS | R_SHUNT_A.pin1 | U_IA.IN_POS | Top | 0.16 mm | 3.211 mm |
 
-The independent copper check connects every assigned pad on 40 of 70 named nets. 30 nets still contain separate copper islands. The native board contains 287 trace records and 139 through vias, with a clipped GND reference on inner1. Each via uses a 0.60 mm land and a 0.30 mm drill. [Copper continuity and every open pad group](copper-audit.json)
+The independent copper check connects every assigned pad on 40 of 70 named nets. 30 nets still contain separate copper islands. The native board contains 288 trace records and 140 through vias, with a clipped GND reference on inner1. Each via uses a 0.60 mm land and a 0.30 mm drill. [Copper continuity and every open pad group](copper-audit.json)
 
-Trace records by layer are 179 top, 7 inner1, 39 inner2 and 62 bottom. The independent check measures intersections of copper polygons, plated barrels and pads. The thirteen pinned native clearance checks also pass. [Native checks](check-copper.ts)
+U_PD.GND now reaches the inner1 GND plane through a 0.44 mm top trace and a 0.60/0.30 mm through via centered at (−13.46, 7.22) mm. The independent GND count falls from 12 copper islands to 11.
+
+Trace records by layer are 180 top, 7 inner1, 39 inner2 and 62 bottom. The independent check measures intersections of copper polygons, plated barrels and pads. The thirteen pinned native clearance checks also pass. [Native checks](check-copper.ts)
 
 The 31.4 mm board passes 25 of 59 electrical placement-distance targets. The assembly check moved the crystal clear of the USB center web. Both driver sense resistors pass the 4 mm pad-distance target. Their proposed wide return paths to the driver exposed pad still measure 5.386 and 6.083 mm against the 5 mm target. The critical routing gate also requires the two wide ground returns, Kelvin pickups and a continuous USB reference. Fabricator stackup, impedance and CAM checks remain open. [Placement distances](locality.json) · [Critical routing results](critical-routing.json)
 
