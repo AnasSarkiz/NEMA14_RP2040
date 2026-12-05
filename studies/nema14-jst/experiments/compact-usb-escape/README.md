@@ -1,5 +1,8 @@
 # NEMA14 JST USB routing trial
 
+This is the historical first escape trial. To reproduce its frozen control, check out [the exact source commit](https://github.com/AnasSarkiz/NEMA14_RP2040/tree/39b33cf3e29ab3e19b88d1572f2b1c839f2ec913). The [current compact board](../../mechanical/compact/motor-routing.md) incorporates the three placements and additional copper.
+
+
 The trial moves U_ESD, R_DP and R_DM to the underside of the existing 31.4 mm board. Both connector-to-protector branches reach their physical lands and both reversible receptacle contact ties conduct. A top-layer detour preserves the complete SLEEP net. The build removes the superseded USB copper and two traces that ended on the former protector ground land. The default board retains 40 connected nets. This trial connects 39 and remains separate while the downstream data and ground paths are rebuilt.
 
 | Manhattan pad distance | Default | Trial | Target |
