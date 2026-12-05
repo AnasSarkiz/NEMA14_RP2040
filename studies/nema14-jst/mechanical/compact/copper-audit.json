@@ -1,11 +1,11 @@
 {
-  "input_sha256": "0205e9ad9033b4a8262f391e9d168f3ba3d8105020815511142a22671ce786ab",
+  "input_sha256": "54dfad71fef17da3f6213110bc5d526181df035b799e8c5efbda995656bef6e4",
   "scope": "Independent Circuit JSON polygonal copper; not CAM, impedance, thermal or hardware validation",
   "round_curve_quad_segments": 128,
   "numerical_comparison_tolerance_mm": 1e-06,
-  "pcb_traces": 347,
+  "pcb_traces": 356,
   "pcb_vias": 155,
-  "copper_primitives": 2223,
+  "copper_primitives": 2225,
   "layers_checked": [
     "top",
     "inner1",
@@ -29,6 +29,7 @@
           "C_BUCK_OUT2.pin2",
           "C_BULK.pin2",
           "C_BUZZER.pin2",
+          "C_DRV_LOGIC.pin2",
           "C_DV23.pin2",
           "C_ENCODER.pin2",
           "C_ESD.pin2",
@@ -123,9 +124,6 @@
           "U_BUCK.GND"
         ],
         [
-          "C_DRV_LOGIC.pin2"
-        ],
-        [
           "R_PD_CFG.pin2"
         ]
       ]
@@ -205,6 +203,7 @@
           "R_FLASH_CS.pin1",
           "R_PWR_LED.pin1",
           "R_RUN.pin1",
+          "R_TEMP_SDA.pin2",
           "TP_3V3.pin1",
           "U_ENCODER.VDD3V3",
           "U_ENCODER.VDD5V",
@@ -247,6 +246,7 @@
           "C_BUCK_OUT2.pin1"
         ],
         [
+          "C_DRV_LOGIC.pin1",
           "R_REF_H.pin1",
           "U_DRV.VDD"
         ],
@@ -255,9 +255,6 @@
           "U_DRV.MS2",
           "U_DRV.MS3",
           "U_DRV.RESET_N"
-        ],
-        [
-          "C_DRV_LOGIC.pin1"
         ],
         [
           "U_IB.REF1"
@@ -270,9 +267,6 @@
         ],
         [
           "R_ENABLE.pin1"
-        ],
-        [
-          "R_TEMP_SDA.pin2"
         ],
         [
           "R_TEMP_SCL.pin2"
@@ -430,9 +424,7 @@
           "U_TEMP.SDA"
         ],
         [
-          "R_TEMP_SDA.pin1"
-        ],
-        [
+          "R_TEMP_SDA.pin1",
           "U_ENCODER.SDA"
         ]
       ]
@@ -535,39 +527,6 @@
         ],
         [
           "J_MOTOR.A_PLUS"
-        ]
-      ]
-    },
-    {
-      "net": "STATUS_B_K",
-      "islands": [
-        [
-          "D_STATUS.B_NEG"
-        ],
-        [
-          "R_STATUS_B.pin1"
-        ]
-      ]
-    },
-    {
-      "net": "STATUS_R_K",
-      "islands": [
-        [
-          "D_STATUS.R_NEG"
-        ],
-        [
-          "R_STATUS_R.pin1"
-        ]
-      ]
-    },
-    {
-      "net": "STATUS_R_C",
-      "islands": [
-        [
-          "R_STATUS_R.pin2"
-        ],
-        [
-          "Q_STATUS_R.pin2"
         ]
       ]
     },

@@ -7,6 +7,7 @@ import argparse
 from collections import Counter
 import hashlib
 import json
+import re
 import shutil
 from pathlib import Path
 import subprocess
@@ -80,10 +81,39 @@ def compare_source_edge(directory, source_rule):
     return result
 
 
+def compare_placement_flags(directory, source):
+    areas = [e for e in source if e["type"] == "pcb_keepout"]
+    if len(areas) != 2 or any(e.get("allow_placements") is not True or e["shape"] != "circle" for e in areas):
+        raise ValueError("Review the native screw keepouts before applying this control")
+    pcb = "compact.kicad_pcb"
+    project = "compact.kicad_pro"
+    original = (directory / pcb).read_bytes()
+    flags = rb"\(keepout\s+\(tracks not_allowed\)\s+\(vias not_allowed\)\s+\(pads not_allowed\)\s+\(copperpour not_allowed\)\s+\(footprints not_allowed\)\s*\)"
+    def allow_placements(match):
+        return match[0].replace(b"(pads not_allowed)", b"(pads allowed)").replace(
+            b"(footprints not_allowed)", b"(footprints allowed)")
+    corrected, count = re.subn(flags, allow_placements, original)
+    if count != len(areas) or original.count(b"(keepout") != count:
+        raise ValueError("Expected exactly the two exported screw rule areas with the original flags")
+    diagnostic = directory / "placement-flags"
+    diagnostic.mkdir()
+    (diagnostic / pcb).write_bytes(corrected)
+    shutil.copyfile(directory / project, diagnostic / project)
+    return {
+        "source_areas": [{k:e[k] for k in ("center", "radius", "layers", "allow_placements")} for e in areas],
+        "flags_changed_per_area": ["pads", "footprints"],
+        "unchanged_project_sha256": hashlib.sha256((directory / project).read_bytes()).hexdigest(),
+        "original_pcb_sha256": hashlib.sha256(original).hexdigest(),
+        "flags_only_pcb_sha256": hashlib.sha256(corrected).hexdigest(),
+        "refilled": run_drc(diagnostic, True),
+    }
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("new_output_directory", type=Path)
     parser.add_argument("--compare-source-edge", action="store_true", help="Also check an identical PCB with its authored edge rule")
+    parser.add_argument("--compare-placement-flags", action="store_true", help="Check the two placement flags on the pinned exporter’s screw rule areas")
     args = parser.parse_args()
     output = args.new_output_directory.resolve()
     output.mkdir(parents=True, exist_ok=False)
@@ -101,6 +131,9 @@ def main():
     }
     if args.compare_source_edge:
         report["authored_edge_control"] = compare_source_edge(output, board["min_board_edge_clearance"])
+    if args.compare_placement_flags:
+        baseline = output / "authored-edge" if args.compare_source_edge else output
+        report["placement_flag_control"] = compare_placement_flags(baseline, json.loads(source.read_text()))
     (output / "summary.json").write_text(json.dumps(report, indent=2) + "\n")
     return int(any(report[k]["unconnected_items"] or any(report[k]["findings"].values()) for k in ("as_exported", "refilled")))
 

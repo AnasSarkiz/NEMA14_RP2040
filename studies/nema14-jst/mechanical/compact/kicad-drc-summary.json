@@ -1,5 +1,5 @@
 {
-  "board_sha256": "0205e9ad9033b4a8262f391e9d168f3ba3d8105020815511142a22671ce786ab",
+  "board_sha256": "54dfad71fef17da3f6213110bc5d526181df035b799e8c5efbda995656bef6e4",
   "converter": "0.0.230",
   "source_edge_clearance_mm": 0.25,
   "exported_rules": {
@@ -12,16 +12,16 @@
   "as_exported": {
     "kicad_version": "10.0.8",
     "reported_shorting_items": 0,
-    "unconnected_items": 98,
+    "unconnected_items": 90,
     "findings": {
       "error": {
-        "copper_edge_clearance": 49,
+        "copper_edge_clearance": 48,
         "items_not_allowed": 3
       },
       "warning": {
         "isolated_copper": 199,
         "lib_footprint_issues": 108,
-        "silk_edge_clearance": 31,
+        "silk_edge_clearance": 30,
         "silk_over_copper": 199,
         "silk_overlap": 199,
         "track_dangling": 6,
@@ -44,15 +44,15 @@
   "refilled": {
     "kicad_version": "10.0.8",
     "reported_shorting_items": 0,
-    "unconnected_items": 75,
+    "unconnected_items": 68,
     "findings": {
       "error": {
-        "copper_edge_clearance": 48,
+        "copper_edge_clearance": 47,
         "items_not_allowed": 3
       },
       "warning": {
         "lib_footprint_issues": 108,
-        "silk_edge_clearance": 31,
+        "silk_edge_clearance": 30,
         "silk_over_copper": 199,
         "silk_overlap": 199,
         "track_dangling": 6,
@@ -79,7 +79,7 @@
     "as_exported": {
       "kicad_version": "10.0.8",
       "reported_shorting_items": 0,
-      "unconnected_items": 98,
+      "unconnected_items": 90,
       "findings": {
         "error": {
           "items_not_allowed": 3
@@ -87,7 +87,7 @@
         "warning": {
           "isolated_copper": 199,
           "lib_footprint_issues": 108,
-          "silk_edge_clearance": 31,
+          "silk_edge_clearance": 30,
           "silk_over_copper": 199,
           "silk_overlap": 199,
           "track_dangling": 6,
@@ -110,14 +110,14 @@
     "refilled": {
       "kicad_version": "10.0.8",
       "reported_shorting_items": 0,
-      "unconnected_items": 75,
+      "unconnected_items": 68,
       "findings": {
         "error": {
           "items_not_allowed": 3
         },
         "warning": {
           "lib_footprint_issues": 108,
-          "silk_edge_clearance": 31,
+          "silk_edge_clearance": 30,
           "silk_over_copper": 199,
           "silk_overlap": 199,
           "track_dangling": 6,
@@ -137,6 +137,59 @@
       ],
       "edge_rule_example": null
     },
-    "identical_pcb_sha256": "6536a133a3d10ea2bf2198538893bfa7839497e07ec26a20168139599aa537a1"
+    "identical_pcb_sha256": "1e23affc7223827850ddcad1dbb6187c3ffd71e9eb9e37eb6edeb702af571933"
+  },
+  "placement_flag_control": {
+    "source_areas": [
+      {
+        "center": {
+          "x": 13,
+          "y": -13
+        },
+        "radius": 3.2,
+        "layers": [
+          "top",
+          "bottom"
+        ],
+        "allow_placements": true
+      },
+      {
+        "center": {
+          "x": -13,
+          "y": 13
+        },
+        "radius": 3.2,
+        "layers": [
+          "top",
+          "bottom"
+        ],
+        "allow_placements": true
+      }
+    ],
+    "flags_changed_per_area": [
+      "pads",
+      "footprints"
+    ],
+    "unchanged_project_sha256": "137376bfcb4462519fe62210bc7a0bd462e4acad11732900e35a7bc4fa9f8471",
+    "original_pcb_sha256": "1e23affc7223827850ddcad1dbb6187c3ffd71e9eb9e37eb6edeb702af571933",
+    "flags_only_pcb_sha256": "eb446fc6fbbe8a757ad1168696a19514b4b7b7ab162b0a41317986f636ccfc19",
+    "refilled": {
+      "kicad_version": "10.0.8",
+      "reported_shorting_items": 0,
+      "unconnected_items": 68,
+      "findings": {
+        "error": {},
+        "warning": {
+          "lib_footprint_issues": 108,
+          "silk_edge_clearance": 30,
+          "silk_over_copper": 199,
+          "silk_overlap": 199,
+          "track_dangling": 6,
+          "via_dangling": 5
+        }
+      },
+      "keepout_examples": [],
+      "edge_rule_example": null
+    }
   }
 }
