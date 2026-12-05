@@ -2,7 +2,9 @@
 
 ![Motor assembly, shaft face and native routed copper](motor-routing.png)
 
-[Exterior assembly GLB](motor-assembly.glb) · [Full native PCB and assembly](assembly.circuit.json) · [PCB circuit JSON](board.circuit.json) · [Parametric motor](motor.scad)
+[Board, motor and harness GLB](nema14-jst-board-motor.glb) · [Exterior assembly GLB](motor-assembly.glb) · [Full native PCB and assembly](assembly.circuit.json) · [PCB circuit JSON](board.circuit.json) · [Parametric motor](motor.scad)
+
+The full GLB comes from `assembly.circuit.json` through the project’s `circuit-json-to-gltf` exporter, with 1024-pixel board textures. It includes all 112 named scene nodes. Hide `CASE_LID` and `CASE_BASE` in a viewer with node visibility controls to inspect the PCB. The display file uses mesh compression with vertex quantization disabled with gltfpack 0.23.0 (`-kn -km -noq -cc`).
 
 ## Copper on the 31.4 mm board
 
