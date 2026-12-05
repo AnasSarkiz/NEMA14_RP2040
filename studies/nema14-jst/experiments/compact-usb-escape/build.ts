@@ -6,6 +6,7 @@ import { join, resolve } from "node:path"
 import { runAllPlacementChecks } from "@tscircuit/checks"
 import { Circuit } from "tscircuit"
 import Board from "../../controller"
+import { prepareCompactStencil } from "../../mechanical/compact/prepare-stencil"
 import { prepareSchematic } from "../../mechanical/compact/prepare-schematic"
 import { addReviewedSeeds } from "../../mechanical/compact/seeds"
 import { addReviewedCopper, routingInputDigest, type ReviewedCopper } from "../../mechanical/compact/reviewed-copper"
@@ -35,10 +36,10 @@ circuit.pcbRoutingDisabled = true
 circuit._featureMspSchematicTraceRouting = false
 circuit.add(Board({ routingDisabled: true }))
 await circuit.renderUntilSettled()
-const records = prepareSchematic(circuit.getCircuitJson())
+const records = prepareCompactStencil(prepareSchematic(circuit.getCircuitJson()))
 addReviewedSeeds(records)
 const sourceParts = new Map(records.filter(e => e.type === "source_component").map(e => [e.source_component_id, e.name]))
-const sourcePins = new Map(records.filter(e => e.type === "source_port").map(e => [e.source_port_id, sourceParts.get(e.source_component_id) + "." + e.name]))
+const sourcePins = new Map(records.filter(e => e.type === "source_port").map(e => [e.source_port_id, (e.source_component_id && sourceParts.get(e.source_component_id)) + "." + e.name]))
 const terminals = new Map(records.filter(e => e.type === "pcb_port").map(e => [sourcePins.get(e.source_port_id), e.pcb_port_id]))
 const saved: ReviewedCopper = JSON.parse(copperBytes.toString())
 const displaced = new Set(["USB_DP", "USB_DM", "MCU_DP", "MCU_DM"])

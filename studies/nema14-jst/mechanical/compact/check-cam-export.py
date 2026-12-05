@@ -412,6 +412,7 @@ report["cam_checks_pass"] = not any(
             v["insufficient_mask_coverage"],
             v["via_drills_exposed_by_mask"],
             v["probes_with_paste"],
+            v["dnp_lands_with_paste"],
             v["fitted_lands_without_paste"],
             v["native_minus_plotted_paste_mm2"] > 0.001,
             v["plotted_minus_native_paste_mm2"] > 0.001,
