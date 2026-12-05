@@ -79,6 +79,11 @@ jobs:
           python -m pip install -r mechanical/compact/requirements-flat.txt
       - name: Build the compact board and check native placement
         run: npm run source:check
+      - name: Check WAGO part parity, compact schematic and physical copper
+        run: |
+          python mechanical/compact/check-wago.py
+          python mechanical/compact/check-drawing.py
+          python scripts/inspect-copper.py mechanical/compact/board.circuit.json "$RUNNER_TEMP/compact-copper.json" --development-clearance
       - name: Fit verified supplier models to the generated board
         working-directory: studies/nema14-jst/mechanical/compact
         run: python mesh.py --supplier-dirs ../../../../imports/supplier ../../imports/supplier

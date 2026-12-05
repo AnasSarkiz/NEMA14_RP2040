@@ -11,10 +11,11 @@ from routing_geometry import resolve_copper_nets
 P=128;TOL=1e-6
 
 def pad_shape(e,drill=False):
- typ=e['type'];x,y=e['x'],e['y'];shape=e.get('shape',e.get('hole_shape','circle'))
+ typ=e['type'];shape=e.get('shape',e.get('hole_shape','circle'))
  if shape=='polygon':
   if drill:raise ValueError('Polygon drill is unsupported')
   return Polygon([(p['x'],p['y']) for p in e['points']])
+ x,y=e['x'],e['y']
  if drill:
   w=e.get('hole_width',e.get('hole_diameter',0));h=e.get('hole_height',w)
  else:
@@ -97,4 +98,16 @@ def inspect(path,scope=None):
    ids=[p['pcb_port_id'] for p in c['pointsToConnect'] if p.get('pcb_port_id')];roots={portroots.get(p,'missing:'+p) for p in ids};scoped.append({'connection':c['name'],'terminals':len(ids),'islands':len(roots),'connected':len(roots)==1})
  return {'input_sha256':hashlib.sha256(raw).hexdigest(),'scope':'Independent Circuit JSON polygonal copper; not CAM, impedance, thermal or hardware validation','round_curve_quad_segments':P,'numerical_comparison_tolerance_mm':TOL,'pcb_traces':sum(e['type']=='pcb_trace' for e in b),'pcb_vias':sum(e['type']=='pcb_via' for e in b),'copper_primitives':len(records),'layers_checked':layers,'shorts':shorts,'clearance_violations':clearance,'drill_spacing_violations':drill_violations,'hole_trace_violations':hole_trace,'board_edge_violations':edge,'screw_keepout_violations':keep,'disconnected_nets':opens,'scoped_connections':scoped,'scope_connected':all(x['connected'] for x in scoped) if scope else None,'unsupported':unsupported,'geometric_clearance_pass':not(shorts or clearance or drill_violations or hole_trace or edge or keep or unsupported),'full_board_connectivity_pass':not(opens or shorts or unsupported),'manufacturing_qualified':False}
 if __name__=='__main__':
- r=inspect(sys.argv[1],sys.argv[3] if len(sys.argv)>3 else None);Path(sys.argv[2]).write_text(json.dumps(r,indent=2)+'\n');print(json.dumps({k:v for k,v in r.items() if k not in ['shorts','clearance_violations','disconnected_nets','scoped_connections']},indent=2));print('shorts',len(r['shorts']),'clearance violations',len(r['clearance_violations']),'disconnected nets',len(r['disconnected_nets']));raise SystemExit(0 if r['geometric_clearance_pass'] and r['full_board_connectivity_pass'] else 1)
+ import argparse
+ parser=argparse.ArgumentParser(description=__doc__)
+ parser.add_argument('board')
+ parser.add_argument('report',type=Path)
+ parser.add_argument('scope',nargs='?')
+ parser.add_argument('--development-clearance',action='store_true',help='Check physical clearances and report unrouted nets during layout')
+ args=parser.parse_args()
+ r=inspect(args.board,args.scope)
+ args.report.write_text(json.dumps(r,indent=2)+'\n')
+ print(json.dumps({k:v for k,v in r.items() if k not in ['shorts','clearance_violations','disconnected_nets','scoped_connections']},indent=2))
+ print('shorts',len(r['shorts']),'clearance violations',len(r['clearance_violations']),'disconnected nets',len(r['disconnected_nets']))
+ passed=r['geometric_clearance_pass'] and (args.development_clearance or r['full_board_connectivity_pass'])
+ raise SystemExit(0 if passed else 1)

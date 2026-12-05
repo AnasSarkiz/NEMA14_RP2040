@@ -13,9 +13,12 @@
 | I_B_RAW | U_IB.OUT | R_IB.pin1 | Top | 0.20 mm | 13.858 mm |
 | I_B_ADC | R_IB.pin2 | U_MCU.GPIO27 | Top | 0.20 mm | 8.378 mm |
 | I_B_ADC | R_IB.pin2 | C_IADC_B.pin1 | Top | 0.20 mm | 10.778 mm |
+| CP1 | U_DRV.CP1 | C_CP.pin1 | Top | 0.20 mm | 1.488 mm |
+| CP2 | U_DRV.CP2 | C_CP.pin2 | Top | 0.20 mm | 1.486 mm |
+| BUCK_BST | U_BUCK.BST | C_BOOTSTRAP.pin1 | Top | 0.20 mm | 1.406 mm |
 | KELVIN_A_POS | R_SHUNT_A.pin1 | U_IA.IN_POS | Top | 0.16 mm | 3.211 mm |
 
-Four of the 70 named nets have verified copper between all their assigned pads. The three-terminal I_B_ADC net joins the 100 Ω filter resistor to GPIO27 and the 10 nF capacitor. The capacitor branch is 10.778 mm long. Filter grounding, noise and ADC settling still need review. KELVIN_A_POS ends on the amplifier input. Phase A still needs its negative pickup and winding power path. The board has 336 logical pin assignments, eight physical traces including two local V3V3 segments, and zero vias.
+Seven of the 70 named nets have verified copper between all their assigned pads. The three-terminal I_B_ADC net joins the 100 Ω filter resistor to GPIO27 and the 10 nF capacitor. The capacitor branch is 10.778 mm long. Filter grounding, noise and ADC settling still need review. KELVIN_A_POS ends on the amplifier input. Phase A still needs its negative pickup and winding power path. The board has 336 logical pin assignments, eleven physical traces including two local V3V3 segments, and zero vias.
 
 The straight CC1 escape crossed CC2 near (−10.648, 8.743) mm. A 0.10 mm top-layer search compared route orders around the full pad field and all four screw reserves. Starting with CC1 left no CC2 path in that search. Keeping the previous CC2 allowed an 11.116 mm CC1. The selected pair keeps that inward CC1 escape and shortens CC2 from 5.590 to 5.313 mm. The emitted CC lines have 0.628 mm minimum edge-to-edge clearance and at least 0.942 mm to the 6.4 mm square screw reserves. Every new route begins and ends on physical top pad copper.
 

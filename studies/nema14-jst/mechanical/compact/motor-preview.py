@@ -62,7 +62,7 @@ def copper():
         d=e['hole_diameter'];draw.ellipse(rect(e['x'],e['y'],d,d),fill='#f5f7f6')
     names={e['source_trace_id']:e.get('name') for e in row('source_trace')}
     for e in row('pcb_trace'):
-        r=e['route'];col={'ROUTE_I_B_RAW':'#ffba61','ROUTE_PD_CC1':'#60ddff','ROUTE_PD_CC2':'#60ddff','ROUTE_B_ADC':'#adff86','ROUTE_B_FILTER':'#adff86','KELVIN_A_POS':'#ff7b94'}.get(names[e['source_trace_id']],'#d7c7e6')
+        r=e['route'];col={'ROUTE_CP1':'#fff45b','ROUTE_CP2':'#fff45b','ROUTE_BUCK_BST':'#fff45b','ROUTE_I_B_RAW':'#ffba61','ROUTE_PD_CC1':'#60ddff','ROUTE_PD_CC2':'#60ddff','ROUTE_B_ADC':'#adff86','ROUTE_B_FILTER':'#adff86','KELVIN_A_POS':'#ff7b94'}.get(names[e['source_trace_id']],'#d7c7e6')
         draw.line([pos(p['x'],p['y']) for p in r],fill=col,width=round(25*r[0]['width']),joint='curve')
     return img.resize((428,428),Image.Resampling.LANCZOS)
 sheet=Image.new('RGB',(1470,695),'#f5f7f6');d=ImageDraw.Draw(sheet)
@@ -78,7 +78,7 @@ label(35,614,'Rear interface shown on a bench fixture.',17)
 label(512,614,'Four M3 holes on the 26 mm pitch.',17)
 label(998,608,'Blue   CC1 / CC2      Amber   I_B_RAW',17)
 label(998,638,'Green   I_B_ADC       Pink   Kelvin A+',17)
-label(998,664,'Lilac   V3V3 segments',15)
+label(998,664,'Yellow   Charge pumps     Lilac   V3V3',15)
 label(35,655,'Motor rear mounting, lead exit and harness slack require measurement.',16)
 sheet.save(folder/'motor-routing.png')
 

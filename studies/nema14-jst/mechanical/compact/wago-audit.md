@@ -1,0 +1,19 @@
+# NEMA14 JST component, schematic and routing audit
+
+[Seven-sheet schematic PDF](schematic.pdf) · [Motor assembly and copper](motor-routing.md) · [Frozen NEMA14 WAGO source](https://github.com/AnasSarkiz/NEMA14_RP2040_V2/tree/1bedc87e95d88da2487e9e01c44a7dc101105816)
+
+The compact board carries all 106 WAGO component references and all 70 logical nets. The comparison uses the WAGO package entrypoint `index.circuit.json`, Git blob `260e45abd917e1b8f193845ebe09d6bf29c17904`. Every resistor, capacitor, inductor, IC and other retained component matches its manufacturer and supplier part and recorded electrical values. The three substitutions are J_MOTOR (250-204 to SM04B-SRSS-TB) and both USB-C receptacles (USB4145-03-0070-C to TYPE-C-31-M-12). The four motor contacts remain 1 black A+, 2 green A−, 3 red B+, 4 blue B−. The SH hold-downs are mechanical.
+
+Each new USB receptacle combines two pairs of VBUS contacts and two pairs of ground contacts on shared solder lands. Expanding these lands into their mating-face contacts gives the same power, ground, CC, data and NC assignment on both designs. The physical PCB therefore has 336 connected pin assignments instead of 344. All four shell tabs on each USB are grounded in the netlist. U_ENCODER and its two top capacitors are DNP. The seven bottom probe pads are exposed copper. There are 96 fitted bodies. [Repeatable part and pin comparison](check-wago.py)
+
+The schematic has seven A4 sheets. Every reference has one symbol. All 336 assigned pins reach their own named network through drawn conductors or net labels, and 36 unused electrical pins have explicit NC marks. The two JST hold-downs are omitted from the electrical symbol. The checks cover component-symbol overlaps, pin numbers, wire intersections, junctions and label continuity. Notes identify the actual USB and JST parts, current-sense channels, encoder population and development status. [Schematic verification](check-drawing.py)
+
+## Copper and placement
+
+CP1 and CP2 connect the A4988 directly to the two C_CP lands with 0.20 mm top copper measuring 1.488 and 1.486 mm. BUCK_BST reaches C_BOOTSTRAP in 1.406 mm on the same layer. The other terminal of C_BOOTSTRAP still needs its switching-node connection. Seven named nets are physically connected, 63 remain open, and the board has eleven traces and zero vias. All eleven traces contact real pad copper at both ends. [Physical copper and open nets](copper-audit.json)
+
+An independent polygon check finds no shorts, copper-spacing failures, drill-spacing failures, board-edge violations or screw keepout incursions. The 96 fitted body bounding boxes have zero volumetric overlaps. Both USB receptacles have the expected 0.72 mm native courtyard overhang at the mating edge. The closed-case connector and service-tool tests cover 37 collision-free sweeps. Physical kit fit and the motor rear attachment still require measurement. [Native placement](placement.json) · [Service motion](reach-checks.json)
+
+The number of passing compact placement-distance targets increased from 5 to 11 out of 59. No measured distance increased. The six newly passing checks cover driver logic bypass, both charge-pump pads, VCP bypass and both bootstrap-capacitor pads. Remaining work includes the winding paths, Kelvin pairs, MCU bypasses, USB data pair, switch-node copper and ground returns. [All 59 compact distance checks](locality.json)
+
+From this study directory, run `npm run source:check`, `python3 mechanical/compact/check-wago.py` and `python3 mechanical/compact/check-drawing.py`. Run `python3 scripts/inspect-copper.py mechanical/compact/board.circuit.json /tmp/nema14-copper.json` for full connectivity and clearance. It exits nonzero while physical nets remain open. The geometry checks use the compact geometry requirements.
