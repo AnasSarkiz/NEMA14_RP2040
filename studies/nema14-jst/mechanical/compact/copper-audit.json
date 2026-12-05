@@ -1,12 +1,12 @@
 {
   "disconnected_reference_groups": [],
-  "input_sha256": "57919dde4384397649ba131f568be6b6620274f67ad5b2cab9affabdee54a483",
+  "input_sha256": "0b53f5b9d73324f49a450d996f0b53d14c8c8d56b7a41a5f319198b43a1be658",
   "scope": "Independent Circuit JSON polygonal copper; not CAM, impedance, thermal or hardware validation",
   "round_curve_quad_segments": 128,
   "numerical_comparison_tolerance_mm": 1e-06,
-  "pcb_traces": 366,
-  "pcb_vias": 155,
-  "copper_primitives": 2190,
+  "pcb_traces": 373,
+  "pcb_vias": 158,
+  "copper_primitives": 2217,
   "layers_checked": [
     "top",
     "inner1",
@@ -33,6 +33,7 @@
           "C_DRV_LOGIC.pin2",
           "C_DV23.pin2",
           "C_ENCODER.pin2",
+          "C_ENCODER_BULK.pin2",
           "C_ESD.pin2",
           "C_FLASH.pin2",
           "C_IA.pin2",
@@ -42,6 +43,7 @@
           "C_IO1.pin2",
           "C_IO10.pin2",
           "C_IO22.pin2",
+          "C_IO33.pin2",
           "C_IO49.pin2",
           "C_PD.pin2",
           "C_REF.pin2",
@@ -105,10 +107,6 @@
           "U_TEMP.GND",
           "Y_MCU.pin2",
           "Y_MCU.pin4"
-        ],
-        [
-          "C_ENCODER_BULK.pin2",
-          "C_IO33.pin2"
         ],
         [
           "C_IO42.pin2"
@@ -188,7 +186,9 @@
         [
           "BZ1.pin1",
           "C_ADC.pin1",
+          "C_BUZZER.pin1",
           "C_DRV_LOGIC.pin1",
+          "C_ENCODER_BULK.pin1",
           "C_IA.pin1",
           "C_IO1.pin1",
           "C_IO10.pin1",
@@ -204,6 +204,7 @@
           "R_PWR_LED.pin1",
           "R_REF_H.pin1",
           "R_RUN.pin1",
+          "R_TEMP_SCL.pin2",
           "R_TEMP_SDA.pin2",
           "TP_3V3.pin1",
           "U_DRV.VDD",
@@ -260,16 +261,7 @@
           "R_ENABLE.pin1"
         ],
         [
-          "R_TEMP_SCL.pin2"
-        ],
-        [
-          "C_BUZZER.pin1"
-        ],
-        [
           "C_ENCODER.pin1"
-        ],
-        [
-          "C_ENCODER_BULK.pin1"
         ]
       ]
     },
@@ -289,6 +281,8 @@
       "islands": [
         [
           "C_DV23.pin1",
+          "C_DV50.pin1",
+          "C_VREG_OUT.pin1",
           "U_MCU.DVDD50"
         ],
         [
@@ -296,10 +290,6 @@
         ],
         [
           "U_MCU.DVDD23"
-        ],
-        [
-          "C_DV50.pin1",
-          "C_VREG_OUT.pin1"
         ]
       ]
     },
