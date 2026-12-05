@@ -83,7 +83,7 @@ jobs:
         run: |
           python mechanical/compact/check-wago.py
           python mechanical/compact/check-drawing.py
-          python scripts/inspect-copper.py mechanical/compact/board.circuit.json "$RUNNER_TEMP/compact-copper.json" --development-clearance
+          python scripts/inspect-copper.py mechanical/compact/board.circuit.json "$RUNNER_TEMP/compact-copper.json" --development-clearance --preserve-joins mechanical/compact/connected-terminal-groups.json
       - name: Fit verified supplier models to the generated board
         working-directory: studies/nema14-jst/mechanical/compact
         run: python mesh.py --supplier-dirs ../../../../imports/supplier ../../imports/supplier
@@ -96,7 +96,7 @@ jobs:
         run: npm run compact:verify
 
       - name: Measure freshly plotted compact Gerber and drill files
-        run: python mechanical/compact/check-cam-export.py "$RUNNER_TEMP/compact-cam" --report-only
+        run: python mechanical/compact/check-cam-export.py "$RUNNER_TEMP/compact-cam" --report-only --preserve-joins mechanical/compact/connected-terminal-groups.json
       - name: Stage freshly built compact copper and short-check report
         run: |
           mkdir -p "$RUNNER_TEMP/compact-input"

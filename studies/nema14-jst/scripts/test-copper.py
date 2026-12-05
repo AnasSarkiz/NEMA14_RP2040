@@ -11,6 +11,17 @@ def fixture():
   b += [{'type':'source_port','source_port_id':str(i),'source_component_id':'C','name':'P'+str(i),'subcircuit_connectivity_map_key':'N'},{'type':'pcb_port','pcb_port_id':str(i),'source_port_id':str(i)},{'type':'pcb_smtpad','pcb_smtpad_id':str(i),'pcb_port_id':str(i),'shape':'rect','x':x,'y':0,'width':1,'height':1,'layer':layer}]
  for i,(a,z,l) in enumerate([(0,2,'top'),(2,4,'bottom')]):b.append({'type':'pcb_trace','pcb_trace_id':'T'+str(i),'subcircuit_connectivity_map_key':'N','route':[{'route_type':'wire','x':a,'y':0,'width':.16,'layer':l},{'route_type':'wire','x':z,'y':0,'width':.16,'layer':l}]})
  return b
+class RetainedTerminalsRegression(unittest.TestCase):
+ def test_equal_open_counts_can_hide_a_lost_crystal_ground(self):
+  reference = {"GND": [["Y_MCU.pin2", "C_IADC_A.pin2"]]}
+  before = {"GND": [["Y_MCU.pin2", "C_IADC_A.pin2"], ["R_CC2.pin2"]]}
+  after = {"GND": [["Y_MCU.pin2"], ["C_IADC_A.pin2", "R_CC2.pin2"]]}
+  self.assertEqual(m.disconnected_reference_groups(reference, before), [])
+  self.assertEqual(len(m.disconnected_reference_groups(reference, after)), 1)
+  self.assertEqual(m.disconnected_reference_groups(reference, {"GND": [sum(after["GND"], [])]}), [])
+  self.assertEqual(m.disconnected_reference_groups(reference, {})[0]["missing"],
+                   ["C_IADC_A.pin2", "Y_MCU.pin2"])
+
 class GeometryRegression(unittest.TestCase):
  def run_board(self,b):
   with tempfile.TemporaryDirectory() as d:

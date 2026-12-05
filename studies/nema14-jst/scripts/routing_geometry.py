@@ -91,3 +91,18 @@ def resolve_copper_nets(board):
    if actual and expected and actual!=expected:raise ValueError('Via/trace identity conflict')
    if not actual and expected:e['subcircuit_connectivity_map_key']=expected
  return out
+
+
+def disconnected_reference_groups(reference, measured):
+    """Allow islands to merge while retaining every previously joined terminal."""
+    splits = []
+    for net, groups in reference.items():
+        islands = [set(pins) for pins in measured.get(net, ())]
+        for group in groups:
+            expected = set(group)
+            if not any(expected <= island for island in islands):
+                pieces = [sorted(expected & island) for island in islands if expected & island]
+                missing = expected.difference(*islands)
+                splits.append({"net": net, "previously_joined": group,
+                               "measured_groups": sorted(pieces), "missing": sorted(missing)})
+    return splits

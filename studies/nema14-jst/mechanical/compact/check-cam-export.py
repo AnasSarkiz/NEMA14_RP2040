@@ -26,6 +26,7 @@ parser.add_argument(
     help="New empty directory for review-only plots and their electrical report",
 )
 parser.add_argument("--report-only", action="store_true", help="Write the measured release result for the separate CI release job")
+parser.add_argument("--preserve-joins", type=Path, help="Fail if plotted copper disconnects a reference terminal group")
 args = parser.parse_args()
 plot_dir = args.output_directory.resolve()
 plot_dir.mkdir(parents=True, exist_ok=False)
@@ -33,7 +34,7 @@ source = Path("mechanical/compact/board.circuit.json")
 sys.path.insert(0, str(Path("scripts").resolve()))
 native_checks = runpy.run_path("scripts/inspect-copper.py")
 pad_shape = native_checks["pad_shape"]
-from routing_geometry import resolve_copper_nets
+from routing_geometry import resolve_copper_nets, disconnected_reference_groups
 
 board = resolve_copper_nets(json.loads(source.read_bytes()))
 export_js = """
@@ -172,6 +173,7 @@ for hole in drills["plated"]:
         parents[root(i)] = root(hits[0])
 assigned = collections.defaultdict(set)
 groups = collections.defaultdict(set)
+terminals_by_island = collections.defaultdict(lambda: collections.defaultdict(set))
 seen_ports = set()
 absent = []
 split = []
@@ -204,6 +206,7 @@ for p in rows("pcb_smtpad") + rows("pcb_plated_hole"):
     for i in hits:
         assigned[i].add(name)
         groups[name].add(i)
+        terminals_by_island[name][i].add(ref)
 shorts = [sorted(s) for s in assigned.values() if len(s) > 1]
 opens = {k: len(v) for k, v in groups.items() if len(v) > 1}
 
@@ -391,7 +394,13 @@ report = {
     "unsupported_paste_rotations": rotation_issues,
     "reader_warnings": warn,
 }
-report["cam_checks_pass"] = not any(
+lost_groups = []
+if args.preserve_joins:
+    reference = json.loads(args.preserve_joins.read_text())["groups_by_net"]
+    measured = {net: islands.values() for net, islands in terminals_by_island.items()}
+    lost_groups = disconnected_reference_groups(reference, measured)
+    report["disconnected_reference_groups"] = lost_groups
+report["cam_checks_pass"] = not lost_groups and not any(
     (
         drill_errors,
         not outline_pass,
@@ -432,4 +441,4 @@ print(
     "fitted lands missing paste",
     sum(sum(v["fitted_lands_without_paste"].values()) for v in surfaces.values()),
 )
-raise SystemExit(0 if args.report_only or report["cam_checks_pass"] else 1)
+raise SystemExit(0 if not lost_groups and (args.report_only or report["cam_checks_pass"]) else 1)
