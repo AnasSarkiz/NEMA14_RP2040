@@ -34,6 +34,12 @@ def missing_terminals(board, source_ports, pcb_ports, names, components, portroo
         row["source_component_id"] for row in board
         if row["type"] == "pcb_component" and row.get("source_component_id")
     }
+    # Core also issues named ports for authored via barrels. Their electrical
+    # continuity is checked from plated geometry independently of fitted lands.
+    via_owners = {
+        row["source_manually_placed_via_id"] for row in board
+        if row["type"] == "source_manually_placed_via"
+    }
     by_source = defaultdict(list)
     for port in pcb_ports.values():
         source_id = port["source_port_id"]
@@ -45,7 +51,7 @@ def missing_terminals(board, source_ports, pcb_ports, names, components, portroo
     for source_id, port in source_ports.items():
         key = port.get("subcircuit_connectivity_map_key")
         component = port["source_component_id"]
-        if key not in names or component not in physical_components:
+        if key not in names or component not in physical_components or component in via_owners:
             continue
         identity = {"net": names[key], "pin": components[component] + "." + port["name"]}
         if source_id not in by_source:

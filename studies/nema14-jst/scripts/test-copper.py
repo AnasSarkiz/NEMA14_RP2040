@@ -33,6 +33,16 @@ class GeometryRegression(unittest.TestCase):
   r=self.run_board(b)
   self.assertEqual(r['missing_terminals'],[{'net':'GND','pin':'TEST.P1','reason':'missing PCB port'}])
   self.assertFalse(r['full_board_connectivity_pass'])
+ def test_authored_via_ports_do_not_require_solder_lands(self):
+  b=fixture()
+  b.extend([
+   {'type':'source_manually_placed_via','source_manually_placed_via_id':'via-owner'},
+   {'type':'source_port','source_port_id':'via-top','source_component_id':'via-owner','name':'top','subcircuit_connectivity_map_key':'N'},
+   {'type':'pcb_port','pcb_port_id':'via-top-pcb','source_port_id':'via-top'},
+  ])
+  report=self.run_board(b)
+  self.assertTrue(report['endpoint_coverage_pass'])
+  self.assertFalse(report['full_board_connectivity_pass'])
  def test_edge_touch_between_different_nets_is_a_short(self):
   b=[row for row in fixture() if row['type']!='pcb_trace']
   b.append({'type':'source_net','subcircuit_connectivity_map_key':'P','name':'POWER'})
