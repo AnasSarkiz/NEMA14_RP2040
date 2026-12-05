@@ -76,7 +76,7 @@ jobs:
         run: |
           sudo apt-get update -qq
           sudo apt-get install -y --no-install-recommends openscad
-          python -m pip install -r mechanical/compact/requirements-flat.txt
+          python -m pip install -r mechanical/compact/requirements-flat.txt -r requirements-cam.txt
       - name: Build the compact board and check native placement
         run: npm run source:check
       - name: Check WAGO part parity, compact schematic and physical copper
@@ -95,10 +95,12 @@ jobs:
       - name: Check compact electrical intent, development copper, coupon and native 3D
         run: npm run compact:verify
 
+      - name: Measure freshly plotted compact Gerber and drill files
+        run: python mechanical/compact/check-cam-export.py "$RUNNER_TEMP/compact-cam" --report-only
       - name: Stage freshly built compact copper and short-check report
         run: |
           mkdir -p "$RUNNER_TEMP/compact-input"
-          cp mechanical/compact/board.circuit.json "$RUNNER_TEMP/compact-copper.json" "$RUNNER_TEMP/compact-input/"
+          cp mechanical/compact/board.circuit.json "$RUNNER_TEMP/compact-copper.json" "$RUNNER_TEMP/compact-cam/cam-readback.json" "$RUNNER_TEMP/compact-input/"
       - name: Share freshly built compact copper with the electrical release checks
         uses: actions/upload-artifact@v4
         with:
@@ -152,6 +154,22 @@ jobs:
           if not (r["endpoint_coverage_pass"] and r["full_board_connectivity_pass"] and r["geometric_clearance_pass"]):
               raise SystemExit(1)
           PY
+      - name: Require compact Gerber continuity, drill match and stencil coverage
+        if: ${{ !cancelled() && steps.verify.outcome == 'success' }}
+        run: |
+          python - <<'PYTHON'
+          import hashlib, json, os
+          from pathlib import Path
+          board = Path(os.environ["COMPACT_BOARD"])
+          report = json.loads((board.parent / "cam-readback.json").read_text())
+          if hashlib.sha256(board.read_bytes()).hexdigest() != report["input_sha256"]:
+              raise ValueError("CAM report belongs to a different board")
+          print("Open nets:", len(report["open_nets_by_terminal_island_count"]))
+          print("Shorted terminal groups:", report["terminal_shorted_net_groups"])
+          for side, result in report["surfaces"].items():
+              print(side, "fitted lands without paste:", result["fitted_lands_without_paste"])
+          raise SystemExit(0 if report["cam_checks_pass"] else 1)
+          PYTHON
       - name: Check compact electrical placement distances
         if: ${{ !cancelled() && steps.verify.outcome == 'success' }}
         run: python scripts/measure-locality.py "$COMPACT_BOARD" "$RUNNER_TEMP/compact-locality.json"

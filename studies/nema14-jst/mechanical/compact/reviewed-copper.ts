@@ -1,6 +1,9 @@
 import { createHash } from "node:crypto"
 import type { AnyCircuitElement, PcbTrace, PcbVia } from "circuit-json"
 
+// Reviewed traces carry the source-net and terminal assignments used in the copper audit.
+export type ReviewedTrace = PcbTrace & { source_net_id: string, subcircuit_connectivity_map_key?: string, pcb_port_ids: string[] }
+
 type Layer = "top" | "inner1" | "inner2" | "bottom"
 type Vertex = [number, number]
 type Track = { net: string, layer: Layer, width: number, points: Vertex[], start?: string, end?: string }
@@ -52,7 +55,8 @@ export function addReviewedCopper(board: AnyCircuitElement[], saved: ReviewedCop
     if (route.length < 2 || t.width < .16) throw Error("Invalid compact route")
     if (t.start) Object.assign(route[0], { start_pcb_port_id: t.start })
     if (t.end) Object.assign(route[route.length - 1], { end_pcb_port_id: t.end })
-    board.push({ type: "pcb_trace", pcb_trace_id: "compact_routed_trace_" + i, route, pcb_port_ids: refs, ...owner })
+    const trace: ReviewedTrace = { type: "pcb_trace", pcb_trace_id: "compact_routed_trace_" + i, route, pcb_port_ids: refs, ...owner }
+    board.push(trace)
   }
   for (const [i, v] of saved.vias.entries()) {
     if (v.outer !== .6 || v.hole !== .3) throw Error("Unreviewed through-via dimensions")

@@ -1,0 +1,136 @@
+{
+  "input_sha256": "210aab3e8b3bc8893c7f791624e88183da0e66689f76903b31dc489b4f6f9843",
+  "exporter_version": "0.0.112",
+  "reader_version": "1.6.3",
+  "scope": "Terminal connectivity reconstructed from the polarity-composited four copper plots and distinct plated drill geometries. Aperture sampling does not qualify track impedance, current capacity, stencil thickness, assembly or a fabrication process.",
+  "outline_centerline_bounds_mm": [
+    -15.7,
+    -15.7,
+    15.7,
+    15.7
+  ],
+  "outline_pass": true,
+  "distinct_drills": {
+    "plated": 150,
+    "nonplated": 6
+  },
+  "drill_object_types": {
+    "plated": {
+      "Flash": 150,
+      "Line": 8
+    },
+    "nonplated": {
+      "Flash": 6
+    }
+  },
+  "drill_shape_or_position_mismatches": [],
+  "terminal_net_count": 70,
+  "unseen_source_nets": [],
+  "terminal_shorted_net_groups": [],
+  "open_nets_by_terminal_island_count": {
+    "GND": 11,
+    "PD_VBUS": 10,
+    "USB_DM": 2,
+    "DATA_VBUS": 5,
+    "V3V3": 29,
+    "QSPI_SD0": 2,
+    "V1V1": 2,
+    "MCU_DP": 2,
+    "MCU_DM": 2,
+    "VM_SENSE": 3,
+    "I_A_ADC": 3,
+    "BUZZER_PWM": 2,
+    "RUN": 2,
+    "SWDIO": 2,
+    "ENABLE_N": 2,
+    "TEMP_SCL": 3,
+    "TEMP_SDA": 4,
+    "LED_B": 3,
+    "BUCK_SW": 2,
+    "SENSE2": 2,
+    "B_DRV_PLUS": 3,
+    "A_DRV_PLUS": 2,
+    "SENSE1": 2,
+    "VREF": 3,
+    "A_PLUS": 3,
+    "STATUS_B_K": 2,
+    "STATUS_R_K": 2,
+    "STATUS_R_C": 2,
+    "STATUS_B_C": 2,
+    "BUZZER_SINK": 2
+  },
+  "missing_pins": [],
+  "assigned_plotted_ports": 336,
+  "missing_endpoints": [],
+  "named_region_clearance_mm": 0.15,
+  "named_region_clearance_errors": [],
+  "regions_without_assigned_terminals": {
+    "top": 36,
+    "inner1": 0,
+    "inner2": 0,
+    "bottom": 2
+  },
+  "unreviewed_reader_warnings": [],
+  "split_pins": [],
+  "lands_below_99_percent_plot_coverage": [],
+  "surfaces": {
+    "top": {
+      "open_lands_checked": 319,
+      "insufficient_mask_coverage": [],
+      "via_drills_exposed_by_mask": [],
+      "declared_paste_apertures": 271,
+      "native_minus_plotted_paste_mm2": 3.1e-05,
+      "plotted_minus_native_paste_mm2": 5.2e-05,
+      "probes_with_paste": [],
+      "dnp_lands_with_paste": {
+        "C_ENCODER": 2,
+        "C_ENCODER_BULK": 2
+      },
+      "fitted_lands_without_paste": {
+        "U_DRV": 28,
+        "U_IA": 8,
+        "U_IB": 8,
+        "D_STATUS": 4
+      },
+      "warnings": {
+        "Paste": [
+          "Unknown statement found: \"LR0\", ignoring.",
+          "Unknown statement found: \"LR180\", ignoring."
+        ]
+      }
+    },
+    "bottom": {
+      "open_lands_checked": 63,
+      "insufficient_mask_coverage": [],
+      "via_drills_exposed_by_mask": [],
+      "declared_paste_apertures": 48,
+      "native_minus_plotted_paste_mm2": 2e-06,
+      "plotted_minus_native_paste_mm2": 1.3e-05,
+      "probes_with_paste": [],
+      "dnp_lands_with_paste": {},
+      "fitted_lands_without_paste": {},
+      "warnings": {
+        "Paste": [
+          "Unknown statement found: \"LR0\", ignoring.",
+          "Unknown statement found: \"LR180\", ignoring."
+        ]
+      }
+    }
+  },
+  "unsupported_paste_rotations": [],
+  "reader_warnings": {
+    "drill-L1-L4.drl": [
+      "G90 header statement found after end of header"
+    ],
+    "drill_npth.drl": [
+      "G90 header statement found after end of header"
+    ],
+    "F_Cu.gbr": [],
+    "In1_Cu.gbr": [],
+    "In2_Cu.gbr": [],
+    "B_Cu.gbr": [],
+    "Edge_Cuts.gbr": []
+  },
+  "cam_checks_pass": false,
+  "manufacturing_qualified": false
+}
