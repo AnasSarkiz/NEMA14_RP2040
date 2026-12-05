@@ -1,5 +1,5 @@
 {
-  "inputDigest": "d579d80f7e9c241f4520ba7974dc63e4be099f68dbf6b21e7be99e237f6f9d46",
+  "inputDigest": "f06f5d65827e4db5e3024db122bc207c562e1205e182eb0084b462e65402d2bb",
   "tracks": [
     {"net":"QSPI_SD2","layer":"top","width":0.16,"points":[[-3.2,-5.6],[-2.96,-5.6],[-2.88,-5.52],[-2.88,-4.64],[-2.32,-4.08]],"start":"pcb_port_132"},
     {"net":"QSPI_SD2","layer":"inner2","width":0.16,"points":[[-2.32,-4.08],[-2.32,-4],[1.44,-0.24],[1.44,1.04]]},
@@ -140,7 +140,7 @@
     {"net":"GND","layer":"top","width":0.16,"points":[[0.72,-14.32],[0.72,-13.68]],"start":"pcb_port_229","end":"pcb_port_239"},
     {"net":"GND","layer":"top","width":0.16,"points":[[4.8,13.2],[5.44,13.2]],"start":"pcb_port_152","end":"pcb_port_17"},
     {"net":"GND","layer":"top","width":0.16,"points":[[0.64,-12.16],[0.64,-12.88]],"start":"pcb_port_237","end":"pcb_port_239"},
-    {"net":"GND","layer":"top","width":0.16,"points":[[3.12,13.92],[2.4,13.92]],"start":"pcb_port_107","end":"pcb_port_255"},
+    {"net":"GND","start":"pcb_port_107","layer":"bottom","width":0.3,"points":[[6.440116,6.58],[6.66,6.58],[6.88,6.8]]},
     {"net":"GND","layer":"top","width":0.16,"points":[[1.92,14.08],[1.2,14.08]],"start":"pcb_port_255","end":"pcb_port_154"},
     {"net":"GND","layer":"top","width":0.16,"points":[[-0.16,-14.08],[0.64,-14.08]],"start":"pcb_port_174"},
     {"net":"GND","layer":"top","width":0.16,"points":[[-14.48,-8.72],[-14.48,-8.48],[-14.08,-8.08]],"start":"pcb_port_308","end":"pcb_port_263"},
@@ -346,7 +346,9 @@
     {"net":"GND","start":"pcb_port_125","points":[[5.180116,-0.84],[5.4,-0.8400000000000001],[6.48,0.24]],"width":0.16,"layer":"bottom"},
     {"net":"V3V3","layer":"inner2","width":0.16,"points":[[9.06,-8.14],[9.18,-13.1],[8.94,-13.34],[8.76,-13.42],[5.84,-14.0],[4.52,-14.22],[4.12,-14.22],[3.68,-13.78]]},
     {"net":"GND","start":"pcb_port_371","points":[[-10.92,8.552816],[-11.112816,8.552816000000002],[-11.28,8.72],[-9.6,8.72]],"width":0.16,"layer":"bottom","end":"pcb_port_0"},
-    {"net":"BUZZER_SINK","layer":"bottom","width":0.3,"start":"pcb_port_341","points":[[-4.750012,-12.9800254],[-7.2,-11.84]]}
+    {"net":"BUZZER_SINK","layer":"bottom","width":0.3,"start":"pcb_port_341","points":[[-4.750012,-12.9800254],[-7.2,-11.84]]},
+    {"net":"V3V3","start":"pcb_port_106","layer":"bottom","width":0.3,"points":[[5.599883999999999,6.58],[5.599884,6.250116],[7.475,4.375]]},
+    {"net":"GND","layer":"top","width":0.16,"start":"pcb_port_255","points":[[2.15,14.120116],[2.439884,14.120116],[2.72,13.84]]}
   ],
   "vias": [
     {"net":"QSPI_SD2","at":[-2.32,-4.08],"outer":0.6,"hole":0.3},

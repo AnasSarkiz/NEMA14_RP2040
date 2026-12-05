@@ -20,9 +20,11 @@ The full GLB comes from `assembly.circuit.json` through the project’s `circuit
 | BUCK_BST | U_BUCK.BST | C_BOOTSTRAP.pin1 | Top | 0.20 mm | 1.406 mm |
 | KELVIN_A_POS | R_SHUNT_A.pin1 | U_IA.IN_POS | Top | 0.16 mm | 3.211 mm |
 
-The four-layer native PCB and the independently read Gerber plots connect 46 of 70 named nets across all 336 assigned terminals. There are 24 open nets and 63 outstanding island joins. The board contains 361 trace records and 154 through vias. The native copper and plotted terminal-region checks report zero different-net shorts and zero clearance violations at 0.15 mm. [Copper connectivity](copper-audit.json) · [Gerber and drill readback](cam-readback.json)
+The four-layer native PCB and the independently read Gerber plots connect 46 of 70 named nets across all 336 assigned terminals. There are 24 open nets and 62 outstanding island joins. The board contains 363 trace records and 154 through vias. The native copper and plotted terminal-region checks report zero different-net shorts and zero clearance violations at 0.15 mm. [Copper connectivity](copper-audit.json) · [Gerber and drill readback](cam-readback.json)
 
 C_REF now sits on the bottom at (9.6, −6.8) mm. Its reference pad is 3.378 mm in plan from U_DRV.REF, versus 10.391 mm previously. A 2.164 mm trace joins C_REF to the VREF divider. A 3.199 mm trace joins its ground terminal to the local ground network. The driver REF pin is still isolated. One through via was removed. Three other trial branches approached the screw-head keepout and were discarded.
+
+C_IO1 now connects its 3.3 V and ground lands through two 0.30 mm underside branches. The supply pad is 3.032 mm straight-line and 3.425 mm Manhattan distance from RP2040 IOVDD1. The crystal case ground still reaches the ADC capacitor ground after the move. All previously connected terminal groups remain connected.
 
 The 0.30 mm buzzer sink branch now connects the transistor, buzzer and flyback diode. Q_BUZZER and its gate pull-down share the underside near the buzzer. The pull-down attaches to the bottom gate junction locally, retiring a 19.342 mm bottom detour, an 11.758 mm inner2 segment and two through vias. The USB shell and PD configuration resistor retain their shared ground. The MCU PWM drive is still open.
 
@@ -34,7 +36,7 @@ The power-good pull-up R_PG now reaches the main 3.3 V island through two 0.30 m
 
 The red and blue LED cathode nets and the red collector net connect end to end. Moving the red transistor beside its resistor allowed the old gate stub and its via to be removed. The driver logic bypass now joins the same supply island as U_DRV.VDD and the main ground island. The temperature data pull-up joins the encoder SDA pin and a 3.3 V island. The blue collector and additional I²C and supply branches remain open.
 
-Both USB data nets now connect the two reversible receptacle contacts, the protector lands and the connector-side series resistor lands. The RP2040 sides of both series resistors still need routing. RUN now connects all its assigned pads. The protector and both series resistors are on the bottom. The four USB pad-distance targets pass at 3.484 and 3.534 mm from receptacle to protection and 2.108 and 1.147 mm from MCU to series resistors. Overall, 29 of 59 locality targets pass. [Placement measurements](locality.json)
+Both USB data nets now connect the two reversible receptacle contacts, the protector lands and the connector-side series resistor lands. The RP2040 sides of both series resistors still need routing. RUN now connects all its assigned pads. The protector and both series resistors are on the bottom. The four USB pad-distance targets pass at 3.484 and 3.534 mm from receptacle to protection and 2.108 and 1.147 mm from MCU to series resistors. Overall, 30 of 59 locality targets pass. [Placement measurements](locality.json)
 
 Only 12 of 23 screened top USB segments have a full-width reference beneath them. The 11 inner2 and 13 bottom segments lack a verified reference. The USB pair needs rerouting and a verified impedance stack. Wide driver returns and complete Kelvin pickup branches also remain open. [Critical paths](critical-routing.json)
 
@@ -56,7 +58,7 @@ The fastened enclosure check tests the case, installed screws, seated plugs and 
 
 The compact Gerber and Excellon plots reproduce 46 connected nets and 24 open nets across 336 assigned terminals. There are zero shorts or sub-0.15 mm gaps between copper regions identified by different assigned nets. The plots contain 162 distinct plated drills and slots and six non-plated holes at the expected coordinates and dimensions. Each of the 154 tented via drills is covered on both sides. The seven bottom test points are paste-free. Thirty-eight copper regions have no assigned terminal, so their net identity needs review. [CAM report](cam-readback.json)
 
-The corrected development stencil has 293 top and 70 bottom apertures. The production plots now cover all 28 A4988 perimeter leads, all eight leads on each INA240, and all four D_STATUS lands. They exclude the four DNP encoder capacitor lands. The additional openings follow the installed rounded copper lands at 1:1. The existing A4988 exposed-pad aperture is unchanged. Stencil foil thickness, exposed-pad coverage, paste transfer and the assembler's process still require review.
+The corrected development stencil has 291 top and 72 bottom apertures. The production plots now cover all 28 A4988 perimeter leads, all eight leads on each INA240, and all four D_STATUS lands. They exclude the four DNP encoder capacitor lands. The additional openings follow the installed rounded copper lands at 1:1. The existing A4988 exposed-pad aperture is unchanged. Stencil foil thickness, exposed-pad coverage, paste transfer and the assembler's process still require review.
 
 Run `python3 mechanical/compact/check-cam-export.py /tmp/nema14-cam-review` from the study root with Bun dependencies, Shapely and the pinned Gerbonara reader installed. A new output directory receives the actual review plots and measured report. The command returns a failing release result while opens or fitted stencil omissions remain.
 
