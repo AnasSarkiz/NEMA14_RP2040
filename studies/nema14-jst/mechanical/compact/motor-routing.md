@@ -20,9 +20,11 @@ The full GLB comes from `assembly.circuit.json` through the project’s `circuit
 | BUCK_BST | U_BUCK.BST | C_BOOTSTRAP.pin1 | Top | 0.20 mm | 1.406 mm |
 | KELVIN_A_POS | R_SHUNT_A.pin1 | U_IA.IN_POS | Top | 0.16 mm | 3.211 mm |
 
-The four-layer native PCB and the independently read Gerber plots connect 45 of 70 named nets across all 336 assigned terminals. There are 25 open nets and 68 outstanding island joins. The board contains 356 trace records and 155 through vias. The native copper and plotted terminal-region checks report zero different-net shorts and zero clearance violations at 0.15 mm. [Copper connectivity](copper-audit.json) · [Gerber and drill readback](cam-readback.json)
+The four-layer native PCB and the independently read Gerber plots connect 45 of 70 named nets across all 336 assigned terminals. There are 25 open nets and 67 outstanding island joins. The board contains 358 trace records and 156 through vias. The native copper and plotted terminal-region checks report zero different-net shorts and zero clearance violations at 0.15 mm. [Copper connectivity](copper-audit.json) · [Gerber and drill readback](cam-readback.json)
 
 C_REF now sits on the bottom at (9.6, −6.8) mm. Its reference pad is 3.378 mm in plan from U_DRV.REF, versus 10.391 mm previously. A 2.164 mm trace joins C_REF to the VREF divider. A 3.199 mm trace joins its ground terminal to the local ground network. The driver REF pin is still isolated. One through via was removed. Three other trial branches approached the screw-head keepout and were discarded.
+
+The power-good pull-up R_PG now reaches the main 3.3 V island through two 0.30 mm traces and a tented 0.60/0.30 mm through via at (−11.40, −13.72) mm. This location sits over the short base screw in plan. The modeled 4.50 mm head top is 1.80 mm below the 6.30 mm PCB underside. Verify the as-built screw seating and standoff on the fit fixture.
 
 The red and blue LED cathode nets and the red collector net connect end to end. Moving the red transistor beside its resistor allowed the old gate stub and its via to be removed. The driver logic bypass now joins the same supply island as U_DRV.VDD and the main ground island. The temperature data pull-up joins the encoder SDA pin and a 3.3 V island. The blue collector and additional I²C and supply branches remain open.
 
@@ -44,7 +46,7 @@ The fastened enclosure check tests the case, installed screws, seated plugs and 
 
 ## Manufacturing plot readback
 
-The compact Gerber and Excellon plots reproduce 45 connected nets and 25 open nets across 336 assigned terminals. There are zero shorts or sub-0.15 mm gaps between copper regions identified by different assigned nets. The plots contain 163 distinct plated drills and slots and six non-plated holes at the expected coordinates and dimensions. Each of the 155 tented via drills is covered on both sides. The seven bottom test points are paste-free. Thirty-eight copper regions have no assigned terminal, so their net identity needs review. [CAM report](cam-readback.json)
+The compact Gerber and Excellon plots reproduce 45 connected nets and 25 open nets across 336 assigned terminals. There are zero shorts or sub-0.15 mm gaps between copper regions identified by different assigned nets. The plots contain 164 distinct plated drills and slots and six non-plated holes at the expected coordinates and dimensions. Each of the 156 tented via drills is covered on both sides. The seven bottom test points are paste-free. Thirty-eight copper regions have no assigned terminal, so their net identity needs review. [CAM report](cam-readback.json)
 
 The corrected development stencil has 298 top and 65 bottom apertures. The production plots now cover all 28 A4988 perimeter leads, all eight leads on each INA240, and all four D_STATUS lands. They exclude the four DNP encoder capacitor lands. The additional openings follow the installed rounded copper lands at 1:1. The existing A4988 exposed-pad aperture is unchanged. Stencil foil thickness, exposed-pad coverage, paste transfer and the assembler's process still require review.
 

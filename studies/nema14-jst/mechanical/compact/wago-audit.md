@@ -10,9 +10,11 @@ The native board build calls the same functional-sheet preparation used by the [
 
 ## Copper and placement
 
-The four-layer native PCB and the independently read Gerber plots connect 45 of 70 named nets across all 336 assigned terminals. There are 25 open nets and 68 outstanding island joins. The board contains 356 trace records and 155 through vias. The native copper and plotted terminal-region checks report zero different-net shorts and zero clearance violations at 0.15 mm. [Copper connectivity](copper-audit.json) · [Gerber and drill readback](cam-readback.json)
+The four-layer native PCB and the independently read Gerber plots connect 45 of 70 named nets across all 336 assigned terminals. There are 25 open nets and 67 outstanding island joins. The board contains 358 trace records and 156 through vias. The native copper and plotted terminal-region checks report zero different-net shorts and zero clearance violations at 0.15 mm. [Copper connectivity](copper-audit.json) · [Gerber and drill readback](cam-readback.json)
 
 C_REF now sits on the bottom at (9.6, −6.8) mm. Its reference pad is 3.378 mm in plan from U_DRV.REF, versus 10.391 mm previously. A 2.164 mm trace joins C_REF to the VREF divider. A 3.199 mm trace joins its ground terminal to the local ground network. The driver REF pin is still isolated. One through via was removed. Three other trial branches approached the screw-head keepout and were discarded.
+
+The power-good pull-up R_PG now reaches the main 3.3 V island through two 0.30 mm traces and a tented 0.60/0.30 mm through via at (−11.40, −13.72) mm. This location sits over the short base screw in plan. The modeled 4.50 mm head top is 1.80 mm below the 6.30 mm PCB underside. Verify the as-built screw seating and standoff on the fit fixture.
 
 The red and blue LED cathode nets and the red collector net connect end to end. Moving the red transistor beside its resistor allowed the old gate stub and its via to be removed. The driver logic bypass now joins the same supply island as U_DRV.VDD and the main ground island. The temperature data pull-up joins the encoder SDA pin and a 3.3 V island. The blue collector and additional I²C and supply branches remain open.
 
@@ -27,7 +29,7 @@ From this study directory, run `npm run source:check`, `python3 mechanical/compa
 
 ## Independent KiCad export checks
 
-KiCad 10.0.8 checked the PCB and project emitted by circuit-json-to-kicad 0.0.230. It reported zero shorting items in both runs. The converter’s cached fill produced 90 unconnected items. Refilling the same zones produced 68. Each KiCad item counts an outstanding physical connection, so this count uses a different unit from the 25 open logical nets in the native check.
+KiCad 10.0.8 checked the PCB and project emitted by circuit-json-to-kicad 0.0.230. It reported zero shorting items in both runs. The converter’s cached fill produced 89 unconnected items. Refilling the same zones produced 67. Each KiCad item counts an outstanding physical connection, so this count uses a different unit from the 25 open logical nets in the native check.
 
 The refilled export still reports 47 copper-to-edge errors and three keepout errors. The source specifies 0.25 mm edge clearance. The emitted project omits that setting, and KiCad reports a 0.50 mm requirement. The keepout findings identify the power USB footprint and two non-plated holes. Silkscreen and dangling-via findings also require review. No rule overrides or DRC exclusions were applied. [Exported rules and finding counts](kicad-drc-summary.json)
 
@@ -37,4 +39,6 @@ From the study directory, run `python mechanical/compact/check-kicad-export.py /
 
 KiCad reported 47 copper-to-edge violations at the pinned exporter's 0.50 mm default. Applying the source's 0.25 mm rule to identical board geometry cleared those findings. The remaining three keepout items were the J_PD footprint and the two mounting-hole pads. Changing only the pad and footprint permissions on the two screw rule areas cleared all three. Tracks, vias and copper pours stayed prohibited inside both areas. [Edge comparison](edge-rule-comparison.json) · [Placement-flag comparison](keepout-export-comparison.json)
 
-The 0.0.284 diagnostic export reproduced these settings directly and reported 68 unconnected items, zero shorting items and zero error-severity violations after refill. Silkscreen, footprint-library and dangling-copper warnings remain. The same isolated control and direct re-export on commit `26c8bd0` retained its 75 unconnected items. Run the pinned check with `--compare-source-edge --compare-placement-flags` to reproduce the controls. The checks leave the original export and project dependencies intact.
+The 0.0.284 diagnostic export reproduced these settings directly and reported 67 unconnected items, zero shorting items and zero error-severity violations after refill. Silkscreen, footprint-library and dangling-copper warnings remain. The same isolated control and direct re-export on commit `26c8bd0` retained its 75 unconnected items. Run the pinned check with `--compare-source-edge --compare-placement-flags` to reproduce the controls. The checks leave the original export and project dependencies intact.
+
+The frozen WAGO MCU-side D− escape uses two vias with 0.45 mm lands and 0.30 mm drills. Its D+ branch stays on top. Transforming those routes into the compact MCU frame encounters fixed lands and existing copper with the current 0.60 mm via lands. A separate paired trial connected D+ and D− but split the flash SD3 and ground connections. Neither trial was adopted.
