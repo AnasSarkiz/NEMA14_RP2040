@@ -20,7 +20,9 @@ The full GLB comes from `assembly.circuit.json` through the project’s `circuit
 | BUCK_BST | U_BUCK.BST | C_BOOTSTRAP.pin1 | Top | 0.20 mm | 1.406 mm |
 | KELVIN_A_POS | R_SHUNT_A.pin1 | U_IA.IN_POS | Top | 0.16 mm | 3.211 mm |
 
-The four-layer native PCB and the independently read Gerber plots connect 42 of 70 named nets across all 336 assigned terminals. There are 28 open nets and 76 outstanding island joins. The board contains 347 trace records and 156 through vias. The native copper and plotted terminal-region checks report zero different-net shorts and zero clearance violations at 0.15 mm. [Copper connectivity](copper-audit.json) · [Gerber and drill readback](cam-readback.json)
+The four-layer native PCB and the independently read Gerber plots connect 42 of 70 named nets across all 336 assigned terminals. There are 28 open nets and 75 outstanding island joins. The board contains 347 trace records and 155 through vias. The native copper and plotted terminal-region checks report zero different-net shorts and zero clearance violations at 0.15 mm. [Copper connectivity](copper-audit.json) · [Gerber and drill readback](cam-readback.json)
+
+C_REF now sits on the bottom at (9.6, −6.8) mm. Its reference pad is 3.378 mm in plan from U_DRV.REF, versus 10.391 mm previously. A 2.164 mm trace joins C_REF to the VREF divider. A 3.199 mm trace joins its ground terminal to the local ground network. The driver REF pin is still isolated. One through via was removed. Three other trial branches approached the screw-head keepout and were discarded.
 
 Both USB data nets now connect the two reversible receptacle contacts, the protector lands and the connector-side series resistor lands. The RP2040 sides of both series resistors still need routing. RUN now connects all its assigned pads. The protector and both series resistors are on the bottom. The four USB pad-distance targets pass at 3.484 and 3.534 mm from receptacle to protection and 2.108 and 1.147 mm from MCU to series resistors. Overall, 29 of 59 locality targets pass. [Placement measurements](locality.json)
 
