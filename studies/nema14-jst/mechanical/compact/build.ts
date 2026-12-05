@@ -2,12 +2,14 @@ import { Circuit } from "tscircuit"
 import { runAllPlacementChecks } from "@tscircuit/checks"
 import { writeFileSync } from "node:fs"
 import { addReviewedSeeds } from "./seeds"
+import { prepareSchematic } from "./prepare-schematic"
 import Board from "../../controller"
-const circuit = new Circuit({platform:{partsEngineDisabled:true,schematicDisabled:true}})
+const circuit = new Circuit({platform:{partsEngineDisabled:true}})
 circuit.pcbRoutingDisabled=true
+circuit._featureMspSchematicTraceRouting=false
 circuit.add(Board({routingDisabled:true}))
 await circuit.renderUntilSettled()
-const records=circuit.getCircuitJson()
+const records=prepareSchematic(circuit.getCircuitJson())
 addReviewedSeeds(records)
 writeFileSync("mechanical/compact/board.circuit.json",JSON.stringify(records))
 const findings=await runAllPlacementChecks(records,{consolidateOverlaps:false})
