@@ -20,9 +20,11 @@
 
 The independent copper check connects every assigned pad on 40 of 70 named nets. 30 nets still contain separate copper islands. The native board contains 287 trace records and 139 through vias, with a clipped GND reference on inner1. Each via uses a 0.60 mm land and a 0.30 mm drill. [Copper continuity and every open pad group](copper-audit.json)
 
-Trace records by layer are 179 top, 39 inner2 and 62 bottom. The independent check measures intersections of copper polygons, plated barrels and pads. The thirteen pinned native clearance checks also pass. [Native checks](check-copper.ts)
+Trace records by layer are 179 top, 7 inner1, 39 inner2 and 62 bottom. The independent check measures intersections of copper polygons, plated barrels and pads. The thirteen pinned native clearance checks also pass. [Native checks](check-copper.ts)
 
 The 31.4 mm board passes 25 of 59 electrical placement-distance targets. The assembly check moved the crystal clear of the USB center web. Both driver sense resistors pass the 4 mm pad-distance target. Their proposed wide return paths to the driver exposed pad still measure 5.386 and 6.083 mm against the 5 mm target. The critical routing gate also requires the two wide ground returns, Kelvin pickups and a continuous USB reference. Fabricator stackup, impedance and CAM checks remain open. [Placement distances](locality.json) · [Critical routing results](critical-routing.json)
+
+A 0.60 mm ground return can reach a via beside the A4988 exposed pad only within a small pocket between driver pins. At 0.15 mm foreign-copper clearance, the best via center is 0.226 mm from the nearest solder land. With a 0.30 mm drill, a 0.60 mm via land overlaps a solder land by at least 0.074 mm. Shrinking the via land to 0.45 mm leaves only 0.001 mm nominal separation. This calculation excludes neighboring components and board traces, so their placement cannot improve the bound. A filled, copper-capped exposed-pad via requires fabricator and assembler approval for the selected stackup and paste pattern. [Measured via window](return-via-window.json) · [Reproduce the measurement](measure-return-via.py) · [Exposed-pad process options](../../experiments/ep-process/fab-review-notes.md)
 
 ## Motor and harness
 
