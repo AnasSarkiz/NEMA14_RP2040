@@ -11,7 +11,7 @@ export interface ReviewedCopper {
   inputDigest: string
   tracks: Track[]
   vias: { net: string, at: Vertex, outer: number, hole: number }[]
-  plane: { layer?: "inner1" | "bottom", outer: Vertex[], holes: Vertex[][] }[]
+  plane: { layer?: "inner1" | "inner2" | "bottom", outer: Vertex[], holes: Vertex[][] }[]
 }
 
 function canonical(value: unknown): unknown {

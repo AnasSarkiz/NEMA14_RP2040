@@ -73,7 +73,7 @@ for v,w in zip(vias,saved['vias']):
     assert v['layers']==['top','inner1','inner2','bottom'] and v['through_hole']
 pours = {p['pcb_copper_pour_id']: p for p in types(board, 'pcb_copper_pour')}
 expected_layers = [shape.get('layer', 'inner1') for shape in saved['plane']]
-assert set(expected_layers) == {'inner1', 'bottom'}
+assert set(expected_layers) == {'inner1', 'inner2', 'bottom'}
 assert len(pours) == len(saved['plane']) == len(types(board, 'pcb_copper_pour'))
 for index, (shape, layer) in enumerate(zip(saved['plane'], expected_layers)):
     pour = pours[f'compact_ground_{index}']
