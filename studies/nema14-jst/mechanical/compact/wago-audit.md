@@ -10,9 +10,9 @@ The native board build calls the same functional-sheet preparation used by the [
 
 ## Copper and placement
 
-The four-layer native PCB and the independently read Gerber plots connect 48 of 70 named nets across all 336 assigned terminals. There are 22 open nets and 54 outstanding island joins. The board contains 373 trace records and 158 through vias. The native copper and plotted terminal-region checks report zero different-net shorts and zero clearance violations at 0.15 mm. [Copper connectivity](copper-audit.json) · [Gerber and drill readback](cam-readback.json)
+The four-layer native PCB and the independently read Gerber plots connect 49 of 70 named nets across all 336 assigned terminals. There are 21 open nets and 53 outstanding island joins. The board contains 376 trace records and 158 through vias. The native copper and plotted terminal-region checks report zero different-net shorts and zero clearance violations at 0.15 mm. [Copper connectivity](copper-audit.json) · [Gerber and drill readback](cam-readback.json)
 
-R_VM_L now sits on top at (−1.6, −14.0) mm, 0.685 mm from the fitted body of C_VM_SENSE. Its 0.880 mm sense branch and 0.287 mm ground branch are both 0.16 mm wide. The plotted divider output connects R_VM_H.pin2, R_VM_L.pin1 and C_VM_SENSE.pin1. The RP2040 GPIO28 ADC input now joins these three terminals. Every terminal group joined on efa72f2 remains intact.
+R_VM_L now sits on top at (−1.6, −14.0) mm, 0.685 mm from the fitted body of C_VM_SENSE. Its 0.880 mm sense branch and 0.287 mm ground branch are both 0.16 mm wide. The plotted divider output connects R_VM_H.pin2, R_VM_L.pin1 and C_VM_SENSE.pin1. The RP2040 GPIO28 ADC input now joins these three terminals. Every terminal group joined on 311e1e3 remains intact.
 
 The ADC connection adds 31.053 mm of 0.16 mm copper across top, inner2 and bottom. Two tented through vias have 0.60 mm lands and 0.30 mm drills. Minimum measured foreign-copper clearance is 0.160 mm on the new traces and 0.151 mm at the via lands against the 0.15 mm rule. Local detours preserve DATA_CC2, QSPI_SD1 and both 0.30 mm supply branches. ADC noise and accuracy under motor load still require measurement.
 
@@ -20,7 +20,9 @@ Removing the old divider leads and unused buzzer and supply traces reduced the c
 
 C_REF now sits on the bottom at (9.6, −6.8) mm. Its reference pad is 3.378 mm in plan from U_DRV.REF, versus 10.391 mm previously. A 2.164 mm trace joins C_REF to the VREF divider. A 3.199 mm trace joins its ground terminal to the local ground network. The driver REF pin is still isolated. One through via was removed. Three other trial branches approached the screw-head keepout and were discarded.
 
-SENSE1 now joins the A4988 SENSE1 land to R_SA.pin1 through 1.673 mm of 0.45 mm top copper. Its modeled minimum clearance to foreign copper is 0.1605 mm. Both native copper and the Gerber readback show those terminals in one island. C_VM moved 0.354 mm and retains ground through a 0.35 mm branch to its existing ground lead. Its two supply-pin placement distances are 3.456 mm and 4.701 mm against 4 mm and 5 mm targets. C_VM.pin1 still needs its motor-supply connection. The green status collector stays connected through inner2 and one additional 0.60/0.30 mm through via. SENSE2 and the two independent driver ground returns still need routing.
+Both A4988 sense pins now reach their individual current-limit resistors. R_SA and R_SB sit at (1.90, −10.70) and (1.90, −12.30) mm. The 0.45 mm top traces measure 1.193 and 1.060 mm, respectively. Their nearest foreign copper is 0.1524 and 0.1653 mm away. Native copper and independent Gerber readback confirm both connections.
+
+C_VM moved to the underside at (4.50, −10.90) mm. Its supply pad is 1.501 and 1.546 mm from VBB1 and VBB2 by the project's Manhattan-distance test. Five 0.60 mm ground branches preserve the existing ground groups after the move. Both shunt ground lands reach main ground, but the required independent driver returns are still open. C_VM.pin1 also needs its motor-supply connection. No vias were added.
 
 Seven 0.30 mm traces and three tented through vias join five previously separate groups on the supply rails. The 3.3 V island now includes the clock pull-up R_TEMP_SCL.pin2, the buzzer bypass C_BUZZER.pin1 and the optional encoder bulk capacitor land C_ENCODER_BULK.pin1. On ground, C_ENCODER_BULK.pin2 and C_IO33.pin2 join the main return. The 1.1 V rail now joins the DVDD50 pin group to C_VREG_OUT.pin1. The MCU regulator output and DVDD23 pins still need connections. The previous commit measured 56 outstanding joins after these connections.
 
@@ -49,7 +51,7 @@ From this study directory, run `npm run source:check`, `python3 mechanical/compa
 
 ## Independent KiCad export checks
 
-KiCad 10.0.8 checked the PCB and project emitted by circuit-json-to-kicad 0.0.230. It reported zero shorting items in both runs. The converter’s cached fill produced 76 unconnected items. Refilling the same zones produced 54. Each KiCad item counts an outstanding physical connection, so this count uses a different unit from the 22 open logical nets in the native check.
+KiCad 10.0.8 checked the PCB and project emitted by circuit-json-to-kicad 0.0.230. It reported zero shorting items in both runs. The converter’s cached fill produced 75 unconnected items. Refilling the same zones produced 53. Each KiCad item counts an outstanding physical connection, so this count uses a different unit from the 21 open logical nets in the native check.
 
 The refilled export still reports 37 copper-to-edge errors and three keepout errors. The source specifies 0.25 mm edge clearance. The emitted project omits that setting, and KiCad reports a 0.50 mm requirement. The keepout findings identify the power USB footprint and two non-plated holes. Silkscreen and dangling-via findings also require review. No rule overrides or DRC exclusions were applied. [Exported rules and finding counts](kicad-drc-summary.json)
 
@@ -59,7 +61,7 @@ From the study directory, run `python mechanical/compact/check-kicad-export.py /
 
 KiCad reported 37 copper-to-edge violations at the pinned exporter's 0.50 mm default. Applying the source's 0.25 mm rule to identical board geometry cleared those findings. The remaining three keepout items were the J_PD footprint and the two mounting-hole pads. Changing only the pad and footprint permissions on the two screw rule areas cleared all three. Tracks, vias and copper pours stayed prohibited inside both areas. [Edge comparison](edge-rule-comparison.json) · [Placement-flag comparison](keepout-export-comparison.json)
 
-The 0.0.284 diagnostic export reproduced these settings directly and reported 54 unconnected items, zero shorting items and zero error-severity violations after refill. Silkscreen, footprint-library and dangling-copper warnings remain. The same isolated control and direct re-export on commit `26c8bd0` retained its 75 unconnected items. Run the pinned check with `--compare-source-edge --compare-placement-flags` to reproduce the controls. The checks leave the original export and project dependencies intact.
+The 0.0.284 diagnostic export reproduced these settings directly and reported 53 unconnected items, zero shorting items and zero error-severity violations after refill. Silkscreen, footprint-library and dangling-copper warnings remain. The same isolated control and direct re-export on commit `26c8bd0` retained its 75 unconnected items. Run the pinned check with `--compare-source-edge --compare-placement-flags` to reproduce the controls. The checks leave the original export and project dependencies intact.
 
 The frozen WAGO MCU-side D− escape uses two vias with 0.45 mm lands and 0.30 mm drills. Its D+ branch stays on top. Transforming those routes into the compact MCU frame encounters fixed lands and existing copper with the current 0.60 mm via lands. A separate paired trial connected D+ and D− but split the flash SD3 and ground connections. Neither trial was adopted.
 
