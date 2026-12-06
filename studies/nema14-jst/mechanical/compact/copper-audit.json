@@ -1,12 +1,12 @@
 {
   "disconnected_reference_groups": [],
-  "input_sha256": "0da81f8ad3672db80904cca7bd08d24c08523404a5fcc2226ae1c8e461a21b75",
+  "input_sha256": "f0c3530ac70e978a8ed171e474b1442b6e64e3ff9c6e065cd43eb3972f607e65",
   "scope": "Independent Circuit JSON polygonal copper; not CAM, impedance, thermal or hardware validation",
   "round_curve_quad_segments": 128,
   "numerical_comparison_tolerance_mm": 1e-06,
-  "pcb_traces": 450,
+  "pcb_traces": 451,
   "pcb_vias": 197,
-  "copper_primitives": 2431,
+  "copper_primitives": 2432,
   "layers_checked": [
     "top",
     "inner1",
@@ -55,6 +55,10 @@
           "R_TEMP_SCL.pin2",
           "R_TEMP_SDA.pin2",
           "TP_3V3.pin1",
+          "U_DRV.MS1",
+          "U_DRV.MS2",
+          "U_DRV.MS3",
+          "U_DRV.RESET_N",
           "U_DRV.VDD",
           "U_ENCODER.VDD3V3",
           "U_ENCODER.VDD5V",
@@ -76,12 +80,6 @@
         ],
         [
           "U_BUCK.FB"
-        ],
-        [
-          "U_DRV.MS1",
-          "U_DRV.MS2",
-          "U_DRV.MS3",
-          "U_DRV.RESET_N"
         ]
       ]
     },

@@ -1,0 +1,38 @@
+diff --git a/dist/index.js b/dist/index.js
+--- a/dist/index.js
++++ b/dist/index.js
+@@ -3864,11 +3864,14 @@
+         });
+         continue;
+       }
+-      const gap = segmentToBoundsMinDistance(
++      const circularKeepout = obj.type === "pcb_keepout" && obj.shape === "circle"
++        ? getTraceObstacleClearance(segmentA, obj)
++        : null;
++      const gap = circularKeepout?.gap ?? (segmentToBoundsMinDistance(
+         { x: segmentA.x1, y: segmentA.y1 },
+         { x: segmentA.x2, y: segmentA.y2 },
+         getCollidableBounds(obj)
+-      ) - segmentA.thickness / 2;
++      ) - segmentA.thickness / 2);
+       if (gap + EPSILON < requiredMargin) {
+         const pcb_trace_error_id = `overlap_${segmentA.pcb_trace_id}_${primaryObjId}`;
+         if (errorIds.has(pcb_trace_error_id)) continue;
+@@ -3881,7 +3884,7 @@
+             pcb_keepout_id: obj.pcb_keepout_id,
+             pcb_trace_ids: [segmentA.pcb_trace_id],
+             message: `PCB trace ${getReadableName(segmentA.pcb_trace_id)} violates advisory PCB keepout "${getReadableNameForElementId(circuitJson, obj.pcb_keepout_id)}"`,
+-            center: getClosestPointBetweenSegmentAndBounds(
++            center: circularKeepout?.center ?? getClosestPointBetweenSegmentAndBounds(
+               segmentA,
+               getCollidableBounds(obj)
+             ),
+@@ -3903,7 +3906,7 @@
+           pcb_component_ids: [
+             "pcb_component_id" in obj ? obj.pcb_component_id : void 0
+           ].filter(Boolean),
+-          center: getClosestPointBetweenSegmentAndBounds(
++          center: circularKeepout?.center ?? getClosestPointBetweenSegmentAndBounds(
+             segmentA,
+             getCollidableBounds(obj)
+           ),

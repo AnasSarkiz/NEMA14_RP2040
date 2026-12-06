@@ -1,0 +1,134 @@
+{
+  "parent_commit": "1fbeba2bf8d179158e824172982c63b0a15dc58b",
+  "board_sha256": "f0c3530ac70e978a8ed171e474b1442b6e64e3ff9c6e065cd43eb3972f607e65",
+  "assembly_glb_sha256": "e2c649115ab6fad271a21c80176f4446922c2777f6560aacf729a404d30e9b0f",
+  "endpoints": [
+    "C_BUCK_OUT2.pin1",
+    "U_DRV.RESET_N"
+  ],
+  "connected_configuration_inputs": [
+    "U_DRV.MS1",
+    "U_DRV.MS2",
+    "U_DRV.MS3",
+    "U_DRV.RESET_N"
+  ],
+  "new_track": "compact_routed_trace_435",
+  "layer": "top",
+  "width_mm": 0.3,
+  "geometry": {
+    "points": [
+      [
+        12.41,
+        -9.31
+      ],
+      [
+        9.475,
+        -10.46
+      ]
+    ],
+    "length": 3.152257127837132,
+    "clearance": 0.25026664903419427,
+    "axis_to_copper": 3.50092361862513,
+    "pad_overlap_mm2": [
+      0.13011329706294147,
+      0.03385997142780666
+    ]
+  },
+  "screw_keepout_radius_mm": 3.2,
+  "screw_keepout_to_trace_edge_mm": 0.30092361862512984,
+  "fastened_cad": {
+    "copper_prism_z_mm": [
+      7.8,
+      8.0
+    ],
+    "nominal_board_top_z_mm": 7.9,
+    "measurements": {
+      "base": {
+        "gap_mm": 1.9217878477637913,
+        "intersection_mm3": 0
+      },
+      "lid": {
+        "gap_mm": 3.440002091228962,
+        "intersection_mm3": 0
+      },
+      "short": {
+        "gap_mm": 19.69729769830591,
+        "intersection_mm3": 0
+      },
+      "long": {
+        "gap_mm": 2.0012285509980745,
+        "intersection_mm3": 0
+      },
+      "sleeves": {
+        "gap_mm": 1.4022616572496227,
+        "intersection_mm3": 0
+      },
+      "receiver": {
+        "gap_mm": 7.8,
+        "intersection_mm3": 0
+      }
+    }
+  },
+  "comparison": {
+    "main_3v3_contacts_before": 49,
+    "main_3v3_contacts_after": 53,
+    "remaining_3v3_contact": "U_BUCK.FB",
+    "missing_joins_with_trace": 17,
+    "missing_joins_after_cut": 18,
+    "short_control_gerber_groups": [
+      [
+        "GND",
+        "V3V3"
+      ]
+    ]
+  },
+  "complete_nets_out_of_70": 57,
+  "open_nets": 13,
+  "missing_joins": 17,
+  "native_shorts": [],
+  "native_or_plotted_distinct_net_clearance_violations": 0,
+  "minimum_spacing_mm": 0.15,
+  "trace_records": 451,
+  "through_vias": 197,
+  "plotted_contacts": 336,
+  "copper_lands_matched": 374,
+  "wago_references": 106,
+  "unchanged_fitted_components": 96,
+  "clear_closed_case_sweeps": 37,
+  "plotted_files_match_parent": {
+    "B_Cu.gbr": true,
+    "drill-L1-L4.drl": true,
+    "B_Paste.gbr": true,
+    "B_Mask.gbr": true,
+    "drill_npth.drl": true,
+    "In1_Cu.gbr": true,
+    "F_Cu.gbr": false,
+    "B_Fab.gbr": true,
+    "In2_Cu.gbr": true,
+    "F_Paste.gbr": true,
+    "F_Fab.gbr": true,
+    "B_SilkScreen.gbr": true,
+    "Edge_Cuts.gbr": true,
+    "F_Mask.gbr": true,
+    "F_SilkScreen.gbr": true
+  },
+  "corrected_refilled_kicad": {
+    "kicad_version": "10.0.8",
+    "reported_shorting_items": 0,
+    "unconnected_items": 17,
+    "findings": {
+      "error": {},
+      "warning": {
+        "lib_footprint_issues": 124,
+        "silk_edge_clearance": 23,
+        "silk_over_copper": 199,
+        "silk_overlap": 199,
+        "via_dangling": 2
+      }
+    },
+    "keepout_examples": [],
+    "edge_rule_example": null
+  },
+  "native_check": "The pinned 0.0.283 trace checker used the enclosing square for a circular keepout. The project patch uses its existing circle distance and contact-point function for that shape and retains the original clearance, layer, advisory and error logic. Frozen install, contact, near-miss, endcap, square, advisory and layer controls passed.",
+  "fabrication_ready": false
+}

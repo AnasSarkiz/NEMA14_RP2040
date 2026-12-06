@@ -29,7 +29,7 @@
     "test:anchored": "${PYTHON:-python3} experiments/anchored/test.py",
     "compact:build": "bun mechanical/compact/build.ts",
     "compact:check": "bun run compact:build && bun run compact:verify",
-    "compact:verify": "python3 scripts/check-jst-revision.py mechanical/compact/board.circuit.json && python3 mechanical/compact/check.py && bun mechanical/compact/check-copper.ts && bun mechanical/compact/check-winding-branch.ts && bun mechanical/compact/coupon-check.ts && bun mechanical/compact/view-check.ts",
+    "compact:verify": "bun test mechanical/compact/circular-keepout.test.ts && python3 scripts/check-jst-revision.py mechanical/compact/board.circuit.json && python3 mechanical/compact/check.py && bun mechanical/compact/check-copper.ts && bun mechanical/compact/check-winding-branch.ts && bun mechanical/compact/coupon-check.ts && bun mechanical/compact/view-check.ts",
     "compact:cad": "python3 mechanical/compact/review.py && python3 mechanical/compact/flat-check.py && python3 mechanical/compact/reach-check.py && python3 mechanical/compact/reach-views.py && python3 mechanical/compact/visual.py && bun mechanical/compact/view-check.ts",
     "check:legacy": "npm run check:electrical && npm run check:placement && npm run check:locality && npm run check:critical-placement && npm run check:plug"
   },
@@ -67,5 +67,8 @@
   "devDependencies": {
     "bun": "1.4.2"
   },
-  "private": true
+  "private": true,
+  "patchedDependencies": {
+    "@tscircuit/checks@0.0.283": "patches/tscircuit-checks-circle-keepout.patch"
+  }
 }
