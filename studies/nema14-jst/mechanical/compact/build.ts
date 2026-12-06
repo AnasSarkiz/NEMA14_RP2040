@@ -2,6 +2,7 @@ import { Circuit } from "tscircuit"
 import { runAllPlacementChecks } from "@tscircuit/checks"
 import { writeFileSync } from "node:fs"
 import { addReviewedSeeds } from "./seeds"
+import { placeCompactReferenceText } from "./reference-text"
 import { prepareCompactStencil } from "./prepare-stencil"
 import { prepareSchematic } from "./prepare-schematic"
 import { addReviewedCopper, type ReviewedCopper } from "./reviewed-copper"
@@ -13,6 +14,7 @@ circuit._featureMspSchematicTraceRouting=false
 circuit.add(Board({routingDisabled:true}))
 await circuit.renderUntilSettled()
 const records=prepareCompactStencil(prepareSchematic(circuit.getCircuitJson()))
+placeCompactReferenceText(records)
 addReviewedSeeds(records)
 addReviewedCopper(records, routedCopper as ReviewedCopper)
 writeFileSync("mechanical/compact/board.circuit.json",JSON.stringify(records))
