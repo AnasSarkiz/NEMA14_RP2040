@@ -1,0 +1,213 @@
+{
+  "parent": "b0edb60632ae1cd832e5091ff1230d32208c6118",
+  "old_ids": {
+    "tracks": [
+      201,
+      202,
+      203,
+      246
+    ],
+    "vias": [
+      108,
+      109,
+      125
+    ]
+  },
+  "removed_length_mm": 29.021117539061862,
+  "ground_recovered_mm2": 2.2763397281058886,
+  "ground_lost_mm2": 7.429693253739743e-11,
+  "previous_vm_tracks": [
+    201,
+    202,
+    203
+  ],
+  "pd_full_width_inner2_joint": [
+    10.225,
+    3.775
+  ],
+  "junction_extension_mm": 0.291547594742265,
+  "net_removed_length_mm": 28.729569944319596,
+  "position": {
+    "pcbX": -9.55,
+    "pcbY": -12.45,
+    "pcbRotation": 180,
+    "layer": "bottom"
+  },
+  "board_sha256": "1360f9634aec8cf463ec7d9971da25035a9c96c2487a6b87fc1baf6e1cab3611",
+  "assembly_glb_sha256": "00da4f8b7ef0aa67f791f06cbacb39363102da69bc574eca01ce06222412c517",
+  "actual_pad_contacts": {
+    "VM_SENSE": {
+      "pad": "pcb_smtpad_161",
+      "actual_contacts": [
+        [
+          "compact_routed_trace_327",
+          0.0871142274549774
+        ]
+      ],
+      "nearest_other_net_mm": 0.23097350221178778
+    },
+    "PD_VBUS": {
+      "pad": "pcb_smtpad_162",
+      "actual_contacts": [
+        [
+          "compact_routed_trace_369",
+          0.24550339105499852
+        ]
+      ],
+      "nearest_other_net_mm": 0.2999740000000024
+    }
+  },
+  "fitted_body": {
+    "placement": [
+      [
+        -10.05,
+        -9.05
+      ],
+      [
+        -12.70001270000007,
+        -12.20001270000007
+      ],
+      [
+        5.9399999999999995,
+        6.3
+      ]
+    ],
+    "gap_to_each_fastened_solid_mm": {
+      "base": 3.2999872999999305,
+      "lid": 3.712130948681745,
+      "receiver": 5.9399999999999995,
+      "sleeves": 20.028853632374755,
+      "short": 1.4565840310605338,
+      "long": 20.55218947898645,
+      "housing": 22.008381788830324,
+      "usb-pd": 21.808220229528814,
+      "usb-data": 26.625053364569148,
+      "motor-frame": 11.939999999999998,
+      "motor-shaft": 42.09835548488153,
+      "lead-a-plus": 26.729396876425074,
+      "lead-a-minus": 26.992367602998783,
+      "lead-b-plus": 27.287388553083666,
+      "lead-b-minus": 27.61548911894382
+    },
+    "nearest_other_fitted_bounds": "BZ1",
+    "minimum_gap_to_other_fitted_bounds_mm": 1.5999999999999996,
+    "other_fitted_bounds_unchanged": 95,
+    "identical_assembly_suffix_byte_geometry": true
+  },
+  "closed_case_motion_tests": 37,
+  "corrected_refilled_kicad": {
+    "kicad_version": "10.0.8",
+    "reported_shorting_items": 0,
+    "unconnected_items": 17,
+    "findings": {
+      "error": {},
+      "warning": {
+        "lib_footprint_issues": 124,
+        "silk_edge_clearance": 23,
+        "silk_over_copper": 199,
+        "silk_overlap": 199,
+        "via_dangling": 2
+      }
+    },
+    "keepout_examples": [],
+    "edge_rule_example": null
+  },
+  "plated_drill_positions": 202,
+  "nonplated": 6,
+  "complete_nets": 57,
+  "named_nets": 70,
+  "missing_physical_joins": 17,
+  "physical_shorts": 0,
+  "copper_spacing_threshold_mm": 0.15,
+  "violations_below_threshold": 0,
+  "trace_records": 447,
+  "through_vias": 194,
+  "assigned_physical_contacts": 336,
+  "matched_kicad_lands": 374,
+  "locality_passing": 39,
+  "locality_total": 59,
+  "supplier_bom_references": 106,
+  "fitted": 96,
+  "negative_controls": {
+    "both_lands_displaced_mm": [
+      0,
+      -2.1
+    ],
+    "missing_joins_after_displacement": 19,
+    "reopened_groups": [
+      {
+        "net": "PD_VBUS",
+        "previously_joined": [
+          "C_BULK.pin1",
+          "C_VCP.pin2",
+          "C_VM.pin1",
+          "D_PD.anode",
+          "D_TVS.pin2",
+          "J_PD.VBUS1",
+          "J_PD.VBUS2",
+          "R_PD.pin1",
+          "R_VM_H.pin1",
+          "U_DRV.VBB1",
+          "U_DRV.VBB2",
+          "U_PD.VBUS"
+        ],
+        "measured_groups": [
+          [
+            "C_BULK.pin1",
+            "C_VCP.pin2",
+            "C_VM.pin1",
+            "D_PD.anode",
+            "D_TVS.pin2",
+            "J_PD.VBUS1",
+            "J_PD.VBUS2",
+            "R_PD.pin1",
+            "U_DRV.VBB1",
+            "U_DRV.VBB2",
+            "U_PD.VBUS"
+          ],
+          [
+            "R_VM_H.pin1"
+          ]
+        ],
+        "missing": []
+      },
+      {
+        "net": "VM_SENSE",
+        "previously_joined": [
+          "C_VM_SENSE.pin1",
+          "R_VM_H.pin2",
+          "R_VM_L.pin1",
+          "U_MCU.GPIO28"
+        ],
+        "measured_groups": [
+          [
+            "C_VM_SENSE.pin1",
+            "R_VM_L.pin1",
+            "U_MCU.GPIO28"
+          ],
+          [
+            "R_VM_H.pin2"
+          ]
+        ],
+        "missing": []
+      }
+    ],
+    "intentional_bottom_copper_bridge_shorted_groups": [
+      [
+        "PD_VBUS",
+        "VM_SENSE"
+      ]
+    ]
+  },
+  "fabrication_ready": false,
+  "changed_plot_files": [
+    "B_Cu.gbr",
+    "B_Mask.gbr",
+    "B_Paste.gbr",
+    "B_SilkScreen.gbr",
+    "F_Cu.gbr",
+    "In1_Cu.gbr",
+    "In2_Cu.gbr",
+    "drill-L1-L4.drl"
+  ]
+}
