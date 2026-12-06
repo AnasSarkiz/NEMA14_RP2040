@@ -6,7 +6,7 @@ from native_sources import source_owner_names
 import json,sys,math,hashlib,importlib.util
 from shapely.geometry import Point,LineString
 from shapely.ops import unary_union,nearest_points
-from routing_geometry import layer_copper,shared_outside_pad,pad_cut_topology,resolve_copper_nets
+from routing_geometry import branch_vias,layer_copper,shared_outside_pad,pad_cut_topology,resolve_copper_nets
 spec=importlib.util.spec_from_file_location('copper',Path(__file__).with_name('inspect-copper.py'));g=importlib.util.module_from_spec(spec);spec.loader.exec_module(g)
 contract=json.loads((Path(__file__).resolve().parents[1]/'src/critical-routing-contract.json').read_text());rc=contract['sense_returns'];WIDTH=rc['reserved_trace_width_mm'];VIA_OD=rc['via_pad_diameter_mm'];VIA_ID=rc['via_hole_diameter_mm'];LIMIT=rc['placement_path_target_mm'];reservation=next((a for a in sys.argv[3:] if not a.startswith('--')),None);routed_required='--routed' in sys.argv
 raw=Path(sys.argv[1]).read_bytes();b=resolve_copper_nets(json.loads(raw));board=next(e for e in b if e['type']=='pcb_board');src=source_owner_names(b);sp={e['source_port_id']:e for e in b if e['type']=='source_port'};pp={e['pcb_port_id']:e for e in b if e['type']=='pcb_port'};pcs={src[e['source_component_id']]:e for e in b if e['type']=='pcb_component'};ports={(src[sp[e['source_port_id']]['source_component_id']],sp[e['source_port_id']]['name']):e for e in pp.values()};pads=[e for e in b if e['type'] in ['pcb_smtpad','pcb_plated_hole']];byport={k:unary_union([g.pad_shape(e) for e in pads if e.get('pcb_port_id')==p['pcb_port_id']]) for k,p in ports.items()}
@@ -86,18 +86,17 @@ for t in routed:
 def physically_connected(ts,ends,min_width=0,ground_mode=False):
  from shapely.strtree import STRtree
  records=[]
- selected_via_points={(round(n['x'],6),round(n['y'],6)) for tr in ts for n in tr['route'] if n['route_type']=='via'}
  for pad in pads:
   pid=pad.get('pcb_port_id');s=sp.get(pp.get(pid,{}).get('source_port_id'),{})
   if pid not in ends and not(ground_mode and s.get('subcircuit_connectivity_map_key')==ground):continue
   poly=g.pad_shape(pad)
   if pad['type']=='pcb_plated_hole':poly=poly.difference(g.pad_shape(pad,True))
   records.append((poly,pad.get('layers',[pad.get('layer','top')]),pid))
- for via in b:
-  if via['type']!='pcb_via':continue
-  if ground_mode:
-   if via.get('subcircuit_connectivity_map_key')!=ground:continue
-  elif (round(via['x'],6),round(via['y'],6)) not in selected_via_points:continue
+ if ground_mode:
+  vias=(via for via in b if via['type']=='pcb_via' and via.get('subcircuit_connectivity_map_key')==ground)
+ else:
+  vias=branch_vias(ts,b)
+ for via in vias:
   records.append((g.pad_shape(via).difference(g.pad_shape(via,True)),via['layers'],None))
  for tr in ts:
   for a,z in zip(tr['route'],tr['route'][1:]):

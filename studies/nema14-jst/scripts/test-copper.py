@@ -1,6 +1,6 @@
 """Regression: source names do not bridge layers or prove physical clearance."""
 from pathlib import Path
-from routing_geometry import layer_copper,shared_outside_pad,pad_cut_topology,resolve_copper_nets
+from routing_geometry import branch_vias,layer_copper,shared_outside_pad,pad_cut_topology,resolve_copper_nets
 from shapely.geometry import box
 import importlib.util,json,tempfile,unittest
 spec=importlib.util.spec_from_file_location('copper',Path(__file__).with_name('inspect-copper.py'));m=importlib.util.module_from_spec(spec);spec.loader.exec_module(m)
@@ -80,6 +80,18 @@ class NativeAuthoredIdentityRegression(unittest.TestCase):
   with self.assertRaises(ValueError):resolve_copper_nets(b)
  def test_unresolved_identity_is_not_guessed_from_crossing_geometry(self):
   b=[{'type':'pcb_trace','pcb_trace_id':'T','source_trace_id':'MISSING','route':[]}];self.assertNotIn('subcircuit_connectivity_map_key',resolve_copper_nets(b)[0])
+
+class BranchViaRegression(unittest.TestCase):
+ def test_separate_wire_segments_need_a_matching_physical_barrel(self):
+  traces = [row for row in fixture() if row["type"] == "pcb_trace"]
+  via = {"type":"pcb_via","x":2,"y":0,"subcircuit_connectivity_map_key":"N",
+         "layers":["top","inner1","inner2","bottom"],"outer_diameter":.6,"hole_diameter":.3}
+  self.assertEqual(list(branch_vias(traces, [via])), [via])
+  for bad in [[], [dict(via, x=2.1)], [dict(via, layers=["top","inner1"])],
+              [dict(via, subcircuit_connectivity_map_key="other")]]:
+   self.assertEqual(list(branch_vias(traces, bad)), [])
+  self.assertEqual(list(branch_vias(traces[:1], [via])), [])
+  self.assertIn("inner1", layer_copper(traces, [via], m.pad_shape))
 
 class KelvinRegression(unittest.TestCase):
  def wire(self,a,z,width=.16,layer='top'):

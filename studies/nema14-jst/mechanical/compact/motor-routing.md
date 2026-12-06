@@ -8,6 +8,10 @@ The full GLB comes from `assembly.circuit.json` through the project’s `circuit
 
 ## Copper on the 31.4 mm board
 
+The B+ motor lead now runs 5.083 mm from the JST to pad 2 of the 50 mΩ phase-B shunt, down from 6.920 mm. Its 0.45 mm top copper clears the nearest foreign via by 0.154 mm at the 0.15 mm rule. U_IB.IN_NEG reaches the same land on a separate 0.20 mm sense trace. Removing that land in the native topology test disconnects the pickup from the motor path. Removing the middle sense via raises the board's missing joins from 25 to 26. Both phase-A pickups still pass the same land-isolation check.
+
+The B sense trace spans 57.291 mm and three existing through vias. Its DC connection is verified. Noise pickup during motor switching remains unqualified. U_IB.IN_POS and the connection from U_DRV.OUT2A to the other B shunt land remain open. Native copper, Gerber readback and a KiCad refill agree on 54 of 70 connected nets and 25 missing joins. [Before and after drawing](b-shunt-pickup.png) · [Copper, via-cut and Gerber measurements](b-shunt-pickup-check.json)
+
 | Net or branch | From | To | Layer | Width | Native length |
 |---|---|---|---|---:|---:|
 | PD_CC1 | U_PD.CC1 | J_PD.CC1 | Top | 0.20 mm | 11.116 mm |
