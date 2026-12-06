@@ -1,6 +1,6 @@
 # NEMA14 JST compact service study
 
-[Motor assembly and first routed copper](motor-routing.md) · [Closed-case access, tolerances and fit gauge](reach.md) · [Flat-top enclosure, matched Motorcontrol reference views and print checks](flat-top.md)
+[Regulator ground and measured coverage](buck-ground-spreader-check.json) · [Motor assembly and first routed copper](motor-routing.md) · [Closed-case access, tolerances and fit gauge](reach.md) · [Flat-top enclosure, matched Motorcontrol reference views and print checks](flat-top.md)
 
 ![Dimensioned motor access comparison](compact-access.png)
 

@@ -11,7 +11,7 @@ export interface ReviewedCopper {
   inputDigest: string
   tracks: Track[]
   vias: { net: string, at: Vertex, outer: number, hole: number }[]
-  plane: { outer: Vertex[], holes: Vertex[][] }[]
+  plane: { layer?: "inner1" | "bottom", outer: Vertex[], holes: Vertex[][] }[]
 }
 
 function canonical(value: unknown): unknown {
@@ -100,7 +100,7 @@ export function addReviewedCopper(board: AnyCircuitElement[], saved: ReviewedCop
   }
   const ring = (points: Vertex[]) => ({ vertices: points.map(([x,y]) => ({x,y})) })
   for (const [i, plane] of saved.plane.entries()) {
-    const pour = { type: "pcb_copper_pour" as const, shape: "brep" as const, pcb_copper_pour_id: "compact_ground_" + i, layer: "inner1" as const, covered_with_solder_mask: true,
+    const pour = { type: "pcb_copper_pour" as const, shape: "brep" as const, pcb_copper_pour_id: "compact_ground_" + i, layer: plane.layer ?? "inner1", covered_with_solder_mask: true,
       brep_shape: { outer_ring: ring(plane.outer), inner_rings: plane.holes.map(ring) }, ...identity("GND") }
     board.push(pour)
   }
