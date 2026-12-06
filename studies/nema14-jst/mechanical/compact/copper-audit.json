@@ -1,12 +1,12 @@
 {
   "disconnected_reference_groups": [],
-  "input_sha256": "12d03ef9736e764a6d55f7b901fc3dbdf69f852778eed7904bf41ecb280f0e14",
+  "input_sha256": "9b0f4c0db94f9f4b8d79bf490cb3607290de3288f720817c8f74acf8255b65af",
   "scope": "Independent Circuit JSON polygonal copper; not CAM, impedance, thermal or hardware validation",
   "round_curve_quad_segments": 128,
   "numerical_comparison_tolerance_mm": 1e-06,
-  "pcb_traces": 416,
+  "pcb_traces": 418,
   "pcb_vias": 179,
-  "copper_primitives": 2335,
+  "copper_primitives": 2334,
   "layers_checked": [
     "top",
     "inner1",
@@ -67,7 +67,9 @@
           "C_ADC.pin1",
           "C_BUZZER.pin1",
           "C_DRV_LOGIC.pin1",
+          "C_ENCODER.pin1",
           "C_ENCODER_BULK.pin1",
+          "C_FLASH.pin1",
           "C_IA.pin1",
           "C_IB.pin1",
           "C_IO1.pin1",
@@ -93,6 +95,7 @@
           "U_DRV.VDD",
           "U_ENCODER.VDD3V3",
           "U_ENCODER.VDD5V",
+          "U_FLASH.VCC",
           "U_IA.REF1",
           "U_IA.VS",
           "U_IB.REF1",
@@ -109,10 +112,6 @@
           "U_TEMP.V_POS"
         ],
         [
-          "C_FLASH.pin1",
-          "U_FLASH.VCC"
-        ],
-        [
           "U_BUCK.FB"
         ],
         [
@@ -126,9 +125,6 @@
           "U_DRV.MS2",
           "U_DRV.MS3",
           "U_DRV.RESET_N"
-        ],
-        [
-          "C_ENCODER.pin1"
         ]
       ]
     },
