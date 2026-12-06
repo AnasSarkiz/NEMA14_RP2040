@@ -8,6 +8,10 @@ The full GLB comes from `assembly.circuit.json` through the project’s `circuit
 
 ## Copper on the 31.4 mm board
 
+The phase-A filter resistor and capacitor now share a 1.120 mm top trace. The 0.20 mm amplifier output is 2.662 mm long and the capacitor reaches the existing ground barrel over 0.809 mm. Moving the input TVS under the power USB-C restored space for both components and retired three through vias. Native copper, Gerbers and refilled KiCad measure 15 missing connections across 12 nets, with zero reported shorts. GPIO26 remains disconnected from the filter. The uncut board now meets 41 of 59 placement targets. [Exact copper and mechanical checks](phase-a-filter-check.json)
+
+### Earlier copper checkpoints
+
 All seven test-point legends read from the underside. The GND and RUN legends and the 4.2 mm square ts mark were moved clear of mask openings. The new readback measures printed ink over exposed copper after drilling and over the outline. Other footprint and reference ink still overlaps 92 top lands and 34 bottom lands. Only the bottom silkscreen drawing changed. [Bottom-view comparison](bottom-markings-comparison.png) · [Measurements](bottom-markings-check.json)
 
 Both bottom USB data traces enter the centers of the protector lands. The minimum plotted width between each pair of land centers increased from 0.132 mm to the full 0.160 mm trace width. The nearest foreign copper to either revised trace remains 0.220 mm away. The board still has 16 missing connections, including the MCU-side USB nets. USB reference continuity and stack-specific impedance remain unverified. [Pad comparison](usb-esd-lands.png) · [Gerber measurements and fault controls](usb-esd-lands-check.json)
