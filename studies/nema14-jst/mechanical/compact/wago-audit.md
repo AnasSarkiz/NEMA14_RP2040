@@ -10,6 +10,8 @@ The native board build calls the same functional-sheet preparation used by the [
 
 ## Copper and placement
 
+The temperature sensor moved 0.15 mm toward +X. Its 0.16 mm clock route now connects to the encoder and pull-up. RP2040 GPIO5 still needs to join them. The 0.30 mm power trunk retains its original endpoints, and the original C_IO33 feed extends 0.248 mm to its new centerline. On this layout, native copper, Gerbers and refilled KiCad report 13 missing joins. Cutting the clock raises the count to 14. [Clock artwork](sensor-clock.png) · [Electrical and mechanical measurements](sensor-clock-check.json)
+
 The top trace now enters the center of the RP2040 DVDD23 pad. Its continuous plotted width increased from 0.1570 to 0.1600 mm at the measured landing. Cutting that trace isolates DVDD23. The regulator output still needs its own connection to this island. The other copper layers, both drill files, mask and paste plots keep the previous geometry. [Landing measurements and cut control](core-landing-check.json)
 
 The current artwork moves 27 complete reference labels. Exposed lands touched by ink fell from 58 to 49 on top and from 31 to 11 on the underside. The plotted clearances of every moved label exceed 0.15 mm from solder-mask openings and 0.10 mm from other ink and fitted bodies. Both legend plots changed. The copper, mask, paste, outline and drill plots retained their geometry. [Before-and-after artwork](reference-layout-comparison.png) · [Measured reference clearances and remaining ink overlaps](reference-layout-readback.json)

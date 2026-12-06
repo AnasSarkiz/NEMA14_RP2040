@@ -2,6 +2,7 @@
   "parent_commit": "56b762130c7b67f1bbdf0ceb3a6b7b986c79368d",
   "board_sha256": "fa8f229700c8ebde87f9c8a68afe5a3aac18f54ee5259fa20c859674241c67d1",
   "additional_join_evidence": "rp2040-core-pin-check.json",
+  "sensor_clock_join_evidence": "sensor-clock-check.json",
   "groups_by_net": {
     "A_DRV_PLUS": [["U_DRV.OUT1A", "R_SHUNT_A.pin1", "U_IA.IN_POS"]],
     "A_MINUS": [["J_MOTOR.A_MINUS", "U_DRV.OUT1B"]],
@@ -55,7 +56,7 @@
     "STEP": [["U_DRV.STEP", "U_MCU.GPIO6"]],
     "SWCLK": [["TP_SWCLK.pin1", "U_MCU.SWCLK"]],
     "SWDIO": [["U_MCU.SWDIO", "TP_SWDIO.pin1"]],
-    "TEMP_SCL": [["R_TEMP_SCL.pin1", "U_ENCODER.SCL"]],
+    "TEMP_SCL": [["R_TEMP_SCL.pin1", "U_ENCODER.SCL", "U_TEMP.SCL"]],
     "TEMP_SDA": [["R_TEMP_SDA.pin1", "U_ENCODER.SDA", "U_MCU.GPIO4", "U_TEMP.SDA"]],
     "USB_DM": [["J_DATA.DM1", "J_DATA.DM2", "R_DM.pin2", "U_ESD.DM1", "U_ESD.DM2"]],
     "USB_DP": [["J_DATA.DP1", "J_DATA.DP2", "R_DP.pin2", "U_ESD.DP1", "U_ESD.DP2"]],

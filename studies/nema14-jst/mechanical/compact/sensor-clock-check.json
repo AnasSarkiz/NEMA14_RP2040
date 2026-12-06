@@ -1,0 +1,275 @@
+{
+  "parent_commit": "5ceef2abed6816a356a659b9d6f3b795d083d95a",
+  "board_sha256": "040bb4655ef2b066cb84289323ee3baad65fc6bea02c3a64ad246bc3c468eb99",
+  "source_net_and_schematic_records_identical": true,
+  "sensor_center_mm_before": {
+    "x": -14.25,
+    "y": -14.25
+  },
+  "sensor_center_mm_after": {
+    "x": -14.1,
+    "y": -14.25
+  },
+  "clock_route_length_between_sensor_and_encoder_groups_mm": 52.274800666659516,
+  "clock_layers": [
+    "bottom",
+    "inner2",
+    "bottom",
+    "inner2",
+    "bottom"
+  ],
+  "clock_trace_width_mm": 0.16,
+  "new_through_vias": [
+    {
+      "center_mm": [
+        -15.116999999999999,
+        -14.977000000000002
+      ],
+      "outer_mm": 0.6,
+      "hole_mm": 0.3
+    },
+    {
+      "center_mm": [
+        -9.675094907046509,
+        -14.392478533296304
+      ],
+      "outer_mm": 0.6,
+      "hole_mm": 0.3
+    },
+    {
+      "center_mm": [
+        9.689286230783615,
+        -0.8343556520976969
+      ],
+      "outer_mm": 0.6,
+      "hole_mm": 0.3
+    },
+    {
+      "center_mm": [
+        9.047022358141643,
+        1.476137622558355
+      ],
+      "outer_mm": 0.6,
+      "hole_mm": 0.3
+    },
+    {
+      "center_mm": [
+        3.3839999999999995,
+        -1.2093616291047247
+      ],
+      "outer_mm": 0.6,
+      "hole_mm": 0.3
+    }
+  ],
+  "power_trunk": {
+    "width_mm": 0.3,
+    "old_length_mm": 7.996104986700987,
+    "new_length_mm": 12.039154877436918,
+    "ends_mm": [
+      [
+        3.52,
+        0.56
+      ],
+      [
+        -3.919999999999999,
+        -2.2399999999999998
+      ]
+    ],
+    "original_capacitor_branch_extension_mm": 0.24758421595794
+  },
+  "plotted_landing_measurements": {
+    "bypass-to-both-sides-of-trunk": {
+      "file": "B_Cu.gbr",
+      "maximum_continuous_disk_mm": 0.29998,
+      "probes": [
+        [
+          -2.891280251633987,
+          -1.258539748366013
+        ],
+        [
+          -2.1917472324813474,
+          -1.429947941699938
+        ],
+        [
+          -2.884085596220426,
+          -1.9008955683334825
+        ]
+      ]
+    },
+    "sensor-clock": {
+      "file": "F_Cu.gbr",
+      "maximum_continuous_disk_mm": 0.16,
+      "probes": [
+        [
+          -14.599999,
+          -14.9999858
+        ],
+        [
+          -14.930879639999999,
+          -14.985274888000001
+        ]
+      ]
+    },
+    "sensor-data": {
+      "file": "F_Cu.gbr",
+      "maximum_continuous_disk_mm": 0.16,
+      "probes": [
+        [
+          -14.599999,
+          -13.500014199999999
+        ],
+        [
+          -14.648330229253567,
+          -13.789072357536412
+        ]
+      ]
+    }
+  },
+  "negative_controls": {
+    "clock": {
+      "removed": "compact_routed_trace_436",
+      "net": "TEMP_SCL",
+      "missing_joins": 14,
+      "terminal_group_sizes": [
+        1,
+        1,
+        2
+      ]
+    },
+    "bypass_leaf": {
+      "removed": "compact_routed_trace_376",
+      "net": "V3V3",
+      "missing_joins": 14,
+      "terminal_group_sizes": [
+        52,
+        1,
+        1
+      ]
+    },
+    "main_rail": {
+      "removed": "compact_routed_trace_285",
+      "net": "V3V3",
+      "missing_joins": 15,
+      "terminal_group_sizes": [
+        35,
+        17,
+        1,
+        1
+      ]
+    }
+  },
+  "complete_nets": 58,
+  "missing_joins_before": 14,
+  "missing_joins_after": 13,
+  "clock_groups": [
+    [
+      "U_MCU.GPIO5"
+    ],
+    [
+      "R_TEMP_SCL.pin1",
+      "U_ENCODER.SCL",
+      "U_TEMP.SCL"
+    ]
+  ],
+  "source_traces": 454,
+  "through_vias": 198,
+  "assigned_plotted_ports": 336,
+  "native_shorts": 0,
+  "native_clearance_findings": 0,
+  "previous_terminal_groups_lost": 0,
+  "plotted_shorted_groups": 0,
+  "plotted_clearance_findings": 0,
+  "plated_and_unplated_drill_mismatches": 0,
+  "corrected_converter": "0.0.284",
+  "corrected_refilled_kicad": {
+    "kicad_version": "10.0.8",
+    "reported_shorting_items": 0,
+    "unconnected_items": 13,
+    "findings": {
+      "error": {},
+      "warning": {
+        "lib_footprint_issues": 124,
+        "silk_edge_clearance": 16,
+        "silk_over_copper": 184,
+        "silk_overlap": 199,
+        "via_dangling": 2
+      }
+    },
+    "keepout_examples": [],
+    "edge_rule_example": null
+  },
+  "placement_targets": [
+    42,
+    59
+  ],
+  "fully_referenced_usb_segments": [
+    21,
+    55
+  ],
+  "current_return_corridors": [
+    0,
+    2
+  ],
+  "silkscreen_over_exposed_lands": {
+    "top": 49,
+    "bottom": 11
+  },
+  "closed_enclosure_motion_intersections_mm3": {
+    "motor_housing_harness_tool_vs_fastened_shell": 0,
+    "installed_leads_vs_enclosure_and_screws": 0,
+    "grown_motor_housing_and_open_tips_vs_panel": 0,
+    "36902 J_PD approach/seating/removal vs shell,hardware,fixture": 0,
+    "36902 J_PD vs board/neighbors": 0,
+    "36902 J_PD vs moving JST/tool": 0,
+    "36902 J_DATA approach/seating/removal vs shell,hardware,fixture": 0,
+    "36902 J_DATA vs board/neighbors": 0,
+    "36902 J_DATA vs moving JST/tool": 0,
+    "36903 J_PD approach/seating/removal vs shell,hardware,fixture": 0,
+    "36903 J_PD vs board/neighbors": 0,
+    "36903 J_PD vs moving JST/tool": 0,
+    "36903 J_DATA approach/seating/removal vs shell,hardware,fixture": 0,
+    "36903 J_DATA vs board/neighbors": 0,
+    "36903 J_DATA vs moving JST/tool": 0,
+    "control J_PD approach/seating/removal vs shell,hardware,fixture": 0,
+    "control J_PD vs board/neighbors": 0,
+    "control J_PD vs moving JST/tool": 0,
+    "control J_DATA approach/seating/removal vs shell,hardware,fixture": 0,
+    "control J_DATA vs board/neighbors": 0,
+    "control J_DATA vs moving JST/tool": 0,
+    "control+control PD 0 / DATA 0": 0,
+    "control+control PD 12 / DATA 0": 0,
+    "control+control PD 0 / DATA 12": 0,
+    "control+control PD 12 / DATA 12": 0,
+    "36902+36903 PD 0 / DATA 0": 0,
+    "36902+36903 PD 12 / DATA 0": 0,
+    "36902+36903 PD 0 / DATA 12": 0,
+    "36902+36903 PD 12 / DATA 12": 0,
+    "36903+36902 PD 0 / DATA 0": 0,
+    "36903+36902 PD 12 / DATA 0": 0,
+    "36903+36902 PD 0 / DATA 12": 0,
+    "36903+36902 PD 12 / DATA 12": 0,
+    "36903+36903 PD 0 / DATA 0": 0,
+    "36903+36903 PD 12 / DATA 0": 0,
+    "36903+36903 PD 0 / DATA 12": 0,
+    "36903+36903 PD 12 / DATA 12": 0
+  },
+  "board_motor_glb_sha256": "21f88b0b601609e929b26e6d12528e055695108af5ba777f3e08cc7ab4f4efff",
+  "scope": "Development copper and nominal enclosure geometry. MCU GPIO5 remains isolated. Signal timing, production stack and process, physical kit plugs, rear motor attachment, release artwork and the remaining electrical release checks still require verification.",
+  "existing_encoder_tap_trace": "compact_routed_trace_248",
+  "trial_encoder_via_removed": true,
+  "neighboring_led_and_motor_sense_routes_identical_to_parent": [
+    18,
+    322
+  ],
+  "power_good_reference": {
+    "angle": 90,
+    "offset": [
+      1.31805789880171,
+      7.113725500530409
+    ],
+    "distance": 7.123074333699601,
+    "mask_gap": 0.5657250005304082,
+    "legend_gap": 0.12562803453786917
+  },
+  "compared_remaining_dangling_via_warnings": 2
+}
