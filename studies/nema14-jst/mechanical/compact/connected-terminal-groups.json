@@ -1,6 +1,6 @@
 {
-  "reference_commit": "8009fb603c99dad78796ce8188d932b7572bfae6",
-  "board_sha256": "579cf73dd6e6479a4f866c7c7e14cbf3c995139fabd909634e47d6e041e91181",
+  "parent_commit": "cfb5bfcb72982c25acb621ff4be2382f2f2642be",
+  "board_sha256": "b9dd7342bfdcc7fdb25c4717efb394455f2b0e6a74edbe137ab1c95ea2126682",
   "groups_by_net": {
     "A_DRV_PLUS": [["U_DRV.OUT1A", "R_SHUNT_A.pin1", "U_IA.IN_POS"]],
     "A_MINUS": [["J_MOTOR.A_MINUS", "U_DRV.OUT1B"]],
@@ -51,7 +51,7 @@
     "STATUS_R_K": [["D_STATUS.R_NEG", "R_STATUS_R.pin1"]],
     "STEP": [["U_DRV.STEP", "U_MCU.GPIO6"]],
     "SWCLK": [["TP_SWCLK.pin1", "U_MCU.SWCLK"]],
-    "TEMP_SDA": [["R_TEMP_SDA.pin1", "U_ENCODER.SDA"]],
+    "TEMP_SDA": [["R_TEMP_SDA.pin1", "U_ENCODER.SDA", "U_MCU.GPIO4"]],
     "USB_DM": [["J_DATA.DM1", "J_DATA.DM2", "R_DM.pin2", "U_ESD.DM1", "U_ESD.DM2"]],
     "USB_DP": [["J_DATA.DP1", "J_DATA.DP2", "R_DP.pin2", "U_ESD.DP1", "U_ESD.DP2"]],
     "V1V1": [["C_DV23.pin1", "C_DV50.pin1", "C_VREG_OUT.pin1", "U_MCU.DVDD50"]],

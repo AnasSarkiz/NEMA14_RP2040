@@ -1,12 +1,12 @@
 {
   "disconnected_reference_groups": [],
-  "input_sha256": "ac63c3e075a65fb89899d16cd526e6153b45d016f214a875399cdd6741a934da",
+  "input_sha256": "b9dd7342bfdcc7fdb25c4717efb394455f2b0e6a74edbe137ab1c95ea2126682",
   "scope": "Independent Circuit JSON polygonal copper; not CAM, impedance, thermal or hardware validation",
   "round_curve_quad_segments": 128,
   "numerical_comparison_tolerance_mm": 1e-06,
-  "pcb_traces": 431,
-  "pcb_vias": 186,
-  "copper_primitives": 2376,
+  "pcb_traces": 433,
+  "pcb_vias": 187,
+  "copper_primitives": 2370,
   "layers_checked": [
     "top",
     "inner1",
@@ -245,14 +245,12 @@
       "net": "TEMP_SDA",
       "islands": [
         [
+          "R_TEMP_SDA.pin1",
+          "U_ENCODER.SDA",
           "U_MCU.GPIO4"
         ],
         [
           "U_TEMP.SDA"
-        ],
-        [
-          "R_TEMP_SDA.pin1",
-          "U_ENCODER.SDA"
         ]
       ]
     },
