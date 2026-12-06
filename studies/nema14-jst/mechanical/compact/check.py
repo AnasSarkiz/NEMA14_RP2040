@@ -71,9 +71,18 @@ for v,w in zip(vias,saved['vias']):
     assert [v['x'],v['y']]==w['at'] and v['source_net_id']==nets_by_name[w['net']]
     assert (v['hole_diameter'],v['outer_diameter'])==(.3,.6)
     assert v['layers']==['top','inner1','inner2','bottom'] and v['through_hole']
-plane=types(board,'pcb_copper_pour')
-assert plane and len(plane)==len(saved['plane'])
-assert all(p['layer']=='inner1' and p['source_net_id']==nets_by_name['GND'] and p['shape']=='brep' for p in plane)
+pours = {p['pcb_copper_pour_id']: p for p in types(board, 'pcb_copper_pour')}
+expected_layers = [shape.get('layer', 'inner1') for shape in saved['plane']]
+assert set(expected_layers) == {'inner1', 'bottom'}
+assert len(pours) == len(saved['plane']) == len(types(board, 'pcb_copper_pour'))
+for index, (shape, layer) in enumerate(zip(saved['plane'], expected_layers)):
+    pour = pours[f'compact_ground_{index}']
+    assert pour['layer'] == layer and pour['source_net_id'] == nets_by_name['GND']
+    assert pour['shape'] == 'brep' and pour['covered_with_solder_mask']
+    boundary = pour['brep_shape']
+    rings = [boundary['outer_ring'], *boundary['inner_rings']]
+    coordinates = [[[v['x'], v['y']] for v in ring['vertices']] for ring in rings]
+    assert coordinates == [shape['outer'], *shape['holes']], f'Ground boundary mismatch on {layer}'
 print(f"31.4 mm development board: {len(physical)} traces and {len(vias)} through vias. The independent copper audit measures net closure.")
 def bom(j):
     return {e['name']:{k:e[k]for k in ('manufacturer_part_number','resistance','capacitance','inductance','supplier_part_numbers') if k in e} for e in types(j,'source_component')}
