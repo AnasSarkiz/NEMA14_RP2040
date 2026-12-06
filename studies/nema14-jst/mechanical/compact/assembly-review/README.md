@@ -16,6 +16,8 @@ The baseline Gerbers have 280 top and 114 bottom mask openings. Each numbered co
 
 The area ratio divides the aperture area by its perimeter times the foil thickness. On the existing artwork, 78 of 363 apertures fall below the 0.66 guideline on the 120 µm foil proposed for the driver coupon, 64 fall below on 100 µm foil, and all pass nominally at 80 µm. The smallest openings give a nominal foil limit of 81.59 µm. The driver coupon's proposed foil thickness still needs assembly-process qualification. [JLCPCB stencil guideline](https://jlcpcb.com/blog/stencil-aperture-design-geometry-area-ratio-tips)
 
+The archived stencil trial uses the board and trial SHA-256 values in its verification record. It predates the R_IB relocation. The active board’s current mask and paste figures are in the Gerber readback above.
+
 A separate native TSX trial insets the paste 0.005 mm from each edge on the 56 RP2040 peripheral lands, six temperature-sensor leads, and the two small leads on each of four MOSFETs. Exactly 70 of 5,128 source records change, all paste. A primitive-by-primitive comparison matched all four copper Gerbers, both masks, both silkscreens, fabrication drawing, outline and both drill plots. The nominal aperture gap is at least 0.20979 mm on each side. The flash, RP2040 and driver center-pad apertures retain the existing geometry. [Trial geometry and source hashes](stencil-trial.json)
 
 | Trial foil | Assumed additional aperture inset per edge | Lowest top ratio | Lowest bottom ratio | Apertures below 0.66, top / bottom |
@@ -36,7 +38,7 @@ python3 mechanical/compact/check-cam-export.py /tmp/nema14-jst-stencil-plots --r
 
 ## Reproduction
 
-Run from the NEMA14 JST study directory using the compact board exported with circuit-json-to-kicad 0.0.284 and KiCad 10.0.3. Use the Python interpreter with the matching KiCad pcbnew module installed. The present exporter places the board center at (100, −100) mm in the POS frame.
+Run from the NEMA14 JST study directory using the compact board exported with circuit-json-to-kicad 0.0.284 and the matching KiCad version (10.0.8 for this routing pass). Use the Python interpreter with the matching KiCad pcbnew module installed. The present exporter places the board center at (100, −100) mm in the POS frame.
 
 ```sh
 kicad-cli pcb export pos --format csv --units mm --side both --exclude-dnp \

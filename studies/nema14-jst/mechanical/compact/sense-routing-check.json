@@ -1,0 +1,124 @@
+{
+  "circuit_sha256": "581fbb7c74df4e95620f7e20874e53bf649a15247a0062b9e74ea41d71ceb9db",
+  "sense_traces": {
+    "A_negative_pickup": {
+      "net": "A_PLUS",
+      "layer": "top",
+      "width_mm": 0.2,
+      "length_mm": 4.317759,
+      "minimum_foreign_copper_gap_mm": 0.333045,
+      "nearest_foreign_primitive": "pcb_smtpad_235"
+    },
+    "B_output_to_resistor": {
+      "net": "I_B_RAW",
+      "layer": "top",
+      "width_mm": 0.2,
+      "length_mm": 1.455228,
+      "minimum_foreign_copper_gap_mm": 0.373738,
+      "nearest_foreign_primitive": "pcb_smtpad_255"
+    },
+    "B_resistor_to_MCU": {
+      "net": "I_B_ADC",
+      "layer": "top",
+      "width_mm": 0.2,
+      "length_mm": 17.565189,
+      "minimum_foreign_copper_gap_mm": 0.164423,
+      "nearest_foreign_primitive": "compact_routed_via_161"
+    },
+    "B_resistor_to_filter_cap": {
+      "net": "I_B_ADC",
+      "layer": "top",
+      "width_mm": 0.2,
+      "length_mm": 1.691739,
+      "minimum_foreign_copper_gap_mm": 0.173632,
+      "nearest_foreign_primitive": "pcb_smtpad_262"
+    }
+  },
+  "regression": {
+    "previous_terminal_groups": 63,
+    "previous_terminals": 301,
+    "disconnected_previous_groups": 0,
+    "with_pickup_removed": {
+      "missing_joins": 28,
+      "A_PLUS_groups": [
+        [
+          "R_SHUNT_A.pin2"
+        ],
+        [
+          "U_IA.IN_NEG"
+        ],
+        [
+          "J_MOTOR.A_PLUS"
+        ]
+      ]
+    },
+    "with_B_raw_removed": {
+      "missing_joins": 28,
+      "lost_groups": [
+        {
+          "net": "I_B_RAW",
+          "previously_joined": [
+            "R_IB.pin1",
+            "U_IB.OUT"
+          ],
+          "measured_groups": [
+            [
+              "R_IB.pin1"
+            ],
+            [
+              "U_IB.OUT"
+            ]
+          ],
+          "missing": []
+        }
+      ]
+    }
+  },
+  "power_connection_open": "J_MOTOR.A_PLUS",
+  "cam_fault_controls": {
+    "input_sha256": "581fbb7c74df4e95620f7e20874e53bf649a15247a0062b9e74ea41d71ceb9db",
+    "terminal_shorted_net_groups": [
+      [
+        "GND",
+        "PD_VBUS"
+      ]
+    ],
+    "isolated_pad_errors": [
+      {
+        "layer": "top",
+        "pins": [
+          "J_PD.SBU2"
+        ],
+        "connected_to": [
+          "PD_CC1"
+        ],
+        "reason": "no-connect land touches assigned copper"
+      },
+      {
+        "layer": "top",
+        "pins": [
+          "J_PD.DM1",
+          "J_PD.DP1"
+        ],
+        "bounds_mm": [
+          -5.1499355,
+          7.991525500000001,
+          -4.3500645,
+          9.291522500000001
+        ],
+        "reason": "copper island does not belong to one isolated footprint land"
+      },
+      {
+        "layer": "top",
+        "pins": [],
+        "bounds_mm": [
+          15.22,
+          15.02,
+          15.38,
+          15.18
+        ],
+        "reason": "copper island does not belong to one isolated footprint land"
+      }
+    ]
+  }
+}

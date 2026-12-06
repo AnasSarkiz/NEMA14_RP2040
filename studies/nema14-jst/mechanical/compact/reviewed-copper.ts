@@ -6,7 +6,7 @@ export type ReviewedTrace = PcbTrace & { source_net_id: string, subcircuit_conne
 
 type Layer = "top" | "inner1" | "inner2" | "bottom"
 type Vertex = [number, number]
-type Track = { net: string, layer: Layer, width: number, points: Vertex[], start?: string, end?: string }
+type Track = { net: string, layer: Layer, width: number, points: Vertex[], start?: string, end?: string, sourceBranch?: string }
 export interface ReviewedCopper {
   inputDigest: string
   tracks: Track[]
@@ -56,6 +56,16 @@ export function addReviewedCopper(board: AnyCircuitElement[], saved: ReviewedCop
     if (t.start) Object.assign(route[0], { start_pcb_port_id: t.start })
     if (t.end) Object.assign(route[route.length - 1], { end_pcb_port_id: t.end })
     const trace: ReviewedTrace = { type: "pcb_trace", pcb_trace_id: "compact_routed_trace_" + i, route, pcb_port_ids: refs, ...owner }
+    if (t.sourceBranch) {
+      const branch = sources.find(record => record.name === t.sourceBranch)
+      const pins = refs.map(ref => ports.get(ref)?.source_port_id)
+      if (!branch || branch.subcircuit_connectivity_map_key !== owner.subcircuit_connectivity_map_key ||
+          pins.length !== 2 || branch.connected_source_port_ids.length !== 2 ||
+          !branch.connected_source_port_ids.every(pin => pins.includes(pin))) {
+        throw Error("Reviewed branch endpoints differ from schematic on " + t.sourceBranch)
+      }
+      trace.source_trace_id = branch.source_trace_id
+    }
     board.push(trace)
   }
   for (const [i, v] of saved.vias.entries()) {
