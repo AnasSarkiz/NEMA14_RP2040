@@ -19,6 +19,8 @@ from shapely.geometry import GeometryCollection, LineString, Point, Polygon, box
 from shapely.ops import clip_by_rect, polygonize, unary_union
 from shapely.strtree import STRtree
 
+from stencil_geometry import mask_and_stencil
+
 parser = argparse.ArgumentParser(description=__doc__)
 parser.add_argument(
     "output_directory",
@@ -274,6 +276,10 @@ def plane_areas():
                 if name in dnp:
                     no_pop[name] += 1
         res[layer] = {
+            "stencil_and_mask_screen": mask_and_stencil(mask, paste, [
+                (pcs[p["pcb_component_id"]] + "." + pp[p["pcb_port_id"]]["name"], pad_shape(p))
+                for p in expected
+            ]),
             "open_lands_checked": len(expected),
             "insufficient_mask_coverage": absent,
             "via_drills_exposed_by_mask": violations,

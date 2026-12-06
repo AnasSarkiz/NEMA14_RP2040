@@ -109,6 +109,56 @@
   "lands_below_99_percent_plot_coverage": [],
   "surfaces": {
     "top": {
+      "stencil_and_mask_screen": {
+        "mask_openings": 280,
+        "multi_land_mask_openings": [],
+        "closest_mask_web_within_0_20_mm": {
+          "gap_mm": 0.199619,
+          "lands": [
+            [
+              "J_PD.SBU1"
+            ],
+            [
+              "J_PD.DP2"
+            ]
+          ]
+        },
+        "web_pairs_below_mm": {
+          "0.10": 0,
+          "0.13": 0,
+          "0.20": 27
+        },
+        "paste_openings": 270,
+        "limiting_paste_lands": [
+          "Q_STATUS_G.pin1"
+        ],
+        "maximum_nominal_foil_mm_at_0_66": 0.081588,
+        "foil_thickness_mm": {
+          "0.08": {
+            "minimum_area_ratio": 0.673097,
+            "below_0_66": 0,
+            "by_component": {}
+          },
+          "0.10": {
+            "minimum_area_ratio": 0.538478,
+            "below_0_66": 58,
+            "by_component": {
+              "Q_STATUS_G": 2,
+              "U_MCU": 56
+            }
+          },
+          "0.12": {
+            "minimum_area_ratio": 0.448732,
+            "below_0_66": 72,
+            "by_component": {
+              "Q_STATUS_G": 2,
+              "U_FLASH": 8,
+              "U_MCU": 56,
+              "U_TEMP": 6
+            }
+          }
+        }
+      },
       "open_lands_checked": 274,
       "insufficient_mask_coverage": [],
       "via_drills_exposed_by_mask": [],
@@ -126,6 +176,56 @@
       }
     },
     "bottom": {
+      "stencil_and_mask_screen": {
+        "mask_openings": 114,
+        "multi_land_mask_openings": [],
+        "closest_mask_web_within_0_20_mm": {
+          "gap_mm": 0.199822,
+          "lands": [
+            [
+              "Q_STATUS_B.pin1"
+            ],
+            [
+              "Q_STATUS_B.pin3"
+            ]
+          ]
+        },
+        "web_pairs_below_mm": {
+          "0.10": 0,
+          "0.13": 0,
+          "0.20": 3
+        },
+        "paste_openings": 93,
+        "limiting_paste_lands": [
+          "Q_BUZZER.pin1"
+        ],
+        "maximum_nominal_foil_mm_at_0_66": 0.081588,
+        "foil_thickness_mm": {
+          "0.08": {
+            "minimum_area_ratio": 0.673097,
+            "below_0_66": 0,
+            "by_component": {}
+          },
+          "0.10": {
+            "minimum_area_ratio": 0.538478,
+            "below_0_66": 6,
+            "by_component": {
+              "Q_BUZZER": 2,
+              "Q_STATUS_B": 2,
+              "Q_STATUS_R": 2
+            }
+          },
+          "0.12": {
+            "minimum_area_ratio": 0.448732,
+            "below_0_66": 6,
+            "by_component": {
+              "Q_BUZZER": 2,
+              "Q_STATUS_B": 2,
+              "Q_STATUS_R": 2
+            }
+          }
+        }
+      },
       "open_lands_checked": 108,
       "insufficient_mask_coverage": [],
       "via_drills_exposed_by_mask": [],
