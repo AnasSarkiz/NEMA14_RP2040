@@ -1,9 +1,10 @@
 {
-  "parent_commit": "1fbeba2bf8d179158e824172982c63b0a15dc58b",
-  "board_sha256": "f0c3530ac70e978a8ed171e474b1442b6e64e3ff9c6e065cd43eb3972f607e65",
+  "parent_commit": "932601ff2b735b63a483e408ac912805f3bb5c1c",
+  "board_sha256": "b79e609fef98c3bcba2692a395ae6a75e2a203987829a7639a45fd7e592733df",
   "groups_by_net": {
     "A_DRV_PLUS": [["U_DRV.OUT1A", "R_SHUNT_A.pin1", "U_IA.IN_POS"]],
     "A_MINUS": [["J_MOTOR.A_MINUS", "U_DRV.OUT1B"]],
+    "A_PLUS": [["J_MOTOR.A_PLUS", "R_SHUNT_A.pin2", "U_IA.IN_NEG"]],
     "BOOT_PAD": [["R_BOOT.pin2", "TP_BOOT.pin1"]],
     "BUCK_BST": [["C_BOOTSTRAP.pin1", "U_BUCK.BST"]],
     "BUCK_SW": [["C_BOOTSTRAP.pin2", "U_BUCK.SW"]],
@@ -51,6 +52,8 @@
     "STATUS_R_K": [["D_STATUS.R_NEG", "R_STATUS_R.pin1"]],
     "STEP": [["U_DRV.STEP", "U_MCU.GPIO6"]],
     "SWCLK": [["TP_SWCLK.pin1", "U_MCU.SWCLK"]],
+    "SWDIO": [["U_MCU.SWDIO", "TP_SWDIO.pin1"]],
+    "TEMP_SCL": [["R_TEMP_SCL.pin1", "U_ENCODER.SCL"]],
     "TEMP_SDA": [["R_TEMP_SDA.pin1", "U_ENCODER.SDA", "U_MCU.GPIO4", "U_TEMP.SDA"]],
     "USB_DM": [["J_DATA.DM1", "J_DATA.DM2", "R_DM.pin2", "U_ESD.DM1", "U_ESD.DM2"]],
     "USB_DP": [["J_DATA.DP1", "J_DATA.DP2", "R_DP.pin2", "U_ESD.DP1", "U_ESD.DP2"]],
@@ -62,8 +65,6 @@
     "VREG": [["C_VREG.pin1", "U_DRV.VREG"]],
     "XIN": [["C_XIN.pin1", "U_MCU.XIN", "Y_MCU.pin1"]],
     "XOUT": [["R_XOUT.pin1", "U_MCU.XOUT"]],
-    "XTAL_OUT": [["C_XOUT.pin1", "R_XOUT.pin2", "Y_MCU.pin3"]],
-    "TEMP_SCL": [["R_TEMP_SCL.pin1", "U_ENCODER.SCL"]],
-    "A_PLUS": [["J_MOTOR.A_PLUS", "R_SHUNT_A.pin2", "U_IA.IN_NEG"]]
+    "XTAL_OUT": [["C_XOUT.pin1", "R_XOUT.pin2", "Y_MCU.pin3"]]
   }
 }
