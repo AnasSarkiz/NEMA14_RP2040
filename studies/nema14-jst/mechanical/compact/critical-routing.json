@@ -1,5 +1,5 @@
 {
-  "board_sha256": "581fbb7c74df4e95620f7e20874e53bf649a15247a0062b9e74ea41d71ceb9db",
+  "board_sha256": "e02099bfc86ccee6e065d10f8bf28f9eabf5bdcabc6d6411b5dbe6abbd35c972",
   "placement_only": false,
   "usb_return_path": {
     "routed_traces": 14,
@@ -299,52 +299,50 @@
         "pcb_smtpad_228"
       ],
       "target": "U_DRV.EP",
-      "top_stub": [
+      "source_layer": "bottom",
+      "source_layer_allowed": false,
+      "bottom_stub": [
         [
-          1.146636,
-          -10.7
+          5.053364,
+          -12.4
         ],
         [
-          0.546636,
-          -10.7
+          5.653364,
+          -12.05
         ]
       ],
       "inner1_path": [
         [
-          0.546636,
-          -10.7
+          5.653364,
+          -12.05
         ],
         [
-          0.546636,
-          -10.7
+          5.653364,
+          -12.05
         ],
         [
-          5.182382199999999,
-          -10.7
+          5.653364,
+          -12.05
         ]
       ],
       "via_centers": [
         [
-          0.546636,
-          -10.7
+          5.653364,
+          -12.05
         ],
         [
-          5.182382199999999,
-          -10.7
+          5.653364,
+          -12.05
         ]
       ],
       "reserved_width_mm": 0.6,
       "via_pad_diameter_mm": 0.45,
       "via_hole_diameter_mm": 0.3,
-      "path_length_mm": 5.235746199999999,
+      "path_length_mm": 0.6946221994724897,
       "engineering_length_target_mm": 5,
-      "conflicts": [
-        "compact_routed_trace_323",
-        "compact_routed_trace_66",
-        "compact_routed_via_122"
-      ],
-      "corridor_geometry_pass": false,
-      "locality_pass": false,
+      "conflicts": [],
+      "corridor_geometry_pass": true,
+      "locality_pass": true,
       "placement_corridor_pass": false,
       "routed_width_and_continuity_verified": false,
       "wide_ground_wire_segments_found": 8
@@ -356,23 +354,25 @@
         "pcb_smtpad_230"
       ],
       "target": "U_DRV.EP",
+      "source_layer": "top",
+      "source_layer_allowed": true,
       "top_stub": [
         [
-          1.146636,
+          1.046636,
           -12.3
         ],
         [
-          0.546636,
+          0.4466359999999999,
           -12.3
         ]
       ],
       "inner1_path": [
         [
-          0.546636,
+          0.4466359999999999,
           -12.3
         ],
         [
-          0.546636,
+          0.4466359999999999,
           -12.297617800000001
         ],
         [
@@ -382,7 +382,7 @@
       ],
       "via_centers": [
         [
-          0.546636,
+          0.4466359999999999,
           -12.3
         ],
         [
@@ -393,10 +393,11 @@
       "reserved_width_mm": 0.6,
       "via_pad_diameter_mm": 0.45,
       "via_hole_diameter_mm": 0.3,
-      "path_length_mm": 5.238128399999998,
+      "path_length_mm": 5.338128399999999,
       "engineering_length_target_mm": 5,
       "conflicts": [
-        "compact_routed_trace_202"
+        "compact_routed_trace_202",
+        "pcb_smtpad_338"
       ],
       "corridor_geometry_pass": false,
       "locality_pass": false,

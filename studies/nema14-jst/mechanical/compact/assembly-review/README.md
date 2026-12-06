@@ -1,6 +1,6 @@
 # NEMA14 JST assembly review
 
-The compact board has 96 fitted placements across 44 manufacturer and supplier part combinations. There are 58 top-side and 38 bottom-side placements. The seven probe pads, optional encoder and two encoder capacitors are excluded from the fitted BOM. The [verification record](verification.json) identifies the exact compact Circuit JSON by SHA-256.
+The compact board has 96 fitted placements across 44 manufacturer and supplier part combinations. There are 57 top-side and 39 bottom-side placements. The seven probe pads, optional encoder and two encoder capacitors are excluded from the fitted BOM. The [verification record](verification.json) identifies the exact compact Circuit JSON by SHA-256.
 
 - [Fitted BOM](fitted-bom.csv) gives quantity, designators, manufacturer part number and LCSC code.
 - [Placement file](placements.csv) uses millimeters from the board center and the native CAD rotation viewed in board coordinates. KiCad POS agrees on both sides for every fitted designator. Machine-specific reel rotations still need assembly review.
@@ -12,11 +12,11 @@ The inherited circuit assigns 35 V to the 100 nF bootstrap capacitor. The specif
 
 ## Mask webs and paste release
 
-The baseline Gerbers have 280 top and 114 bottom mask openings. Each numbered copper land has its own opening. The narrowest plotted mask webs measure 0.199619 mm on top and 0.199822 mm on the underside. No web fell below 0.13 mm. With a 0.00001 mm numeric tolerance, 27 top and three bottom pairs fall below 0.20 mm. Solder-mask color and outer copper weight affect the applicable manufacturing limit. [JLCPCB capabilities](https://jlcpcb.com/capabilities/pcb-capabilities/) · [Plotted mask and stencil measurements](../cam-readback.json)
+The baseline Gerbers have 278 top and 116 bottom mask openings. Each numbered copper land has its own opening. The narrowest plotted mask webs measure 0.199619 mm on top and 0.199822 mm on the underside. No web fell below 0.13 mm. With a 0.00001 mm numeric tolerance, 27 top and three bottom pairs fall below 0.20 mm. Solder-mask color and outer copper weight affect the applicable manufacturing limit. [JLCPCB capabilities](https://jlcpcb.com/capabilities/pcb-capabilities/) · [Plotted mask and stencil measurements](../cam-readback.json)
 
 The area ratio divides the aperture area by its perimeter times the foil thickness. On the existing artwork, 78 of 363 apertures fall below the 0.66 guideline on the 120 µm foil proposed for the driver coupon, 64 fall below on 100 µm foil, and all pass nominally at 80 µm. The smallest openings give a nominal foil limit of 81.59 µm. The driver coupon's proposed foil thickness still needs assembly-process qualification. [JLCPCB stencil guideline](https://jlcpcb.com/blog/stencil-aperture-design-geometry-area-ratio-tips)
 
-The archived stencil trial uses the board and trial SHA-256 values in its verification record. It predates the R_IB relocation. The active board’s current mask and paste figures are in the Gerber readback above.
+The archived stencil trial uses the board and trial SHA-256 values in its verification record. It predates the R_IB relocation and the sense-resistor moves. The active board’s current mask and paste figures are in the Gerber readback above.
 
 A separate native TSX trial insets the paste 0.005 mm from each edge on the 56 RP2040 peripheral lands, six temperature-sensor leads, and the two small leads on each of four MOSFETs. Exactly 70 of 5,128 source records change, all paste. A primitive-by-primitive comparison matched all four copper Gerbers, both masks, both silkscreens, fabrication drawing, outline and both drill plots. The nominal aperture gap is at least 0.20979 mm on each side. The flash, RP2040 and driver center-pad apertures retain the existing geometry. [Trial geometry and source hashes](stencil-trial.json)
 

@@ -45,24 +45,28 @@ def conflicts(poly,layer,allowed_port=None):
 returns=[]
 for phase,name in [('A','R_SA'),('B','R_SB')]:
  p=ports[name,'pin2'];other=ports[name,'pin1'];x,y=p['x'],p['y'];dx,dy=x-other['x'],y-other['y'];norm=math.hypot(dx,dy);dx,dy=dx/norm,dy/norm;options=[]
+ source_layer=pcs[name]['layer']
+ if p['layers'] != [source_layer]:raise ValueError(f'Unexpected source layers for {name}.pin2')
+ source_layer_allowed=source_layer in rc['routing_layers']
  for extension in rc['stub_extension_candidates_mm']:
   for lateral in [0,-.35,.35]:
    vx,vy=x+dx*extension-dy*lateral,y+dy*extension+dx*lateral;target=nearest_points(land,Point(vx,vy))[0];tx,ty=target.x,target.y
    for middle in [(vx,ty),(tx,vy)]:
-    top=LineString([(x,y),(vx,vy)]).buffer(WIDTH/2,quad_segs=128);inner=LineString([(vx,vy),middle,(tx,ty)]).buffer(WIDTH/2,quad_segs=128);via=Point(vx,vy).buffer(VIA_OD/2,quad_segs=128);endvia=Point(tx,ty).buffer(VIA_OD/2,quad_segs=128);bad=conflicts(top,'top',p['pcb_port_id'])+conflicts(inner,'inner1')
+    stub=LineString([(x,y),(vx,vy)]).buffer(WIDTH/2,quad_segs=128);inner=LineString([(vx,vy),middle,(tx,ty)]).buffer(WIDTH/2,quad_segs=128);via=Point(vx,vy).buffer(VIA_OD/2,quad_segs=128);endvia=Point(tx,ty).buffer(VIA_OD/2,quad_segs=128);bad=conflicts(stub,source_layer,p['pcb_port_id'])+conflicts(inner,'inner1')
     for l in alllayers:bad+=conflicts(via,l,p['pcb_port_id'])+conflicts(endvia,l,ports['U_DRV','EP']['pcb_port_id'])
-    length=math.hypot(vx-x,vy-y)+abs(vx-tx)+abs(vy-ty);options.append({'source':name+'.pin2','source_pcb_port_id':p['pcb_port_id'],'source_pad_ids':[e[e['type']+'_id'] for e in pads if e.get('pcb_port_id')==p['pcb_port_id']],'target':'U_DRV.EP','top_stub':[[x,y],[vx,vy]],'inner1_path':[[vx,vy],list(middle),[tx,ty]],'via_centers':[[vx,vy],[tx,ty]],'reserved_width_mm':WIDTH,'via_pad_diameter_mm':VIA_OD,'via_hole_diameter_mm':VIA_ID,'path_length_mm':length,'engineering_length_target_mm':LIMIT,'conflicts':sorted(set(bad)),'corridor_geometry_pass':not bad,'locality_pass':length<=LIMIT+1e-6})
- best=min(options,key=lambda q:(bool(q['conflicts']),q['path_length_mm']));best['placement_corridor_pass']=best['corridor_geometry_pass'] and best['locality_pass'];best['routed_width_and_continuity_verified']=False;returns.append(best)
+    length=math.hypot(vx-x,vy-y)+abs(vx-tx)+abs(vy-ty);options.append({'source':name+'.pin2','source_pcb_port_id':p['pcb_port_id'],'source_pad_ids':[e[e['type']+'_id'] for e in pads if e.get('pcb_port_id')==p['pcb_port_id']],'target':'U_DRV.EP','source_layer':source_layer,'source_layer_allowed':source_layer_allowed,f'{source_layer}_stub':[[x,y],[vx,vy]],'inner1_path':[[vx,vy],list(middle),[tx,ty]],'via_centers':[[vx,vy],[tx,ty]],'reserved_width_mm':WIDTH,'via_pad_diameter_mm':VIA_OD,'via_hole_diameter_mm':VIA_ID,'path_length_mm':length,'engineering_length_target_mm':LIMIT,'conflicts':sorted(set(bad)),'corridor_geometry_pass':not bad,'locality_pass':length<=LIMIT+1e-6})
+ best=min(options,key=lambda q:(bool(q['conflicts']),q['path_length_mm']));best['placement_corridor_pass']=best['source_layer_allowed'] and best['corridor_geometry_pass'] and best['locality_pass'];best['routed_width_and_continuity_verified']=False;returns.append(best)
 
 if reservation:
  fixed=json.loads(Path(reservation).read_text())['return_corridors'];returns=[]
  for ret in fixed:
-  name=ret['source'].split('.')[0];p=ports[name,'pin2'];start=ret['top_stub'][0]
+  name=ret['source'].split('.')[0];p=ports[name,'pin2'];source_layer=ret.get('source_layer','top');stub=ret[f'{source_layer}_stub'];start=stub[0]
+  if p['layers'] != [source_layer]:raise ValueError('Reserved return corridor belongs to another board face')
   if abs(start[0]-p['x'])+abs(start[1]-p['y'])>1e-6:raise ValueError('Reserved return corridor belongs to another placement')
-  bad=conflicts(LineString(ret['top_stub']).buffer(WIDTH/2,quad_segs=128),'top',p['pcb_port_id'])+conflicts(LineString(ret['inner1_path']).buffer(WIDTH/2,quad_segs=128),'inner1')
+  bad=conflicts(LineString(stub).buffer(WIDTH/2,quad_segs=128),source_layer,p['pcb_port_id'])+conflicts(LineString(ret['inner1_path']).buffer(WIDTH/2,quad_segs=128),'inner1')
   for v in ret['via_centers']:
    for l in alllayers:bad+=conflicts(Point(*v).buffer(VIA_OD/2,quad_segs=128),l,p['pcb_port_id'])
-  ret={**ret,'conflicts':sorted(set(bad)),'corridor_geometry_pass':not bad,'placement_corridor_pass':not bad and ret['locality_pass']};returns.append(ret)
+  ret={**ret,'source_layer':source_layer,'source_layer_allowed':source_layer in rc['routing_layers'],'conflicts':sorted(set(bad)),'corridor_geometry_pass':not bad,'placement_corridor_pass':source_layer in rc['routing_layers'] and not bad and ret['locality_pass']};returns.append(ret)
 def l1(a,z):return abs(a['x']-z['x'])+abs(a['y']-z['y'])
 bypass=[{'supply_pin':pin,'ceramic_distance_mm':l1(ports['C_VM','pin1'],ports['U_DRV',pin]),'bulk_distance_mm':l1(ports['C_BULK','pin1'],ports['U_DRV',pin])} for pin in ['VBB1','VBB2']]
 for e in bypass:e['ceramic_closer_than_bulk']=e['ceramic_distance_mm']<e['bulk_distance_mm']

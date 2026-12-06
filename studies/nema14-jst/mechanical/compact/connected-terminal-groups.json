@@ -1,6 +1,6 @@
 {
-  "reference_commit": "99f25805f25d0332f98e3d35f902e35ac67dbc0e",
-  "board_sha256": "9b0f4c0db94f9f4b8d79bf490cb3607290de3288f720817c8f74acf8255b65af",
+  "reference_commit": "7839d4023fc34dbb50a8e6a624b4bf8af7177651",
+  "board_sha256": "581fbb7c74df4e95620f7e20874e53bf649a15247a0062b9e74ea41d71ceb9db",
   "groups_by_net": {
     "A_DRV_PLUS": [["R_SHUNT_A.pin1", "U_IA.IN_POS"]],
     "A_MINUS": [["J_MOTOR.A_MINUS", "U_DRV.OUT1B"]],
@@ -63,6 +63,7 @@
     "XIN": [["C_XIN.pin1", "U_MCU.XIN", "Y_MCU.pin1"]],
     "XOUT": [["R_XOUT.pin1", "U_MCU.XOUT"]],
     "XTAL_OUT": [["C_XOUT.pin1", "R_XOUT.pin2", "Y_MCU.pin3"]],
-    "TEMP_SCL": [["R_TEMP_SCL.pin1", "U_ENCODER.SCL"]]
+    "TEMP_SCL": [["R_TEMP_SCL.pin1", "U_ENCODER.SCL"]],
+    "A_PLUS": [["R_SHUNT_A.pin2", "U_IA.IN_NEG"]]
   }
 }
