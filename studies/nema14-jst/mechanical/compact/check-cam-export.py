@@ -468,6 +468,10 @@ report = {
     "missing_pins": absent,
     "assigned_plotted_ports": len(seen_ports),
     "missing_endpoints": missing_endpoints,
+    "usb_esd_pad_connections": [
+        surface_pad_neck("USB_" + signal, "U_ESD." + signal + "1", "U_ESD." + signal + "2")
+        for signal in ("DP", "DM")
+    ],
     "charge_pump_pad_connection": surface_pad_neck("VCP", "U_DRV.VCP", "C_VCP.pin1"),
     "named_region_clearance_mm": clearance,
     "named_region_clearance_errors": clearance_errors,
@@ -484,6 +488,14 @@ report = {
     "unsupported_paste_rotations": rotation_issues,
     "reader_warnings": warn,
 }
+# Compare plotted pad entry against the board's minimum signal copper width.
+esd_minimum_width = expected_board["min_trace_width"]
+report["usb_esd_minimum_connection_width_mm"] = esd_minimum_width
+esd_failures = [
+    pair for pair in report["usb_esd_pad_connections"]
+    if pair["same_layer_width_mm"] is None or pair["same_layer_width_mm"] + 0.000001 < esd_minimum_width
+]
+report["usb_esd_narrow_connections"] = esd_failures
 lost_groups = []
 if args.preserve_joins:
     reference = json.loads(args.preserve_joins.read_text())["groups_by_net"]
@@ -493,6 +505,7 @@ if args.preserve_joins:
 report["cam_checks_pass"] = not lost_groups and not any(
     (
         drill_errors,
+        esd_failures,
         not outline_pass,
         unseen,
         absent,
@@ -532,4 +545,4 @@ print(
     "fitted lands missing paste",
     sum(sum(v["fitted_lands_without_paste"].values()) for v in surfaces.values()),
 )
-raise SystemExit(0 if not lost_groups and (args.report_only or report["cam_checks_pass"]) else 1)
+raise SystemExit(0 if not lost_groups and not esd_failures and (args.report_only or report["cam_checks_pass"]) else 1)
