@@ -1,0 +1,97 @@
+{
+  "board_sha256": "ac63c3e075a65fb89899d16cd526e6153b45d016f214a875399cdd6741a934da",
+  "previous_commit": "358f3179d2e9f5163b87ae6051dd2334b30b9114",
+  "capacitor": "C_VREG_IN",
+  "previous_pin_manhattan_mm": 15.880043,
+  "new_pin_manhattan_mm": 2.660116,
+  "threshold_mm": 3.5,
+  "locality_checks_passed": 39,
+  "locality_checks_total": 59,
+  "routes": {
+    "feed": {
+      "id": "compact_routed_trace_414",
+      "layer": "top",
+      "width_mm": 0.3,
+      "length_to_barrel_center_mm": 2.228451,
+      "nominal_minimum_foreign_copper_mm": 0.177265,
+      "nearest_foreign": "pcb_smtpad_118",
+      "missing_joins_after_cut": 26
+    },
+    "ground": {
+      "id": "compact_routed_trace_415",
+      "layer": "top",
+      "width_mm": 0.3,
+      "length_to_barrel_center_mm": 0.830044,
+      "nominal_minimum_foreign_copper_mm": 0.31,
+      "nearest_foreign": "pcb_trace_11",
+      "missing_joins_after_cut": 26
+    }
+  },
+  "original_feed_centerline_walk_mm": 12.2148122,
+  "mcupin_to_existing_feed_via_estimate_mm": 4.259666,
+  "approximation": "Summed trace centerline lengths between copper-contact projections with zero length assigned to pad interiors and barrel height. No AC impedance, supply-noise or bench qualification.",
+  "mechanical": {
+    "capacitance_reference": "C_VREG_IN",
+    "body_bounds": [
+      [
+        5.002494,
+        6.002494
+      ],
+      [
+        1.2876522999999298,
+        1.7876522999999298
+      ],
+      [
+        7.8999999999999995,
+        8.4
+      ]
+    ],
+    "original_enclosure_gaps_mm": {
+      "base": 5.8999999999999995,
+      "lid": 5.799999809265136,
+      "long": 14.10032451472085,
+      "short": 11.007028297897492,
+      "receiver": 7.8999999999999995,
+      "sleeves": 13.813642779248866,
+      "motor-frame": 13.899999999999997
+    },
+    "fitted_body_overlaps": {},
+    "enclosure_overlap_mm3": {
+      "base": 0,
+      "lid": 0,
+      "receiver": 0,
+      "sleeves": 0,
+      "short": 0,
+      "long": 0,
+      "housing": 0,
+      "usb-pd": 0,
+      "usb-data": 0,
+      "motor-frame": 0,
+      "motor-shaft": 0,
+      "lead-a-plus": 0,
+      "lead-a-minus": 0,
+      "lead-b-plus": 0,
+      "lead-b-minus": 0
+    }
+  },
+  "corrected_kicad_refill": {
+    "kicad_version": "10.0.8",
+    "reported_shorting_items": 0,
+    "unconnected_items": 25,
+    "findings": {
+      "error": {},
+      "warning": {
+        "lib_footprint_issues": 124,
+        "silk_edge_clearance": 23,
+        "silk_over_copper": 199,
+        "silk_overlap": 199,
+        "track_dangling": 2,
+        "via_dangling": 4
+      }
+    },
+    "keepout_examples": [],
+    "edge_rule_example": null
+  },
+  "missing_joins": 25,
+  "verified_kelvin_branches": 3
+}

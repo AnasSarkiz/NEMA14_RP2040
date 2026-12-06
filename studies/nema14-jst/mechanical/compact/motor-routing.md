@@ -8,6 +8,8 @@ The full GLB comes from `assembly.circuit.json` through the project’s `circuit
 
 ## Copper on the 31.4 mm board
 
+The regulator input bypass C_VREG_IN is now 2.660 mm from RP2040 VREG_IN by the project's pad-to-pad Manhattan measure, down from 15.880 mm. The 0.30 mm supply and ground traces run 2.228 mm and 0.830 mm to existing through-via centers. Cutting either branch isolates the corresponding capacitor pin and raises the missing joins from 25 to 26. The capacitor body clears the closed lid by 5.80 mm. Electrical placement now passes 39 of 59 checks. The rail still changes layers between the capacitor and MCU. Supply impedance and switching performance require qualification. [Bypass placement, copper and enclosure measurements](vreg-input-check.json)
+
 The B+ motor lead now runs 5.083 mm from the JST to pad 2 of the 50 mΩ phase-B shunt, down from 6.920 mm. Its 0.45 mm top copper clears the nearest foreign via by 0.154 mm at the 0.15 mm rule. U_IB.IN_NEG reaches the same land on a separate 0.20 mm sense trace. Removing that land in the native topology test disconnects the pickup from the motor path. Removing the middle sense via raises the board's missing joins from 25 to 26. Both phase-A pickups still pass the same land-isolation check.
 
 The B sense trace spans 57.291 mm and three existing through vias. Its DC connection is verified. Noise pickup during motor switching remains unqualified. U_IB.IN_POS and the connection from U_DRV.OUT2A to the other B shunt land remain open. Native copper, Gerber readback and a KiCad refill agree on 54 of 70 connected nets and 25 missing joins. [Before and after drawing](b-shunt-pickup.png) · [Copper, via-cut and Gerber measurements](b-shunt-pickup-check.json)
