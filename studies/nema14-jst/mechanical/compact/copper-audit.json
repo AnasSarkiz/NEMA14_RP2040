@@ -1,12 +1,12 @@
 {
   "disconnected_reference_groups": [],
-  "input_sha256": "2c3b8e5bc764f7ae12bca8f57b5d402002e3e1b2a5951dc1f166ed4f21fa1d0f",
+  "input_sha256": "a394a3ec227783e25a911c8e3c41bad5acaf923d172b8523b38f8cd2700927b4",
   "scope": "Independent Circuit JSON polygonal copper; not CAM, impedance, thermal or hardware validation",
   "round_curve_quad_segments": 128,
   "numerical_comparison_tolerance_mm": 1e-06,
-  "pcb_traces": 392,
-  "pcb_vias": 167,
-  "copper_primitives": 2259,
+  "pcb_traces": 400,
+  "pcb_vias": 173,
+  "copper_primitives": 2293,
   "layers_checked": [
     "top",
     "inner1",
@@ -128,10 +128,12 @@
       "islands": [
         [
           "C_BULK.pin1",
+          "C_VCP.pin2",
           "C_VM.pin1",
           "D_TVS.pin2",
           "J_PD.VBUS1",
           "J_PD.VBUS2",
+          "R_PD.pin1",
           "R_VM_H.pin1",
           "U_DRV.VBB1",
           "U_DRV.VBB2"
@@ -140,13 +142,7 @@
           "U_PD.VBUS"
         ],
         [
-          "R_PD.pin1"
-        ],
-        [
           "D_PD.anode"
-        ],
-        [
-          "C_VCP.pin2"
         ]
       ]
     },
