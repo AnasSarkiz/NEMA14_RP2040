@@ -8,6 +8,8 @@ The full GLB comes from `assembly.circuit.json` through the project’s `circuit
 
 ## Copper on the 31.4 mm board
 
+All seven test-point legends read from the underside. The GND and RUN legends and the 4.2 mm square ts mark were moved clear of mask openings. The new readback measures printed ink over exposed copper after drilling and over the outline. Other footprint and reference ink still overlaps 92 top lands and 34 bottom lands. Only the bottom silkscreen drawing changed. [Bottom-view comparison](bottom-markings-comparison.png) · [Measurements](bottom-markings-check.json)
+
 Both bottom USB data traces enter the centers of the protector lands. The minimum plotted width between each pair of land centers increased from 0.132 mm to the full 0.160 mm trace width. The nearest foreign copper to either revised trace remains 0.220 mm away. The board still has 16 missing connections, including the MCU-side USB nets. USB reference continuity and stack-specific impedance remain unverified. [Pad comparison](usb-esd-lands.png) · [Gerber measurements and fault controls](usb-esd-lands-check.json)
 
 The A4988 VCP trace now runs from the center of the driver land to the center of the charge-pump capacitor land. The narrowest connection in the plotted top copper increased from 0.113 mm to 0.250 mm. Its nearest neighbor is CP2 at 0.212 mm. The other copper layers, drills, masks, and paste plots match the preceding board. The electrical release still has 16 missing connections. [Pad comparison](charge-pump.png) · [Plotted copper measurements](charge-pump-check.json)

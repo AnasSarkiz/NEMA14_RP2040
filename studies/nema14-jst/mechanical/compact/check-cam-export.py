@@ -139,9 +139,12 @@ all_holes = unary_union(list(drill_polys.values()))
 regions = []
 indexes = {}
 offset = {}
+surface_copper = {}
 for layer, name in plots.items():
     _, ps, warn[name] = plot(name)
     g = compose(ps).difference(all_holes)
+    if layer in ("top", "bottom"):
+        surface_copper[layer] = g
     components = list(g.geoms) if g.geom_type == "MultiPolygon" else [g]
     offset[layer] = len(regions)
     regions.extend(components)
@@ -258,7 +261,57 @@ def surface_pad_neck(net, first_pin, second_pin):
     return result
 
 
-def plane_areas():
+def protected_bottom_marks(ink, mask, outline):
+    compact_source = Path("src/compact")
+    labels = json.loads((compact_source / "bottom-probe-labels.json").read_text())
+    logo = json.loads((compact_source / "bottom-logo.json").read_text())
+    measurements = {}
+    for mark in [*labels, {**logo, "name": "square ts"}]:
+        expected = unary_union([
+            LineString(route).buffer(mark["stroke_width_mm"] / 2, quad_segs=64)
+            for route in mark["routes"]
+        ])
+        coverage = expected.intersection(ink).area / expected.area
+        on_mask = expected.intersection(mask).area
+        outside = expected.difference(outline).area
+        measurements[mark["name"]] = {
+            "plotted_fraction": round(coverage, 6),
+            "mask_opening_overlap_mm2": round(on_mask, 6),
+            "edge_overhang_mm2": round(outside, 6),
+            "pass": coverage >= 0.9999 and on_mask < 0.000001 and outside < 0.000001,
+        }
+    return measurements
+
+
+def silkscreen_coverage(layer, letter, mask, outline, footprints):
+    filename = letter + "_SilkScreen.gbr"
+    _, flashes, warn[filename] = plot(filename)
+    ink = compose(flashes)
+    exposed = ink.intersection(outline).intersection(mask).intersection(surface_copper[layer])
+    # List each affected footprint land once on each physical side, including unassigned lands.
+    hits = []
+    for land in rows("pcb_smtpad") + rows("pcb_plated_hole"):
+        if layer not in land.get("layers", [land.get("layer")]):
+            continue
+        overlap = exposed.intersection(pad_shape(land)).area
+        if overlap > 0.00001:
+            hits.append({
+                "component": footprints.get(land.get("pcb_component_id")),
+                "land": land[land["type"] + "_id"],
+                "ink_over_exposed_copper_mm2": round(overlap, 6),
+            })
+    outside = ink.difference(outline).area
+    protected = protected_bottom_marks(ink, mask, outline) if layer == "bottom" else {}
+    return {
+        "protected_marks": protected,
+        "ink_over_exposed_copper_mm2": round(exposed.area, 6),
+        "ink_outside_outline_mm2": round(outside, 6),
+        "affected_lands": sorted(hits, key=lambda hit: -hit["ink_over_exposed_copper_mm2"]),
+        "pass": exposed.area <= 0.000001 and outside <= 0.000001,
+    }
+
+
+def plane_areas(outline):
     pcs = {
         r["pcb_component_id"]: sources[r["source_component_id"]]
         for r in rows("pcb_component")
@@ -269,9 +322,11 @@ def plane_areas():
         if r.get("do_not_place")
     }
     res = {}
+    printed_legends = {}
     for layer, letter in [("top", "F"), ("bottom", "B")]:
         files = {n: plot(letter + "_" + n + ".gbr") for n in ("Mask", "Paste")}
         mask, paste = [compose(files[k][1]) for k in ("Mask", "Paste")]
+        printed_legends[layer] = silkscreen_coverage(layer, letter, mask, outline, pcs)
         exceptions = {}
         for k, (file, ps, warnings_) in files.items():
             if warnings_:
@@ -331,10 +386,9 @@ def plane_areas():
             "fitted_lands_without_paste": dict(fitted_missing),
             "warnings": exceptions,
         }
-    return res
+    return res, printed_legends
 
 
-surfaces = plane_areas()
 # LR180 is only invariant for apertures with half-turn symmetry. Treat any
 # other rotated aperture as a reader limitation before accepting paste geometry.
 rotation_issues = []
@@ -365,6 +419,7 @@ h, w = expected_board["height"] / 2, expected_board["width"] / 2
 outline_pass = (
     len(profiles) == 1 and profiles[0].hausdorff_distance(box(-w, -h, w, h)) < 0.001
 )
+surfaces, printed_legends = plane_areas(unary_union(profiles))
 pcb_ports = {e["pcb_port_id"]: e for e in rows("pcb_port")}
 missing_endpoints = native_checks["missing_terminals"](
     board, sp, pcb_ports, net_names, sources, seen_ports
@@ -485,6 +540,7 @@ report = {
     "split_pins": split,
     "lands_below_99_percent_plot_coverage": land_loss,
     "surfaces": surfaces,
+    "silkscreen_coverage": printed_legends,
     "unsupported_paste_rotations": rotation_issues,
     "reader_warnings": warn,
 }
@@ -507,6 +563,7 @@ report["cam_checks_pass"] = not lost_groups and not any(
         drill_errors,
         esd_failures,
         not outline_pass,
+        any(not legend["pass"] for legend in printed_legends.values()),
         unseen,
         absent,
         shorts,
@@ -533,6 +590,8 @@ report["cam_checks_pass"] = not lost_groups and not any(
     )
     for v in surfaces.values()
 )
+protected_marks_pass = all(mark["pass"] for mark in printed_legends["bottom"]["protected_marks"].values())
+report["cam_checks_pass"] = report["cam_checks_pass"] and protected_marks_pass
 report["manufacturing_qualified"] = False
 (plot_dir / "cam-readback.json").write_text(json.dumps(report, indent=2) + "\n")
 print(
@@ -545,4 +604,4 @@ print(
     "fitted lands missing paste",
     sum(sum(v["fitted_lands_without_paste"].values()) for v in surfaces.values()),
 )
-raise SystemExit(0 if not lost_groups and not esd_failures and (args.report_only or report["cam_checks_pass"]) else 1)
+raise SystemExit(0 if not lost_groups and not esd_failures and protected_marks_pass and (args.report_only or report["cam_checks_pass"]) else 1)
