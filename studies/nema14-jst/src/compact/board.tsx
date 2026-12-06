@@ -1,4 +1,5 @@
 import React from "react"
+import routedSignals from "./routed-signals.json"
 import { pinProps } from "./pin-attributes"
 import { SupplierPart } from "./supplier-parts"
 import placements from "./supplier-placement.json"
@@ -89,7 +90,8 @@ export default function Board({ routingDisabled = true } = {}) {
     {resistor('R_SHUNT_'+phase,'0.05',phase+'_DRV_PLUS',phase+'_PLUS')}
     <trace name={'POWER_'+phase+'_DRV'} from={'.U_DRV > .'+(phase==='A'?'OUT1A':'OUT2A')} to={'.R_SHUNT_'+phase+' > .pin1'} thickness={0.45} />
     <trace name={'POWER_'+phase+'_COIL'} from={'.R_SHUNT_'+phase+' > .pin2'} to={'.J_MOTOR > .'+phase+'_PLUS'} thickness={0.45} />
-    <trace name={'KELVIN_'+phase+'_POS'} from={'.R_SHUNT_'+phase+' > .pin1'} to={'.U_I'+phase+' > .IN_POS'} thickness={0.16} />
+    <trace name={'KELVIN_'+phase+'_POS'} from={'.R_SHUNT_'+phase+' > .pin1'} to={'.U_I'+phase+' > .IN_POS'}
+      pcbPath={phase==='A' ? [{"x":-0.746193,"y":2.199002}] : undefined} thickness={0.16} />
     <trace name={'KELVIN_'+phase+'_NEG'} from={'.R_SHUNT_'+phase+' > .pin2'} to={'.U_I'+phase+' > .IN_NEG'} thickness={0.16} />
     <SupplierPart name={'U_I'+phase} {...pinProps('U_I'+phase)} {...place('U_I'+phase)} noConnect={['NC']}
       connections={{IN_POS:n(phase+'_DRV_PLUS'),IN_NEG:n(phase+'_PLUS'),GND:n('GND'),
@@ -147,8 +149,22 @@ export default function Board({ routingDisabled = true } = {}) {
   {/* ST USBLC6-2 Figure 17: bypass its VBUS steering rail locally. */}
   {cap('C_ESD','100nF','DATA_VBUS','GND')}
   {/* Board-edge legends require new artwork for this outline. */}
-  {probeMarks.flatMap(mark => mark.routes.map((route,i) => <silkscreenpath key={mark.name+i} layer="bottom" strokeWidth={mark.stroke_width_mm} route={route.map(([x,y]) => ({x,y}))}/>))}
-  {logo.routes.map((route,i) => <silkscreenpath key={"logo"+i} layer="bottom" strokeWidth={logo.stroke_width_mm} route={route.map(([x,y]) => ({x,y}))}/>)}
+  {probeMarks.flatMap(mark => mark.routes.map((route, i) => (
+    <React.Fragment key={mark.name+i}>
+      <silkscreenpath layer="bottom" strokeWidth={mark.stroke_width_mm} route={route.map(([x,y]) => ({x,y}))}/>
+    </React.Fragment>
+  )))}
+  {logo.routes.map((route, i) => (
+    <React.Fragment key={"logo"+i}>
+      <silkscreenpath layer="bottom" strokeWidth={logo.stroke_width_mm} route={route.map(([x,y]) => ({x,y}))}/>
+    </React.Fragment>
+  ))}
+  {routedSignals.map(signal => (
+    <React.Fragment key={signal.branch ?? signal.net}>
+      <trace name={"ROUTE_"+(signal.branch ?? signal.net)} from={signal.from} to={signal.to} thickness={signal.width}
+        pcbPath={signal.bends.map(([x,y]) => ({x,y}))} />
+    </React.Fragment>
+  ))}
   <SchematicNotes />
   </schematicsheet>
  </board>

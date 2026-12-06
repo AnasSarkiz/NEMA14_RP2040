@@ -1,0 +1,303 @@
+{
+  "board_sha256": "579cf73dd6e6479a4f866c7c7e14cbf3c995139fabd909634e47d6e041e91181",
+  "parent": "c365978cbf0515b15ee3a606a657239002b76fd9",
+  "circuit_branches": {
+    "POWER_A_DRV": {
+      "tracks": [
+        {
+          "id": "compact_routed_trace_405",
+          "layer": "top",
+          "width_mm": 0.45,
+          "length_mm": 1.884769,
+          "minimum_foreign_copper_gap_mm": 0.154383
+        },
+        {
+          "id": "compact_routed_trace_407",
+          "layer": "inner1",
+          "width_mm": 0.45,
+          "length_mm": 17.061039,
+          "minimum_foreign_copper_gap_mm": 0.179997
+        },
+        {
+          "id": "compact_routed_trace_408",
+          "layer": "top",
+          "width_mm": 0.45,
+          "length_mm": 1.541087,
+          "minimum_foreign_copper_gap_mm": 0.388841
+        }
+      ],
+      "total_centerline_mm": 20.486895
+    },
+    "POWER_A_COIL": {
+      "tracks": [
+        {
+          "id": "compact_routed_trace_409",
+          "layer": "top",
+          "width_mm": 0.45,
+          "length_mm": 1.460772,
+          "minimum_foreign_copper_gap_mm": 0.235
+        },
+        {
+          "id": "compact_routed_trace_410",
+          "layer": "inner1",
+          "width_mm": 0.45,
+          "length_mm": 20.092458,
+          "minimum_foreign_copper_gap_mm": 0.158826
+        },
+        {
+          "id": "compact_routed_trace_411",
+          "layer": "inner2",
+          "width_mm": 0.45,
+          "length_mm": 2.565,
+          "minimum_foreign_copper_gap_mm": 0.36
+        },
+        {
+          "id": "compact_routed_trace_412",
+          "layer": "inner1",
+          "width_mm": 0.45,
+          "length_mm": 12.547812,
+          "minimum_foreign_copper_gap_mm": 0.172066
+        },
+        {
+          "id": "compact_routed_trace_413",
+          "layer": "top",
+          "width_mm": 0.45,
+          "length_mm": 1.149759,
+          "minimum_foreign_copper_gap_mm": 0.288226
+        }
+      ],
+      "total_centerline_mm": 37.815801
+    },
+    "KELVIN_A_POS": {
+      "tracks": [
+        {
+          "id": "pcb_trace_0",
+          "layer": "top",
+          "width_mm": 0.16,
+          "length_mm": 3.210982,
+          "minimum_foreign_copper_gap_mm": 0.218893
+        }
+      ],
+      "total_centerline_mm": 3.210982
+    },
+    "KELVIN_A_NEG": {
+      "tracks": [
+        {
+          "id": "compact_routed_trace_403",
+          "layer": "top",
+          "width_mm": 0.2,
+          "length_mm": 4.169474,
+          "minimum_foreign_copper_gap_mm": 0.178331
+        }
+      ],
+      "total_centerline_mm": 4.169474
+    },
+    "POWER_B_COIL": {
+      "tracks": [
+        {
+          "id": "compact_routed_trace_95",
+          "layer": "top",
+          "width_mm": 0.45,
+          "length_mm": 6.919949,
+          "minimum_foreign_copper_gap_mm": 0.16
+        }
+      ],
+      "total_centerline_mm": 6.919949
+    }
+  },
+  "currentsense": [
+    {
+      "branch": "KELVIN_A_POS",
+      "source_pickup_port": "source_port_240",
+      "source_intent_starts_at_shunt": true,
+      "pickup_pad_ids": [
+        "pcb_smtpad_233"
+      ],
+      "routed_branch_traces": 1,
+      "routed_power_traces": 3,
+      "touches_actual_shunt_pad": true,
+      "shared_copper_outside_shunt_mm2": 0.0,
+      "named_branch_overlap_measurement_available": true,
+      "pickup_geometry_pass": true,
+      "full_branch_continuity_verified": true,
+      "named_branch_continuity_verified": true,
+      "pad_cut_topology": {
+        "all_three_terminals_connected_before_cut": true,
+        "amplifier_connected_to_winding_without_shunt_pad": false,
+        "actual_shunt_pad_is_required_pickup": true,
+        "cut_layer": "top",
+        "method": "Remove actual SMT pad copper on its own layer; preserve physical barrels and split disconnected wire/pour pieces. Trace names are not used."
+      }
+    },
+    {
+      "branch": "KELVIN_A_NEG",
+      "source_pickup_port": "source_port_241",
+      "source_intent_starts_at_shunt": true,
+      "pickup_pad_ids": [
+        "pcb_smtpad_232"
+      ],
+      "routed_branch_traces": 1,
+      "routed_power_traces": 5,
+      "touches_actual_shunt_pad": true,
+      "shared_copper_outside_shunt_mm2": 0.0,
+      "named_branch_overlap_measurement_available": true,
+      "pickup_geometry_pass": true,
+      "full_branch_continuity_verified": true,
+      "named_branch_continuity_verified": true,
+      "pad_cut_topology": {
+        "all_three_terminals_connected_before_cut": true,
+        "amplifier_connected_to_winding_without_shunt_pad": false,
+        "actual_shunt_pad_is_required_pickup": true,
+        "cut_layer": "top",
+        "method": "Remove actual SMT pad copper on its own layer; preserve physical barrels and split disconnected wire/pour pieces. Trace names are not used."
+      }
+    }
+  ],
+  "new_A_winding_vias": [
+    {
+      "id": "compact_routed_via_182",
+      "center_mm": [
+        12.06,
+        -5.2908021
+      ],
+      "land_mm": 0.6,
+      "drill_mm": 0.3,
+      "drill_to_mask_opening_mm": {
+        "top": 0.515512,
+        "bottom": 2.026993
+      }
+    },
+    {
+      "id": "compact_routed_via_183",
+      "center_mm": [
+        -4.305,
+        -12.11
+      ],
+      "land_mm": 0.6,
+      "drill_mm": 0.3,
+      "drill_to_mask_opening_mm": {
+        "top": 1.480209,
+        "bottom": 0.37288
+      }
+    },
+    {
+      "id": "compact_routed_via_184",
+      "center_mm": [
+        -5.925,
+        -11.165
+      ],
+      "land_mm": 0.6,
+      "drill_mm": 0.3,
+      "drill_to_mask_opening_mm": {
+        "top": 0.477144,
+        "bottom": 1.161153
+      }
+    },
+    {
+      "id": "compact_routed_via_185",
+      "center_mm": [
+        -9.5592849,
+        -0.7912376
+      ],
+      "land_mm": 0.6,
+      "drill_mm": 0.3,
+      "drill_to_mask_opening_mm": {
+        "top": 0.276735,
+        "bottom": 4.026532
+      }
+    }
+  ],
+  "inner1_ground": {
+    "connected_polygons": 1,
+    "area_removed_mm2": 27.286021061214456,
+    "area_remaining_mm2": 733.9271264355004,
+    "nearest_projected_critical_trace_mm": 0.662766046723509,
+    "removed_electrically_floating_polygon": [
+      {
+        "area": 0.2649542884025308,
+        "nearest_ground": 0.805315317780909,
+        "nearest_reference": 2.1873854361641634
+      }
+    ]
+  },
+  "B_plus_junction": {
+    "shared_center_mm": [
+      12.0,
+      -3.76
+    ],
+    "prior_KiCad_open_ended_B_segment_mm": 0.5657,
+    "remaining_B_plus_dangling_findings": 0
+  },
+  "controlled_via_cut": {
+    "removed_via": "compact_routed_via_182",
+    "missing_connections": 26,
+    "added_open": "A_PLUS"
+  },
+  "gerber_fault_controls": {
+    "input_sha256": "579cf73dd6e6479a4f866c7c7e14cbf3c995139fabd909634e47d6e041e91181",
+    "terminal_shorted_net_groups": [
+      [
+        "GND",
+        "PD_VBUS"
+      ]
+    ],
+    "isolated_pad_errors": [
+      {
+        "layer": "top",
+        "pins": [
+          "J_PD.SBU2"
+        ],
+        "connected_to": [
+          "PD_CC1"
+        ],
+        "reason": "no-connect land touches assigned copper"
+      },
+      {
+        "layer": "top",
+        "pins": [
+          "J_PD.DM1",
+          "J_PD.DP1"
+        ],
+        "bounds_mm": [
+          -5.1499355,
+          7.991525500000001,
+          -4.3500645,
+          9.291522500000001
+        ],
+        "reason": "copper island does not belong to one isolated footprint land"
+      },
+      {
+        "layer": "top",
+        "pins": [],
+        "bounds_mm": [
+          15.22,
+          15.02,
+          15.38,
+          15.18
+        ],
+        "reason": "copper island does not belong to one isolated footprint land"
+      }
+    ]
+  },
+  "board": {
+    "routed_nets": 54,
+    "open_nets": 16,
+    "missing_joins": 25,
+    "shorts": 0,
+    "assigned_terminals": 336,
+    "previous_terminal_groups_split": 0,
+    "matched_KiCad_lands": 374,
+    "matched_WAGO_references": 106,
+    "populated_parts": 96,
+    "schematic_component_boxes": 106,
+    "sheets": 7,
+    "overlapping_final_schematic_boxes": 0,
+    "overlapping_fitted_bodies": 0,
+    "connector_motion_checks": 37
+  },
+  "pending": [
+    "B driver-to-shunt and its positive sense pickup",
+    "Remaining rails, USB reference and controlled impedance, A4988 EP return, placement and qualification for the chosen fabrication process",
+    "Power loss, thermals, fabrication tolerances and actual assembled motor/cable fit require validation"
+  ]
+}

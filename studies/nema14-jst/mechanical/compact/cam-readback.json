@@ -1,0 +1,257 @@
+{
+  "input_sha256": "b79e609fef98c3bcba2692a395ae6a75e2a203987829a7639a45fd7e592733df",
+  "exporter_version": "0.0.112",
+  "reader_version": "1.6.3",
+  "scope": "Terminal connectivity reconstructed from the polarity-composited four copper plots and distinct plated drill geometries. Aperture sampling does not qualify track impedance, current capacity, stencil thickness, assembly or a fabrication process.",
+  "outline_centerline_bounds_mm": [
+    -15.7,
+    -15.7,
+    15.7,
+    15.7
+  ],
+  "outline_pass": true,
+  "distinct_drills": {
+    "plated": 204,
+    "nonplated": 6
+  },
+  "drill_object_types": {
+    "plated": {
+      "Flash": 204,
+      "Line": 8
+    },
+    "nonplated": {
+      "Flash": 6
+    }
+  },
+  "drill_shape_or_position_mismatches": [],
+  "terminal_net_count": 70,
+  "unseen_source_nets": [],
+  "terminal_shorted_net_groups": [],
+  "open_nets_by_terminal_island_count": {
+    "V3V3": 2,
+    "QSPI_SD0": 2,
+    "V1V1": 3,
+    "MCU_DP": 2,
+    "MCU_DM": 2,
+    "I_A_ADC": 3,
+    "BUZZER_PWM": 2,
+    "ENABLE_N": 2,
+    "TEMP_SCL": 3,
+    "LED_B": 2,
+    "BUCK_SW": 2,
+    "B_DRV_PLUS": 3
+  },
+  "missing_pins": [],
+  "assigned_plotted_ports": 336,
+  "missing_endpoints": [],
+  "named_region_clearance_mm": 0.15,
+  "named_region_clearance_errors": [],
+  "regions_without_assigned_terminals": {
+    "top": 36,
+    "inner1": 0,
+    "inner2": 0,
+    "bottom": 2
+  },
+  "isolated_footprint_lands": [
+    "BZ1.pin3",
+    "J_DATA.SBU1",
+    "J_DATA.SBU2",
+    "J_MOTOR.MOUNT1",
+    "J_MOTOR.MOUNT2",
+    "J_PD.DM1",
+    "J_PD.DM2",
+    "J_PD.DP1",
+    "J_PD.DP2",
+    "J_PD.SBU1",
+    "J_PD.SBU2",
+    "U_DRV.NC20",
+    "U_DRV.NC25",
+    "U_DRV.NC7",
+    "U_ENCODER.OUT",
+    "U_ENCODER.PGO",
+    "U_IA.NC",
+    "U_IB.NC",
+    "U_MCU.GPIO0",
+    "U_MCU.GPIO1",
+    "U_MCU.GPIO11",
+    "U_MCU.GPIO12",
+    "U_MCU.GPIO13",
+    "U_MCU.GPIO14",
+    "U_MCU.GPIO15",
+    "U_MCU.GPIO17",
+    "U_MCU.GPIO18",
+    "U_MCU.GPIO19",
+    "U_MCU.GPIO20",
+    "U_MCU.GPIO21",
+    "U_MCU.GPIO22",
+    "U_MCU.GPIO23",
+    "U_MCU.GPIO24",
+    "U_PD.CFG2",
+    "U_PD.CFG3",
+    "U_PD.DM",
+    "U_PD.DP",
+    "U_TEMP.ALERT"
+  ],
+  "isolated_pad_errors": [],
+  "minimum_isolated_pad_gap": {
+    "gap_mm": 0.15435354447394967,
+    "layer": "top",
+    "pin": "U_MCU.GPIO0"
+  },
+  "unreviewed_reader_warnings": [],
+  "split_pins": [],
+  "lands_below_99_percent_plot_coverage": [],
+  "surfaces": {
+    "top": {
+      "stencil_and_mask_screen": {
+        "mask_openings": 274,
+        "multi_land_mask_openings": [],
+        "closest_mask_web_within_0_20_mm": {
+          "gap_mm": 0.199619,
+          "lands": [
+            [
+              "J_PD.SBU1"
+            ],
+            [
+              "J_PD.DP2"
+            ]
+          ]
+        },
+        "web_pairs_below_mm": {
+          "0.10": 0,
+          "0.13": 0,
+          "0.20": 27
+        },
+        "paste_openings": 264,
+        "limiting_paste_lands": [
+          "Q_STATUS_G.pin1"
+        ],
+        "maximum_nominal_foil_mm_at_0_66": 0.081588,
+        "foil_thickness_mm": {
+          "0.08": {
+            "minimum_area_ratio": 0.673097,
+            "below_0_66": 0,
+            "by_component": {}
+          },
+          "0.10": {
+            "minimum_area_ratio": 0.538478,
+            "below_0_66": 58,
+            "by_component": {
+              "Q_STATUS_G": 2,
+              "U_MCU": 56
+            }
+          },
+          "0.12": {
+            "minimum_area_ratio": 0.448732,
+            "below_0_66": 72,
+            "by_component": {
+              "Q_STATUS_G": 2,
+              "U_FLASH": 8,
+              "U_MCU": 56,
+              "U_TEMP": 6
+            }
+          }
+        }
+      },
+      "open_lands_checked": 268,
+      "insufficient_mask_coverage": [],
+      "via_drills_exposed_by_mask": [],
+      "declared_paste_apertures": 264,
+      "native_minus_plotted_paste_mm2": 3.2e-05,
+      "plotted_minus_native_paste_mm2": 5.7e-05,
+      "probes_with_paste": [],
+      "dnp_lands_with_paste": {},
+      "fitted_lands_without_paste": {},
+      "warnings": {
+        "Paste": [
+          "Unknown statement found: \"LR0\", ignoring.",
+          "Unknown statement found: \"LR180\", ignoring."
+        ]
+      }
+    },
+    "bottom": {
+      "stencil_and_mask_screen": {
+        "mask_openings": 120,
+        "multi_land_mask_openings": [],
+        "closest_mask_web_within_0_20_mm": {
+          "gap_mm": 0.199822,
+          "lands": [
+            [
+              "Q_STATUS_B.pin3"
+            ],
+            [
+              "Q_STATUS_B.pin1"
+            ]
+          ]
+        },
+        "web_pairs_below_mm": {
+          "0.10": 0,
+          "0.13": 0,
+          "0.20": 3
+        },
+        "paste_openings": 99,
+        "limiting_paste_lands": [
+          "Q_BUZZER.pin1"
+        ],
+        "maximum_nominal_foil_mm_at_0_66": 0.081588,
+        "foil_thickness_mm": {
+          "0.08": {
+            "minimum_area_ratio": 0.673097,
+            "below_0_66": 0,
+            "by_component": {}
+          },
+          "0.10": {
+            "minimum_area_ratio": 0.538478,
+            "below_0_66": 6,
+            "by_component": {
+              "Q_BUZZER": 2,
+              "Q_STATUS_B": 2,
+              "Q_STATUS_R": 2
+            }
+          },
+          "0.12": {
+            "minimum_area_ratio": 0.448732,
+            "below_0_66": 6,
+            "by_component": {
+              "Q_BUZZER": 2,
+              "Q_STATUS_B": 2,
+              "Q_STATUS_R": 2
+            }
+          }
+        }
+      },
+      "open_lands_checked": 114,
+      "insufficient_mask_coverage": [],
+      "via_drills_exposed_by_mask": [],
+      "declared_paste_apertures": 99,
+      "native_minus_plotted_paste_mm2": 9e-06,
+      "plotted_minus_native_paste_mm2": 1.9e-05,
+      "probes_with_paste": [],
+      "dnp_lands_with_paste": {},
+      "fitted_lands_without_paste": {},
+      "warnings": {
+        "Paste": [
+          "Unknown statement found: \"LR0\", ignoring.",
+          "Unknown statement found: \"LR180\", ignoring."
+        ]
+      }
+    }
+  },
+  "unsupported_paste_rotations": [],
+  "reader_warnings": {
+    "drill-L1-L4.drl": [
+      "G90 header statement found after end of header"
+    ],
+    "drill_npth.drl": [
+      "G90 header statement found after end of header"
+    ],
+    "F_Cu.gbr": [],
+    "In1_Cu.gbr": [],
+    "In2_Cu.gbr": [],
+    "B_Cu.gbr": [],
+    "Edge_Cuts.gbr": []
+  },
+  "disconnected_reference_groups": [],
+  "cam_checks_pass": false,
+  "manufacturing_qualified": false
+}

@@ -1,0 +1,155 @@
+{
+  "board_sha256": "b9dd7342bfdcc7fdb25c4717efb394455f2b0e6a74edbe137ab1c95ea2126682",
+  "parent_commit": "cfb5bfcb72982c25acb621ff4be2382f2f2642be",
+  "tracks": [
+    {
+      "id": "compact_routed_trace_416",
+      "net": "TEMP_SDA",
+      "layer": "top",
+      "width_mm": 0.16,
+      "length_mm": 0.966006,
+      "min_foreign_copper_mm": 0.19937,
+      "nearest_foreign": "pcb_smtpad_93"
+    },
+    {
+      "id": "compact_routed_trace_417",
+      "net": "TEMP_SDA",
+      "layer": "bottom",
+      "width_mm": 0.16,
+      "length_mm": 1.606629,
+      "min_foreign_copper_mm": 0.33734,
+      "nearest_foreign": "compact_routed_via_20"
+    },
+    {
+      "id": "compact_routed_trace_55",
+      "net": "LED_G",
+      "layer": "top",
+      "width_mm": 0.16,
+      "length_mm": 0.854194,
+      "min_foreign_copper_mm": 0.156627,
+      "nearest_foreign": "pcb_smtpad_95"
+    },
+    {
+      "id": "compact_routed_trace_356",
+      "net": "LED_G",
+      "layer": "inner1",
+      "width_mm": 0.16,
+      "length_mm": 5.992985,
+      "min_foreign_copper_mm": 0.24078,
+      "nearest_foreign": "compact_routed_via_186"
+    },
+    {
+      "id": "compact_routed_trace_283",
+      "net": "V3V3",
+      "layer": "top",
+      "width_mm": 0.3,
+      "length_mm": 4.275634,
+      "min_foreign_copper_mm": 0.153957,
+      "nearest_foreign": "compact_routed_via_186"
+    }
+  ],
+  "through_vias": [
+    {
+      "index": 186,
+      "net": "TEMP_SDA",
+      "at": [
+        0.6437291,
+        6.0375959
+      ],
+      "outer": 0.6,
+      "hole": 0.3
+    },
+    {
+      "index": 30,
+      "net": "LED_G",
+      "at": [
+        1.5187049,
+        6.1569652
+      ],
+      "outer": 0.6,
+      "hole": 0.3
+    }
+  ],
+  "via_center_spacing_mm": 0.883081,
+  "nominal_annulus_to_annulus_mm": 0.283081,
+  "nominal_drill_to_drill_mm": 0.583081,
+  "net_islands": [
+    [
+      "R_TEMP_SDA.pin1",
+      "U_ENCODER.SDA",
+      "U_MCU.GPIO4"
+    ],
+    [
+      "U_TEMP.SDA"
+    ]
+  ],
+  "remaining_open_nets": 16,
+  "missing_joins": 24,
+  "locality_checks_passed": 39,
+  "kelvin_named_branches_passed": 3,
+  "inner1_ground": {
+    "connected_polygons": 1,
+    "net_area_reduction_mm2": 2.131735,
+    "clearance_to_nearest_screened_reference_mm": 0.5273908109286766,
+    "minor_isolated_regions_omitted": [
+      {
+        "area": 0.00019218010546885941,
+        "reference_distance": 2.031836799185438,
+        "contact": []
+      }
+    ]
+  },
+  "individual_cut_controls": {
+    "SDA": {
+      "splits": [
+        "TEMP_SDA"
+      ],
+      "missing_joins_after_cut": 25
+    },
+    "LED": {
+      "splits": [
+        "LED_G"
+      ],
+      "missing_joins_after_cut": 25
+    },
+    "IO supply": {
+      "splits": [
+        "V3V3"
+      ],
+      "missing_joins_after_cut": 25
+    }
+  },
+  "gerber_short_control": {
+    "bridged_vias": [
+      186,
+      30
+    ],
+    "detected_shorted_nets": [
+      [
+        "LED_G",
+        "TEMP_SDA"
+      ]
+    ],
+    "fixture_sha256": "3dd49717dcc5d2956d8ba5476dcf1ba53697dae3a6aa3d4073a8d97292fdadc0"
+  },
+  "corrected_kicad_refill": {
+    "kicad_version": "10.0.8",
+    "reported_shorting_items": 0,
+    "unconnected_items": 24,
+    "findings": {
+      "error": {},
+      "warning": {
+        "lib_footprint_issues": 124,
+        "silk_edge_clearance": 23,
+        "silk_over_copper": 199,
+        "silk_overlap": 199,
+        "track_dangling": 2,
+        "via_dangling": 4
+      }
+    },
+    "keepout_examples": [],
+    "edge_rule_example": null
+  },
+  "verified_matched_numbered_lands": 374,
+  "exact_assembly_sha256": "70a04c17b879bf94c746dfe4eb7f4eb29787ba9ad5da279c11d5d32fef8b267c"
+}

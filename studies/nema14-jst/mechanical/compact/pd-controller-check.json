@@ -1,0 +1,185 @@
+{
+  "parent": "97efb298e1ac85bf113c50c0cdd36ae804b547e6",
+  "board_sha256": "958d3a8ef22294787767e17ce9ef7a7f60f3ea5afb5498ffb4d678c1644572c0",
+  "complete_of_70": 56,
+  "open_nets": 14,
+  "missing_joins": 20,
+  "shorts": 0,
+  "spacing_mm": 0.15,
+  "pd_vbus_contacts": [
+    "C_BULK.pin1",
+    "C_VCP.pin2",
+    "C_VM.pin1",
+    "D_PD.anode",
+    "D_TVS.pin2",
+    "J_PD.VBUS1",
+    "J_PD.VBUS2",
+    "R_PD.pin1",
+    "R_VM_H.pin1",
+    "U_DRV.VBB1",
+    "U_DRV.VBB2",
+    "U_PD.VBUS"
+  ],
+  "tracks": [
+    {
+      "index": 35,
+      "net": "PD_CFG",
+      "width": 0.16,
+      "layer": "bottom",
+      "mm": 2.619197,
+      "foreign_gap": 0.177226,
+      "nearest": "compact_routed_via_195"
+    },
+    {
+      "index": 36,
+      "net": "PD_CFG",
+      "width": 0.16,
+      "layer": "top",
+      "mm": 1.163325,
+      "foreign_gap": 0.286979,
+      "nearest": "compact_routed_trace_428"
+    },
+    {
+      "index": 46,
+      "net": "PD_GOOD",
+      "width": 0.16,
+      "layer": "top",
+      "mm": 8.292548,
+      "foreign_gap": 0.15815,
+      "nearest": "compact_routed_via_35"
+    },
+    {
+      "index": 164,
+      "net": "GND",
+      "width": 0.16,
+      "layer": "top",
+      "mm": 2.814081,
+      "foreign_gap": 0.310961,
+      "nearest": "compact_routed_trace_46"
+    },
+    {
+      "index": 428,
+      "net": "PD_VBUS",
+      "width": 0.45,
+      "layer": "top",
+      "mm": 1.7998,
+      "foreign_gap": 0.169462,
+      "nearest": "compact_routed_via_17"
+    },
+    {
+      "index": 429,
+      "net": "PD_VBUS",
+      "width": 0.45,
+      "layer": "inner1",
+      "mm": 8.898537,
+      "foreign_gap": 0.155,
+      "nearest": "compact_routed_via_61"
+    }
+  ],
+  "vias": [
+    {
+      "index": 17,
+      "net": "PD_CFG",
+      "at": [
+        -13.41,
+        7.635
+      ],
+      "outer": 0.6,
+      "hole": 0.3,
+      "foreign_gap": 0.169462,
+      "nearest": "compact_routed_trace_428"
+    },
+    {
+      "index": 88,
+      "net": "GND",
+      "at": [
+        -14.13,
+        7.175
+      ],
+      "outer": 0.6,
+      "hole": 0.3,
+      "foreign_gap": 0.17,
+      "nearest": "compact_routed_trace_46"
+    },
+    {
+      "index": 195,
+      "net": "PD_VBUS",
+      "at": [
+        -12.11,
+        7.275
+      ],
+      "outer": 0.6,
+      "hole": 0.3,
+      "foreign_gap": 0.161647,
+      "nearest": "compact_routed_trace_192"
+    }
+  ],
+  "old_cc1_and_cc2_geometry": "unchanged",
+  "ground": {
+    "removed_ground_area": 6.747541313704387,
+    "broken_ground_groups": {
+      "0.15": [],
+      "0.25": [],
+      "0.4": [],
+      "0.6": []
+    },
+    "projection_mm2": {
+      "PD_CC2": 0.3434147344608097,
+      "PD_CC1": 0.18876629228319375,
+      "PD_CFG": 0.08737211229156436,
+      "B_PLUS": 0.850089816543788,
+      "DATA_VBUS": 0.005294404008938767,
+      "PD_VBUS": 1.3192791130959896
+    },
+    "solid_ground_connection": 0.2117170231118508
+  },
+  "floating_ground_sliver_removed_mm2": 0.0098065993,
+  "independent_barrel_cuts": {
+    "17": {
+      "missing_joins": 21,
+      "isolated": "U_PD.CFG1"
+    },
+    "88": {
+      "missing_joins": 21,
+      "isolated": "U_PD.GND"
+    },
+    "195": {
+      "missing_joins": 21,
+      "isolated": "U_PD.VBUS"
+    }
+  },
+  "plotted_short_control": [
+    [
+      "PD_CFG",
+      "PD_VBUS"
+    ]
+  ],
+  "fault_sha256": "81220be824816bc6ca7b5d5711183ec66c0ceb4210bc237e9cf7b3da9505bb08",
+  "drills": {
+    "plated": 204,
+    "nonplated": 6
+  },
+  "corrected_kicad_refill": {
+    "kicad_version": "10.0.8",
+    "reported_shorting_items": 0,
+    "unconnected_items": 20,
+    "findings": {
+      "error": {},
+      "warning": {
+        "lib_footprint_issues": 124,
+        "silk_edge_clearance": 23,
+        "silk_over_copper": 199,
+        "silk_overlap": 199,
+        "via_dangling": 4
+      }
+    },
+    "keepout_examples": [],
+    "edge_rule_example": null
+  },
+  "assigned_plotted_ports": 336,
+  "numbered_kicad_lands": 374,
+  "fitted_components": 96,
+  "closed_case_sweeps": 37,
+  "model_sha256": "299aa051ce268b32b285adc20235d3dce8b9f17254dfa6f7bb313bef647cffeb",
+  "release": false
+}

@@ -49,13 +49,142 @@ jobs:
       - run: python3 experiments/testpoints-bottom/test.py
       - run: python3 experiments/testpoints-bottom/test-cam.py
       - run: python3 experiments/bottom-brand/test.py
-      - run: npm run source:check
       - run: npm run check:electrical
       - run: npm run check:placement
       # This intentionally remains a blocking gate while the draft layout
       # fails the documented locality targets.
       - name: Electrical locality gate (currently blocks routing)
         run: npm run check:locality
+
+  compact-development:
+    name: Compact source and closed-case connector access
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: studies/nema14-jst
+    steps:
+      - uses: actions/checkout@v4
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: '1.4.2'
+      - run: bun install --frozen-lockfile
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install solid geometry tools
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends openscad
+          python -m pip install -r mechanical/compact/requirements-flat.txt -r requirements-cam.txt
+      - name: Build the compact board and check native placement
+        run: npm run source:check
+      - name: Check WAGO part parity, compact schematic and physical copper
+        run: |
+          python mechanical/compact/check-wago.py
+          python mechanical/compact/check-drawing.py
+          python scripts/inspect-copper.py mechanical/compact/board.circuit.json "$RUNNER_TEMP/compact-copper.json" --development-clearance --preserve-joins mechanical/compact/connected-terminal-groups.json
+      - name: Fit verified supplier models to the generated board
+        working-directory: studies/nema14-jst/mechanical/compact
+        run: python mesh.py --supplier-dirs ../../../../imports/supplier ../../imports/supplier
+      - name: Rebuild fastened assembly and test cover, ports and tool travel
+        run: |
+          python mechanical/compact/review.py --solids-only
+          python mechanical/compact/flat-check.py
+          python mechanical/compact/reach-check.py
+      - name: Check compact electrical intent, development copper, coupon and native 3D
+        run: npm run compact:verify
+
+      - name: Measure freshly plotted compact Gerber and drill files
+        run: python mechanical/compact/check-cam-export.py "$RUNNER_TEMP/compact-cam" --report-only --preserve-joins mechanical/compact/connected-terminal-groups.json
+      - name: Stage freshly built compact copper and short-check report
+        run: |
+          mkdir -p "$RUNNER_TEMP/compact-input"
+          cp mechanical/compact/board.circuit.json "$RUNNER_TEMP/compact-copper.json" "$RUNNER_TEMP/compact-cam/cam-readback.json" "$RUNNER_TEMP/compact-input/"
+      - name: Share freshly built compact copper with the electrical release checks
+        uses: actions/upload-artifact@v4
+        with:
+          name: compact-electrical-input
+          retention-days: 3
+          path: ${{ runner.temp }}/compact-input
+
+  compact-electrical-release:
+    name: Compact electrical release checks
+    needs: compact-development
+    runs-on: ubuntu-24.04
+    defaults:
+      run:
+        working-directory: studies/nema14-jst
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install -r requirements-geometry.txt
+      - uses: actions/download-artifact@v4
+        with:
+          name: compact-electrical-input
+          path: ${{ runner.temp }}/compact-input
+      - name: Match the fresh board to the short-check report
+        id: verify
+        run: |
+          python - <<'PY'
+          import hashlib, json, os
+          from pathlib import Path
+          root = Path(os.environ["RUNNER_TEMP"]) / "compact-input"
+          board = root / "board.circuit.json"
+          report = root / "compact-copper.json"
+          audit = json.loads(report.read_text())
+          if hashlib.sha256(board.read_bytes()).hexdigest() != audit["input_sha256"]:
+              raise ValueError("Copper report belongs to a different board")
+          with open(os.environ["GITHUB_ENV"], "a") as env:
+              print(f"COMPACT_BOARD={board}", file=env)
+              print(f"COMPACT_COPPER={report}", file=env)
+          PY
+      - name: Require every assigned terminal, full copper continuity and zero shorts
+        run: |
+          python - <<'PY'
+          import json, os
+          from pathlib import Path
+          r = json.loads(Path(os.environ["COMPACT_COPPER"]).read_text())
+          for key in ("shorts", "clearance_violations", "missing_terminals", "disconnected_nets"):
+              print(f"{key}: {len(r[key])}")
+          for net in r["disconnected_nets"]:
+              print(f"{net['net']} has {len(net['islands'])} copper islands")
+          if not (r["endpoint_coverage_pass"] and r["full_board_connectivity_pass"] and r["geometric_clearance_pass"]):
+              raise SystemExit(1)
+          PY
+      - name: Require compact Gerber continuity, drill match and stencil coverage
+        if: ${{ !cancelled() && steps.verify.outcome == 'success' }}
+        run: |
+          python - <<'PYTHON'
+          import hashlib, json, os
+          from pathlib import Path
+          board = Path(os.environ["COMPACT_BOARD"])
+          report = json.loads((board.parent / "cam-readback.json").read_text())
+          if hashlib.sha256(board.read_bytes()).hexdigest() != report["input_sha256"]:
+              raise ValueError("CAM report belongs to a different board")
+          print("Open nets:", len(report["open_nets_by_terminal_island_count"]))
+          print("Shorted terminal groups:", report["terminal_shorted_net_groups"])
+          for side, result in report["surfaces"].items():
+              print(side, "fitted lands without paste:", result["fitted_lands_without_paste"])
+          raise SystemExit(0 if report["cam_checks_pass"] else 1)
+          PYTHON
+      - name: Check compact electrical placement distances
+        if: ${{ !cancelled() && steps.verify.outcome == 'success' }}
+        run: python scripts/measure-locality.py "$COMPACT_BOARD" "$RUNNER_TEMP/compact-locality.json"
+      - name: Check wide sense returns, Kelvin pickup and USB ground reference
+        if: ${{ !cancelled() && steps.verify.outcome == 'success' }}
+        run: python scripts/check-critical-paths.py "$COMPACT_BOARD" "$RUNNER_TEMP/compact-critical.json" --routed
+      - name: Save measured compact electrical release results
+        if: ${{ !cancelled() && steps.verify.outcome == 'success' }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: compact-electrical-release-reports
+          retention-days: 7
+          path: |
+            ${{ runner.temp }}/compact-locality.json
+            ${{ runner.temp }}/compact-critical.json
 
   probe-comparison:
     name: Fixed-placement probe comparison (not board acceptance)

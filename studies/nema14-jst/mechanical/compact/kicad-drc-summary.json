@@ -1,0 +1,74 @@
+{
+  "board_sha256": "b79e609fef98c3bcba2692a395ae6a75e2a203987829a7639a45fd7e592733df",
+  "converter": "0.0.230",
+  "source_edge_clearance_mm": 0.25,
+  "exported_rules": {
+    "min_via_annular_width": 0.07500000000000001,
+    "min_hole_clearance": 0.15,
+    "min_via_diameter": 0.45,
+    "min_track_width": 0.16,
+    "min_through_hole_diameter": 0.3
+  },
+  "as_exported": {
+    "kicad_version": "10.0.8",
+    "reported_shorting_items": 0,
+    "unconnected_items": 41,
+    "findings": {
+      "error": {
+        "copper_edge_clearance": 48,
+        "items_not_allowed": 3
+      },
+      "warning": {
+        "isolated_copper": 199,
+        "lib_footprint_issues": 108,
+        "silk_edge_clearance": 23,
+        "silk_over_copper": 199,
+        "silk_overlap": 199,
+        "via_dangling": 2
+      }
+    },
+    "keepout_examples": [
+      [
+        "Footprint J_PD"
+      ],
+      [
+        "NPTH pad of "
+      ],
+      [
+        "NPTH pad of "
+      ]
+    ],
+    "edge_rule_example": "Board edge clearance violation (board setup constraints edge clearance 0.5000 mm; actual 0.4200 mm)"
+  },
+  "refilled": {
+    "kicad_version": "10.0.8",
+    "reported_shorting_items": 0,
+    "unconnected_items": 16,
+    "findings": {
+      "error": {
+        "copper_edge_clearance": 47,
+        "items_not_allowed": 3
+      },
+      "warning": {
+        "lib_footprint_issues": 108,
+        "silk_edge_clearance": 23,
+        "silk_over_copper": 199,
+        "silk_overlap": 199,
+        "via_dangling": 2
+      }
+    },
+    "keepout_examples": [
+      [
+        "Footprint J_PD"
+      ],
+      [
+        "NPTH pad of "
+      ],
+      [
+        "NPTH pad of "
+      ]
+    ],
+    "edge_rule_example": "Board edge clearance violation (board setup constraints edge clearance 0.5000 mm; actual 0.4200 mm)"
+  },
+  "scope": "Review of the emitted KiCad PCB and project with their own rules. Counts reflect KiCad reporting limits."
+}

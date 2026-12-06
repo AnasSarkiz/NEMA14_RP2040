@@ -1,0 +1,235 @@
+{
+  "disconnected_reference_groups": [],
+  "input_sha256": "b79e609fef98c3bcba2692a395ae6a75e2a203987829a7639a45fd7e592733df",
+  "scope": "Independent Circuit JSON polygonal copper; not CAM, impedance, thermal or hardware validation",
+  "round_curve_quad_segments": 128,
+  "numerical_comparison_tolerance_mm": 1e-06,
+  "pcb_traces": 450,
+  "pcb_vias": 196,
+  "copper_primitives": 2416,
+  "layers_checked": [
+    "top",
+    "inner1",
+    "inner2",
+    "bottom"
+  ],
+  "shorts": [],
+  "clearance_violations": [],
+  "drill_spacing_violations": [],
+  "hole_trace_violations": [],
+  "board_edge_violations": [],
+  "screw_keepout_violations": [],
+  "disconnected_nets": [
+    {
+      "net": "V3V3",
+      "islands": [
+        [
+          "BZ1.pin1",
+          "C_ADC.pin1",
+          "C_BUCK_OUT1.pin1",
+          "C_BUCK_OUT2.pin1",
+          "C_BUZZER.pin1",
+          "C_DRV_LOGIC.pin1",
+          "C_ENCODER.pin1",
+          "C_ENCODER_BULK.pin1",
+          "C_FLASH.pin1",
+          "C_IA.pin1",
+          "C_IB.pin1",
+          "C_IO1.pin1",
+          "C_IO10.pin1",
+          "C_IO22.pin1",
+          "C_IO33.pin1",
+          "C_IO42.pin1",
+          "C_IO49.pin1",
+          "C_TEMP.pin1",
+          "C_USB.pin1",
+          "C_VREG_IN.pin1",
+          "D_BUZZER.cathode",
+          "L_BUCK.pin2",
+          "R_ENABLE.pin1",
+          "R_FLASH_CS.pin1",
+          "R_PG.pin1",
+          "R_PWR_LED.pin1",
+          "R_REF_H.pin1",
+          "R_RUN.pin1",
+          "R_TEMP_SCL.pin2",
+          "R_TEMP_SDA.pin2",
+          "TP_3V3.pin1",
+          "U_DRV.MS1",
+          "U_DRV.MS2",
+          "U_DRV.MS3",
+          "U_DRV.RESET_N",
+          "U_DRV.VDD",
+          "U_ENCODER.VDD3V3",
+          "U_ENCODER.VDD5V",
+          "U_FLASH.VCC",
+          "U_IA.REF1",
+          "U_IA.VS",
+          "U_IB.REF1",
+          "U_IB.VS",
+          "U_MCU.ADC_AVDD",
+          "U_MCU.IOVDD1",
+          "U_MCU.IOVDD10",
+          "U_MCU.IOVDD22",
+          "U_MCU.IOVDD33",
+          "U_MCU.IOVDD42",
+          "U_MCU.IOVDD49",
+          "U_MCU.USB_VDD",
+          "U_MCU.VREG_IN",
+          "U_TEMP.V_POS"
+        ],
+        [
+          "U_BUCK.FB"
+        ]
+      ]
+    },
+    {
+      "net": "QSPI_SD0",
+      "islands": [
+        [
+          "U_MCU.QSPI_SD0"
+        ],
+        [
+          "U_FLASH.IO0"
+        ]
+      ]
+    },
+    {
+      "net": "V1V1",
+      "islands": [
+        [
+          "C_DV23.pin1",
+          "C_DV50.pin1",
+          "C_VREG_OUT.pin1",
+          "U_MCU.DVDD50"
+        ],
+        [
+          "U_MCU.VREG_OUT"
+        ],
+        [
+          "U_MCU.DVDD23"
+        ]
+      ]
+    },
+    {
+      "net": "MCU_DP",
+      "islands": [
+        [
+          "U_MCU.USB_DP"
+        ],
+        [
+          "R_DP.pin1"
+        ]
+      ]
+    },
+    {
+      "net": "MCU_DM",
+      "islands": [
+        [
+          "U_MCU.USB_DM"
+        ],
+        [
+          "R_DM.pin1"
+        ]
+      ]
+    },
+    {
+      "net": "I_A_ADC",
+      "islands": [
+        [
+          "U_MCU.GPIO26"
+        ],
+        [
+          "R_IA.pin2"
+        ],
+        [
+          "C_IADC_A.pin1"
+        ]
+      ]
+    },
+    {
+      "net": "BUZZER_PWM",
+      "islands": [
+        [
+          "U_MCU.GPIO16"
+        ],
+        [
+          "R_BUZZER_GATE.pin1"
+        ]
+      ]
+    },
+    {
+      "net": "ENABLE_N",
+      "islands": [
+        [
+          "R_ENABLE.pin2",
+          "U_MCU.GPIO8"
+        ],
+        [
+          "U_DRV.ENABLE_N"
+        ]
+      ]
+    },
+    {
+      "net": "TEMP_SCL",
+      "islands": [
+        [
+          "U_MCU.GPIO5"
+        ],
+        [
+          "U_TEMP.SCL"
+        ],
+        [
+          "R_TEMP_SCL.pin1",
+          "U_ENCODER.SCL"
+        ]
+      ]
+    },
+    {
+      "net": "LED_B",
+      "islands": [
+        [
+          "U_MCU.GPIO3"
+        ],
+        [
+          "Q_STATUS_B.pin1",
+          "R_STATUS_PD_B.pin1"
+        ]
+      ]
+    },
+    {
+      "net": "BUCK_SW",
+      "islands": [
+        [
+          "C_BOOTSTRAP.pin2",
+          "U_BUCK.SW"
+        ],
+        [
+          "L_BUCK.pin1"
+        ]
+      ]
+    },
+    {
+      "net": "B_DRV_PLUS",
+      "islands": [
+        [
+          "U_DRV.OUT2A"
+        ],
+        [
+          "R_SHUNT_B.pin1"
+        ],
+        [
+          "U_IB.IN_POS"
+        ]
+      ]
+    }
+  ],
+  "scoped_connections": [],
+  "scope_connected": null,
+  "unsupported": [],
+  "geometric_clearance_pass": true,
+  "missing_terminals": [],
+  "endpoint_coverage_pass": true,
+  "full_board_connectivity_pass": false,
+  "manufacturing_qualified": false
+}

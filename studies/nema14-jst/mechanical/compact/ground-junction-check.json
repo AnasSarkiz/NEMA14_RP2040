@@ -1,0 +1,159 @@
+{
+  "board_sha256": "81e7f44573190731967e50b94947f8e73b6532ff3f97d4c8e92c2f08154ecd80",
+  "parent_commit": "02e1779db507e8a804c2b33db4567885b64345fe",
+  "only_changed_native_elements": [
+    {
+      "trace": "compact_routed_trace_319",
+      "width_mm": 0.16,
+      "previous_centerline_mm": 0.686028,
+      "new_centerline_mm": 0.283713,
+      "new_endpoints_mm": [
+        [
+          2.15,
+          14.120116
+        ],
+        [
+          1.935,
+          13.935
+        ]
+      ],
+      "minimum_foreign_copper_clearance_mm": 0.325117,
+      "nearest_foreign_item": "pcb_smtpad_247"
+    },
+    {
+      "trace": "compact_routed_trace_334",
+      "width_mm": 0.6,
+      "previous_centerline_mm": 0.235355,
+      "new_centerline_mm": 0.505964,
+      "new_endpoints_mm": [
+        [
+          0.64,
+          -14.08
+        ],
+        [
+          0.16,
+          -13.92
+        ]
+      ],
+      "minimum_foreign_copper_clearance_mm": 0.326888,
+      "nearest_foreign_item": "pcb_smtpad_166"
+    }
+  ],
+  "short_injection": {
+    "test": "Bridge the two phase-A ADC filter capacitor lands on top copper in a disposable export.",
+    "detected": [
+      [
+        "GND",
+        "I_A_ADC"
+      ]
+    ],
+    "fixture_sha256": "5ab4bc19a508ab838b37fa8e1d7c0945ebc964096564a2cbfcb72d025bb3003a"
+  },
+  "retained_terminal_groups": true,
+  "fully_connected_nets": 54,
+  "total_nets": 70,
+  "remaining_missing_joins": 24,
+  "refilled_kicad": {
+    "kicad_version": "10.0.8",
+    "reported_shorting_items": 0,
+    "unconnected_items": 24,
+    "findings": {
+      "error": {},
+      "warning": {
+        "lib_footprint_issues": 124,
+        "silk_edge_clearance": 23,
+        "silk_over_copper": 199,
+        "silk_overlap": 199,
+        "via_dangling": 4
+      }
+    },
+    "keepout_examples": [],
+    "edge_rule_example": null
+  },
+  "previous_dangling_tracks": 2,
+  "remaining_single_layer_vias": [
+    {
+      "net": "PD_VBUS",
+      "via": "compact_routed_via_128",
+      "center_mm": [
+        -2.5174,
+        10.5543
+      ],
+      "native_copper_touching_barrel": [
+        {
+          "item": "compact_routed_trace_250",
+          "layers": [
+            "top"
+          ]
+        },
+        {
+          "item": "compact_routed_trace_251",
+          "layers": [
+            "top"
+          ]
+        },
+        {
+          "item": "compact_routed_trace_362",
+          "layers": [
+            "top"
+          ]
+        }
+      ]
+    },
+    {
+      "net": "V1V1",
+      "via": "compact_routed_via_135",
+      "center_mm": [
+        9.92,
+        2.0
+      ],
+      "native_copper_touching_barrel": [
+        {
+          "item": "compact_routed_trace_262",
+          "layers": [
+            "bottom"
+          ]
+        }
+      ]
+    },
+    {
+      "net": "V3V3",
+      "via": "compact_routed_via_140",
+      "center_mm": [
+        -5.36,
+        3.52
+      ],
+      "native_copper_touching_barrel": [
+        {
+          "item": "compact_routed_trace_214",
+          "layers": [
+            "top"
+          ]
+        },
+        {
+          "item": "compact_routed_trace_278",
+          "layers": [
+            "top"
+          ]
+        }
+      ]
+    },
+    {
+      "net": "B_DRV_PLUS",
+      "via": "compact_routed_via_180",
+      "center_mm": [
+        1.837512,
+        -11.433001
+      ],
+      "native_copper_touching_barrel": [
+        {
+          "item": "compact_routed_trace_406",
+          "layers": [
+            "top"
+          ]
+        }
+      ]
+    }
+  ],
+  "release": false
+}

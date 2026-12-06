@@ -11,3 +11,11 @@ Requested review targets, NOT approved specifications: surface copper cap≥5µm
 Proposed stencil: four1.25mm squares, centres(±0.725,±0.725)mm,0.12mm foil;62.99% nominal aperture coverage. This is a labelled CAM adapter, not native JSX paste or approved assembly data. Actual solder contact, void distribution, paste/reflow and EP X-ray criteria need agreement for A4988SETTR-T.
 
 The intended future four-layer stack is a screening reference, not an order selection. Obtain technical confirmation of the exact stack/process and assembly tier. Before any release, inspect production copper on all four layers, mask on both sides, paste, plated drill and the XY fill-selection drawing together. No supplier has been contacted.
+
+## Fabricator process screening for the compact board
+
+JLCPCB documents nonconductive epoxy fill followed by copper capping. It accepts a drawing or note identifying individual vias and recommends holes no larger than 0.50 mm for this process. The coupon’s four 0.30 mm CAD drills meet that initial size recommendation. Its proposed land diameter, cap thickness, surface flatness, solder stencil and assembly tier still need review against the selected stackup. [JLCPCB via covering guide](https://jlcpcb.com/help/article/pcb-via-covering)
+
+CircuitHub’s standard quoting workflow offers nonconductive resin fill and flat surface plating. Its Grid Proto tier excludes fill and cap and controlled impedance. [CircuitHub via-in-pad process](https://docs.circuithub.com/board/via-in-pad) · [Grid Proto requirements](https://docs.circuithub.com/getting-started/designing-for-circuithub#designing-for-grid-proto)
+
+For the current compact driver footprint, the 0.60 mm off-pad via land overlaps a solder land by at least 0.074 mm when approached with a 0.60 mm return. Resolve the process choice before committing production vias or assigning the USB differential geometry. Regenerate the selective-fill drawing from the final controller coordinates. [Compact footprint measurement](../../mechanical/compact/return-via-window.json)

@@ -1,0 +1,255 @@
+{
+  "board_sha256": "66a27300dbfc6f3109ee2644d26df14be868e9aaa04e5f887ff7d18236fce63b",
+  "parent_commit": "971faf6306ebac97811467ec1e8aefea1256e639",
+  "fully_connected_nets": 55,
+  "total_nets": 70,
+  "remaining_missing_joins": 22,
+  "changed_routes": [
+    {
+      "net": "TEMP_SDA",
+      "ends": [
+        "compact_routed_via_186",
+        "pcb_smtpad_293"
+      ],
+      "tracks": [
+        {
+          "id": "compact_routed_trace_420",
+          "layer": "inner1",
+          "width_mm": 0.16,
+          "length_mm": 15.904418,
+          "nearest_foreign_gap_mm": 0.154114,
+          "nearest_foreign_id": "compact_routed_via_20"
+        },
+        {
+          "id": "compact_routed_trace_421",
+          "layer": "inner2",
+          "width_mm": 0.16,
+          "length_mm": 3.493896,
+          "nearest_foreign_gap_mm": 0.194035,
+          "nearest_foreign_id": "compact_routed_via_148"
+        },
+        {
+          "id": "compact_routed_trace_422",
+          "layer": "inner1",
+          "width_mm": 0.16,
+          "length_mm": 6.919508,
+          "nearest_foreign_gap_mm": 0.204426,
+          "nearest_foreign_id": "compact_routed_via_5"
+        },
+        {
+          "id": "compact_routed_trace_423",
+          "layer": "inner2",
+          "width_mm": 0.16,
+          "length_mm": 8.876222,
+          "nearest_foreign_gap_mm": 0.153578,
+          "nearest_foreign_id": "compact_routed_via_25"
+        },
+        {
+          "id": "compact_routed_trace_424",
+          "layer": "top",
+          "width_mm": 0.16,
+          "length_mm": 0.722022,
+          "nearest_foreign_gap_mm": 0.239873,
+          "nearest_foreign_id": "pcb_smtpad_288"
+        }
+      ],
+      "centerline_mm": 35.916066,
+      "new_vias": [
+        [
+          -11.920000000000012,
+          -2.720000000000045
+        ],
+        [
+          -10.720000000000017,
+          -5.920000000000034
+        ],
+        [
+          -8.220000000000026,
+          -11.020000000000016
+        ],
+        [
+          -14.720000000000002,
+          -14.220000000000004
+        ]
+      ],
+      "cut_missing_joins": 23,
+      "opened_via": "compact_routed_via_191",
+      "isolated_terminal_after_cut": "U_TEMP.SDA"
+    },
+    {
+      "net": "V3V3",
+      "ends": [
+        "compact_routed_via_110",
+        "pcb_smtpad_182"
+      ],
+      "tracks": [
+        {
+          "id": "compact_routed_trace_418",
+          "layer": "inner1",
+          "width_mm": 0.3,
+          "length_mm": 3.10869,
+          "nearest_foreign_gap_mm": 0.156713,
+          "nearest_foreign_id": "compact_routed_via_63"
+        },
+        {
+          "id": "compact_routed_trace_419",
+          "layer": "top",
+          "width_mm": 0.3,
+          "length_mm": 1.130617,
+          "nearest_foreign_gap_mm": 0.605,
+          "nearest_foreign_id": "compact_routed_trace_185"
+        }
+      ],
+      "centerline_mm": 4.239307,
+      "new_vias": [
+        [
+          11.879999999999905,
+          -7.720000000000027
+        ]
+      ],
+      "cut_missing_joins": 23,
+      "opened_via": "compact_routed_via_187",
+      "isolated_terminal_after_cut": "C_BUCK_OUT2.pin1"
+    }
+  ],
+  "native_clearance_pass": true,
+  "gerber_short_control": [
+    [
+      "GND",
+      "V3V3"
+    ]
+  ],
+  "control_board_sha256": "b551f8bb083640b5c46b129986139860ea51e2b648963c8671bc5b93ecff9fdc",
+  "refilled_kicad": {
+    "kicad_version": "10.0.8",
+    "reported_shorting_items": 0,
+    "unconnected_items": 22,
+    "findings": {
+      "error": {},
+      "warning": {
+        "lib_footprint_issues": 124,
+        "silk_edge_clearance": 23,
+        "silk_over_copper": 199,
+        "silk_overlap": 199,
+        "via_dangling": 4
+      }
+    },
+    "keepout_examples": [],
+    "edge_rule_example": null
+  },
+  "drills": {
+    "plated": 200,
+    "nonplated": 6
+  },
+  "closed_lid_sweeps": 37,
+  "ground": {
+    "retained_plane_mm2": 712.3314294917672,
+    "removed_mm2": 19.463962435420445,
+    "isolated_copper_removed_mm2": [
+      4.307907894093258
+    ],
+    "preexisting_ground_via_groups_retained_at_width_mm": [
+      0.15,
+      0.25,
+      0.4,
+      0.6
+    ],
+    "projected_trace_area_losing_ground_mm2": {
+      "A_DRV_PLUS": 0.8732520088891869,
+      "I_B_ADC": 0.10598032138330021,
+      "LOGIC_IN": 0.9761054679220559,
+      "PWR_LED_A": 0.0849620777333717,
+      "LED_G": 0.598023911164896,
+      "BOOT_PAD": 0.18785844349362732,
+      "DATA_PRESENT": 0.09240023280016638,
+      "PD_VHV": 0.11597856985339831,
+      "SLEEP": 0.09804773528387059,
+      "GND": 0.050174585237824726,
+      "RUN": 0.4019634545575688,
+      "V1V1": 0.4199796167032388,
+      "V3V3": 1.5482099995443408,
+      "A_PLUS": 0.619745979098473,
+      "TEMP_SDA": 0.43520468692784076
+    },
+    "critical_clock_usb_flash": {
+      "removed_plane_area_mm2": 19.463962435420445,
+      "closest": [
+        {
+          "net": "SWCLK",
+          "id": "compact_routed_trace_74",
+          "layer": [
+            "top"
+          ],
+          "distance_mm": 0.243271,
+          "new_unreferenced_area_mm2": 0.0
+        },
+        {
+          "net": "XOUT",
+          "id": "compact_routed_trace_73",
+          "layer": [
+            "top"
+          ],
+          "distance_mm": 0.273354,
+          "new_unreferenced_area_mm2": 0.0
+        },
+        {
+          "net": "QSPI_SS",
+          "id": "compact_routed_trace_10",
+          "layer": [
+            "top"
+          ],
+          "distance_mm": 0.409356,
+          "new_unreferenced_area_mm2": 0.0
+        },
+        {
+          "net": "XOUT",
+          "id": "compact_routed_trace_72",
+          "layer": [
+            "inner2"
+          ],
+          "distance_mm": 0.41985,
+          "new_unreferenced_area_mm2": 0.0
+        },
+        {
+          "net": "XIN",
+          "id": "compact_routed_trace_57",
+          "layer": [
+            "top"
+          ],
+          "distance_mm": 0.714683,
+          "new_unreferenced_area_mm2": 0.0
+        },
+        {
+          "net": "QSPI_SD1",
+          "id": "compact_routed_trace_8",
+          "layer": [
+            "inner2"
+          ],
+          "distance_mm": 1.51262,
+          "new_unreferenced_area_mm2": 0.0
+        },
+        {
+          "net": "XOUT",
+          "id": "compact_routed_trace_71",
+          "layer": [
+            "top"
+          ],
+          "distance_mm": 1.55526,
+          "new_unreferenced_area_mm2": 0.0
+        },
+        {
+          "net": "SWCLK",
+          "id": "compact_routed_trace_75",
+          "layer": [
+            "inner2"
+          ],
+          "distance_mm": 1.62954,
+          "new_unreferenced_area_mm2": 0.0
+        }
+      ],
+      "changed_critical_reference": []
+    }
+  },
+  "stable_assembly_hash": "377163aef122966c3936e1495a86a04e0046d8893d9d54b3657ac3cb16360e6b",
+  "release": false
+}
