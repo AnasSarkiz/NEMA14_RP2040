@@ -8,6 +8,12 @@ The full GLB comes from `assembly.circuit.json` through the project’s `circuit
 
 ## Copper on the 31.4 mm board
 
+D_PD, the original USB power diode, now sits on the underside at (−5.62, 11.74) mm with a native rotation of 180°. Its anode reaches the USB power rail on 1.301 mm of 0.45 mm copper. Its cathode feeds the regulator input through 8.268 mm of 0.30 mm copper. The closest other fitted body is the J_PD receptacle, 0.750 mm away. The diode clears the case base by 2.850 mm. All 37 connector motion checks pass with the assembly closed. [Placement and route drawing](power-diode.png) · [Polarity, clearances and intentional faults](power-diode-check.json)
+
+Native copper, Gerber readback and refilled KiCad all measure **55 of 70 nets complete and 21 missing joins across 15 open nets**. The PD controller VBUS pin is the remaining island on this power rail. A deliberate short across the diode connected exactly PD_VBUS and LOGIC_IN in the plotted artwork. Each individual via-cut control isolated the appropriate diode pin. The smallest measured gap at the three added barrels is 0.155 mm against the 0.150 mm nominal rule. Process margin and board release remain open.
+
+### Temperature sensor and output capacitor checkpoint
+
 The temperature sensor now joins the RP2040, encoder and pull-up on SDA through 35.916 mm of 0.16 mm copper and four new through vias. The second buck output capacitor reaches the main 3.3 V island through 4.239 mm of 0.30 mm copper and one new via. Its other pad already connects to ground. SCL and the buck switch loop still require routing and locality work. [Routing drawing](sensor-and-output.png) · [Measured routes and test controls](sensor-and-output-check.json)
 
 Native copper, all four plotted copper layers and the corrected KiCad refill agree on **55 of 70 complete nets and 22 missing joins across 15 nets**. No short or sub-0.15 mm different-net clearance was found. Removing either tested via in a separate copy raises the count to 23. A deliberate bridge across the capacitor produces a GND–V3V3 short in the Gerber readback.
