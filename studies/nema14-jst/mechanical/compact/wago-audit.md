@@ -10,6 +10,8 @@ The native board build calls the same functional-sheet preparation used by the [
 
 ## Copper and placement
 
+The top trace now enters the center of the RP2040 DVDD23 pad. Its continuous plotted width increased from 0.1570 to 0.1600 mm at the measured landing. Cutting that trace isolates DVDD23. The regulator output still needs its own connection to this island. The other copper layers, both drill files, mask and paste plots keep the previous geometry. [Landing measurements and cut control](core-landing-check.json)
+
 The current artwork moves 27 complete reference labels. Exposed lands touched by ink fell from 58 to 49 on top and from 31 to 11 on the underside. The plotted clearances of every moved label exceed 0.15 mm from solder-mask openings and 0.10 mm from other ink and fitted bodies. Both legend plots changed. The copper, mask, paste, outline and drill plots retained their geometry. [Before-and-after artwork](reference-layout-comparison.png) · [Measured reference clearances and remaining ink overlaps](reference-layout-readback.json)
 
 The RP2040 DVDD23 core supply pin now reaches the existing 1.1 V rail through an off-pad barrel. Removing its top trace, barrel or inner-layer trace independently reopens the pin. Native copper, plotted Gerbers and refilled KiCad now show 14 missing joins and zero shorts. The regulator output pin remains isolated. C_IO22 moved under the MCU to make room while keeping its 3.3 V and ground connections. It clears the nearest component courtyard by 0.18 mm. The core-supply revision had printed legend over 58 top and 31 bottom lands. [Core supply, plotted trace widths and fault controls](rp2040-core-pin-check.json)
