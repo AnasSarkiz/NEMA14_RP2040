@@ -122,3 +122,7 @@ The 0.0.284 diagnostic export reproduced these settings directly and reported 25
 The frozen WAGO MCU-side D− escape uses two vias with 0.45 mm lands and 0.30 mm drills. Its D+ branch stays on top. Transforming those routes into the compact MCU frame encounters fixed lands and existing copper with the current 0.60 mm via lands. A separate paired trial connected D+ and D− but split the flash SD3 and ground connections. Neither trial was adopted.
 
 An independent polygonal readback of the frozen WAGO board found all 70 nets connected, zero copper shorts and zero gaps below 0.15 mm between different nets. Applying the compact drill-spacing screen to that reference flags two copper-plated to non-plated drill gaps of 0.332 mm and 0.364 mm against 0.45 mm. The compact board passes that same drill-spacing check. WAGO used 251 vias with 0.45 mm lands and 106 with 0.50 mm lands, all with 0.30 mm drills. The compact board uses 0.60 mm lands. To reproduce the reference check, run `scripts/inspect-copper.py` against the frozen `index.circuit.json` cited above.
+
+## USB connector silkscreen
+
+The printed shell outlines on both compact USB receptacles stop 0.25 mm inside the front board edge. The physical shells retain their 0.72 mm overhang. Only the top silkscreen Gerber changed. Ink outside the top outline fell from 4.387 to 2.397 mm². The remaining pad overprint comes from component reference lettering on 72 top lands and 27 bottom lands. [Measured artwork comparison](usb-front-silkscreen-check.json)

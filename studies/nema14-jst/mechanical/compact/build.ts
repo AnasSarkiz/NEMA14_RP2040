@@ -2,6 +2,7 @@ import { Circuit } from "tscircuit"
 import { runAllPlacementChecks } from "@tscircuit/checks"
 import { writeFileSync } from "node:fs"
 import { addReviewedSeeds } from "./seeds"
+import { trimUsbFrontSilkscreen } from "./usb-front-silkscreen"
 import { placeCompactReferenceText } from "./reference-text"
 import { prepareCompactStencil } from "./prepare-stencil"
 import { prepareSchematic } from "./prepare-schematic"
@@ -15,6 +16,7 @@ circuit.add(Board({routingDisabled:true}))
 await circuit.renderUntilSettled()
 const records=prepareCompactStencil(prepareSchematic(circuit.getCircuitJson()))
 placeCompactReferenceText(records)
+trimUsbFrontSilkscreen(records)
 addReviewedSeeds(records)
 addReviewedCopper(records, routedCopper as ReviewedCopper)
 writeFileSync("mechanical/compact/board.circuit.json",JSON.stringify(records))

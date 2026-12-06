@@ -31,6 +31,14 @@ assert len(physical)==len(authored)+len(saved['tracks'])
 nets_by_name={n['name']:n['source_net_id'] for n in types(board,'source_net')}
 pin_by_id={p['source_port_id']:p for p in types(board,'source_port')}
 part_by_id={p['source_component_id']:p['name'] for p in types(board,'source_component')}
+# The USB shells overhang the board. Their printed outlines end on the board.
+for name in ('J_PD', 'J_DATA'):
+    usb, = [c for c in types(board, 'pcb_component') if part_by_id.get(c.get('source_component_id')) == name]
+    marks = [m for m in types(board, 'pcb_silkscreen_path') if m.get('pcb_component_id') == usb['pcb_component_id']]
+    assert len(marks) == 4
+    front = max(p['y'] + m['stroke_width'] / 2 for m in marks for p in m['route'])
+    assert pcb['center']['y'] + pcb['height'] / 2 - front >= 0.25 - 1e-6, name
+
 def selector(port):
     pin=pin_by_id[port['source_port_id']]
     return f".{part_by_id[pin['source_component_id']]} > .{pin['name']}"
