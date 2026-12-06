@@ -1,0 +1,242 @@
+{
+  "parent": "9b87c2eca2982b5dc42f768a95ca97980a0bde92",
+  "board_sha256": "0b5c2dfc11db35aa4d95f906a74409dcb22d8da7f6c2eebfe59ef335db9a716a",
+  "assembled_glb_sha256": "499d14883ce7248a913d63d277b02cc0196c71a9a2b1da30cf2bcab6c6df1cec",
+  "route": "U_MCU.DVDD23 -> top track 432 -> through barrel 71 -> inner2 track 433 -> existing V1V1 track 251",
+  "remaining_core_islands": [
+    [
+      "C_DV23.pin1",
+      "C_DV50.pin1",
+      "C_VREG_OUT.pin1",
+      "U_MCU.DVDD23",
+      "U_MCU.DVDD50"
+    ],
+    [
+      "U_MCU.VREG_OUT"
+    ]
+  ],
+  "relocated_ground_barrel": {
+    "former_net": "GND",
+    "new_net": "V1V1",
+    "original_position_mm": [
+      -5.44,
+      2.72
+    ],
+    "old_ground_restoration": "C_IO22.pin2 uses bottom track 132. Its cut isolates only this pin."
+  },
+  "tracks": {
+    "432": {
+      "net": "V1V1",
+      "layer": "top",
+      "width_mm": 0.16,
+      "length_mm": 1.89619
+    },
+    "433": {
+      "net": "V1V1",
+      "layer": "inner2",
+      "width_mm": 0.3,
+      "length_mm": 5.70213
+    },
+    "284": {
+      "net": "V3V3",
+      "layer": "top",
+      "width_mm": 0.3,
+      "length_mm": 1.466708
+    },
+    "211": {
+      "net": "V3V3",
+      "layer": "bottom",
+      "width_mm": 0.3,
+      "length_mm": 1.333792
+    },
+    "132": {
+      "net": "GND",
+      "layer": "bottom",
+      "width_mm": 0.2,
+      "length_mm": 1.465204
+    }
+  },
+  "plotted_landing_measurements": {
+    "core_pad": {
+      "pad": "pcb_port_71",
+      "plotted_width_450um_from_landing_mm": 0.157043,
+      "track_width_mm": 0.16
+    },
+    "io_supply_pad": {
+      "pad": "pcb_port_70",
+      "plotted_width_450um_from_landing_mm": 0.199988,
+      "track_width_mm": 0.3
+    },
+    "barrel": {
+      "pos": [
+        -5.506162079557463,
+        2.7049455284515687
+      ],
+      "outer_mm": 0.6,
+      "drill_mm": 0.3,
+      "F_Paste_from_drill_edge_mm": 0.880038,
+      "F_Mask_from_drill_edge_mm": 0.773206,
+      "B_Paste_from_drill_edge_mm": 0.823921,
+      "B_Mask_from_drill_edge_mm": 0.703063
+    }
+  },
+  "capsule_note": "Local width is the largest diameter disk that can travel from the center of the MCU land to a centerline probe 0.45 mm along its trace in the composed top Gerber. It is a nominal-artwork measurement. Core feed nominally 0.16 mm, measured 0.157 mm at its landing.",
+  "C_IO22": {
+    "side": "bottom",
+    "xy_mm": [
+      -3.8,
+      3.3
+    ],
+    "rotation_deg": 180,
+    "minimum_outline_to_outline_courtyard_clearance_mm": 0.18,
+    "native_placement_exceptions": [
+      "J_PD, 0.72 mm intentional shell overhang",
+      "J_DATA, 0.72 mm intentional shell overhang"
+    ],
+    "supplier_box_mm": [
+      [
+        -4.3,
+        -3.3
+      ],
+      [
+        3.0499872999999296,
+        3.5499872999999296
+      ],
+      [
+        5.799999999999999,
+        6.3
+      ]
+    ],
+    "nearest_fitted_body": "Q_STATUS_R",
+    "nearest_fitted_body_gap_mm": 0.779898
+  },
+  "missing_joins_before_after": [
+    15,
+    14
+  ],
+  "connected_nets": 58,
+  "open_nets": 12,
+  "terminal_assignments": 336,
+  "native_shorts": 0,
+  "native_clearance_errors": 0,
+  "gerber_shorted_terminal_groups": 0,
+  "gerber_named_clearance_errors": 0,
+  "kicad": {
+    "board_sha256": "0b5c2dfc11db35aa4d95f906a74409dcb22d8da7f6c2eebfe59ef335db9a716a",
+    "converter": "0.0.284",
+    "source_edge_clearance_mm": 0.25,
+    "exported_rules": {
+      "min_via_annular_width": 0.07500000000000001,
+      "min_hole_clearance": 0.2,
+      "min_via_diameter": 0.45,
+      "min_track_width": 0.16,
+      "min_through_hole_diameter": 0.3,
+      "min_copper_edge_clearance": 0.25
+    },
+    "as_exported": {
+      "kicad_version": "10.0.8",
+      "reported_shorting_items": 0,
+      "unconnected_items": 35,
+      "findings": {
+        "error": {},
+        "warning": {
+          "isolated_copper": 199,
+          "lib_footprint_issues": 124,
+          "silk_edge_clearance": 17,
+          "silk_over_copper": 199,
+          "silk_overlap": 199,
+          "via_dangling": 2
+        }
+      },
+      "keepout_examples": [],
+      "edge_rule_example": null
+    },
+    "refilled": {
+      "kicad_version": "10.0.8",
+      "reported_shorting_items": 0,
+      "unconnected_items": 14,
+      "findings": {
+        "error": {},
+        "warning": {
+          "lib_footprint_issues": 124,
+          "silk_edge_clearance": 17,
+          "silk_over_copper": 199,
+          "silk_overlap": 199,
+          "via_dangling": 2
+        }
+      },
+      "keepout_examples": [],
+      "edge_rule_example": null
+    },
+    "scope": "Review of the emitted KiCad PCB and project with their own rules. Counts reflect KiCad reporting limits."
+  },
+  "one_at_a_time_cut_controls": [
+    {
+      "cut": "compact_routed_trace_432",
+      "test": "core_pin",
+      "lost_groups": [
+        {
+          "net": "V1V1",
+          "isolated": [
+            "U_MCU.DVDD23"
+          ]
+        }
+      ],
+      "missing_joins": 15
+    },
+    {
+      "cut": "compact_routed_via_71",
+      "test": "through_barrel",
+      "lost_groups": [
+        {
+          "net": "V1V1",
+          "isolated": [
+            "U_MCU.DVDD23"
+          ]
+        }
+      ],
+      "missing_joins": 15
+    },
+    {
+      "cut": "compact_routed_trace_433",
+      "test": "core_rail",
+      "lost_groups": [
+        {
+          "net": "V1V1",
+          "isolated": [
+            "U_MCU.DVDD23"
+          ]
+        }
+      ],
+      "missing_joins": 15
+    },
+    {
+      "cut": "compact_routed_trace_211",
+      "test": "supply",
+      "lost_groups": [
+        {
+          "net": "V3V3",
+          "isolated": [
+            "C_IO22.pin1"
+          ]
+        }
+      ],
+      "missing_joins": 15
+    },
+    {
+      "cut": "compact_routed_trace_132",
+      "test": "ground",
+      "lost_groups": [
+        {
+          "net": "GND",
+          "isolated": [
+            "C_IO22.pin2"
+          ]
+        }
+      ],
+      "missing_joins": 15
+    }
+  ],
+  "closed_case_motion_tests": 37,
+  "manufacturing_qualified": false
+}

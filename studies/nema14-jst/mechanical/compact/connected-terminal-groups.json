@@ -1,6 +1,7 @@
 {
   "parent_commit": "56b762130c7b67f1bbdf0ceb3a6b7b986c79368d",
   "board_sha256": "fa8f229700c8ebde87f9c8a68afe5a3aac18f54ee5259fa20c859674241c67d1",
+  "additional_join_evidence": "rp2040-core-pin-check.json",
   "groups_by_net": {
     "A_DRV_PLUS": [["U_DRV.OUT1A", "R_SHUNT_A.pin1", "U_IA.IN_POS"]],
     "A_MINUS": [["J_MOTOR.A_MINUS", "U_DRV.OUT1B"]],
@@ -58,7 +59,7 @@
     "TEMP_SDA": [["R_TEMP_SDA.pin1", "U_ENCODER.SDA", "U_MCU.GPIO4", "U_TEMP.SDA"]],
     "USB_DM": [["J_DATA.DM1", "J_DATA.DM2", "R_DM.pin2", "U_ESD.DM1", "U_ESD.DM2"]],
     "USB_DP": [["J_DATA.DP1", "J_DATA.DP2", "R_DP.pin2", "U_ESD.DP1", "U_ESD.DP2"]],
-    "V1V1": [["C_DV23.pin1", "C_DV50.pin1", "C_VREG_OUT.pin1", "U_MCU.DVDD50"]],
+    "V1V1": [["C_DV23.pin1", "C_DV50.pin1", "C_VREG_OUT.pin1", "U_MCU.DVDD23", "U_MCU.DVDD50"]],
     "V3V3": [["BZ1.pin1", "C_ADC.pin1", "C_BUCK_OUT1.pin1", "C_BUCK_OUT2.pin1", "C_BUZZER.pin1", "C_DRV_LOGIC.pin1", "C_ENCODER.pin1", "C_ENCODER_BULK.pin1", "C_FLASH.pin1", "C_IA.pin1", "C_IB.pin1", "C_IO1.pin1", "C_IO10.pin1", "C_IO22.pin1", "C_IO33.pin1", "C_IO42.pin1", "C_IO49.pin1", "C_TEMP.pin1", "C_USB.pin1", "C_VREG_IN.pin1", "D_BUZZER.cathode", "L_BUCK.pin2", "R_ENABLE.pin1", "R_FLASH_CS.pin1", "R_PG.pin1", "R_PWR_LED.pin1", "R_REF_H.pin1", "R_RUN.pin1", "R_TEMP_SCL.pin2", "R_TEMP_SDA.pin2", "TP_3V3.pin1", "U_DRV.MS1", "U_DRV.MS2", "U_DRV.MS3", "U_DRV.RESET_N", "U_DRV.VDD", "U_ENCODER.VDD3V3", "U_ENCODER.VDD5V", "U_FLASH.VCC", "U_IA.REF1", "U_IA.VS", "U_IB.REF1", "U_IB.VS", "U_MCU.ADC_AVDD", "U_MCU.IOVDD1", "U_MCU.IOVDD10", "U_MCU.IOVDD22", "U_MCU.IOVDD33", "U_MCU.IOVDD42", "U_MCU.IOVDD49", "U_MCU.USB_VDD", "U_MCU.VREG_IN", "U_TEMP.V_POS"]],
     "VCP": [["C_VCP.pin1", "U_DRV.VCP"]],
     "VM_SENSE": [["C_VM_SENSE.pin1", "R_VM_H.pin2", "R_VM_L.pin1", "U_MCU.GPIO28"]],
