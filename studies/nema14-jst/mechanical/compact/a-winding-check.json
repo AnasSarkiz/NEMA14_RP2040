@@ -1,0 +1,152 @@
+{
+  "board_sha256": "50bc14e77868e137d52fe952f3af6eda7bda89b01126ec8978a668d12f859c80",
+  "previous_commit": "b4152576b54d5c3981e1dc802dc1ac7f1a0fa5a5",
+  "source_branch": "POWER_A_DRV",
+  "terminals": [
+    "U_DRV.OUT1A",
+    "R_SHUNT_A.pin1"
+  ],
+  "tracks": [
+    {
+      "track": "compact_routed_trace_405",
+      "layer": "top",
+      "width_mm": 0.45,
+      "length_mm": 1.884769,
+      "min_foreign_copper_gap_mm": 0.154383,
+      "nearest": "compact_routed_trace_332"
+    },
+    {
+      "track": "compact_routed_trace_407",
+      "layer": "inner1",
+      "width_mm": 0.45,
+      "length_mm": 17.061039,
+      "min_foreign_copper_gap_mm": 0.179992,
+      "nearest": "inner1 ground"
+    },
+    {
+      "track": "compact_routed_trace_408",
+      "layer": "top",
+      "width_mm": 0.45,
+      "length_mm": 1.541087,
+      "min_foreign_copper_gap_mm": 0.388841,
+      "nearest": "pcb_trace_4"
+    }
+  ],
+  "total_track_centerline_mm": 20.486895,
+  "new_via": {
+    "id": "compact_routed_via_181",
+    "center_mm": [
+      -6.2597281,
+      1.0555075
+    ],
+    "copper_land_mm": 0.6,
+    "drill_mm": 0.3,
+    "drill_to_plotted_mask_opening_mm": {
+      "top": 0.521578,
+      "bottom": 1.36779
+    }
+  },
+  "ground_reference": {
+    "layer": "inner1",
+    "connected_polygons": 1,
+    "removed_ground_mm2": 13.817564,
+    "closest_projected_usb_flash_crystal_or_debug_clock_net": "QSPI_SD1",
+    "closest_projected_gap_mm": 0.665611,
+    "remaining_area_mm2": 761.213147
+  },
+  "positive_kelvin": {
+    "branch": "KELVIN_A_POS",
+    "source_pickup_port": "source_port_240",
+    "source_intent_starts_at_shunt": true,
+    "pickup_pad_ids": [
+      "pcb_smtpad_233"
+    ],
+    "routed_branch_traces": 1,
+    "routed_power_traces": 3,
+    "touches_actual_shunt_pad": true,
+    "shared_copper_outside_shunt_mm2": 0.0,
+    "named_branch_overlap_measurement_available": true,
+    "pickup_geometry_pass": true,
+    "full_branch_continuity_verified": true,
+    "named_branch_continuity_verified": true,
+    "pad_cut_topology": {
+      "all_three_terminals_connected_before_cut": true,
+      "amplifier_connected_to_winding_without_shunt_pad": false,
+      "actual_shunt_pad_is_required_pickup": true,
+      "cut_layer": "top",
+      "method": "Remove actual SMT pad copper on its own layer; preserve physical barrels and split disconnected wire/pour pieces. Trace names are not used."
+    }
+  },
+  "cut_new_via": {
+    "joins": 27,
+    "returned_open_net": "A_DRV_PLUS"
+  },
+  "named_branch_negative_controls": [
+    "Removing the first motor via rejects the named route",
+    "Moving one inner-layer endpoint by 0.1 mm rejects the named route",
+    "Assigning the shunt-side endpoint to the driver terminal rejects the named route"
+  ],
+  "cam_fault_control": {
+    "input_sha256": "50bc14e77868e137d52fe952f3af6eda7bda89b01126ec8978a668d12f859c80",
+    "terminal_shorted_net_groups": [
+      [
+        "GND",
+        "PD_VBUS"
+      ]
+    ],
+    "isolated_pad_errors": [
+      {
+        "layer": "top",
+        "pins": [
+          "J_PD.SBU2"
+        ],
+        "connected_to": [
+          "PD_CC1"
+        ],
+        "reason": "no-connect land touches assigned copper"
+      },
+      {
+        "layer": "top",
+        "pins": [
+          "J_PD.DM1",
+          "J_PD.DP1"
+        ],
+        "bounds_mm": [
+          -5.1499355,
+          7.991525500000001,
+          -4.3500645,
+          9.291522500000001
+        ],
+        "reason": "copper island does not belong to one isolated footprint land"
+      },
+      {
+        "layer": "top",
+        "pins": [],
+        "bounds_mm": [
+          15.22,
+          15.02,
+          15.38,
+          15.18
+        ],
+        "reason": "copper island does not belong to one isolated footprint land"
+      }
+    ]
+  },
+  "whole_board": {
+    "full_nets": 53,
+    "open_nets": 17,
+    "open_joins": 26,
+    "shorts": 0,
+    "nominal_clearance_rule_mm": 0.15,
+    "missing_wago_reference_parts": 0,
+    "assigned_terminals": 336,
+    "matched_kicad_lands": 374,
+    "solid_motor_connector_sweeps": 37
+  },
+  "unverified": [
+    "The downstream A winding from R_SHUNT_A.pin2 to J_MOTOR.A_PLUS remains open.",
+    "The B driver-to-shunt connection remains open.",
+    "The ground slot and local motor path require stack-specific current, thermal and noise review.",
+    "The prescribed driver EP ground return, USB reference and fabrication process remain open."
+  ]
+}

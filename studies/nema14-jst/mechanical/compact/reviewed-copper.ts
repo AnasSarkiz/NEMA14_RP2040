@@ -44,6 +44,39 @@ export function addReviewedCopper(board: AnyCircuitElement[], saved: ReviewedCop
     if (!found) throw Error("Unknown saved net " + name)
     return found
   }
+  // A named route may cross layers. Its ordered segments must join at real vias
+  // and its two physical endpoints must match the schematic branch.
+  const branchTracks = new Map<string, Track[]>()
+  for (const track of saved.tracks) {
+    if (!track.sourceBranch) continue
+    const group = branchTracks.get(track.sourceBranch) ?? []
+    group.push(track)
+    branchTracks.set(track.sourceBranch, group)
+  }
+  const branchIds = new Map<string, string>()
+  const samePoint = (a: Vertex, b: Vertex) => Math.hypot(a[0] - b[0], a[1] - b[1]) < 0.000001
+  for (const [name, group] of branchTracks) {
+    const branch = sources.find(record => record.name === name)
+    const first = group[0]
+    const last = group[group.length - 1]
+    const pins = [first.start, last.end].map(ref => ref && ports.get(ref)?.source_port_id)
+    if (!branch || branch.connected_source_port_ids.length !== 2 ||
+        !branch.connected_source_port_ids.every(pin => pins.includes(pin)) ||
+        group.some(track => identity(track.net).subcircuit_connectivity_map_key !== branch.subcircuit_connectivity_map_key)) {
+      throw Error("Reviewed branch endpoints differ from schematic on " + name)
+    }
+    for (let index = 1; index < group.length; index++) {
+      const previous = group[index - 1]
+      const next = group[index]
+      const joint = next.points[0]
+      if (!joint || !previous.points.length || previous.end || next.start ||
+          !samePoint(previous.points[previous.points.length - 1], joint) ||
+          (previous.layer !== next.layer && !saved.vias.some(via => via.net === next.net && samePoint(via.at, joint)))) {
+        throw Error("Disconnected reviewed route segments on " + name)
+      }
+    }
+    branchIds.set(name, branch.source_trace_id)
+  }
   for (const [i, t] of saved.tracks.entries()) {
     const owner = identity(t.net)
     const route: PcbTrace["route"] = t.points.map(([x,y]) => ({ route_type: "wire", x, y, layer: t.layer, width: t.width }))
@@ -56,16 +89,7 @@ export function addReviewedCopper(board: AnyCircuitElement[], saved: ReviewedCop
     if (t.start) Object.assign(route[0], { start_pcb_port_id: t.start })
     if (t.end) Object.assign(route[route.length - 1], { end_pcb_port_id: t.end })
     const trace: ReviewedTrace = { type: "pcb_trace", pcb_trace_id: "compact_routed_trace_" + i, route, pcb_port_ids: refs, ...owner }
-    if (t.sourceBranch) {
-      const branch = sources.find(record => record.name === t.sourceBranch)
-      const pins = refs.map(ref => ports.get(ref)?.source_port_id)
-      if (!branch || branch.subcircuit_connectivity_map_key !== owner.subcircuit_connectivity_map_key ||
-          pins.length !== 2 || branch.connected_source_port_ids.length !== 2 ||
-          !branch.connected_source_port_ids.every(pin => pins.includes(pin))) {
-        throw Error("Reviewed branch endpoints differ from schematic on " + t.sourceBranch)
-      }
-      trace.source_trace_id = branch.source_trace_id
-    }
+    if (t.sourceBranch) trace.source_trace_id = branchIds.get(t.sourceBranch)!
     board.push(trace)
   }
   for (const [i, v] of saved.vias.entries()) {
