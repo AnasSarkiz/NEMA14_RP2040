@@ -1,12 +1,12 @@
 {
   "disconnected_reference_groups": [],
-  "input_sha256": "af6008a5cbe4f3e0caa395735500c9d05c98b2da2563228bdd0f39b5024af6cc",
+  "input_sha256": "41e82e88577828b7621971b308855fe97df91910765c23acc4a9a775a216d4fd",
   "scope": "Independent Circuit JSON polygonal copper; not CAM, impedance, thermal or hardware validation",
   "round_curve_quad_segments": 128,
   "numerical_comparison_tolerance_mm": 1e-06,
-  "pcb_traces": 404,
-  "pcb_vias": 175,
-  "copper_primitives": 2291,
+  "pcb_traces": 406,
+  "pcb_vias": 176,
+  "copper_primitives": 2297,
   "layers_checked": [
     "top",
     "inner1",
@@ -197,6 +197,7 @@
           "U_ENCODER.VDD5V",
           "U_IA.REF1",
           "U_IA.VS",
+          "U_IB.VS",
           "U_MCU.ADC_AVDD",
           "U_MCU.IOVDD1",
           "U_MCU.IOVDD10",
@@ -229,9 +230,6 @@
         ],
         [
           "U_IB.REF1"
-        ],
-        [
-          "U_IB.VS"
         ],
         [
           "C_IB.pin1"
