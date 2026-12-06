@@ -1,0 +1,253 @@
+{
+  "parent": "134b14bd13098ecda81909b0edbc30190b67c799",
+  "board_sha256": "5b4c66d0dc99b99da46a2cfab32df12da73254a482dc489af03298d40fe96c0e",
+  "assembly_sha256": "e1af93daa94a9d90c2276e07cf0e5e7d468c4e9aff6188cb183dc328f358d8f4",
+  "method": "Determine the largest disk that can travel in the plotted top-layer copper between the two actual solder-land centers. This measures the connection width at the pad as well as along the trace. Erosion values are diagnostic geometry, not calibrated fabrication tolerances.",
+  "native_and_gerber_route_measurements": [
+    {
+      "version": "Before",
+      "width_mm": 0.16,
+      "route_length_mm": 0.8388225099390864,
+      "points": [
+        [
+          7.6,
+          -13.84
+        ],
+        [
+          7.6,
+          -14.0
+        ],
+        [
+          8.08,
+          -14.48
+        ]
+      ],
+      "contact_area_mm2": [
+        0.012751613983777664,
+        0.005035724132069327
+      ],
+      "nearest_foreign_gap_mm": [
+        0.25095196101497863,
+        "None",
+        "pcb_smtpad_209"
+      ],
+      "max_erosion_with_both_land_centers_connected_mm": 0.05661029332279996,
+      "actual_plotted_minimum_center_to_center_connection_width_mm": 0.11322058664559992,
+      "survives_60um_edge_erosion": false,
+      "survives_80um_edge_erosion": false,
+      "plotted_cut_disconnects_centers": true,
+      "plotted_bridge_connects_VCP_and_CP2": true
+    },
+    {
+      "version": "Revised",
+      "width_mm": 0.25,
+      "route_length_mm": 1.647178245693624,
+      "points": [
+        [
+          7.558139,
+          -13.422489
+        ],
+        [
+          7.558139,
+          -13.978255
+        ],
+        [
+          8.329884,
+          -14.75
+        ]
+      ],
+      "contact_area_mm2": [
+        0.1315546067964455,
+        0.10064169415589963
+      ],
+      "nearest_foreign_gap_mm": [
+        0.21168294908542146,
+        "CP2",
+        "pcb_trace_7"
+      ],
+      "max_erosion_with_both_land_centers_connected_mm": 0.12499998185634253,
+      "actual_plotted_minimum_center_to_center_connection_width_mm": 0.24999996371268507,
+      "survives_60um_edge_erosion": true,
+      "survives_80um_edge_erosion": true,
+      "plotted_cut_disconnects_centers": true,
+      "plotted_bridge_connects_VCP_and_CP2": true
+    }
+  ],
+  "actual_parent_gerber_width": {
+    "net": "VCP",
+    "pins": [
+      "U_DRV.VCP",
+      "C_VCP.pin1"
+    ],
+    "same_layer_width_mm": 0.113221,
+    "layer": "top"
+  },
+  "actual_revised_gerber_width": {
+    "net": "VCP",
+    "pins": [
+      "U_DRV.VCP",
+      "C_VCP.pin1"
+    ],
+    "same_layer_width_mm": 0.25,
+    "layer": "top"
+  },
+  "changed_artwork": [
+    "F_Cu.gbr"
+  ],
+  "actual_manufacturing_artwork_comparison": {
+    "B_Cu.gbr": {
+      "text_excluding_timestamps_identical": true,
+      "drawn_geometry_identical": true,
+      "ordered_primitives_before": null,
+      "ordered_primitives_after": null
+    },
+    "B_Fab.gbr": {
+      "text_excluding_timestamps_identical": true,
+      "drawn_geometry_identical": true,
+      "ordered_primitives_before": null,
+      "ordered_primitives_after": null
+    },
+    "B_Mask.gbr": {
+      "text_excluding_timestamps_identical": true,
+      "drawn_geometry_identical": true,
+      "ordered_primitives_before": null,
+      "ordered_primitives_after": null
+    },
+    "B_Paste.gbr": {
+      "text_excluding_timestamps_identical": true,
+      "drawn_geometry_identical": true,
+      "ordered_primitives_before": null,
+      "ordered_primitives_after": null
+    },
+    "B_SilkScreen.gbr": {
+      "text_excluding_timestamps_identical": true,
+      "drawn_geometry_identical": true,
+      "ordered_primitives_before": null,
+      "ordered_primitives_after": null
+    },
+    "Edge_Cuts.gbr": {
+      "text_excluding_timestamps_identical": true,
+      "drawn_geometry_identical": true,
+      "ordered_primitives_before": null,
+      "ordered_primitives_after": null
+    },
+    "F_Cu.gbr": {
+      "text_excluding_timestamps_identical": false,
+      "drawn_geometry_identical": false,
+      "ordered_primitives_before": [
+        1343,
+        "68eccd5775453f2bf61023b994d5663fd6adbfe61227ecc714e112951aa3a1c1"
+      ],
+      "ordered_primitives_after": [
+        1343,
+        "09ee9f391f4df7b400c8e05a8b344b89acbab3d5d3449e60bd1da7ec6f86d456"
+      ]
+    },
+    "F_Fab.gbr": {
+      "text_excluding_timestamps_identical": false,
+      "drawn_geometry_identical": true,
+      "ordered_primitives_before": [
+        579,
+        "e24e584d0e15a440639a70108b6607a2e449d12eb97f6d16de2773f66535729a"
+      ],
+      "ordered_primitives_after": [
+        579,
+        "e24e584d0e15a440639a70108b6607a2e449d12eb97f6d16de2773f66535729a"
+      ]
+    },
+    "F_Mask.gbr": {
+      "text_excluding_timestamps_identical": false,
+      "drawn_geometry_identical": true,
+      "ordered_primitives_before": [
+        386,
+        "8091c9693b8a67ec5d8049973da2f8b276e5ffac43d443cf07171475e00e5feb"
+      ],
+      "ordered_primitives_after": [
+        386,
+        "8091c9693b8a67ec5d8049973da2f8b276e5ffac43d443cf07171475e00e5feb"
+      ]
+    },
+    "F_Paste.gbr": {
+      "text_excluding_timestamps_identical": false,
+      "drawn_geometry_identical": true,
+      "ordered_primitives_before": [
+        376,
+        "13c9410a0b873f5e53e4209ad33885628ff10ed5e485ac5d355329550d53b42d"
+      ],
+      "ordered_primitives_after": [
+        376,
+        "13c9410a0b873f5e53e4209ad33885628ff10ed5e485ac5d355329550d53b42d"
+      ]
+    },
+    "F_SilkScreen.gbr": {
+      "text_excluding_timestamps_identical": false,
+      "drawn_geometry_identical": true,
+      "ordered_primitives_before": [
+        3923,
+        "b96d78af2afa1ea33a97127d46f37c7b053b327a5a5924dbc91df07b72bd73e8"
+      ],
+      "ordered_primitives_after": [
+        3923,
+        "b96d78af2afa1ea33a97127d46f37c7b053b327a5a5924dbc91df07b72bd73e8"
+      ]
+    },
+    "In1_Cu.gbr": {
+      "text_excluding_timestamps_identical": true,
+      "drawn_geometry_identical": true,
+      "ordered_primitives_before": null,
+      "ordered_primitives_after": null
+    },
+    "In2_Cu.gbr": {
+      "text_excluding_timestamps_identical": true,
+      "drawn_geometry_identical": true,
+      "ordered_primitives_before": null,
+      "ordered_primitives_after": null
+    },
+    "drill-L1-L4.drl": {
+      "text_excluding_timestamps_identical": true,
+      "drawn_geometry_identical": true,
+      "ordered_primitives_before": null,
+      "ordered_primitives_after": null
+    },
+    "drill_npth.drl": {
+      "text_excluding_timestamps_identical": true,
+      "drawn_geometry_identical": true,
+      "ordered_primitives_before": null,
+      "ordered_primitives_after": null
+    }
+  },
+  "traces": 450,
+  "vias": 196,
+  "assigned_pins": 336,
+  "logical_nets": 70,
+  "fully_connected_nets": 58,
+  "missing_connections": 16,
+  "shorted_nets": [],
+  "clearance_errors": [],
+  "plated_holes": 204,
+  "nonplated_holes": 6,
+  "refilled_kicad": {
+    "kicad_version": "10.0.8",
+    "reported_shorting_items": 0,
+    "unconnected_items": 16,
+    "findings": {
+      "error": {},
+      "warning": {
+        "lib_footprint_issues": 124,
+        "silk_edge_clearance": 23,
+        "silk_over_copper": 199,
+        "silk_overlap": 199,
+        "via_dangling": 2
+      }
+    },
+    "keepout_examples": [],
+    "edge_rule_example": null
+  },
+  "source_refs": 106,
+  "original_pin_and_BOM_checks_pass": true,
+  "fitted_parts": 96,
+  "mechanical_motion_checks": 37,
+  "electrical_locality_passes": 39,
+  "electrical_locality_total": 59,
+  "fabrication_ready": false
+}

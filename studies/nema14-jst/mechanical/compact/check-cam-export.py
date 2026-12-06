@@ -224,6 +224,40 @@ shorts = [sorted(s) for s in assigned.values() if len(s) > 1]
 opens = {k: len(v) for k, v in groups.items() if len(v) > 1}
 
 
+def surface_pad_neck(net, first_pin, second_pin):
+    """Measure the narrowest continuous copper passage between two SMT land centers."""
+    centers = {}
+    for pad in rows("pcb_smtpad"):
+        port = pp.get(pad.get("pcb_port_id"), {})
+        ref = sources.get(port.get("source_component_id"), "") + "." + port.get("name", "")
+        if ref in (first_pin, second_pin) and net_names.get(port.get("subcircuit_connectivity_map_key")) == net:
+            centers[ref] = (pad["layer"], pad_shape(pad).centroid)
+    result = {"net": net, "pins": [first_pin, second_pin], "same_layer_width_mm": None}
+    if len(centers) != 2:
+        return result
+    layer, first = centers[first_pin]
+    other_layer, second = centers[second_pin]
+    if layer != other_layer:
+        return result
+    common = set(near(layer, first)).intersection(near(layer, second))
+    if not common:
+        return result
+    land_region = regions[common.pop()]
+    # Eroding composed artwork avoids artificial seams between Gerber draws and flashes.
+    # The diameter of the largest disk that can follow the connection is twice this radius.
+    low, high = 0.0, min(land_region.boundary.distance(p) for p in (first, second))
+    for _ in range(20):
+        radius = (low + high) / 2
+        shrunk = land_region.buffer(-radius, quad_segs=64)
+        pieces = getattr(shrunk, "geoms", (shrunk,))
+        if any(piece.covers(first) and piece.covers(second) for piece in pieces):
+            low = radius
+        else:
+            high = radius
+    result.update(layer=layer, same_layer_width_mm=round(2 * low, 6))
+    return result
+
+
 def plane_areas():
     pcs = {
         r["pcb_component_id"]: sources[r["source_component_id"]]
@@ -434,6 +468,7 @@ report = {
     "missing_pins": absent,
     "assigned_plotted_ports": len(seen_ports),
     "missing_endpoints": missing_endpoints,
+    "charge_pump_pad_connection": surface_pad_neck("VCP", "U_DRV.VCP", "C_VCP.pin1"),
     "named_region_clearance_mm": clearance,
     "named_region_clearance_errors": clearance_errors,
     "regions_without_assigned_terminals": unassigned_regions,

@@ -1,6 +1,6 @@
 # NEMA14 JST compact service study
 
-[RP2040 debug-data probe](debug-data-check.json) · [Motor-voltage divider](vm-divider-check.json) · [Driver mode and reset supply](driver-mode-feed-check.json) · [Regulator input ground return](input-ground-return-check.json) · [Connected status LED supply and fault checks](status-supply-check.json) · [Regulator ground and measured coverage](buck-ground-spreader-check.json) · [Motor assembly and first routed copper](motor-routing.md) · [Closed-case access, tolerances and fit gauge](reach.md) · [Flat-top enclosure, matched Motorcontrol reference views and print checks](flat-top.md)
+[Charge-pump pad connection](charge-pump-check.json) · [RP2040 debug-data probe](debug-data-check.json) · [Motor-voltage divider](vm-divider-check.json) · [Driver mode and reset supply](driver-mode-feed-check.json) · [Regulator input ground return](input-ground-return-check.json) · [Connected status LED supply and fault checks](status-supply-check.json) · [Regulator ground and measured coverage](buck-ground-spreader-check.json) · [Motor assembly and first routed copper](motor-routing.md) · [Closed-case access, tolerances and fit gauge](reach.md) · [Flat-top enclosure, matched Motorcontrol reference views and print checks](flat-top.md)
 
 ![Dimensioned motor access comparison](compact-access.png)
 
