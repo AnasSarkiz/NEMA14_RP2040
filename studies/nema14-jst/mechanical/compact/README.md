@@ -28,7 +28,7 @@ The controller derives from the [frozen NEMA14 WAGO source](https://github.com/A
 
 The independent copper check connects every assigned pad on 50 of 70 named nets. 20 nets still contain separate copper islands. The native board contains 404 trace records and 175 through vias, with a clipped GND reference on inner1. Each via uses a 0.60 mm land and a 0.30 mm drill. [Copper continuity and every open pad group](copper-audit.json)
 
-The 31.4 mm board passes 33 of 59 electrical placement-distance targets. The assembly check moved the crystal clear of the USB center web. Both driver sense resistors pass the 4 mm pad-distance target. Their proposed wide return paths to the driver exposed pad still measure 5.236 and 5.238 mm against the 5 mm target. The critical routing gate also requires the two wide ground returns, Kelvin pickups and a continuous USB reference. Fabricator stackup, impedance and CAM checks remain open. [Placement distances](locality.json) · [Critical routing results](critical-routing.json)
+The 31.4 mm board passes 35 of 59 electrical placement-distance targets. The assembly check moved the crystal clear of the USB center web. Both driver sense resistors pass the 4 mm pad-distance target. Their proposed wide return paths to the driver exposed pad still measure 5.236 and 5.238 mm against the 5 mm target. The critical routing gate also requires the two wide ground returns, Kelvin pickups and a continuous USB reference. Fabricator stackup, impedance and CAM checks remain open. [Placement distances](locality.json) · [Critical routing results](critical-routing.json)
 
 ### Reproduce and inspect
 

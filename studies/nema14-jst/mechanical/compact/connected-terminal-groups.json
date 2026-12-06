@@ -1,6 +1,6 @@
 {
-  "reference_commit": "e039041bef80a8cf4b8ceb00428533aef4625800",
-  "board_sha256": "7772c67305d41c0b88ed82dd8d924c6d81a698105178a42d206e491245fcaeaa",
+  "reference_commit": "23c541737c72a251637ac637c1f2c6bc73838627",
+  "board_sha256": "ce2b7a56d9696aed23f9585601b560194e39ecd61ada0e062039ed1de7eab59e",
   "groups_by_net": {
     "A_DRV_PLUS": [["R_SHUNT_A.pin1", "U_IA.IN_POS"]],
     "A_MINUS": [["J_MOTOR.A_MINUS", "U_DRV.OUT1B"]],
@@ -23,6 +23,7 @@
     "I_A_RAW": [["R_IA.pin1", "U_IA.OUT"]],
     "I_B_ADC": [["C_IADC_B.pin1", "R_IB.pin2", "U_MCU.GPIO27"]],
     "I_B_RAW": [["R_IB.pin1", "U_IB.OUT"]],
+    "LED_B": [["Q_STATUS_B.pin1", "R_STATUS_PD_B.pin1"]],
     "LED_G": [["Q_STATUS_G.pin1", "R_STATUS_PD_G.pin1", "U_MCU.GPIO2"]],
     "LED_R": [["Q_STATUS_R.pin1", "R_STATUS_PD_R.pin1", "U_MCU.GPIO25"]],
     "LOGIC_IN": [["C_BUCK_IN.pin1", "D_DATA.cathode", "D_PD.cathode", "U_BUCK.EN", "U_BUCK.VIN"]],
