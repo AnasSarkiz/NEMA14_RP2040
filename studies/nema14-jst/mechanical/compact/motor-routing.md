@@ -8,6 +8,9 @@ The full GLB comes from `assembly.circuit.json` through the project’s `circuit
 
 ## Copper on the 31.4 mm board
 
+Two top-layer ground tracks now terminate at copper junctions. KiCad's refilled dangling-track count fell from two to zero. Four single-layer-connected vias and 24 missing joins remain. All 54 complete nets and previously connected terminal groups were preserved. A separate Gerber export with a deliberate short across the phase-A filter capacitor identified GND and I_A_ADC. [Ground junction measurements and four remaining via warnings](ground-junction-check.json)
+
+
 RP2040 GPIO4 now reaches the SDA pull-up and the bottom encoder on 2.573 mm of 0.16 mm copper across one through-via. The temperature sensor's SDA pin is still open. Two separate barrels serve SDA and green status, and the original 0.30 mm feed to IOVDD1 remains connected. All three physical connections are independently cut-tested. Native copper, reconstructed Gerbers and a KiCad refill agree on 24 missing joins across 16 nets. [RP2040 top and bottom traces](sensor-sda.png) · [Clearances, ground plane and fault controls](sensor-sda-check.json)
 
 The regulator input bypass C_VREG_IN is now 2.660 mm from RP2040 VREG_IN by the project's pad-to-pad Manhattan measure, down from 15.880 mm. The 0.30 mm supply and ground traces run 2.228 mm and 0.830 mm to existing through-via centers. Cutting either branch isolates the corresponding capacitor pin and raises the missing joins from 25 to 26. The capacitor body clears the closed lid by 5.80 mm. Electrical placement now passes 39 of 59 checks. The rail still changes layers between the capacitor and MCU. Supply impedance and switching performance require qualification. [Bypass placement, copper and enclosure measurements](vreg-input-check.json)
