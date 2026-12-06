@@ -10,6 +10,10 @@ The native board build calls the same functional-sheet preparation used by the [
 
 ## Copper and placement
 
+C_IO10 now sits under RP2040 pin 10. Its pad distance on the project placement check fell from 7.08 to 0.305 mm, bringing 42 of 59 placement targets within limit. Removing the new supply or ground branch isolates the corresponding capacitor pin. Removing the revised 1.1 V branch isolates the regulator output capacitor. The complete board still connects 58 of 70 nets with 15 missing joins. Native copper, plotted copper and refilled KiCad agree on zero shorts. The closed motor assembly passes 37 modeled connector motions. The nearest fitted body is 1.6 mm from C_IO10 and the fastened enclosure clears it by 3.8 mm. The plotted legend still crosses exposed copper on 63 top and 28 bottom lands. [RP2040 bypass measurements and release limits](io-bypass-check.json)
+
+Earlier routing checkpoints follow.
+
 Phase A now connects from U_DRV.OUT1A through the 50 mΩ shunt to the JST A+ land. OUT1B reaches the JST A− land. The shunt-to-A+ leg adds 37.816 mm of 0.45 mm copper and four 0.60/0.30 mm through vias. A 2.565 mm inner2 crossing keeps the inner1 ground connected. Each INA240 input senses its own shunt land, with zero measured shared copper outside either land. The adjacent B+ connector lead remains connected at 0.45 mm. [Phase A routing and shunt detail](a-winding-to-jst.png) · [Native, Gerber, drill and Kelvin checks](a-winding-to-jst-check.json)
 
 In the preceding revision, U_DRV.OUT1A connected to R_SHUNT_A.pin1 on 20.487 mm of 0.45 mm copper, measured along track centerlines. The three tracks follow the POWER_A_DRV schematic branch through two barrels. The separate INA240 pickup joins only at the shunt land. Cutting the new barrel reopens the net. The inner1 segment removes 13.818 mm² of ground and leaves one connected ground polygon. At that point the A shunt-to-JST and B driver-to-shunt branches were open. [Winding drawing](a-winding.png) · [Native, Kelvin and artwork measurements](a-winding-check.json)

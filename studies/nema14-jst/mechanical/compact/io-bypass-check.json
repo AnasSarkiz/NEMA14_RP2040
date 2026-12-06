@@ -1,0 +1,176 @@
+{
+  "parent": "b2e9bf3b13f07044ebc33938bb40e95950742702",
+  "board_sha256": "b3077d475ea762628c843d3e46778812db87e030be31827e83783cc0ee25396d",
+  "assembly_glb_sha256": "b3105aa42c0f38d56b1d4d01483235df4e37421164fb3a91e605700f03a5211a",
+  "part": "C_IO10, Samsung CL05B104KO5NNNC, LCSC C1525",
+  "old_pose_mm_deg": [
+    "top",
+    -4.75,
+    3.25,
+    270
+  ],
+  "new_pose_mm_deg": [
+    "bottom",
+    -1.5774,
+    6.8525,
+    0
+  ],
+  "before": {
+    "a": "C_IO10",
+    "pa": "pin1",
+    "b": "U_MCU",
+    "pb": "IOVDD10",
+    "limit": 3.5,
+    "weight": 8,
+    "distance_l1_mm": 7.079939,
+    "straight_distance_mm": 5.014873,
+    "pass": false
+  },
+  "after": {
+    "a": "C_IO10",
+    "pa": "pin1",
+    "b": "U_MCU",
+    "pb": "IOVDD10",
+    "limit": 3.5,
+    "weight": 8,
+    "distance_l1_mm": 0.304839,
+    "straight_distance_mm": 0.215581,
+    "pass": true
+  },
+  "passed_placement_targets": [
+    41,
+    42
+  ],
+  "copper_branches": [
+    {
+      "trace": 270,
+      "width_mm": 0.3,
+      "length_mm": 0.668198,
+      "endpoints": [
+        "C_IO10.pin1",
+        "via124"
+      ]
+    },
+    {
+      "trace": 431,
+      "width_mm": 0.2,
+      "length_mm": 3.40355,
+      "endpoints": [
+        "C_IO10.pin2",
+        "via72"
+      ]
+    },
+    {
+      "trace": 313,
+      "width_mm": 0.3,
+      "length_mm": 8.798516,
+      "endpoints": [
+        "via98",
+        "via141"
+      ]
+    }
+  ],
+  "single_removed_trace_controls": {
+    "270": {
+      "net": "V3V3",
+      "isolated": [
+        "C_IO10.pin1"
+      ]
+    },
+    "431": {
+      "net": "GND",
+      "isolated": [
+        "C_IO10.pin2"
+      ]
+    },
+    "313": {
+      "net": "V1V1",
+      "isolated": [
+        "C_VREG_OUT.pin1"
+      ]
+    }
+  },
+  "corrected_kicad": {
+    "board_sha256": "b3077d475ea762628c843d3e46778812db87e030be31827e83783cc0ee25396d",
+    "converter": "0.0.284",
+    "source_edge_clearance_mm": 0.25,
+    "exported_rules": {
+      "min_via_annular_width": 0.07500000000000001,
+      "min_hole_clearance": 0.2,
+      "min_via_diameter": 0.45,
+      "min_track_width": 0.16,
+      "min_through_hole_diameter": 0.3,
+      "min_copper_edge_clearance": 0.25
+    },
+    "as_exported": {
+      "kicad_version": "10.0.8",
+      "reported_shorting_items": 0,
+      "unconnected_items": 37,
+      "findings": {
+        "error": {},
+        "warning": {
+          "isolated_copper": 199,
+          "lib_footprint_issues": 124,
+          "silk_edge_clearance": 17,
+          "silk_over_copper": 199,
+          "silk_overlap": 199,
+          "via_dangling": 2
+        }
+      },
+      "keepout_examples": [],
+      "edge_rule_example": null
+    },
+    "refilled": {
+      "kicad_version": "10.0.8",
+      "reported_shorting_items": 0,
+      "unconnected_items": 15,
+      "findings": {
+        "error": {},
+        "warning": {
+          "lib_footprint_issues": 124,
+          "silk_edge_clearance": 17,
+          "silk_over_copper": 199,
+          "silk_overlap": 199,
+          "via_dangling": 2
+        }
+      },
+      "keepout_examples": [],
+      "edge_rule_example": null
+    },
+    "scope": "Review of the emitted KiCad PCB and project with their own rules. Counts reflect KiCad reporting limits."
+  },
+  "printed_legend_over_exposed_copper": {
+    "before": {
+      "top": {
+        "lands": 72,
+        "area_mm2": 6.2959
+      },
+      "bottom": {
+        "lands": 27,
+        "area_mm2": 2.02928
+      }
+    },
+    "after": {
+      "top": {
+        "lands": 63,
+        "area_mm2": 5.947547
+      },
+      "bottom": {
+        "lands": 28,
+        "area_mm2": 2.07314
+      }
+    }
+  },
+  "capacitor_box_min_gap_mm": {
+    "nearest_fitted_body_U_MCU": 1.6,
+    "fastened_fixture": 3.8,
+    "conditional_motor": 11.8,
+    "motor_leads": 20.11513
+  },
+  "continuous_connector_sweeps_clear": 37,
+  "limitations": [
+    "12 open nets, 15 missing joins.",
+    "Both driver return corridor screens fail. Only 21 of 55 USB segments have full-width modeled ground reference.",
+    "Rear motor threads, actual plug, tool, cable and assembly-process fit require validation."
+  ]
+}
