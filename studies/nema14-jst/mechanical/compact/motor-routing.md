@@ -20,7 +20,7 @@ The full GLB comes from `assembly.circuit.json` through the project’s `circuit
 | BUCK_BST | U_BUCK.BST | C_BOOTSTRAP.pin1 | Top | 0.20 mm | 1.406 mm |
 | KELVIN_A_POS | R_SHUNT_A.pin1 | U_IA.IN_POS | Top | 0.16 mm | 3.211 mm |
 
-The four-layer native PCB and the independently read Gerber plots connect 49 of 70 named nets across all 336 assigned terminals. There are 21 open nets and 53 outstanding island joins. The board contains 376 trace records and 160 through vias. The native copper and plotted terminal-region checks report zero different-net shorts and zero clearance violations at 0.15 mm. [Copper connectivity](copper-audit.json) · [Gerber and drill readback](cam-readback.json)
+The four-layer native PCB and the independently read Gerber plots connect 49 of 70 named nets across all 336 assigned terminals. There are 21 open nets and 52 outstanding island joins. The board contains 377 trace records and 161 through vias. The native copper and plotted terminal-region checks report zero different-net shorts and zero clearance violations at 0.15 mm. [Copper connectivity](copper-audit.json) · [Gerber and drill readback](cam-readback.json)
 
 R_VM_L now sits on top at (−1.6, −14.0) mm, 0.685 mm from the fitted body of C_VM_SENSE. Its 0.880 mm sense branch and 0.287 mm ground branch are both 0.16 mm wide. The plotted divider output connects R_VM_H.pin2, R_VM_L.pin1 and C_VM_SENSE.pin1. The RP2040 GPIO28 ADC input now joins these three terminals. The native and plotted copper preserve all 61 measured terminal groups from fd76009, covering 274 of the 336 assigned terminals.
 
@@ -32,7 +32,9 @@ C_REF now sits on the bottom at (9.6, −6.8) mm. Its reference pad is 3.378 mm 
 
 Both A4988 sense pins now reach their individual current-limit resistors. R_SA and R_SB sit at (1.90, −10.70) and (1.90, −12.30) mm. The 0.45 mm top traces measure 1.193 and 1.060 mm, respectively. Their nearest foreign copper is 0.1524 and 0.1653 mm away. Native copper and independent Gerber readback confirm both connections.
 
-C_VM moved to the underside at (4.50, −10.90) mm. Its supply pad is 1.501 and 1.546 mm from VBB1 and VBB2 by the project's Manhattan-distance test. C_VM.pin1 still needs its motor-supply connection.
+C_VM moved to the underside at (4.50, −10.90) mm. Its supply pad is 1.501 and 1.546 mm from VBB1 and VBB2 by the project's Manhattan-distance test. VBB1 now reaches C_VM.pin1 through 0.765 mm of top copper, one off-pad via and 1.975 mm of bottom copper. Both traces are 0.55 mm wide. The via is at (4.508, −8.971) mm with a 0.60 mm land and 0.30 mm drill. The closest foreign copper is 0.184 mm from the top trace, 0.176 mm from the bottom trace and 0.15145 mm from the via land. Removing this via separates exactly VBB1 and C_VM.pin1 in the test copy. VBB2, the incoming motor supply and the high-current return loop still need routing.
+
+R_BUZZER_GATE moved to (−0.625, −12.000) mm on the underside. A 1.440 mm trace preserves its gate and pull-down connection while freeing the bypass corridor. The drive side of this resistor remains open to RP2040 GPIO16. A 3.143 mm top ground path retains the encoder bulk and MCU bypass capacitor ground connections. The two dedicated shunt returns still pass their individual via-removal tests.
 
 Each current-limit resistor now has its own 0.60 mm top trace and 0.60 mm land / 0.30 mm drill via to the inner1 ground plane. The A trace measures 0.656 mm to its via at (1.800, −11.450) mm. The B trace measures 0.668 mm to (1.047, −13.200) mm. Each barrel contacts only its own top trace and the inner1 pour. Removing the A via in a disposable board copy isolates only R_SA.pin2. Removing the B via isolates only R_SB.pin2. The detoured motor-voltage trace clears the A annulus by 0.188 mm. A continuous 0.60 mm return to the driver exposed pad, coupled noise and thermal performance remain unverified.
 
@@ -72,7 +74,7 @@ The fastened enclosure check tests the case, installed screws, seated plugs and 
 
 ## Manufacturing plot readback
 
-The compact Gerber and Excellon plots reproduce 49 connected nets and 21 open nets across 336 assigned terminals. There are zero shorts or sub-0.15 mm gaps between copper regions identified by different assigned nets. The plots contain 168 distinct plated drills and slots and six non-plated holes at the expected coordinates and dimensions. Each of the 160 tented via drills is covered on both sides. The seven bottom test points are paste-free. Thirty-eight copper regions have no assigned terminal, so their net identity needs review. [CAM report](cam-readback.json)
+The compact Gerber and Excellon plots reproduce 49 connected nets and 21 open nets across 336 assigned terminals. There are zero shorts or sub-0.15 mm gaps between copper regions identified by different assigned nets. The plots contain 169 distinct plated drills and slots and six non-plated holes at the expected coordinates and dimensions. Each of the 161 tented via drills is covered on both sides. The seven bottom test points are paste-free. Thirty-eight copper regions have no assigned terminal, so their net identity needs review. [CAM report](cam-readback.json)
 
 The corrected development stencil has 291 top and 72 bottom apertures. The production plots now cover all 28 A4988 perimeter leads, all eight leads on each INA240, and all four D_STATUS lands. They exclude the four DNP encoder capacitor lands. The additional openings follow the installed rounded copper lands at 1:1. The existing A4988 exposed-pad aperture is unchanged. Stencil foil thickness, exposed-pad coverage, paste transfer and the assembler's process still require review.
 
