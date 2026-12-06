@@ -178,6 +178,9 @@ seen_ports = set()
 absent = []
 split = []
 land_loss = []
+isolated_lands = collections.defaultdict(list)
+isolated_pin_ids = collections.defaultdict(set)
+isolated_pad_errors = []
 for p in rows("pcb_smtpad") + rows("pcb_plated_hole"):
     src = pp.get(p.get("pcb_port_id"), {})
     name = net_names.get(src.get("subcircuit_connectivity_map_key"))
@@ -194,8 +197,16 @@ for p in rows("pcb_smtpad") + rows("pcb_plated_hole"):
             land_loss.append(
                 {"pin": ref, "net": name, "layer": l, "fraction": round(frac, 6)}
             )
-        hits.update(root(i) for i, a in overlap if a > 0.0001)
+        for i, area in overlap:
+            if area <= 0.0001:
+                continue
+            hits.add(root(i))
+            if not name:
+                isolated_lands[i].append((ref, shape))
+                isolated_pin_ids[root(i)].add(p.get("pcb_port_id"))
     if not name:
+        if not src.get("do_not_connect") or len(hits) != 1:
+            isolated_pad_errors.append({"pin": ref, "reason": "expected one isolated no-connect land"})
         continue
     if hits:
         seen_ports.add(p["pcb_port_id"])
@@ -319,9 +330,12 @@ missing_endpoints = native_checks["missing_terminals"](
     board, sp, pcb_ports, net_names, sources, seen_ports
 )
 # Entire plotted islands acquire a net identity only from actual connected terminal lands.
-# Keep unidentified islands visible to the reviewer. They cannot establish net identity.
+# Unassigned copper must match an explicitly isolated footprint land on this project.
+# Work on the plated-drill graph as well as each layer to catch a cross-layer bridge.
 clearance_errors = []
 unassigned_regions = {}
+isolated_pad_gaps = []
+isolated_refs = set()
 clearance = expected_board["min_trace_to_pad_edge_clearance"]
 for layer in layers:
     tree = indexes[layer]
@@ -330,7 +344,37 @@ for layer in layers:
     )
     for i, geom in enumerate(tree.geometries):
         owner = assigned[root(offset[layer] + i)]
+        region_index = offset[layer] + i
+        lands = isolated_lands.get(region_index, [])
+        if lands and owner:
+            isolated_pad_errors.append({
+                "layer": layer, "pins": sorted(ref for ref, _ in lands),
+                "connected_to": sorted(owner), "reason": "no-connect land touches assigned copper",
+            })
         if not owner:
+            names = sorted(ref for ref, _ in lands)
+            if len(lands) != 1 or len(isolated_pin_ids[root(region_index)]) != 1:
+                isolated_pad_errors.append({
+                    "layer": layer, "pins": names, "bounds_mm": list(geom.bounds),
+                    "reason": "copper island does not belong to one isolated footprint land",
+                })
+                continue
+            ref, land = lands[0]
+            isolated_refs.add(ref)
+            # Allow one micrometre for plot registration and aperture polygonization.
+            if not land.buffer(0.001).covers(geom) or not geom.buffer(0.001).covers(land):
+                isolated_pad_errors.append({
+                    "layer": layer, "pin": ref, "reason": "copper differs from isolated footprint land",
+                })
+            _, distances = tree.query_nearest(geom, exclusive=True, return_distance=True)
+            if len(distances):
+                gap = float(min(distances))
+                isolated_pad_gaps.append((gap, layer, ref))
+                if gap < clearance - 1e-5:
+                    isolated_pad_errors.append({
+                        "layer": layer, "pin": ref, "gap_mm": round(gap, 6),
+                        "reason": "isolated pad clearance",
+                    })
             continue
         for j in tree.query(geom, predicate="dwithin", distance=clearance):
             if i >= j:
@@ -387,6 +431,11 @@ report = {
     "named_region_clearance_mm": clearance,
     "named_region_clearance_errors": clearance_errors,
     "regions_without_assigned_terminals": unassigned_regions,
+    "isolated_footprint_lands": sorted(isolated_refs),
+    "isolated_pad_errors": isolated_pad_errors,
+    "minimum_isolated_pad_gap": (
+        dict(zip(("gap_mm", "layer", "pin"), min(isolated_pad_gaps))) if isolated_pad_gaps else None
+    ),
     "unreviewed_reader_warnings": unreviewed_warnings,
     "split_pins": split,
     "lands_below_99_percent_plot_coverage": land_loss,
@@ -413,6 +462,7 @@ report["cam_checks_pass"] = not lost_groups and not any(
         missing_endpoints,
         unreviewed_warnings,
         clearance_errors,
+        isolated_pad_errors,
         rotation_issues,
     )
 ) and all(

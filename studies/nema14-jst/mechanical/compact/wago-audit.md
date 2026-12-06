@@ -79,6 +79,8 @@ The rebuilt assembly passes six interference and registration checks, 37 connect
 From this study directory, run `npm run source:check`, `python3 mechanical/compact/check-wago.py` and `python3 mechanical/compact/check-drawing.py`. Run `python3 scripts/inspect-copper.py mechanical/compact/board.circuit.json /tmp/nema14-copper.json` for full connectivity and clearance. It exits nonzero while physical nets remain open. The geometry checks use the compact geometry requirements.
 
 
+All 38 copper regions without assigned nets match individual isolated lands within 0.001 mm. These are the 36 explicitly unconnected schematic pins and the two JST housing anchors. The nearest other plotted copper to any such land is 0.157603 mm from the buzzer’s pin 3, giving 0.007603 mm over the 0.15 mm design rule. Actual etching and assembly tolerances still need qualification. On a separate copy of the top copper plot, the checker detected each of four injected faults. It reported the bridge from power USB VBUS2 to GND1 as a PD_VBUS-to-GND short, the SBU2-to-CC1 bridge as an unconnected pad touching PD_CC1, and the DP1-to-DM1 bridge as two unconnected lands sharing copper. A separate 0.16 mm copper flash at (15.3, 15.1) mm had no matching land. The clean production-format plots contain none of these four faults. [Gerber readback](cam-readback.json)
+
 ## Independent KiCad export checks
 
 KiCad 10.0.8 checked the PCB and project emitted by circuit-json-to-kicad 0.0.230. It reported zero shorting items in both runs. The converter’s cached fill produced 62 unconnected items. Refilling the same zones produced 36. Each KiCad item counts an outstanding physical connection, so this count uses a different unit from the 20 open logical nets in the native check.
