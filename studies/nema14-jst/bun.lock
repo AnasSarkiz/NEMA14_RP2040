@@ -24,12 +24,13 @@
         "typescript": "5.9.3",
       },
       "devDependencies": {
+        "@nema14/compact-trace-checks": "npm:@tscircuit/checks@0.0.284",
         "bun": "1.4.2",
       },
     },
   },
   "patchedDependencies": {
-    "@tscircuit/checks@0.0.283": "patches/tscircuit-checks-circle-keepout.patch",
+    "@tscircuit/checks@0.0.284": "patches/tscircuit-checks-circle-keepout.patch",
   },
   "packages": {
     "@babel/code-frame": ["@babel/code-frame@8.0.6", "", { "dependencies": { "@babel/helper-validator-identifier": "^8.0.6", "js-tokens": "^10.0.0" } }, "sha512-uMHhvmDmwFiLuiozaoRYTZHqMFuu3fem/X9JY78lohAuLoh8LSGGC8JqUzo2cVuBsBxkjMZNk56CE7ock8Xxkw=="],
@@ -107,6 +108,8 @@
     "@jscad/modeling": ["@jscad/modeling@2.13.0", "", {}, "sha512-Thv/JJZZOMzQ9rfhP+75PbgrNbBTZduRL+ClaGfGFts9+JdIXcUueqRL3NtZZ/v/hyZCUBkPSRxHIi4icz04tQ=="],
 
     "@lume/kiwi": ["@lume/kiwi@0.4.4", "", {}, "sha512-ie0YTKgiZqD4TXlJ4eUbfi4UEoKs6YlLRYNTfPm5eUXwfudTBmPRs7Qcxz2SWKDpVTwThv3sWG6zwtyAA0nPpw=="],
+
+    "@nema14/compact-trace-checks": ["@tscircuit/checks@0.0.284", "", { "dependencies": { "flatbush": "^4.6.2" }, "peerDependencies": { "@flatten-js/core": "*", "@tscircuit/circuit-json-util": "*", "@tscircuit/math-utils": "*", "circuit-json": "*", "circuit-json-to-connectivity-map": "*", "typescript": "^5.5.3" } }, "sha512-g1atTprRDC+rh8Rm9RIBvm7jMTX/rPNdldi7FQtcsMX/VJu4n2npNcwIOGI2Te7ryW98967BEZb86tIeBVFYXA=="],
 
     "@nodable/entities": ["@nodable/entities@3.1.0", "", {}, "sha512-LsS/DjHr+uDM647Gru/cA8+J3a3HfhttwCKLyuoyN7yXTFCxKBtSgMQBvrW9yNPa2/zDRUNuGPaH5QUFoa4arQ=="],
 

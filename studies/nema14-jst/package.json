@@ -65,10 +65,11 @@
     "circuit-json-to-gltf": "0.0.148"
   },
   "devDependencies": {
-    "bun": "1.4.2"
+    "bun": "1.4.2",
+    "@nema14/compact-trace-checks": "npm:@tscircuit/checks@0.0.284"
   },
   "private": true,
   "patchedDependencies": {
-    "@tscircuit/checks@0.0.283": "patches/tscircuit-checks-circle-keepout.patch"
+    "@tscircuit/checks@0.0.284": "patches/tscircuit-checks-circle-keepout.patch"
   }
 }

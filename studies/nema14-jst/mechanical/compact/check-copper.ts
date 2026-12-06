@@ -1,11 +1,12 @@
 import { readFileSync } from "node:fs"
 import type { AnyCircuitElement } from "circuit-json"
 import {
-  checkEachPcbTraceNonOverlapping, checkPadTraceClearance, checkHoleTraceClearance,
+  checkPadTraceClearance, checkHoleTraceClearance,
   checkPcbCopperOverKeepout, checkPcbTracesOutOfBoard, checkCopperToBoardEdgeClearance,
   checkCopperToCutoutClearance, checkPcbTraceSelfShorts, checkViaPadClearance,
   checkViaTraceClearance, checkViasInPads, checkViasOffBoard, checkCopperPourShorts,
 } from "@tscircuit/checks"
+import { checkEachPcbTraceNonOverlapping } from "@nema14/compact-trace-checks"
 
 const board: AnyCircuitElement[] = JSON.parse(readFileSync("mechanical/compact/board.circuit.json", "utf8"))
 const clearance = { minClearance: .15 }
