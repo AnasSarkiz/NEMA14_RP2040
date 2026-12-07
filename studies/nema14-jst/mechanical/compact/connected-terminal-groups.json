@@ -1,6 +1,6 @@
 {
-  "parent_commit": "f31438d6b9ded603d9f1969222b96bb62fc0896f",
-  "board_sha256": "686d4422567cc2ce083aabad95f3721d6f584cfc7bb9e1a3a83d49e882df4c78",
+  "parent_commit": "61c7e58da6c1a31a34324106790f2b5fec4f0bd1",
+  "board_sha256": "c67f741c59cc5518e2d928ab29e12c7f010f09948d6939c64f223101af8218ae",
   "additional_join_evidence": "rp2040-core-pin-check.json",
   "sensor_clock_join_evidence": "sensor-clock-check.json",
   "regulator_feedback_join_evidence": "../../experiments/regulator-feedback/results.json",
@@ -617,6 +617,12 @@
       [
         "R_BUZZER_GATE.pin1",
         "U_MCU.GPIO16"
+      ]
+    ],
+    "QSPI_SD0": [
+      [
+        "U_FLASH.IO0",
+        "U_MCU.QSPI_SD0"
       ]
     ]
   },

@@ -10,11 +10,11 @@ The full GLB comes from `assembly.circuit.json` through the project’s `circuit
 
 ## Copper on the 31.4 mm board
 
-The NEMA14 JST connects 69 of 70 nets across 336 assigned terminals. The buck switch, inductor and bootstrap capacitor share continuous copper. A separate 3.57 mm ground trace joins the two islands found by independent KiCad plane refill. Native copper, plotted Gerbers and refilled KiCad agree that flash data bit `QSPI_SD0` is open between RP2040 pad 53 and flash pad 5. All three checks report zero shorts. [Measured routing and fit](buck-switch-routing.json)
+Native PCB copper, four-layer Gerber and Excellon readback, and independently refilled KiCad agree on **70 of 70 nets connected, 336 assigned terminals, and zero shorts**. The new flash routes connect MCU and memory using the original placements. The ground plane includes a 0.45 mm-wide bridge. The manufacturing plots contain no floating inner-layer copper. All 38 isolated lands correspond to the 36 unconnected IC contacts and two JST mechanical anchors. [Flash and ground routing](flash-routing.json) · [Manufacturing plot measurements](cam-readback.json)
 
-All 227 through vias have 0.30 mm drills. Fourteen have 0.45 mm lands and 213 have 0.60 mm lands. All 908 layer rings are present in the plotted copper. Silkscreen clears all exposed lands, and four oblique stencil apertures now use explicit rectangular contours. KiCad reports 440 warnings and zero error-level violations. The plots still contain 33 inner-layer copper regions without a connected terminal. [CAM readback](cam-readback.json)
+The 231 through vias have 0.30 mm drills. Twenty-four have 0.45 mm pads and 207 have 0.60 mm pads. All 924 layer rings passed readback. The narrowest nominal annular ring is 0.075 mm. KiCad reports zero unconnected items, zero error-level violations and 417 warnings. The fitted-body model, motor and connector placement match the preceding verified assembly.
 
-The schematic comparison matched all 106 WAGO references and their electrical assignments. All 96 fitted components clear one another in the nominal 3D model, with 0.448 mm between the closest pair. All 37 closed-case motion checks pass. Only 46 of 59 placement targets and 29 of 55 USB ground-reference segments pass. The motor rear interface and the manufacturing stack, stencil and via-in-pad process still require verification.
+Electrical release remains blocked. Only 46 of 59 placement targets and 21 of 55 USB segments pass their respective locality and adjacent ground-reference checks. Both wide current-sense resistor returns to the driver exposed pad still require continuous full-width copper. Fabricator stackup, impedance, drill registration and stencil process qualification remain open. The motor rear interface and physical cable access still require bench verification.
 
 ### Earlier copper checkpoints
 
