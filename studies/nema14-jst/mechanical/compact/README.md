@@ -1,6 +1,6 @@
 # NEMA14 JST compact service study
 
-The four-layer board connects all 70 nets and all 336 assigned terminals. The 226 through vias have 0.30 mm drills and pads of 0.45 or 0.60 mm. All 904 plotted rings passed readback. Electrical release remains open on the driver’s two wide current-sense returns, the remaining USB reference gaps, placement and fabrication-process qualification. [Current verification and remaining checks](motor-routing.md) · [Copper SVG](board-copper.svg) · [3D snapshot](board-assembly.png)
+The four-layer board connects all 70 nets and all 336 assigned terminals. The 228 through vias have 0.30 mm drills and pads of 0.45 or 0.60 mm. All 912 plotted rings passed readback. Electrical release remains open on the driver’s two wide current-sense returns, the remaining USB reference gaps, placement and fabrication-process qualification. [Current verification and remaining checks](motor-routing.md) · [Copper SVG](board-copper.svg) · [3D snapshot](board-assembly.png)
 
 ### Earlier bypass and artwork checks
 
