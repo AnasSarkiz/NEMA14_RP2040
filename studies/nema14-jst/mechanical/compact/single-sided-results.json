@@ -49,46 +49,46 @@
     "J_PD"
   ],
   "native_copper": {
-    "pcb_traces": 170,
-    "pcb_vias": 99,
+    "pcb_traces": 207,
+    "pcb_vias": 118,
     "geometric_clearance_pass": true,
     "endpoint_coverage_pass": true,
-    "input_sha256": "1bc73b125f5e9383adf2911fb3b4ae35a966dcb2cb683af6024d567f81381547"
+    "input_sha256": "1386829f7603b953b7a9281cba13342d22fca76687afe1367f980677e9be4b85"
   },
   "shorts": 0,
   "clearance_violations": 0,
-  "open_nets": 44,
-  "kicad_unconnected_items": 155,
+  "open_nets": 40,
+  "kicad_unconnected_items": 134,
   "kicad_violations_by_type": {
     "lib_footprint_issues": 116
   },
-  "locality_targets_met": 45,
+  "locality_targets_met": 46,
   "locality_targets_total": 59,
   "fabrication_ready": false,
   "power_usb_body_to_nominal_screw_circle_mm": 0.58,
   "continuous_connector_sweeps_clear": 37,
   "bulk_capacitor_to_roof_mm": 0.799,
   "via_pad_mm_counts": {
-    "0.6": 75,
-    "0.45": 24
+    "0.6": 83,
+    "0.45": 35
   },
   "via_drill_mm": 0.3,
-  "ground_terminal_islands": 27,
+  "ground_terminal_islands": 18,
   "gerber": {
-    "open_nets": 44,
+    "open_nets": 40,
     "shorted_groups": [],
     "clearance_errors": [],
     "drill_mismatches": [],
     "through_via_plots": {
       "design_pad_min_mm": 0.45,
       "circular_plated_drill_mm": 0.3,
-      "via_count": 99,
-      "matched_drills": 99,
+      "via_count": 118,
+      "matched_drills": 118,
       "complete_nominal_rings_by_layer": {
-        "top": 99,
-        "inner1": 99,
-        "inner2": 99,
-        "bottom": 99
+        "top": 118,
+        "inner1": 118,
+        "inner2": 118,
+        "bottom": 118
       },
       "errors": []
     },
@@ -143,12 +143,6 @@
       "to": "U_DRV.VBB1",
       "actual_mm": 15.263932,
       "target_mm": 12
-    },
-    {
-      "from": "C_BUCK_IN.pin1",
-      "to": "U_BUCK.VIN",
-      "actual_mm": 4.002497,
-      "target_mm": 4
     },
     {
       "from": "C_BUCK_OUT2.pin1",
@@ -263,8 +257,8 @@
       "pass": true
     }
   ],
-  "local_ground_stitches": 54,
-  "inner1_ground_mm2": 856.298033,
+  "local_ground_stitches": 63,
+  "inner1_ground_mm2": 847.916419,
   "bottom_probe_connectivity": {
     "complete_nets": [
       "BOOT_PAD",
@@ -274,8 +268,9 @@
     ],
     "partial_supply_groups": {
       "V3V3": [
+        "C_FLASH.pin1",
         "TP_3V3.pin1",
-        "C_FLASH.pin1"
+        "U_FLASH.VCC"
       ],
       "GND": {
         "probes": [
@@ -289,5 +284,35 @@
       "BOOT_PAD": 19.308,
       "SWCLK": 11.447
     }
+  },
+  "current_routing_changes": {
+    "new_complete_nets": [
+      "DATA_CC1",
+      "TEMP_SDA",
+      "DATA_PRESENT",
+      "I_B_ADC"
+    ],
+    "buck_input_pin_distance_mm": 3.952497,
+    "new_direct_top_connections": [
+      "GND C_IA.pin2 U_IA.GND 0.28 2.6269",
+      "I_B_ADC C_IADC_B.pin1 U_MCU.GPIO27 0.16 2.753",
+      "V3V3 C_IO22.pin1 U_MCU.IOVDD22 0.22 1.3081",
+      "V3V3 C_ADC.pin1 U_MCU.ADC_AVDD 0.28 2.5661",
+      "V3V3 C_VREG_IN.pin1 U_MCU.VREG_IN 0.22 3.615",
+      "V3V3 C_DRV_LOGIC.pin1 U_DRV.VDD 0.28 1.3415",
+      "V3V3 C_BUCK_OUT1.pin1 L_BUCK.pin2 0.45 3.2924",
+      "V3V3 C_FLASH.pin1 U_FLASH.VCC 0.28 1.7638"
+    ],
+    "new_ground_stitches": [
+      "ground J_PD.GND1 0.45 4.277 existing via",
+      "ground J_PD.GND2 0.45 2.754 new via",
+      "ground C_VM_SENSE.pin2 0.2 4.126 existing via",
+      "ground C_VREG.pin2 0.2 3.694 new via",
+      "ground U_IA.REF2 0.2 2.638 new via",
+      "ground R_REF_L.pin2 0.2 2.466 existing via",
+      "ground C_REF.pin2 0.2 3.059 existing via",
+      "ground D_PWR.cathode 0.2 3.965 existing via",
+      "ground C_ESD.pin2 0.2 1.672 existing via"
+    ]
   }
 }
