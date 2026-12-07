@@ -1,5 +1,5 @@
 {
-  "board_sha256": "f64f335ac3d61ea82e2c4b6ea25c5b89ebfd5c65100267d3ccad7525c17c9921",
+  "board_sha256": "5992bc03886e537b041424ee353f022b060248f21bbe52e4c8fb186b3d048825",
   "placement_only": false,
   "usb_return_path": {
     "routed_traces": 16,
@@ -526,18 +526,18 @@
       "pickup_pad_ids": [
         "pcb_smtpad_249"
       ],
-      "routed_branch_traces": 0,
+      "routed_branch_traces": 8,
       "routed_power_traces": 3,
-      "touches_actual_shunt_pad": false,
-      "shared_copper_outside_shunt_mm2": null,
-      "named_branch_overlap_measurement_available": false,
-      "pickup_geometry_pass": false,
-      "full_branch_continuity_verified": false,
-      "named_branch_continuity_verified": false,
+      "touches_actual_shunt_pad": true,
+      "shared_copper_outside_shunt_mm2": 0.0,
+      "named_branch_overlap_measurement_available": true,
+      "pickup_geometry_pass": true,
+      "full_branch_continuity_verified": true,
+      "named_branch_continuity_verified": true,
       "pad_cut_topology": {
-        "all_three_terminals_connected_before_cut": false,
+        "all_three_terminals_connected_before_cut": true,
         "amplifier_connected_to_winding_without_shunt_pad": false,
-        "actual_shunt_pad_is_required_pickup": false,
+        "actual_shunt_pad_is_required_pickup": true,
         "cut_layer": "top",
         "method": "Remove actual SMT pad copper on its own layer; preserve physical barrels and split disconnected wire/pour pieces. Trace names are not used."
       }
@@ -569,7 +569,7 @@
   "sense_return_source_ground_pass": true,
   "kelvin_source_intent_pass": true,
   "routed_return_width_and_continuity_verified": false,
-  "routed_kelvin_full_continuity_verified": false,
+  "routed_kelvin_full_continuity_verified": true,
   "shared_copper_error_example": {
     "shunt_ohms": 0.05,
     "shared_ohms": 0.001,

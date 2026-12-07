@@ -1,6 +1,6 @@
 {
-  "parent_commit": "aeb20eb9307160e19036a9edc9fdb336f8361af8",
-  "board_sha256": "f64f335ac3d61ea82e2c4b6ea25c5b89ebfd5c65100267d3ccad7525c17c9921",
+  "parent_commit": "eecfcb7b43e0923d8b0f264d392000b2a8bce4e5",
+  "board_sha256": "5992bc03886e537b041424ee353f022b060248f21bbe52e4c8fb186b3d048825",
   "additional_join_evidence": "rp2040-core-pin-check.json",
   "sensor_clock_join_evidence": "sensor-clock-check.json",
   "regulator_feedback_join_evidence": "../../experiments/regulator-feedback/results.json",
@@ -63,8 +63,9 @@
     ],
     "B_DRV_PLUS": [
       [
+        "R_SHUNT_B.pin1",
         "U_DRV.OUT2A",
-        "R_SHUNT_B.pin1"
+        "U_IB.IN_POS"
       ]
     ],
     "B_MINUS": [
@@ -620,5 +621,6 @@
   },
   "enable_join_evidence": "driver-enable-connection.json",
   "blue_led_join_evidence": "blue-led-connection.json",
-  "buzzer_join_evidence": "buzzer-control-connection.json"
+  "buzzer_join_evidence": "buzzer-control-connection.json",
+  "phase_b_kelvin_evidence": "phase-b-positive-pickup.json"
 }

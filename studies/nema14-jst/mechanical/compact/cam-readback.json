@@ -1,5 +1,5 @@
 {
-  "input_sha256": "f64f335ac3d61ea82e2c4b6ea25c5b89ebfd5c65100267d3ccad7525c17c9921",
+  "input_sha256": "5992bc03886e537b041424ee353f022b060248f21bbe52e4c8fb186b3d048825",
   "exporter_version": "0.0.112",
   "reader_version": "1.6.3",
   "scope": "Terminal connectivity reconstructed from the polarity-composited four copper plots and distinct plated drill geometries. Aperture sampling does not qualify track impedance, current capacity, stencil thickness, assembly or a fabrication process.",
@@ -11,12 +11,12 @@
   ],
   "outline_pass": true,
   "distinct_drills": {
-    "plated": 226,
+    "plated": 233,
     "nonplated": 6
   },
   "drill_object_types": {
     "plated": {
-      "Flash": 226,
+      "Flash": 233,
       "Line": 8
     },
     "nonplated": {
@@ -29,8 +29,7 @@
   "terminal_shorted_net_groups": [],
   "open_nets_by_terminal_island_count": {
     "QSPI_SD0": 2,
-    "BUCK_SW": 2,
-    "B_DRV_PLUS": 2
+    "BUCK_SW": 2
   },
   "missing_pins": [],
   "assigned_plotted_ports": 336,
@@ -68,7 +67,7 @@
   "named_region_clearance_errors": [],
   "regions_without_assigned_terminals": {
     "top": 36,
-    "inner1": 26,
+    "inner1": 30,
     "inner2": 0,
     "bottom": 2
   },
@@ -117,6 +116,28 @@
       "layer": "inner1",
       "pins": [],
       "bounds_mm": [
+        -15.049487,
+        -5.785604,
+        -15.000554,
+        -5.410451
+      ],
+      "reason": "copper island does not belong to one isolated footprint land"
+    },
+    {
+      "layer": "inner1",
+      "pins": [],
+      "bounds_mm": [
+        -13.167874,
+        -3.465227,
+        -12.69168,
+        -3.034514
+      ],
+      "reason": "copper island does not belong to one isolated footprint land"
+    },
+    {
+      "layer": "inner1",
+      "pins": [],
+      "bounds_mm": [
         -13.28753,
         1.08345,
         -13.082826,
@@ -132,6 +153,17 @@
         0.161345,
         -10.592995,
         5.174016
+      ],
+      "reason": "copper island does not belong to one isolated footprint land"
+    },
+    {
+      "layer": "inner1",
+      "pins": [],
+      "bounds_mm": [
+        -15.050674,
+        -3.431467,
+        -5.96,
+        9.381749
       ],
       "reason": "copper island does not belong to one isolated footprint land"
     },
@@ -187,6 +219,17 @@
         -10.786802,
         -9.144417,
         -10.05105
+      ],
+      "reason": "copper island does not belong to one isolated footprint land"
+    },
+    {
+      "layer": "inner1",
+      "pins": [],
+      "bounds_mm": [
+        9.027425,
+        -2.172584,
+        11.75115,
+        2.558479
       ],
       "reason": "copper island does not belong to one isolated footprint land"
     },
