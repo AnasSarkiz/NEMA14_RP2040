@@ -8,9 +8,11 @@ The full GLB comes from `assembly.circuit.json` through the project’s `circuit
 
 ## Copper on the 31.4 mm board
 
-The phase-A filter resistor and capacitor now share a 1.120 mm top trace. The 0.20 mm amplifier output is 2.662 mm long and the capacitor reaches the existing ground barrel over 0.809 mm. Moving the input TVS under the power USB-C restored space for both components and retired three through vias. Native copper, Gerbers and refilled KiCad measure 15 missing connections across 12 nets, with zero reported shorts. GPIO26 remains disconnected from the filter. The uncut board now meets 41 of 59 placement targets. [Exact copper and mechanical checks](phase-a-filter-check.json)
+The NEMA14 JST compact PCB connects 60 of 70 nets. Eleven physical connections remain open on ten nets. Native copper, plotted Gerbers with 209 plated drills and six nonplated drills, and refilled KiCad agree. All 336 assigned pins are present. The checks find zero shorts or copper-clearance errors. The MCU now reaches both current-sense filters, and the relocated 5.1 kΩ R_CC2 retains USB-C detection. Seventeen of 59 placement criteria still fail. The USB ground reference and motor-current returns remain open for review. [Measured ADC and ground controls](adc-routing-check.json) · [Plotted copper](cam-readback.json)
 
 ### Earlier copper checkpoints
+
+The phase-A filter resistor and capacitor previously shared a 1.120 mm top trace. The 0.20 mm amplifier output is 2.662 mm long and the capacitor reaches the existing ground barrel over 0.809 mm. Moving the input TVS under the power USB-C restored space for both components and retired three through vias. Native copper, Gerbers and refilled KiCad measure 15 missing connections across 12 nets, with zero reported shorts. GPIO26 remains disconnected from the filter. The uncut board now meets 41 of 59 placement targets. [Exact copper and mechanical checks](phase-a-filter-check.json)
 
 All seven test-point legends read from the underside. The GND and RUN legends and the 4.2 mm square ts mark were moved clear of mask openings. The new readback measures printed ink over exposed copper after drilling and over the outline. Other footprint and reference ink still overlaps 92 top lands and 34 bottom lands. Only the bottom silkscreen drawing changed. [Bottom-view comparison](bottom-markings-comparison.png) · [Measurements](bottom-markings-check.json)
 

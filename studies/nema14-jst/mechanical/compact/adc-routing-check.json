@@ -1,0 +1,79 @@
+{
+  "sha256": "5d84502bd01da1699a3057136046fa223fbb87ea9f878d4aa92e10f519a37081",
+  "native_checks": 13,
+  "native_open_nets": [
+    "QSPI_SD0",
+    "V1V1",
+    "MCU_DP",
+    "MCU_DM",
+    "BUZZER_PWM",
+    "ENABLE_N",
+    "TEMP_SCL",
+    "LED_B",
+    "BUCK_SW",
+    "B_DRV_PLUS"
+  ],
+  "native_shorts": 0,
+  "native_clearance_errors": 0,
+  "reference_groups_lost": [],
+  "plotted_open_nets_and_islands": {
+    "QSPI_SD0": 2,
+    "V1V1": 2,
+    "MCU_DP": 2,
+    "MCU_DM": 2,
+    "BUZZER_PWM": 2,
+    "ENABLE_N": 2,
+    "TEMP_SCL": 2,
+    "LED_B": 2,
+    "BUCK_SW": 2,
+    "B_DRV_PLUS": 3
+  },
+  "plotted_shorted_groups": [],
+  "plotted_copper_clearance_errors": [],
+  "drills": {
+    "plated": 209,
+    "nonplated": 6
+  },
+  "drill_mismatches": [],
+  "kicad_missing_joins": 11,
+  "kicad_other_errors": [],
+  "kicad_warnings": 526,
+  "silk_affected_lands": {
+    "top": 49,
+    "bottom": 12
+  },
+  "pass_wago_refs": 106,
+  "assigned_pins": 336,
+  "locality_pass": 42,
+  "locality_total": 59,
+  "return_corridors_pass": 0,
+  "return_corridors_total": 2,
+  "base_commit": "3b4703756085f571cca16a4b5eb11651e3441a14",
+  "case": {
+    "outside_mm": [
+      35,
+      35
+    ],
+    "same_existing_shells": true,
+    "closed_lid_sweeps": 37,
+    "four_fasteners": true,
+    "rear_motor_interface": "conditional"
+  },
+  "kiCad_control_unconnected_items": {
+    "baseline": 12,
+    "adc-move-only": 12,
+    "adc-joint": 12,
+    "adc-joint-cut": 13,
+    "adc-bridge": 11,
+    "adc-bridge-cut": 12
+  },
+  "trial_description": "Move the existing underside R_CC2 to (8.2, 5.5) mm at 90 degrees. Route GPIO26 to the phase A ADC filter on top and GPIO27 through two 0.60/0.30 mm vias. One 0.84 mm ground link and a third via retain ground continuity.",
+  "usb_ground_reference_verified": false,
+  "manufacturing_qualified": false,
+  "glb_sha256": "32b78935267b6383e393f8ec74d5da122ac7ec4a9fa1533c8acf72e5362669f5",
+  "fitted_parts": 96,
+  "kicad_legacy_230_refilled_errors": {
+    "copper_edge_clearance": 52,
+    "items_not_allowed": 3
+  }
+}

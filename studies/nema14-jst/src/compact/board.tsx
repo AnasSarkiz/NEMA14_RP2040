@@ -162,7 +162,7 @@ export default function Board({ routingDisabled = true } = {}) {
   {routedSignals.map(signal => (
     <React.Fragment key={signal.branch ?? signal.net}>
       <trace name={"ROUTE_"+(signal.branch ?? signal.net)} from={signal.from} to={signal.to} thickness={signal.width}
-        pcbPath={signal.bends.map(([x,y]) => ({x,y}))} />
+        pcbPath={signal.reviewedCopper ? undefined : signal.bends.map(([x,y]) => ({x,y}))} />
     </React.Fragment>
   ))}
   <SchematicNotes />

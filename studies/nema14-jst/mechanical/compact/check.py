@@ -24,7 +24,8 @@ ends=[next(p for p in types(board,'pcb_port') if p['pcb_port_id']==pid) for pid 
 assert set(source[pickup['source_trace_id']]['connected_source_port_ids'])=={p['source_port_id'] for p in ends}
 assert all(math.hypot(end['x']-pt['x'],end['y']-pt['y'])<1e-5 for end,pt in zip(ends,[pickup_route[0],pickup_route[-1]]))
 assert all(pt['route_type']=='wire' and pt['layer']=='top' and abs(pt['width']-.16)<1e-6 for pt in pickup_route)
-assert len(authored)==len(expected_seeds)+len(signals)+1
+layered_signals = [signal for signal in signals if signal.get('reviewedCopper')]
+assert len(authored) + len(layered_signals) == len(expected_seeds) + len(signals) + 1
 assert len(physical)==len(authored)+len(saved['tracks'])
 # Build physical connected components from actual native endpoints, including
 # three-terminal nets that need two separate copper branches.
@@ -44,7 +45,30 @@ def selector(port):
     return f".{part_by_id[pin['source_component_id']]} > .{pin['name']}"
 links={}
 for signal in signals:
-    trace=named['ROUTE_'+signal.get('branch',signal['net'])]
+    branch_name = 'ROUTE_' + signal.get('branch',signal['net'])
+    if signal.get('reviewedCopper'):
+        import sys
+        from shapely.geometry import Point
+        sys.path.insert(0, str(Path('scripts').resolve()))
+        from importlib import import_module
+        pad_shape = import_module('inspect-copper').pad_shape
+        branch, = [t for t in source.values() if t.get('name') == branch_name]
+        legs = [t for t in physical if t['source_trace_id'] == branch['source_trace_id']]
+        assert len(legs) > 1 and branch_name not in named
+        for leg in legs:
+            assert all(p['route_type']=='wire' and abs(p['width']-signal['width'])<1e-6 for p in leg['route'])
+        ends = [legs[0]['route'][0], legs[-1]['route'][-1]]
+        ports = [next(p for p in types(board, 'pcb_port') if p['pcb_port_id'] == end[key])
+                 for end,key in zip(ends, ('start_pcb_port_id','end_pcb_port_id'))]
+        for port,end in zip(ports,ends):
+            lands = [p for p in types(board, 'pcb_smtpad') if p.get('pcb_port_id') == port['pcb_port_id'] and p['layer'] == end['layer']]
+            assert any(pad_shape(land).covers(Point(end['x'],end['y'])) for land in lands)
+        assert {selector(p) for p in ports} == {signal['from'],signal['to']}
+        pair = {p['source_port_id'] for p in ports}
+        assert pair == set(branch['connected_source_port_ids'])
+        links.setdefault(signal['net'],[]).append(pair)
+        continue
+    trace=named[branch_name]
     route=trace['route']
     ends=[route[0]['start_pcb_port_id'],route[-1]['end_pcb_port_id']]
     ports=[next(p for p in types(board,'pcb_port') if p['pcb_port_id']==pid) for pid in ends]
