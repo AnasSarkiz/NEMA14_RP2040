@@ -36,3 +36,28 @@ A second underside position at (9.855, −1.525), with fixed driver and shunt, c
 An additional inboard search retained the exact shunt and found a position at (7.670, −3.520). The supplier mesh clears the tray by 2.930 mm. Its sense-pad distances are 6.901960 and 4.251978 mm. With the original tracks and barrels, KiCad reported 20 open joins, five shorts, three copper clearance findings and 14 mask bridges. The interfering signal groups are the A_MINUS via and copper on SLEEP and V1V1. This position remains a private routing experiment.
 
 The electrical control uses the 0.0.284 exporter and the board's 0.25 mm copper-edge rule. Native board SHA-256 is `b23a453b7d401230e402ac27de1f2e9b16f5f68f94bbbf161e626811feda4a6d`. Supplier OBJ SHA-256 is `2299384de12bc8840655718ec32399565cc67fe7c9ce99237fa5bfe232b1a2c7`. DRC shorts and clearances describe the modeled copper. The fabrication and physical checks remain open.
+
+## Reproduced inboard routing trial
+
+A 0.140 mm shift in Y and 0.010 mm shift in X from the preceding inboard position cleared the motor-phase via. U_IB is at (7.660, −3.380) on the underside. Its positive and negative inputs are 7.032 and 4.382 mm from their respective shunt terminals. The driver and shunt stay at their draft positions.
+
+The 0.30 mm V1V1 trunk now goes around the amplifier. SLEEP uses its existing MCU and driver barrels and a relocated 10 kΩ pull-down. Independent KiCad checks kept all three SLEEP terminals together. The new phase-B negative sense route runs 13.513 mm on 0.20 mm copper, down from 57.291 mm. One 0.60 mm via with a 0.30 mm drill replaces three obsolete sense vias. The winding and sense copper share 0.000000 mm² outside the shunt land. Cutting only the new via reopened exactly one B_PLUS connection.
+
+| Refilled board | Open joins | Short findings | Copper clearance findings |
+| --- | ---: | ---: | ---: |
+| Compact control | 13 | 0 | 0 |
+| Inboard trial after the negative sense connection | 17 | 0 | 0 |
+| Same trial after cutting its sense via | 18 | 0 | 0 |
+
+All ten moved supplier lands matched the two native tscircuit footprints to 0.000001 mm. The amplifier mesh clears the fastened enclosure by 2.940 mm and the pull-down's complete supplier envelope by 2.025 mm. The same 37 closed-case connector motions passed with the trial components included. The test reused the JST housing and tool travel solids from two earlier exports of identical source. Their vertex sets, bounds, face counts and volumes agreed. Physical cable fit and rear fastener engagement remain unverified.
+
+Four joins account for the difference from the control. The amplifier still needs two 3.3 V joins, one ground join and its output connection. Both boards also have two open B_DRV_PLUS joins. The driver has an existing 0.45 mm escape to a through via at (1.837512, −11.433001). In the sampled inboard geometry, the shunt's driver-side land had no clear route to that via and no screened site for a new 0.60 mm off-pad via. The next layout pass must give this land room for both the winding and its independent sense pickup.
+
+The [replay script](../../experiments/phase-b-inboard/replay.py) and [placement and copper changes](../../experiments/phase-b-inboard/routing.json) reproduce the trial on a separate copy. Use the compact control PCB exported with circuit-json-to-kicad 0.0.284 and its matching project file from the same directory. From the study directory, run the commands below with KiCad 10.0.8 and its Python pcbnew bindings. The script checks the input and output lands and copper and requires a new output directory.
+
+```sh
+/usr/bin/python3 experiments/phase-b-inboard/replay.py /path/to/control/compact.kicad_pcb /tmp/nema14-jst-inboard
+kicad-cli pcb drc --refill-zones --severity-all --format json -o /tmp/nema14-jst-inboard/drc.json /tmp/nema14-jst-inboard/compact.kicad_pcb
+```
+
+The replay reproduced the 17 open joins, zero DRC violations of error severity outside those opens, and 522 warnings on the trial. Those warnings include silkscreen, library-footprint and dangling-copper findings. The trial is excluded from the default PCB, manufacturing outputs and public preview.
