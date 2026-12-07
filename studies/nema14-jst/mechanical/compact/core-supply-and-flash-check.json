@@ -1,0 +1,235 @@
+{
+  "parent": "3da01482ff27f2e80725e8d43ebff792bffdf943",
+  "board_sha256": "51b187209f0a83a97ff89050de857dd175481664de2d36c2b2a1ab3a16260c5b",
+  "development_only": true,
+  "V1V1_U_MCU_VREG_OUT_to_existing_DVDD_barrel": {
+    "width_mm": 0.28,
+    "length_mm": 2.6932,
+    "layer": "top",
+    "points_mm": [
+      [
+        3.422494,
+        1.777715
+      ],
+      [
+        2.804785,
+        1.777715
+      ],
+      [
+        2.6225,
+        1.96
+      ],
+      [
+        2.6225,
+        3.7777
+      ]
+    ]
+  },
+  "QSPI_SD3_ordered_tracks": [
+    {
+      "width_mm": 0.16,
+      "length_mm": 1.55175,
+      "layer": "top",
+      "points_mm": [
+        [
+          3.422494,
+          4.177507
+        ],
+        [
+          4,
+          4.2
+        ],
+        [
+          4.04,
+          4.2
+        ],
+        [
+          4.68,
+          4.88
+        ]
+      ]
+    },
+    {
+      "width_mm": 0.16,
+      "length_mm": 9.53891,
+      "layer": "inner1",
+      "points_mm": [
+        [
+          4.68,
+          4.88
+        ],
+        [
+          6.16,
+          2.84
+        ],
+        [
+          6.16,
+          1.64
+        ],
+        [
+          4.32,
+          -3.88
+        ]
+      ]
+    },
+    {
+      "width_mm": 0.16,
+      "length_mm": 5.74992,
+      "layer": "top",
+      "points_mm": [
+        [
+          4.32,
+          -3.88
+        ],
+        [
+          4.12,
+          -4.08
+        ],
+        [
+          4.1,
+          -4.1
+        ],
+        [
+          3.8,
+          -4.4
+        ],
+        [
+          0.1,
+          -4.4
+        ],
+        [
+          0.1,
+          -5.0
+        ],
+        [
+          -0.0,
+          -5.1
+        ],
+        [
+          -0.4,
+          -5.1
+        ],
+        [
+          -0.547289,
+          -5.190944
+        ]
+      ]
+    }
+  ],
+  "QSPI_SD3_barrels": [
+    {
+      "net": "QSPI_SD3",
+      "at": [
+        4.68,
+        4.88
+      ],
+      "outer": 0.6,
+      "hole": 0.3
+    },
+    {
+      "net": "QSPI_SD3",
+      "at": [
+        4.32,
+        -3.88
+      ],
+      "outer": 0.6,
+      "hole": 0.3
+    }
+  ],
+  "USB_escape_reference_screen": {
+    "inner1_complete_rectangle_xyxy_mm": [
+      2.95,
+      1.93,
+      5.8,
+      2.83
+    ],
+    "area_mm2": 2.565,
+    "covered_0p16_mm_traces_from_x3p42_to5p8_at_y_mm": [
+      2.177511,
+      2.577561
+    ],
+    "scope": "Ground coverage at the two MCU launches only. Actual PCB USB data nets still open."
+  },
+  "independent_electrical": {
+    "connected_nets": 61,
+    "total_nets": 70,
+    "missing_joins": 10,
+    "plotted_open_nets_and_island_counts": {
+      "QSPI_SD0": 2,
+      "MCU_DP": 2,
+      "MCU_DM": 2,
+      "BUZZER_PWM": 2,
+      "ENABLE_N": 2,
+      "TEMP_SCL": 2,
+      "LED_B": 2,
+      "BUCK_SW": 2,
+      "B_DRV_PLUS": 3
+    },
+    "native_short_count": 0,
+    "native_copper_clearance_errors": 0,
+    "plotted_shorted_groups": [],
+    "plotted_clearance_errors": [],
+    "plated_and_nonplated_drills": {
+      "plated": 211,
+      "nonplated": 6
+    },
+    "drill_mismatches": [],
+    "kicad_refilled_0p284_error_violations": 0,
+    "kicad_warnings": 526,
+    "previously_joined_groups_lost": [],
+    "silkscreen_affected_lands": {
+      "top": 49,
+      "bottom": 12
+    }
+  },
+  "fault_controls": {
+    "remove_regulator_link": {
+      "missing_joins": 11,
+      "open_nets": [
+        "QSPI_SD0",
+        "V1V1",
+        "MCU_DP",
+        "MCU_DM",
+        "BUZZER_PWM",
+        "ENABLE_N",
+        "TEMP_SCL",
+        "LED_B",
+        "BUCK_SW",
+        "B_DRV_PLUS"
+      ],
+      "shorts": 0,
+      "clearances": 0
+    },
+    "remove_flash_barrel": {
+      "missing_joins": 11,
+      "open_nets": [
+        "QSPI_SD0",
+        "QSPI_SD3",
+        "MCU_DP",
+        "MCU_DM",
+        "BUZZER_PWM",
+        "ENABLE_N",
+        "TEMP_SCL",
+        "LED_B",
+        "BUCK_SW",
+        "B_DRV_PLUS"
+      ],
+      "shorts": 0,
+      "clearances": 0
+    }
+  },
+  "component_and_mechanical_checks": {
+    "NEMA14_WAGO_refs": 106,
+    "assigned_pins": 336,
+    "fitted": 96,
+    "closed_case_sweeps": 37,
+    "named_scene_nodes": 112,
+    "preview_glb_sha256": "31d9fbc7ce322709415c3dea5406f87156c8d3c5027c681c5ec1a72f352c62dd",
+    "source_schematic_copper_pin_and_body_coordinates_preserved": true
+  },
+  "limits": "The core-supply connection establishes DC continuity. It does not qualify supply transients, heat, flash timing, motor returns or USB reference across the board. Seventeen of 59 placement checks fail.",
+  "legacy_exporter_0p230_refilled_error_categories": {
+    "copper_edge_clearance": 52,
+    "items_not_allowed": 3
+  }
+}
