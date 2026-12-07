@@ -92,8 +92,15 @@ export function addReviewedCopper(board: AnyCircuitElement[], saved: ReviewedCop
     if (t.sourceBranch) trace.source_trace_id = branchIds.get(t.sourceBranch)!
     board.push(trace)
   }
+  const minPadDiameter = sourceBoard?.min_via_pad_diameter
+  const drillDiameter = sourceBoard?.min_via_hole_diameter
+  if (minPadDiameter !== 0.45 || drillDiameter !== 0.30) {
+    throw Error("Expected the compact through-via rules of 0.45 mm minimum pad and 0.30 mm drill")
+  }
   for (const [i, v] of saved.vias.entries()) {
-    if (v.outer !== .6 || v.hole !== .3) throw Error("Unreviewed through-via dimensions")
+    if (!Number.isFinite(v.outer) || v.outer < minPadDiameter || v.hole !== drillDiameter) {
+      throw Error(`Invalid ${v.net} through via: pad ${v.outer} mm, drill ${v.hole} mm`)
+    }
     const via: PcbVia = { type: "pcb_via", pcb_via_id: "compact_routed_via_" + i, x: v.at[0], y: v.at[1], outer_diameter: v.outer, hole_diameter: v.hole,
       layers: ["top", "inner1", "inner2", "bottom"], topmost_drill_layer: "top", bottommost_drill_layer: "bottom", through_hole: true, tented_on_top: true, tented_on_bottom: true, ...identity(v.net) }
     board.push(via)

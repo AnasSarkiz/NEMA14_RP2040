@@ -97,11 +97,14 @@ for i,t in enumerate(saved['tracks']):
     assert r['source_net_id']==nets_by_name[t['net']]
     assert all(p['route_type']=='wire' and p['layer']==t['layer'] and p['width']==t['width'] for p in r['route'])
     assert [[p['x'],p['y']] for p in r['route']]==t['points']
+assert (pcb['min_via_pad_diameter'], pcb['min_via_hole_diameter']) == (0.45, 0.30)
 vias=types(board,'pcb_via')
 assert len(vias)==len(saved['vias'])
 for v,w in zip(vias,saved['vias']):
     assert [v['x'],v['y']]==w['at'] and v['source_net_id']==nets_by_name[w['net']]
-    assert (v['hole_diameter'],v['outer_diameter'])==(.3,.6)
+    assert (v['outer_diameter'], v['hole_diameter']) == (w['outer'], w['hole'])
+    assert math.isfinite(v['outer_diameter']) and v['outer_diameter'] >= pcb['min_via_pad_diameter']
+    assert v['hole_diameter'] == pcb['min_via_hole_diameter']
     assert v['layers']==['top','inner1','inner2','bottom'] and v['through_hole']
 pours = {p['pcb_copper_pour_id']: p for p in types(board, 'pcb_copper_pour')}
 expected_layers = [shape.get('layer', 'inner1') for shape in saved['plane']]
