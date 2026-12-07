@@ -11,7 +11,7 @@ const drawingReferences: Record<"top" | "bottom", readonly string[]> = {
   ],
   bottom: [
     "Q_STATUS_B", "R_BUZZER_GATE", "R_PD_CFG", "R_STATUS_B", "R_STATUS_PD_B",
-    "R_USB_SENSE_H", "C_USB", "R_BOOT",
+    "R_USB_SENSE_H", "C_USB", "R_BOOT", "C_IA",
   ],
 }
 

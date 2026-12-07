@@ -14,9 +14,11 @@ Native PCB copper, four-layer Gerber and Excellon readback, and independently re
 
 C_IO49 sits beside the RP2040. The pin-to-pin Manhattan distance from the capacitor to IOVDD49 fell from 18.535 to 3.320 mm against a 3.5 mm target. The capacitor reaches the existing local supply barrel through 3.304 mm of 0.25 mm top copper. Its ground trace is 0.531 mm to a 0.45 mm pad with a 0.30 mm drill. The obsolete supply barrel and its 4.205 mm branch were removed. Cutting either new connection in separate copies isolated its capacitor terminal. [Placement and copper measurements](rp2040-io49-bypass-check.json)
 
+The phase-A current-sense amplifier bypass C_IA sits on the underside. Supply pin spacing fell from 5.832 to 2.958 mm against a 3 mm target. Ground pin spacing increased from 3.772 to 4.952 mm against a 5 mm target. Its 0.25 mm supply and ground branches measure 0.889 and 0.601 mm. Each independent branch cut isolated its intended capacitor terminal. Moving the SWCLK via 0.080 mm and using a 0.45 mm pad with the original 0.30 mm drill cleared the supply pad. C_IA is locator 9 on the underside assembly drawing. [Placement, copper and fault tests](phase-a-bypass-locality.json)
+
 The PD supply connects U_PD.VHV, R_PD.pin2 and C_PD.pin1 through the retained top, bottom and inner1 copper. Removing a redundant branch and one through via reduced total authored PD_VHV trace length from 96.273 to 24.306 mm. The other nets retain their original trace geometry.
 
-The 228 through vias have 0.30 mm drills. Twenty-nine use 0.45 mm pads and 199 use 0.60 mm pads. All 912 nominal layer rings passed Gerber and drill readback. The minimum nominal ring is 0.075 mm.
+The 228 through vias have 0.30 mm drills. Thirty use 0.45 mm pads and 198 use 0.60 mm pads. All 912 nominal layer rings passed Gerber and drill readback. The minimum nominal ring is 0.075 mm.
 
 The MCU-to-flash SD3 route measures 16.040 mm across two vias. It clears the USB reference corridor. The first trial split the ground beneath the MCU data exits. The final inner1 fill connects that region along two clear paths, and the drilled Gerbers show zero floating inner-layer copper regions. Both RP2040 data pad exits retain continuous reference to the series resistors.
 
@@ -26,9 +28,9 @@ Both MCU-side data exits remain fully referenced. The manufacturing plots now sh
 
 The primary D+ and D− traces measure 9.564 and 10.934 mm. Their minimum edge gap is 0.163 mm. Differential impedance requires the selected fabrication stackup.
 
-Refilled KiCad reports zero errors, zero unconnected items and 414 warnings. The 96 fitted bodies have a minimum nominal separation of 0.448 mm. All 37 connector, tool and harness motion checks pass in the model.
+Refilled KiCad reports zero errors, zero unconnected items and 417 warnings. The 96 fitted bodies have a minimum nominal separation of 0.448 mm. All 37 connector, tool and harness motion checks pass in the model.
 
-Electrical release remains open. Only 47 of 59 component placement targets pass. Each current-sense resistor still needs a full-width 0.60 mm return to the A4988 exposed pad. USB ground coverage, impedance, drill registration and the via-in-pad and stencil process require further work. The rear motor interface and actual cable fit require bench measurements.
+Electrical release remains open. Only 48 of 59 component placement targets pass. Each current-sense resistor still needs a full-width 0.60 mm return to the A4988 exposed pad. USB ground coverage, impedance, drill registration and the via-in-pad and stencil process require further work. The rear motor interface and actual cable fit require bench measurements.
 
 ### Earlier copper checkpoints
 
