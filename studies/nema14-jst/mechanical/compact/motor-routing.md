@@ -12,13 +12,15 @@ The full GLB comes from `assembly.circuit.json` through the project’s `circuit
 
 Native PCB copper, four-layer Gerber and Excellon readback, and independently refilled KiCad agree on **70 of 70 nets connected, 336 assigned terminals, and zero shorts**. The new flash routes connect MCU and memory using the original placements. The ground plane includes a 0.45 mm-wide bridge. The manufacturing plots contain no floating inner-layer copper. All 38 isolated lands correspond to the 36 unconnected IC contacts and two JST mechanical anchors. [Flash and ground routing](flash-routing.json) · [Manufacturing plot measurements](cam-readback.json)
 
-The USB data routes now run on the two outer layers. Rerouting the two primary paths removed four through vias. The 227 remaining vias have 0.30 mm drills. Twenty-four use 0.45 mm pads and 203 use 0.60 mm pads. All 908 layer rings passed plot readback. The smallest ring is 0.075 mm nominal. JLCPCB lists 0.15 mm as the preferred difference between via pad and drill diameters for multilayer boards. Qualification still depends on the selected stack and exposed-pad process. [Published manufacturing capabilities](https://jlcpcb.com/capabilities/pcb-capabilities)
+The PD supply connects U_PD.VHV, R_PD.pin2 and C_PD.pin1 through the retained top, bottom and inner1 copper. Removing a redundant branch and one through via reduced total authored PD_VHV trace length from 96.273 to 24.306 mm. The other nets retain their original trace geometry.
 
-The RP2040 D+ and D− pad exits now have continuous adjacent ground all the way to their series resistors. Moving part of the inner1 flash SD2 track by 0.158 mm made room to extend the existing ground plane under both pad centers. Across both USB nets and their MCU-side branches, the fresh drilled plots show 34 of 46 fully supported segments and 6.131 mm of centerline without confirmed adjacent ground. All remaining gaps are on the connector side of the resistors. The same full plated-hole method gave 32 of 46 and 6.182 mm before this change. [Segment measurements](plotted-usb-reference.json)
+The 226 remaining vias have 0.30 mm drills. Twenty-four use 0.45 mm pads and 202 use 0.60 mm pads. All 904 nominal layer rings passed Gerber and drill readback. The minimum nominal ring is 0.075 mm.
+
+Restoring 2.831 mm² of inner2 ground under the USB protection traces reduced unsupported centerline from 6.131 mm to 5.667 mm. The drilled Gerbers show 35 of 46 fully supported USB segments. Both RP2040 data pad exits retain continuous reference up to the series resistors. [USB measurements](plotted-usb-reference.json)
 
 The primary D+ and D− traces measure 9.564 and 10.934 mm. Their minimum edge gap is 0.163 mm. Differential impedance requires the selected fabrication stackup.
 
-Refilled KiCad reports zero errors, zero unconnected items and 417 warnings. The 96 fitted bodies have a minimum nominal separation of 0.448 mm. All 37 connector, tool and harness motion checks pass in the model.
+Refilled KiCad reports zero errors, zero unconnected items and 415 warnings. The 96 fitted bodies have a minimum nominal separation of 0.448 mm. All 37 connector, tool and harness motion checks pass in the model.
 
 Electrical release remains open. Only 46 of 59 component placement targets pass. Each current-sense resistor still needs a full-width 0.60 mm return to the A4988 exposed pad. USB ground coverage, impedance, drill registration and the via-in-pad and stencil process require further work. The rear motor interface and actual cable fit require bench measurements.
 

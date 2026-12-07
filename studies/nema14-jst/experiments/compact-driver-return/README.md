@@ -21,7 +21,7 @@ The independent geometry and Gerber checks found 70 connected terminal nets, 336
 
 ## Reproduce the measured board
 
-From the study directory, run the following with a fresh destination path. The builder checks the original board digest, replays the active copper byte for byte, applies the trial and verifies the resulting digest before writing it.
+Use the [pinned baseline](https://github.com/AnasSarkiz/NEMA14_RP2040/tree/dd7693ca19b82044c626920717cd8ee0233bfccc/studies/nema14-jst) in a separate checkout. From that study directory, run the following with a fresh destination path. The builder checks the original board digest, replays the active copper byte for byte, applies the trial and verifies the resulting digest before writing it.
 
 ```sh
 bun experiments/compact-driver-return/build.ts /tmp/conditional-phase-b.circuit.json
