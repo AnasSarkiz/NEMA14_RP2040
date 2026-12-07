@@ -12,11 +12,13 @@ The full GLB comes from `assembly.circuit.json` through the project’s `circuit
 
 Native PCB copper, four-layer Gerber and Excellon readback, and independently refilled KiCad agree on **70 of 70 nets connected, 336 assigned terminals, and zero shorts**. The new flash routes connect MCU and memory using the original placements. The ground plane includes a 0.45 mm-wide bridge. The manufacturing plots contain no floating inner-layer copper. All 38 isolated lands correspond to the 36 unconnected IC contacts and two JST mechanical anchors. [Flash and ground routing](flash-routing.json) · [Manufacturing plot measurements](cam-readback.json)
 
+C_IO49 sits beside the RP2040. The pin-to-pin Manhattan distance from the capacitor to IOVDD49 fell from 18.535 to 3.320 mm against a 3.5 mm target. The capacitor reaches the existing local supply barrel through 3.304 mm of 0.25 mm top copper. Its ground trace is 0.531 mm to a 0.45 mm pad with a 0.30 mm drill. The obsolete supply barrel and its 4.205 mm branch were removed. Cutting either new connection in separate copies isolated its capacitor terminal. [Placement and copper measurements](rp2040-io49-bypass-check.json)
+
 The PD supply connects U_PD.VHV, R_PD.pin2 and C_PD.pin1 through the retained top, bottom and inner1 copper. Removing a redundant branch and one through via reduced total authored PD_VHV trace length from 96.273 to 24.306 mm. The other nets retain their original trace geometry.
 
-The 228 through vias have 0.30 mm drills. Twenty-eight use 0.45 mm pads and 200 use 0.60 mm pads. All 912 nominal layer rings passed Gerber and drill readback. The minimum nominal ring is 0.075 mm.
+The 228 through vias have 0.30 mm drills. Twenty-nine use 0.45 mm pads and 199 use 0.60 mm pads. All 912 nominal layer rings passed Gerber and drill readback. The minimum nominal ring is 0.075 mm.
 
-The MCU-to-flash SD3 route now measures 16.301 mm across two vias, down from 17.998 mm. It clears the USB reference corridor. The first trial split the ground beneath the MCU data exits. The final inner1 fill connects that region along two clear paths, and the drilled Gerbers show zero floating inner-layer copper regions. Both RP2040 data pad exits retain continuous reference to the series resistors.
+The MCU-to-flash SD3 route measures 16.040 mm across two vias. It clears the USB reference corridor. The first trial split the ground beneath the MCU data exits. The final inner1 fill connects that region along two clear paths, and the drilled Gerbers show zero floating inner-layer copper regions. Both RP2040 data pad exits retain continuous reference to the series resistors.
 
 The motor-enable signal crosses the USB corridor on the bottom face. Two new 0.45 mm pads have 0.30 mm drills. Its revised branch measures 44.922 mm, up from 38.385 mm. A shorter 42.790 mm alternative split the ground network and was rejected.
 
@@ -24,9 +26,9 @@ Both MCU-side data exits remain fully referenced. The manufacturing plots now sh
 
 The primary D+ and D− traces measure 9.564 and 10.934 mm. Their minimum edge gap is 0.163 mm. Differential impedance requires the selected fabrication stackup.
 
-Refilled KiCad reports zero errors, zero unconnected items and 415 warnings. The 96 fitted bodies have a minimum nominal separation of 0.448 mm. All 37 connector, tool and harness motion checks pass in the model.
+Refilled KiCad reports zero errors, zero unconnected items and 414 warnings. The 96 fitted bodies have a minimum nominal separation of 0.448 mm. All 37 connector, tool and harness motion checks pass in the model.
 
-Electrical release remains open. Only 46 of 59 component placement targets pass. Each current-sense resistor still needs a full-width 0.60 mm return to the A4988 exposed pad. USB ground coverage, impedance, drill registration and the via-in-pad and stencil process require further work. The rear motor interface and actual cable fit require bench measurements.
+Electrical release remains open. Only 47 of 59 component placement targets pass. Each current-sense resistor still needs a full-width 0.60 mm return to the A4988 exposed pad. USB ground coverage, impedance, drill registration and the via-in-pad and stencil process require further work. The rear motor interface and actual cable fit require bench measurements.
 
 ### Earlier copper checkpoints
 

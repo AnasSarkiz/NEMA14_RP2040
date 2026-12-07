@@ -1,12 +1,12 @@
 {
-  "board_sha256": "3348ddc076f47807083904eab4f8f5547fe9898685ab17b41e1ed0f1c4ac2054",
-  "prior_commit": "d8c4228ec995077ed849cb727e901202bc582831",
+  "board_sha256": "aa0c2a634a4932297727d53b934fa83e0e0a1119dd8ffcce438f18e78e6c0707",
+  "prior_commit": "9357e6b2003948efbdaf93ef126cf8ab3e5f7c42",
   "method": "Projection onto drilled Gerber regions assigned exclusively to GND through the plated-hole graph, including connector holes. Internal signal layers have no specified reference. Length sums individual segments, including connector branches.",
   "previous": {
     "segments": 46,
-    "fully_covered_segments": 37,
+    "fully_covered_segments": 39,
     "total_centerline_mm": 39.14170601767829,
-    "unsupported_centerline_mm": 4.673962786150148
+    "unsupported_centerline_mm": 3.714450291393443
   },
   "current": {
     "segments": 46,
@@ -23,10 +23,10 @@
     "impedance_verified": false
   },
   "files": {
-    "In1_Cu.gbr": "c7feac0e47f2b870e778ec927c7f39f8db6db98ab499152ab69a6f6698a97b1b",
-    "In2_Cu.gbr": "83ed853575fe379fe41d1f37a9a14c0cdf3184aa0049fee40c0a6b7274733c26",
-    "drill-L1-L4.drl": "8f9cd2745a1ec16f8d90fa253850fb78ae3a90ed29eeb17cd7d3563ef3075045",
-    "drill_npth.drl": "f5cacd44bd570d1069b4a5a1b703bd681cf281dbff0d11ae03d9670db01fd502"
+    "In1_Cu.gbr": "0c94c506e16a9ad80186cf34be8ac071611c8518f1dfcb58cf7ef6cc04cbb678",
+    "In2_Cu.gbr": "e7e31c3b699c98cf7d6bd38871d479f64455519fe4e48a477dac356edb0d11e5",
+    "drill-L1-L4.drl": "a6669aafee05c97089bbeedc821c97db68146a82e60fcbcbed20e874a2152ec0",
+    "drill_npth.drl": "aa55d3fc2786c03fe1271320c0a53693df1154c511f7abdf219ac64ff6a95c71"
   },
   "routes": {
     "QSPI_SD3": {
@@ -156,6 +156,11 @@
           ]
         }
       ]
+    },
+    "C_IO49_placement_change": {
+      "evidence": "rp2040-io49-bypass-check.json",
+      "flash_SD3_before_mm": 16.300574963678176,
+      "flash_SD3_after_mm": 16.039727024301314
     }
   },
   "independent_direct_through_land_check": true,
@@ -458,7 +463,7 @@
       "full_width_covered": true
     },
     {
-      "trace": "compact_routed_trace_420",
+      "trace": "compact_routed_trace_418",
       "segment": 0,
       "net": "MCU_DP",
       "layer": "top",
@@ -469,7 +474,7 @@
       "full_width_covered": true
     },
     {
-      "trace": "compact_routed_trace_420",
+      "trace": "compact_routed_trace_418",
       "segment": 1,
       "net": "MCU_DP",
       "layer": "top",
@@ -480,7 +485,7 @@
       "full_width_covered": true
     },
     {
-      "trace": "compact_routed_trace_420",
+      "trace": "compact_routed_trace_418",
       "segment": 2,
       "net": "MCU_DP",
       "layer": "top",
@@ -491,7 +496,7 @@
       "full_width_covered": true
     },
     {
-      "trace": "compact_routed_trace_421",
+      "trace": "compact_routed_trace_419",
       "segment": 0,
       "net": "MCU_DM",
       "layer": "top",
@@ -502,7 +507,7 @@
       "full_width_covered": true
     },
     {
-      "trace": "compact_routed_trace_421",
+      "trace": "compact_routed_trace_419",
       "segment": 1,
       "net": "MCU_DM",
       "layer": "top",
@@ -513,7 +518,7 @@
       "full_width_covered": true
     },
     {
-      "trace": "compact_routed_trace_421",
+      "trace": "compact_routed_trace_419",
       "segment": 2,
       "net": "MCU_DM",
       "layer": "top",
@@ -524,7 +529,7 @@
       "full_width_covered": true
     },
     {
-      "trace": "compact_routed_trace_526",
+      "trace": "compact_routed_trace_524",
       "segment": 0,
       "net": "USB_DP",
       "layer": "top",
@@ -535,7 +540,7 @@
       "full_width_covered": false
     },
     {
-      "trace": "compact_routed_trace_526",
+      "trace": "compact_routed_trace_524",
       "segment": 1,
       "net": "USB_DP",
       "layer": "top",
@@ -546,7 +551,7 @@
       "full_width_covered": true
     },
     {
-      "trace": "compact_routed_trace_527",
+      "trace": "compact_routed_trace_525",
       "segment": 0,
       "net": "USB_DM",
       "layer": "top",
@@ -557,7 +562,7 @@
       "full_width_covered": true
     },
     {
-      "trace": "compact_routed_trace_527",
+      "trace": "compact_routed_trace_525",
       "segment": 1,
       "net": "USB_DM",
       "layer": "top",
@@ -568,7 +573,7 @@
       "full_width_covered": true
     },
     {
-      "trace": "compact_routed_trace_527",
+      "trace": "compact_routed_trace_525",
       "segment": 2,
       "net": "USB_DM",
       "layer": "top",
@@ -579,7 +584,7 @@
       "full_width_covered": false
     },
     {
-      "trace": "compact_routed_trace_527",
+      "trace": "compact_routed_trace_525",
       "segment": 3,
       "net": "USB_DM",
       "layer": "top",
@@ -590,7 +595,7 @@
       "full_width_covered": false
     },
     {
-      "trace": "compact_routed_trace_527",
+      "trace": "compact_routed_trace_525",
       "segment": 4,
       "net": "USB_DM",
       "layer": "top",
@@ -601,7 +606,7 @@
       "full_width_covered": true
     },
     {
-      "trace": "compact_routed_trace_527",
+      "trace": "compact_routed_trace_525",
       "segment": 5,
       "net": "USB_DM",
       "layer": "top",
@@ -612,7 +617,7 @@
       "full_width_covered": true
     },
     {
-      "trace": "compact_routed_trace_527",
+      "trace": "compact_routed_trace_525",
       "segment": 6,
       "net": "USB_DM",
       "layer": "top",
@@ -623,7 +628,7 @@
       "full_width_covered": true
     },
     {
-      "trace": "compact_routed_trace_527",
+      "trace": "compact_routed_trace_525",
       "segment": 7,
       "net": "USB_DM",
       "layer": "top",
@@ -634,7 +639,7 @@
       "full_width_covered": true
     },
     {
-      "trace": "compact_routed_trace_527",
+      "trace": "compact_routed_trace_525",
       "segment": 8,
       "net": "USB_DM",
       "layer": "top",
@@ -645,7 +650,7 @@
       "full_width_covered": true
     },
     {
-      "trace": "compact_routed_trace_527",
+      "trace": "compact_routed_trace_525",
       "segment": 9,
       "net": "USB_DM",
       "layer": "top",
@@ -656,7 +661,7 @@
       "full_width_covered": true
     },
     {
-      "trace": "compact_routed_trace_527",
+      "trace": "compact_routed_trace_525",
       "segment": 10,
       "net": "USB_DM",
       "layer": "top",
