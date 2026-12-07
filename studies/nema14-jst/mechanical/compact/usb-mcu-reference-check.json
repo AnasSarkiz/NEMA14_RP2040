@@ -1,0 +1,210 @@
+{
+  "parent_commit": "0056ef8f3d085d89317aae1aef3eeed9d639dc85",
+  "board_sha256": "321ff93ea516254a287857e6c958cbf8fdb5ecd4f005515cbaad3d7f100ed3cf",
+  "changed_native_records": [
+    "compact_ground_0",
+    "compact_routed_trace_38",
+    "compact_routed_trace_39",
+    "compact_routed_via_19"
+  ],
+  "changed_manufacturing_files": [
+    "B_Cu.gbr",
+    "F_Cu.gbr",
+    "In1_Cu.gbr",
+    "In2_Cu.gbr",
+    "drill-L1-L4.drl"
+  ],
+  "identical_after_timestamp_removal": [
+    "B_Fab.gbr",
+    "B_Mask.gbr",
+    "B_Paste.gbr",
+    "B_SilkScreen.gbr",
+    "Edge_Cuts.gbr",
+    "F_Fab.gbr",
+    "F_Mask.gbr",
+    "F_Paste.gbr",
+    "F_SilkScreen.gbr",
+    "drill_npth.drl"
+  ],
+  "step_via": {
+    "from_mm": [
+      4.64,
+      6.56
+    ],
+    "to_mm": [
+      4.7,
+      6.44
+    ],
+    "displacement_mm": 0.134164,
+    "diameter_mm": 0.6,
+    "drill_mm": 0.3,
+    "new_drills": 0
+  },
+  "inner1_ground_bridge": {
+    "authored_width_mm": 0.27,
+    "path_mm": [
+      [
+        3.92,
+        5.962
+      ],
+      [
+        4.112,
+        6.55
+      ],
+      [
+        4.124,
+        6.91
+      ]
+    ],
+    "independent_cross_sections": {
+      "native": {
+        "parent": {
+          "sampled_neck_minimum_mm": 0.191109,
+          "covered_center_samples": 201,
+          "samples": 201,
+          "sampling_length_mm": 0.978753
+        },
+        "candidate": {
+          "sampled_neck_minimum_mm": 0.27,
+          "covered_center_samples": 201,
+          "samples": 201,
+          "sampling_length_mm": 0.978753
+        }
+      },
+      "refilled_kicad": {
+        "parent": {
+          "sampled_neck_minimum_mm": 0,
+          "covered_center_samples": 40,
+          "samples": 201,
+          "sampling_length_mm": 0.978753
+        },
+        "candidate": {
+          "sampled_neck_minimum_mm": 0.269999,
+          "covered_center_samples": 201,
+          "samples": 201,
+          "sampling_length_mm": 0.978753
+        }
+      },
+      "plotted_gerber": {
+        "parent": {
+          "sampled_neck_minimum_mm": 0.191109,
+          "covered_center_samples": 201,
+          "samples": 201,
+          "sampling_length_mm": 0.978753
+        },
+        "candidate": {
+          "sampled_neck_minimum_mm": 0.27,
+          "covered_center_samples": 201,
+          "samples": 201,
+          "sampling_length_mm": 0.978753
+        }
+      }
+    },
+    "kicad_zone_minimum_thickness_mm": 0.25
+  },
+  "usb_full_width_ground": {
+    "native": {
+      "before": 29,
+      "after": 29,
+      "total": 55,
+      "new_full_width_segments": [],
+      "lost_segments": [],
+      "three_esd_segments": {
+        "compact_routed_trace_168#2": {
+          "covered": true,
+          "uncovered_mm2": 0.0
+        },
+        "compact_routed_trace_168#3": {
+          "covered": true,
+          "uncovered_mm2": 0.0
+        },
+        "compact_routed_trace_168#4": {
+          "covered": true,
+          "uncovered_mm2": 0.0
+        }
+      },
+      "missing_relative_to_current_native": []
+    },
+    "refilled_kicad": {
+      "before": 21,
+      "after": 29,
+      "total": 55,
+      "new_full_width_segments": [
+        "compact_routed_trace_447#0",
+        "compact_routed_trace_447#1",
+        "compact_routed_trace_447#2",
+        "compact_routed_trace_448#0",
+        "compact_routed_trace_450#0",
+        "compact_routed_trace_450#1",
+        "compact_routed_trace_450#2",
+        "compact_routed_trace_451#0"
+      ],
+      "lost_segments": [],
+      "three_esd_segments": {
+        "compact_routed_trace_168#2": {
+          "covered": true,
+          "uncovered_mm2": 0.0
+        },
+        "compact_routed_trace_168#3": {
+          "covered": true,
+          "uncovered_mm2": 0.0
+        },
+        "compact_routed_trace_168#4": {
+          "covered": true,
+          "uncovered_mm2": 0.0
+        }
+      },
+      "missing_relative_to_current_native": []
+    },
+    "plotted_gerber_ground_with_plated_via": {
+      "before": 29,
+      "after": 29,
+      "total": 55,
+      "new_full_width_segments": [],
+      "lost_segments": [],
+      "three_esd_segments": {
+        "compact_routed_trace_168#2": {
+          "covered": true,
+          "uncovered_mm2": 0.0
+        },
+        "compact_routed_trace_168#3": {
+          "covered": true,
+          "uncovered_mm2": 0.0
+        },
+        "compact_routed_trace_168#4": {
+          "covered": true,
+          "uncovered_mm2": 0.0
+        }
+      },
+      "missing_relative_to_current_native": []
+    }
+  },
+  "reference_measurement": "Projected USB trace stroke including both end caps against immediately adjacent modeled ground. The plotted ground region must reach a known plated ground barrel. Each neck cross section is perpendicular to its centerline.",
+  "native_shorts": 0,
+  "native_clearance_pass": true,
+  "plotted_terminal_shorted_groups": [],
+  "refilled_kicad_10_0_8_exporter_0_0_284": {
+    "unconnected_items": 8,
+    "other_error_level_violations": 0
+  },
+  "open_nets_by_terminal_island_count": {
+    "QSPI_SD0": 2,
+    "BUZZER_PWM": 2,
+    "ENABLE_N": 2,
+    "TEMP_SCL": 2,
+    "LED_B": 2,
+    "BUCK_SW": 2,
+    "B_DRV_PLUS": 3
+  },
+  "native_terminal_groups_lost": [],
+  "plotted_terminal_groups_lost": [],
+  "fitted_components": 96,
+  "bom_and_placement_files_unchanged": true,
+  "placement_failures": 17,
+  "total_placement_targets": 59,
+  "closed_case_continuous_sweeps": 37,
+  "assembly_model_nodes": 112,
+  "assembly_model_sha256": "43b353a2a217510b596da2170f369f9b1284335b5ee477b6dfa97853fe3356c7",
+  "impedance_verified": false,
+  "manufacturing_qualified": false
+}
