@@ -81,11 +81,18 @@ jobs:
         run: |
           bun mechanical/compact/build-single-sided.ts "$RUNNER_TEMP/single-sided.circuit.json"
           python mechanical/compact/check-single-sided.py "$RUNNER_TEMP/single-sided.circuit.json"
-      - name: Save the single-sided placement and schematic
+      - name: Plot and read back the single-sided candidate
+        run: |
+          python mechanical/compact/test-single-sided-stencil.py
+          python mechanical/compact/check-cam-export.py "$RUNNER_TEMP/single-sided-plots" --board "$RUNNER_TEMP/single-sided.circuit.json" --report-only --require-clean-silkscreen --preserve-joins mechanical/compact/single-sided-connected.json
+          cp "$RUNNER_TEMP/single-sided-plots/cam-readback.json" "$RUNNER_TEMP/single-sided-cam.json"
+      - name: Save the single-sided board and measured plots
         uses: actions/upload-artifact@v4
         with:
           name: single-sided-development-board
-          path: ${{ runner.temp }}/single-sided.circuit.json
+          path: |
+            ${{ runner.temp }}/single-sided.circuit.json
+            ${{ runner.temp }}/single-sided-cam.json
       - name: Rebuild the previous routed checkpoint to check for regressions
         run: npm run source:check
       - name: Check WAGO part parity, compact schematic and physical copper
@@ -158,7 +165,30 @@ jobs:
         with:
           name: single-sided-development-board
           path: ${{ runner.temp }}/single-sided
+      - name: Require verified single-sided manufacturing plots
+        if: ${{ !cancelled() }}
+        run: |
+          python - <<'PYTHON'
+          import hashlib, json, os
+          from pathlib import Path
+          folder = Path(os.environ["RUNNER_TEMP"]) / "single-sided"
+          board = folder / "single-sided.circuit.json"
+          report = json.loads((folder / "single-sided-cam.json").read_text())
+          assert report["input_sha256"] == hashlib.sha256(board.read_bytes()).hexdigest()
+          assert report["surfaces"]["bottom"]["declared_paste_apertures"] == 0
+          print("Open nets in plotted copper:", len(report["open_nets_by_terminal_island_count"]))
+          print("Shorted plotted terminal groups:", report["terminal_shorted_net_groups"])
+          if not report["cam_checks_pass"]:
+              raise SystemExit(1)
+          PYTHON
+      - name: Require electrical placement targets on the single-sided candidate
+        if: ${{ !cancelled() }}
+        run: python scripts/measure-locality.py "$RUNNER_TEMP/single-sided/single-sided.circuit.json" "$RUNNER_TEMP/single-sided-locality.json"
+      - name: Require critical electrical paths on the single-sided candidate
+        if: ${{ !cancelled() }}
+        run: python scripts/check-critical-paths.py "$RUNNER_TEMP/single-sided/single-sided.circuit.json" "$RUNNER_TEMP/single-sided-critical.json" --routed
       - name: Require full continuity and clearance on the single-sided production candidate
+        if: ${{ !cancelled() }}
         run: python scripts/inspect-copper.py "$RUNNER_TEMP/single-sided/single-sided.circuit.json" "$RUNNER_TEMP/single-sided-copper.json"
       - name: Require every assigned terminal, full copper continuity and zero shorts
         run: |

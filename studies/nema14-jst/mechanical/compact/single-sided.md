@@ -8,13 +8,18 @@ The frozen NEMA14 WAGO source has 98 top-side fitted parts, two top-side DNP foo
 
 - 96 fitted top-side parts and zero fitted underneath. The front and back Gerber stencil plots contain 355 and zero paste objects respectively. The two USB receptacles retain their eight through-board shell anchors with top-side paste. Solder fill and the top-only reflow process need assembly review.
 - All 374 physical lands and all 336 assigned terminals are present. The component inventory and every logical pin assignment match the previous compact board. The seven schematic sheets contain 106 symbols with no overlapping symbol boxes.
-- Native placement reports only the two intended 0.72 mm overhangs at the USB mouths. The closest same-side supplier courtyards are 0.020 mm apart. All 4,560 fitted-model bounding-box pairs are separated by at least 0.392 mm nominally. Manufacturing and placement tolerances still need review.
+- Native placement reports only the two intended 0.72 mm overhangs at the USB mouths. The closest same-side courtyards are 0.010 mm apart. The closest conservative pair of fitted-body bounding boxes has 0.450 mm separation across 4,560 pairs. These are nominal dimensions before assembly tolerances.
+- Top reference designators and 35 crowded outlines are on the assembly drawing. The physical top retains the buzzer polarity marks and supplier orientation features. Plotted ink on exposed copper and outside the outline is zero on both faces. The seven bottom probe legends and square ts mark passed readback.
 - The fixed power-USB courtyard overlaps the nominal screw-head circle by 0.120 mm in plan. Its fitted shell bounding box clears the nominal circle by 0.580 mm. Actual head, tool and printed-part tolerances remain open. The roof clears the bulk capacitor by 0.799 mm. Both vertical LED rays are clear. The status LED side ray still hits the PD controller, beginning at 1.079 mm.
 - The 35 mm flat-top enclosure, fixed port coordinates, two PCB holes and four diagonal screws are retained. All 37 modeled connector-motion checks passed. Actual kit plugs and motor rear attachment remain bench checks.
 
 ## Routing checkpoint
 
-Six new 0.16 mm top traces serve I_A_ADC, I_B_ADC, I_B_RAW, SLEEP and VREG. Three nets are fully connected. The independent copper audit found no missing terminals, shorts or clearance violations. It found 67 open nets. KiCad found 260 unconnected items and 528 warnings about silkscreen or library footprints. The placement meets 27 of 59 electrical proximity targets. Single-sided placement, routing, silkscreen and assembly-process qualification remain in development.
+The current candidate has 159 traces and 93 through vias. Both power-USB CC lines have 0.20 mm top copper. The two local ESD pass-through connections also have 0.20 mm top copper. Both ESD-to-connector and both resistor-to-MCU pin-distance targets pass. The dedicated inner1 ground plane is connected to the USB shell anchors and has 54 ground taps. Ground still has 27 separate terminal groups. The six earlier physical connections were recovered on the new placement.
+
+Native copper and Gerber readback agree on 22 fully connected nets and 48 still open. Neither check found a short or copper-clearance violation. Every via drill is 0.30 mm. There are 72 vias with 0.60 mm pads and 21 with 0.45 mm pads. All 372 annular rings and all 93 drills matched the plots. The minimum nominal annulus is 0.075 mm and needs fabrication-process acceptance.
+
+KiCad found 160 unconnected items and 116 supplier-footprint library warnings. It reported zero copper and silkscreen DRC violations. The placement meets 45 of 59 electrical targets. Remaining work includes the two 0.60 mm driver sense returns, crystal and flash placement, power distribution and the complete USB data pair. The current ground-reference screen covers just the two fitted ESD bridge segments. Controlled impedance, the selected four-layer stack, stencil and actual assembly require qualification.
 
 Run these commands from the study directory to reproduce the candidate and its checks.
 

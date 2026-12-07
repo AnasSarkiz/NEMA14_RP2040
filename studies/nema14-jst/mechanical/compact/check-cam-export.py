@@ -33,10 +33,12 @@ parser.add_argument(
 parser.add_argument("--report-only", action="store_true", help="Write the measured release result for the separate CI release job")
 parser.add_argument("--require-clean-silkscreen", action="store_true", help="Reject ink on exposed lands or outside the board, including in report mode")
 parser.add_argument("--preserve-joins", type=Path, help="Fail if plotted copper disconnects a reference terminal group")
+parser.add_argument("--board", type=Path, default=Path("mechanical/compact/board.circuit.json"),
+                    help="Freshly built compact Circuit JSON to plot and measure")
 args = parser.parse_args()
 plot_dir = args.output_directory.resolve()
 plot_dir.mkdir(parents=True, exist_ok=False)
-source = Path("mechanical/compact/board.circuit.json")
+source = args.board
 sys.path.insert(0, str(Path("scripts").resolve()))
 native_checks = runpy.run_path("scripts/inspect-copper.py")
 pad_shape = native_checks["pad_shape"]
@@ -391,7 +393,9 @@ def plane_areas(outline):
             "stencil_and_mask_screen": mask_and_stencil(mask, paste, [
                 (pcs[p["pcb_component_id"]] + "." + pp[p["pcb_port_id"]]["name"], pad_shape(p))
                 for p in expected
-            ]),
+            ], bare_side=projected.is_empty and not any(
+                r["layer"] == layer and not r.get("do_not_place") for r in rows("pcb_component")
+            )),
             "open_lands_checked": len(expected),
             "insufficient_mask_coverage": absent,
             "via_drills_exposed_by_mask": violations,

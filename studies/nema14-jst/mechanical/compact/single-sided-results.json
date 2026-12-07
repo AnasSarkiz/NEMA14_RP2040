@@ -35,13 +35,13 @@
     "Component J_DATA extends outside board boundaries by 0.72mm. Try moving it 0.72mm down to fit within the board edge."
   ],
   "closest_same_face_courtyard_mm": [
-    0.02000600000000929,
-    "U_PD",
-    "C_PD"
+    0.010003899999979637,
+    "U_IA",
+    "C_BUZZER"
   ],
   "closest_fitted_model_bounding_boxes_mm": [
-    0.3922714999999908,
-    "D_PWR",
+    0.44998729999992904,
+    "C_BUCK_IN",
     "C_ESD"
   ],
   "minimum_top_courtyard_to_screw_envelope_mm": [
@@ -49,26 +49,220 @@
     "J_PD"
   ],
   "native_copper": {
-    "input_sha256": "13e2cd2e9b23070bcc5f4acc13bea65b38d13b7e4de167866af75daca79c3fb1",
-    "pcb_traces": 6,
-    "pcb_vias": 0,
+    "pcb_traces": 159,
+    "pcb_vias": 93,
     "geometric_clearance_pass": true,
-    "endpoint_coverage_pass": true
+    "endpoint_coverage_pass": true,
+    "input_sha256": "5035c97744d790c0b632d1f26da217e24bb0f00b5cee2a84bd0b22fe5dc68d36"
   },
   "shorts": 0,
   "clearance_violations": 0,
-  "open_nets": 67,
-  "kicad_unconnected_items": 260,
+  "open_nets": 48,
+  "kicad_unconnected_items": 160,
   "kicad_violations_by_type": {
-    "silk_edge_clearance": 14,
-    "lib_footprint_issues": 116,
-    "silk_overlap": 199,
-    "silk_over_copper": 199
+    "lib_footprint_issues": 116
   },
-  "locality_targets_met": 27,
+  "locality_targets_met": 45,
   "locality_targets_total": 59,
   "fabrication_ready": false,
   "power_usb_body_to_nominal_screw_circle_mm": 0.58,
   "continuous_connector_sweeps_clear": 37,
-  "bulk_capacitor_to_roof_mm": 0.799
+  "bulk_capacitor_to_roof_mm": 0.799,
+  "via_pad_mm_counts": {
+    "0.6": 72,
+    "0.45": 21
+  },
+  "via_drill_mm": 0.3,
+  "ground_terminal_islands": 27,
+  "gerber": {
+    "open_nets": 48,
+    "shorted_groups": [],
+    "clearance_errors": [],
+    "drill_mismatches": [],
+    "through_via_plots": {
+      "design_pad_min_mm": 0.45,
+      "circular_plated_drill_mm": 0.3,
+      "via_count": 93,
+      "matched_drills": 93,
+      "complete_nominal_rings_by_layer": {
+        "top": 93,
+        "inner1": 93,
+        "inner2": 93,
+        "bottom": 93
+      },
+      "errors": []
+    },
+    "surface_checks": {
+      "top": {
+        "ink_on_exposed_copper_mm2": 0.0,
+        "ink_outside_outline_mm2": 0.0,
+        "fitted_lands_without_paste": {},
+        "dnp_lands_with_paste": {}
+      },
+      "bottom": {
+        "ink_on_exposed_copper_mm2": 0.0,
+        "ink_outside_outline_mm2": 0.0,
+        "fitted_lands_without_paste": {},
+        "dnp_lands_with_paste": {}
+      }
+    }
+  },
+  "electrical_locality_failures": [
+    {
+      "from": "R_SHUNT_A.pin1",
+      "to": "U_DRV.OUT1A",
+      "actual_mm": 10.580256,
+      "target_mm": 8
+    },
+    {
+      "from": "C_IA.pin1",
+      "to": "U_IA.VS",
+      "actual_mm": 4.046874,
+      "target_mm": 3
+    },
+    {
+      "from": "R_SHUNT_B.pin1",
+      "to": "U_DRV.OUT2A",
+      "actual_mm": 11.8395,
+      "target_mm": 8
+    },
+    {
+      "from": "C_IO1.pin1",
+      "to": "U_MCU.IOVDD1",
+      "actual_mm": 9.849749,
+      "target_mm": 3.5
+    },
+    {
+      "from": "C_IO10.pin1",
+      "to": "U_MCU.IOVDD10",
+      "actual_mm": 6.669949,
+      "target_mm": 3.5
+    },
+    {
+      "from": "C_BULK.pin1",
+      "to": "U_DRV.VBB1",
+      "actual_mm": 15.263932,
+      "target_mm": 12
+    },
+    {
+      "from": "C_BUCK_IN.pin1",
+      "to": "U_BUCK.VIN",
+      "actual_mm": 4.002497,
+      "target_mm": 4
+    },
+    {
+      "from": "C_BUCK_OUT2.pin1",
+      "to": "L_BUCK.pin2",
+      "actual_mm": 6.844954,
+      "target_mm": 5
+    },
+    {
+      "from": "C_PD.pin1",
+      "to": "U_PD.VHV",
+      "actual_mm": 5.489788,
+      "target_mm": 4
+    },
+    {
+      "from": "U_FLASH.CLK",
+      "to": "U_MCU.QSPI_SCLK",
+      "actual_mm": 14.576531,
+      "target_mm": 8
+    },
+    {
+      "from": "Y_MCU.pin1",
+      "to": "U_MCU.XIN",
+      "actual_mm": 9.96003,
+      "target_mm": 4
+    },
+    {
+      "from": "R_XOUT.pin1",
+      "to": "U_MCU.XOUT",
+      "actual_mm": 13.172095,
+      "target_mm": 3
+    },
+    {
+      "from": "R_XOUT.pin2",
+      "to": "Y_MCU.pin3",
+      "actual_mm": 3.002247,
+      "target_mm": 3
+    },
+    {
+      "from": "C_XIN.pin1",
+      "to": "Y_MCU.pin1",
+      "actual_mm": 8.179799,
+      "target_mm": 3
+    }
+  ],
+  "power_usb_cc_route_mm": {
+    "PD_CC2": 6.521378,
+    "PD_CC1": 10.224278
+  },
+  "usb_esd_lands": [
+    {
+      "net": "USB_DP",
+      "pins": [
+        "U_ESD.DP1",
+        "U_ESD.DP2"
+      ],
+      "same_layer_width_mm": 0.2,
+      "layer": "top"
+    },
+    {
+      "net": "USB_DM",
+      "pins": [
+        "U_ESD.DM1",
+        "U_ESD.DM2"
+      ],
+      "same_layer_width_mm": 0.2,
+      "layer": "top"
+    }
+  ],
+  "usb_esd_and_series_placement": [
+    {
+      "a": "R_DM",
+      "pa": "pin1",
+      "b": "U_MCU",
+      "pb": "USB_DM",
+      "limit": 3,
+      "weight": 8,
+      "distance_l1_mm": 2.087705,
+      "straight_distance_mm": 1.495926,
+      "pass": true
+    },
+    {
+      "a": "R_DP",
+      "pa": "pin1",
+      "b": "U_MCU",
+      "pb": "USB_DP",
+      "limit": 3,
+      "weight": 8,
+      "distance_l1_mm": 1.892119,
+      "straight_distance_mm": 1.390916,
+      "pass": true
+    },
+    {
+      "a": "U_ESD",
+      "pa": "DM1",
+      "b": "J_DATA",
+      "pb": "DM1",
+      "limit": 7,
+      "weight": 6,
+      "distance_l1_mm": 4.372545,
+      "straight_distance_mm": 3.327827,
+      "pass": true
+    },
+    {
+      "a": "U_ESD",
+      "pa": "DP1",
+      "b": "J_DATA",
+      "pb": "DP1",
+      "limit": 7,
+      "weight": 6,
+      "distance_l1_mm": 6.772337,
+      "straight_distance_mm": 5.278649,
+      "pass": true
+    }
+  ],
+  "local_ground_stitches": 54,
+  "inner1_ground_mm2": 873.26
 }

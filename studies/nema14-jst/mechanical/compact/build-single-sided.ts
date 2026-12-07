@@ -5,6 +5,8 @@ import { addReviewedCopper } from "./reviewed-copper"
 import copper from "./single-sided-copper"
 import Board from "../../controller"
 import { prepareSchematic } from "./prepare-schematic"
+import { singleSidedAssemblyLegend } from "./single-sided-legend"
+import { trimUsbFrontSilkscreen } from "./usb-front-silkscreen"
 import { singleSidedStencil } from "./single-sided-stencil"
 
 const path = process.argv[2]
@@ -14,7 +16,8 @@ circuit.pcbRoutingDisabled = true
 circuit._featureMspSchematicTraceRouting = false
 circuit.add(Board())
 await circuit.renderUntilSettled()
-const board = singleSidedStencil(prepareSchematic(circuit.getCircuitJson()))
+const board = singleSidedAssemblyLegend(singleSidedStencil(prepareSchematic(circuit.getCircuitJson())))
+trimUsbFrontSilkscreen(board)
 const findings = await runAllPlacementChecks(board, { consolidateOverlaps: false })
 const expected = ["J_DATA", "J_PD"]
 const mouths = findings.filter(f =>
