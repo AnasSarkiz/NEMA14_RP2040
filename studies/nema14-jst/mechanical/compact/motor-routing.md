@@ -14,7 +14,9 @@ Native PCB copper, four-layer Gerber and Excellon readback, and independently re
 
 The 231 through vias have 0.30 mm drills. Twenty-four have 0.45 mm pads and 207 have 0.60 mm pads. All 924 layer rings passed readback. The narrowest nominal annular ring is 0.075 mm. KiCad reports zero unconnected items, zero error-level violations and 417 warnings. The fitted-body model, motor and connector placement match the preceding verified assembly.
 
-Electrical release remains blocked. Only 46 of 59 placement targets and 21 of 55 USB segments pass their respective locality and adjacent ground-reference checks. Both wide current-sense resistor returns to the driver exposed pad still require continuous full-width copper. Fabricator stackup, impedance, drill registration and stencil process qualification remain open. The motor rear interface and physical cable access still require bench verification.
+Six USB segments near the MCU gained a continuous reference on inner1. A 3.402 mm ground trace joins the patch to the existing barrel at (3.44, −3.04) mm. The independent drilled-Gerber measurement found complete coverage under all six newly covered segments. The first pad-end sections still extend beyond the grounded copper. [Direct Gerber projection](plotted-usb-reference.json)
+
+Electrical release remains blocked. Only 46 of 59 placement targets and 27 of 55 USB segments pass their respective locality and adjacent ground-reference checks. Both wide current-sense resistor returns to the driver exposed pad still require continuous full-width copper. Fabricator stackup, impedance, drill registration and stencil process qualification remain open. The motor rear interface and physical cable access still require bench verification.
 
 ### Earlier copper checkpoints
 
