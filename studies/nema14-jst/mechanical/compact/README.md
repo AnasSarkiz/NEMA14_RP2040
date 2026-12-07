@@ -1,5 +1,7 @@
 # NEMA14 JST compact service study
 
+C_IO42 now sits 3.020 mm from the RP2040 IOVDD42 pin by Manhattan distance, within the 3.5 mm placement target. Both capacitor terminals connect through 0.30 mm top copper. All 63 previously connected nets remain complete. The board meets 43 of 59 placement targets. [Native, Gerber and KiCad checks](rp2040-io42-bypass-check.json)
+
 The [two-sided assembly reference map](assembly-review/reference-locators.svg) identifies the parts whose names moved to the fabrication drawing. Both physical silkscreen layers clear all exposed lands. The [exact artwork and copper comparison](reference-artwork-check.json) retains eight missing copper joins across seven nets.
 
 [Phase-A filter and input TVS](phase-a-filter-check.json) · [Bottom markings and silkscreen clearance](bottom-markings-check.json) · [USB protector pad entries](usb-esd-lands-check.json) · [Charge-pump pad connection](charge-pump-check.json) · [RP2040 debug-data probe](debug-data-check.json) · [Motor-voltage divider](vm-divider-check.json) · [Driver mode and reset supply](driver-mode-feed-check.json) · [Regulator input ground return](input-ground-return-check.json) · [Connected status LED supply and fault checks](status-supply-check.json) · [Regulator ground and measured coverage](buck-ground-spreader-check.json) · [Motor assembly and first routed copper](motor-routing.md) · [Closed-case access, tolerances and fit gauge](reach.md) · [Flat-top enclosure, matched Motorcontrol reference views and print checks](flat-top.md)

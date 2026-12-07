@@ -7,7 +7,7 @@ const drawingReferences: Record<"top" | "bottom", readonly string[]> = {
     "C_FLASH", "C_IADC_A", "C_IADC_B", "C_IB", "C_IO49",
     "C_TEMP", "C_VCP", "C_VM_SENSE", "C_VREG_OUT", "D_BUZZER",
     "D_PWR", "Q_STATUS_G", "R_BOOT", "R_DM", "R_FLASH_CS",
-    "R_SHUNT_A", "R_SHUNT_B", "U_FLASH", "U_MCU", "U_TEMP",
+    "R_SHUNT_A", "R_SHUNT_B", "U_FLASH", "U_MCU", "U_TEMP", "C_IO42",
   ],
   bottom: [
     "Q_STATUS_B", "R_BUZZER_GATE", "R_PD_CFG", "R_STATUS_B", "R_STATUS_PD_B",
@@ -45,7 +45,7 @@ export function placeAssemblyReferenceText(records: AnyCircuitElement[]): AnyCir
       anchor_position: part.center, font_size: 0.70, text: String(key) })
     // Keep full names outside the outline in the component-side fabrication drawing.
     result.push({ ...note, pcb_fabrication_note_text_id: "compact_index_" + entry.text,
-      anchor_position: { x: index < 15 ? 26 : -26, y: 14 - (index % 15) * 2 },
+      anchor_position: { x: index < 15 ? 26 : -26, y: 14 - (index < 15 ? index : index - 15) * 2 },
       font_size: 1.20, text: key + " " + entry.text })
   }
   if (seen.size !== drawingReferences.top.length + drawingReferences.bottom.length) {

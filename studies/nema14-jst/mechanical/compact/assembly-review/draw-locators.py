@@ -60,8 +60,9 @@ for side, left in (("top", 30), ("bottom", 665)):
         element("circle", cx=x, cy=y, r=6.4, fill="#113f53", stroke="white", stroke_width=.7)
         label(x, y+3, str(n), 8.4, text_anchor="middle", fill="white")
         key.append((n, ref + (" (DNP)" if part.get("do_not_place") else "")))
+    rows_per_column = max(10, (len(key) + 2) // 3)
     for i, (n, ref) in enumerate(sorted(key)):
-        x, y = left + 198*(i//10), 707 + 17*(i%10)
+        x, y = left + 198*(i//rows_per_column), 707 + 17*(i%rows_per_column)
         label(x, y, f"{n:02}   {ref}", 12.6)
 ET.indent(svg)
 ET.ElementTree(svg).write(folder / "reference-locators.svg", encoding="utf-8", xml_declaration=True)
