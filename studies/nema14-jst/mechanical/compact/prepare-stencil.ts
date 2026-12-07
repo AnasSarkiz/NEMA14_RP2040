@@ -1,4 +1,4 @@
-import type { AnyCircuitElement, PcbSolderPastePill } from "circuit-json"
+import type { AnyCircuitElement, PcbSolderPastePill, PcbSolderPastePolygon } from "circuit-json"
 
 // Development stencil for the populated BOM. The A4988 exposed-pad window is
 // a separate assembly-process decision and is preserved as authored.
@@ -37,5 +37,19 @@ export function prepareCompactStencil(records: AnyCircuitElement[]): AnyCircuitE
   for (const [name,count] of peripheral) {
     if (found.get(name) !== count) throw Error("Review changed peripheral lead geometry on " + name)
   }
-  return records.filter(e => e.type !== "pcb_solder_paste" || !e.pcb_smtpad_id || !noStuff.has(e.pcb_smtpad_id)).concat(additions)
+  // A closed board-space contour preserves oblique rectangular apertures in
+  // plot readers that do not implement Gerber aperture rotation (LR).
+  const explicitContours = records.map((entry): AnyCircuitElement => {
+    if (entry.type !== "pcb_solder_paste" || entry.shape !== "rotated_rect" || entry.ccw_rotation % 90 === 0) return entry
+    const { x, y, width, height, ccw_rotation, shape, ...identity } = entry
+    const angle = ccw_rotation * Math.PI / 180
+    const cosine = Math.cos(angle), sine = Math.sin(angle)
+    const corners = [[-1, -1], [1, -1], [1, 1], [-1, 1]]
+    const points = corners.map(([sx, sy]) => ({
+      x: x + sx * width / 2 * cosine - sy * height / 2 * sine,
+      y: y + sx * width / 2 * sine + sy * height / 2 * cosine,
+    }))
+    return { ...identity, shape: "polygon", points } satisfies PcbSolderPastePolygon
+  })
+  return explicitContours.filter(e => e.type !== "pcb_solder_paste" || !e.pcb_smtpad_id || !noStuff.has(e.pcb_smtpad_id)).concat(additions)
 }

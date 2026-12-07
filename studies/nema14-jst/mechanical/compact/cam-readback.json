@@ -1,5 +1,5 @@
 {
-  "input_sha256": "5992bc03886e537b041424ee353f022b060248f21bbe52e4c8fb186b3d048825",
+  "input_sha256": "686d4422567cc2ce083aabad95f3721d6f584cfc7bb9e1a3a83d49e882df4c78",
   "exporter_version": "0.0.112",
   "reader_version": "1.6.3",
   "scope": "Terminal connectivity reconstructed from the polarity-composited four copper plots and distinct plated drill geometries. Aperture sampling does not qualify track impedance, current capacity, stencil thickness, assembly or a fabrication process.",
@@ -11,12 +11,12 @@
   ],
   "outline_pass": true,
   "distinct_drills": {
-    "plated": 233,
+    "plated": 235,
     "nonplated": 6
   },
   "drill_object_types": {
     "plated": {
-      "Flash": 233,
+      "Flash": 235,
       "Line": 8
     },
     "nonplated": {
@@ -27,13 +27,13 @@
   "through_via_plots": {
     "design_pad_min_mm": 0.45,
     "circular_plated_drill_mm": 0.3,
-    "via_count": 225,
-    "matched_drills": 225,
+    "via_count": 227,
+    "matched_drills": 227,
     "complete_nominal_rings_by_layer": {
-      "top": 225,
-      "inner1": 225,
-      "inner2": 225,
-      "bottom": 225
+      "top": 227,
+      "inner1": 227,
+      "inner2": 227,
+      "bottom": 227
     },
     "errors": []
   },
@@ -41,8 +41,7 @@
   "unseen_source_nets": [],
   "terminal_shorted_net_groups": [],
   "open_nets_by_terminal_island_count": {
-    "QSPI_SD0": 2,
-    "BUCK_SW": 2
+    "QSPI_SD0": 2
   },
   "missing_pins": [],
   "assigned_plotted_ports": 336,
@@ -80,7 +79,7 @@
   "named_region_clearance_errors": [],
   "regions_without_assigned_terminals": {
     "top": 36,
-    "inner1": 30,
+    "inner1": 33,
     "inner2": 0,
     "bottom": 2
   },
@@ -371,10 +370,43 @@
       "layer": "inner1",
       "pins": [],
       "bounds_mm": [
+        3.780731,
+        -7.734094,
+        4.271676,
+        -6.775114
+      ],
+      "reason": "copper island does not belong to one isolated footprint land"
+    },
+    {
+      "layer": "inner1",
+      "pins": [],
+      "bounds_mm": [
         5.443837,
         -7.1404,
-        7.619526,
+        7.579385,
         -5.341858
+      ],
+      "reason": "copper island does not belong to one isolated footprint land"
+    },
+    {
+      "layer": "inner1",
+      "pins": [],
+      "bounds_mm": [
+        4.172712,
+        -6.493491,
+        5.819258,
+        -5.058602
+      ],
+      "reason": "copper island does not belong to one isolated footprint land"
+    },
+    {
+      "layer": "inner1",
+      "pins": [],
+      "bounds_mm": [
+        7.085152,
+        -5.300474,
+        9.108545,
+        -4.279914
       ],
       "reason": "copper island does not belong to one isolated footprint land"
     },
@@ -467,7 +499,7 @@
   "surfaces": {
     "top": {
       "stencil_and_mask_screen": {
-        "mask_openings": 266,
+        "mask_openings": 264,
         "multi_land_mask_openings": [],
         "closest_mask_web_within_0_20_mm": {
           "gap_mm": 0.199619,
@@ -485,7 +517,7 @@
           "0.13": 0,
           "0.20": 27
         },
-        "paste_openings": 256,
+        "paste_openings": 254,
         "limiting_paste_lands": [
           "Q_STATUS_G.pin1"
         ],
@@ -516,11 +548,11 @@
           }
         }
       },
-      "open_lands_checked": 260,
+      "open_lands_checked": 258,
       "insufficient_mask_coverage": [],
       "via_drills_exposed_by_mask": [],
-      "declared_paste_apertures": 256,
-      "native_minus_plotted_paste_mm2": 3.1e-05,
+      "declared_paste_apertures": 254,
+      "native_minus_plotted_paste_mm2": 3e-05,
       "plotted_minus_native_paste_mm2": 5.7e-05,
       "probes_with_paste": [],
       "dnp_lands_with_paste": {},
@@ -534,16 +566,16 @@
     },
     "bottom": {
       "stencil_and_mask_screen": {
-        "mask_openings": 128,
+        "mask_openings": 130,
         "multi_land_mask_openings": [],
         "closest_mask_web_within_0_20_mm": {
           "gap_mm": 0.199822,
           "lands": [
             [
-              "Q_STATUS_B.pin1"
+              "Q_STATUS_B.pin3"
             ],
             [
-              "Q_STATUS_B.pin3"
+              "Q_STATUS_B.pin1"
             ]
           ]
         },
@@ -552,7 +584,7 @@
           "0.13": 0,
           "0.20": 3
         },
-        "paste_openings": 107,
+        "paste_openings": 109,
         "limiting_paste_lands": [
           "Q_BUZZER.pin1"
         ],
@@ -583,12 +615,12 @@
           }
         }
       },
-      "open_lands_checked": 122,
+      "open_lands_checked": 124,
       "insufficient_mask_coverage": [],
       "via_drills_exposed_by_mask": [],
-      "declared_paste_apertures": 107,
-      "native_minus_plotted_paste_mm2": 1.1e-05,
-      "plotted_minus_native_paste_mm2": 1.9e-05,
+      "declared_paste_apertures": 109,
+      "native_minus_plotted_paste_mm2": 1.2e-05,
+      "plotted_minus_native_paste_mm2": 2.1e-05,
       "probes_with_paste": [],
       "dnp_lands_with_paste": {},
       "fitted_lands_without_paste": {},
