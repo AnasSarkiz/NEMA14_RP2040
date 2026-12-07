@@ -6,12 +6,12 @@ const drawingReferences: Record<"top" | "bottom", readonly string[]> = {
     "C_BUZZER", "C_CP", "C_ENCODER", "C_ENCODER_BULK", "C_ESD",
     "C_FLASH", "C_IADC_A", "C_IADC_B", "C_IB", "C_IO49",
     "C_TEMP", "C_VCP", "C_VM_SENSE", "C_VREG_OUT", "D_BUZZER",
-    "D_PWR", "Q_STATUS_G", "R_BOOT", "R_DM", "R_FLASH_CS",
+    "D_PWR", "Q_STATUS_G", "R_DM", "R_FLASH_CS",
     "R_SHUNT_A", "R_SHUNT_B", "U_FLASH", "U_MCU", "U_TEMP", "C_IO42",
   ],
   bottom: [
     "Q_STATUS_B", "R_BUZZER_GATE", "R_PD_CFG", "R_STATUS_B", "R_STATUS_PD_B",
-    "R_USB_SENSE_H", "C_USB",
+    "R_USB_SENSE_H", "C_USB", "R_BOOT",
   ],
 }
 

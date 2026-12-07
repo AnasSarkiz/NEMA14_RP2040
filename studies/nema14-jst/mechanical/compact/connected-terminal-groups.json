@@ -7,6 +7,7 @@
   "adc_join_evidence": "adc-routing-check.json",
   "core_supply_join_evidence": "core-supply-and-flash-check.json",
   "usb_and_clock_evidence": "usb-data-and-clock-check.json",
+  "phase_b_driver_join_evidence": "phase-b-driver-connection.json",
   "groups_by_net": {
     "A_DRV_PLUS": [["U_DRV.OUT1A", "R_SHUNT_A.pin1", "U_IA.IN_POS"]],
     "A_MINUS": [["J_MOTOR.A_MINUS", "U_DRV.OUT1B"]],
@@ -16,6 +17,7 @@
     "BUCK_SW": [["C_BOOTSTRAP.pin2", "U_BUCK.SW"]],
     "BUZZER_GATE": [["Q_BUZZER.pin1", "R_BUZZER_GATE.pin2", "R_BUZZER_PD.pin1"]],
     "BUZZER_SINK": [["BZ1.pin2", "D_BUZZER.anode", "Q_BUZZER.pin2"]],
+    "B_DRV_PLUS": [["U_DRV.OUT2A", "R_SHUNT_B.pin1"]],
     "B_MINUS": [["J_MOTOR.B_MINUS", "U_DRV.OUT2B"]],
     "B_PLUS": [["J_MOTOR.B_PLUS", "R_SHUNT_B.pin2", "U_IB.IN_NEG"]],
     "CP1": [["C_CP.pin1", "U_DRV.CP1"]],
