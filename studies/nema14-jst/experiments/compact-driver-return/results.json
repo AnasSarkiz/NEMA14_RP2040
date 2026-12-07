@@ -1,0 +1,159 @@
+{
+  "baseline_sha256": "673ded60e2a378f013c9d0f914e38937ee503583eda934a0bb626fb9aa736368",
+  "trial_sha256": "db5fafed7cf53fd67fca6a1d5398edf86c2403579e3cd976488d9b01c393be46",
+  "phase_b": {
+    "source": [
+      1.2473905609788354,
+      -12.992515783469129
+    ],
+    "ep": [
+      5.2133822,
+      -11.7119968
+    ],
+    "top": [
+      [
+        1.046636,
+        -12.3
+      ],
+      [
+        1.2473905609788354,
+        -12.992515783469129
+      ]
+    ],
+    "inner1": [
+      [
+        1.24739056,
+        -12.99251578
+      ],
+      [
+        1.61810243,
+        -13.07976748
+      ],
+      [
+        5.2133822,
+        -11.7119968
+      ]
+    ],
+    "length": 4.94853397821274
+  },
+  "best_060_pad_centerline_in_search_mm": 5.19244181358964,
+  "physical_copper": {
+    "layers_checked": [
+      "top",
+      "inner1",
+      "inner2",
+      "bottom"
+    ],
+    "shorts": [],
+    "clearance_violations": [],
+    "hole_trace_violations": [],
+    "drill_spacing_violations": [],
+    "board_edge_violations": [],
+    "screw_keepout_violations": [],
+    "disconnected_nets": [],
+    "missing_terminals": []
+  },
+  "plotted": {
+    "through_via_plots": {
+      "design_pad_min_mm": 0.45,
+      "circular_plated_drill_mm": 0.3,
+      "via_count": 228,
+      "matched_drills": 228,
+      "complete_nominal_rings_by_layer": {
+        "top": 228,
+        "inner1": 228,
+        "inner2": 228,
+        "bottom": 228
+      },
+      "errors": []
+    },
+    "assigned_plotted_ports": 336,
+    "terminal_net_count": 70,
+    "terminal_shorted_net_groups": [],
+    "open_nets_by_terminal_island_count": {},
+    "named_region_clearance_errors": [],
+    "cam_checks_pass": false
+  },
+  "via_pad_counts_mm": {
+    "0.6": 202,
+    "0.45": 26
+  },
+  "via_hole_counts_mm": {
+    "0.3": 228
+  },
+  "mask_exposed_vias": {
+    "top": [
+      "compact_routed_via_227"
+    ],
+    "bottom": []
+  },
+  "local_gerber_measurements": {
+    "route_segments": {
+      "top": {
+        "length_mm": 0.7210273948385493,
+        "design_width_mm": 0.6,
+        "unsupported_after_drills_mm2": 0.0
+      },
+      "inner1": {
+        "length_mm": 4.227506583374192,
+        "design_width_mm": 0.6,
+        "unsupported_after_drills_mm2": 0.0
+      }
+    },
+    "drill_mask_and_paste": {
+      "source": {
+        "F_Mask": {
+          "distance_from_drill_edge_mm": 0.11049699999999874,
+          "overlap_mm2": 0.0,
+          "fraction_of_drill_projection": 0.0
+        },
+        "F_Paste": {
+          "distance_from_drill_edge_mm": 0.24009799999999795,
+          "overlap_mm2": 0.0,
+          "fraction_of_drill_projection": 0.0
+        },
+        "B_Mask": {
+          "distance_from_drill_edge_mm": 1.2138523323891464,
+          "overlap_mm2": 0.0,
+          "fraction_of_drill_projection": 0.0
+        },
+        "B_Paste": {
+          "distance_from_drill_edge_mm": 1.3289153205492832,
+          "overlap_mm2": 0.0,
+          "fraction_of_drill_projection": 0.0
+        }
+      },
+      "exposed_pad": {
+        "F_Mask": {
+          "distance_from_drill_edge_mm": 0.0,
+          "overlap_mm2": 0.07068406052574672,
+          "fraction_of_drill_projection": 1.0000000000000004
+        },
+        "F_Paste": {
+          "distance_from_drill_edge_mm": 0.07398099999999985,
+          "overlap_mm2": 0.0,
+          "fraction_of_drill_projection": 0.0
+        },
+        "B_Mask": {
+          "distance_from_drill_edge_mm": 0.10599700000000033,
+          "overlap_mm2": 0.0,
+          "fraction_of_drill_projection": 0.0
+        },
+        "B_Paste": {
+          "distance_from_drill_edge_mm": 0.23559799999999953,
+          "overlap_mm2": 0.0,
+          "fraction_of_drill_projection": 0.0
+        }
+      }
+    }
+  },
+  "refilled_kicad": {
+    "version": "10.0.8",
+    "severity_counts": {
+      "warning": 417
+    },
+    "unconnected_items": 0
+  },
+  "native_rejection": "via_in_pad_compact_routed_via_227_pcb_smtpad_187",
+  "qualified": false
+}
