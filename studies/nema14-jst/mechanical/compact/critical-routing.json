@@ -1,5 +1,5 @@
 {
-  "board_sha256": "475f412d447667283fb53bab4af84fcd6781b78e0c35c574f6d26bded7d215c0",
+  "board_sha256": "f64f335ac3d61ea82e2c4b6ea25c5b89ebfd5c65100267d3ccad7525c17c9921",
   "placement_only": false,
   "usb_return_path": {
     "routed_traces": 16,
@@ -393,7 +393,7 @@
       "locality_pass": true,
       "placement_corridor_pass": false,
       "routed_width_and_continuity_verified": false,
-      "wide_ground_wire_segments_found": 8
+      "wide_ground_wire_segments_found": 9
     },
     {
       "source": "R_SB.pin2",
@@ -445,13 +445,15 @@
       "engineering_length_target_mm": 5,
       "conflicts": [
         "compact_routed_trace_390",
+        "compact_routed_trace_504",
+        "compact_routed_via_215",
         "pcb_smtpad_338"
       ],
       "corridor_geometry_pass": false,
       "locality_pass": false,
       "placement_corridor_pass": false,
       "routed_width_and_continuity_verified": false,
-      "wide_ground_wire_segments_found": 8
+      "wide_ground_wire_segments_found": 9
     }
   ],
   "return_corridor_screen_pass": false,

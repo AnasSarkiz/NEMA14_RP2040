@@ -1,6 +1,6 @@
 {
-  "parent_commit": "9b2f312f2c4548b8bd817fc05df94190d7bc4faf",
-  "board_sha256": "475f412d447667283fb53bab4af84fcd6781b78e0c35c574f6d26bded7d215c0",
+  "parent_commit": "aeb20eb9307160e19036a9edc9fdb336f8361af8",
+  "board_sha256": "f64f335ac3d61ea82e2c4b6ea25c5b89ebfd5c65100267d3ccad7525c17c9921",
   "additional_join_evidence": "rp2040-core-pin-check.json",
   "sensor_clock_join_evidence": "sensor-clock-check.json",
   "regulator_feedback_join_evidence": "../../experiments/regulator-feedback/results.json",
@@ -610,8 +610,15 @@
         "R_XOUT.pin2",
         "Y_MCU.pin3"
       ]
+    ],
+    "BUZZER_PWM": [
+      [
+        "R_BUZZER_GATE.pin1",
+        "U_MCU.GPIO16"
+      ]
     ]
   },
   "enable_join_evidence": "driver-enable-connection.json",
-  "blue_led_join_evidence": "blue-led-connection.json"
+  "blue_led_join_evidence": "blue-led-connection.json",
+  "buzzer_join_evidence": "buzzer-control-connection.json"
 }

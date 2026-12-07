@@ -1,6 +1,8 @@
 # NEMA14 JST motor assembly and routed copper
 
-![Motor assembly, shaft face and native routed copper](motor-routing.png)
+![Populated board and closed motor assembly](board-assembly.png)
+
+[Top and bottom copper SVG](board-copper.svg)
 
 [Board, motor and harness GLB](nema14-jst-board-motor.glb) · [Exterior assembly GLB](motor-assembly.glb) · [Full native PCB and assembly](assembly.circuit.json) · [PCB circuit JSON](board.circuit.json) · [Parametric motor](motor.scad)
 
@@ -8,9 +10,9 @@ The full GLB comes from `assembly.circuit.json` through the project’s `circuit
 
 ## Copper on the 31.4 mm board
 
-The NEMA14 JST connects 66 of 70 nets. The RP2040 GPIO3 route now reaches the blue status LED driver gate and its pull-down. Removing either of its two new vias disconnects only GPIO3 from that group. A ground stitch across inner-layer copper preserves the ground return after KiCad refills the plane. [Blue status route and fault controls](blue-led-connection.json)
+The NEMA14 JST connects 67 of 70 nets. RP2040 GPIO16 now reaches the buzzer gate resistor on a 0.16 mm trace. Removing any one of its three through vias reopens that connection. The phase-B shunt retains a 0.60 mm ground path. The packaged assembly model has positive nominal body separation for every pair of the 96 fitted components, with a minimum bounding-box clearance of 0.538 mm. A second-inner-layer ground bridge and a ground via preserve all 88 assigned ground terminals after an independent KiCad refill. [Buzzer routing and fault controls](buzzer-control-connection.json)
 
-Native copper, drilled Gerbers and refilled KiCad agree on four missing connections and zero detected shorts or copper-clearance errors. The phase-B amplifier positive input, buck switch node, flash data bit zero and buzzer PWM remain open. [Gerber and drill readback](cam-readback.json) · [Motor driver enable](driver-enable-connection.json) · [Temperature clock](temperature-clock-connection.json) · [Phase-B winding](phase-b-driver-connection.json)
+Native copper, drilled Gerbers and refilled KiCad agree on three missing connections and zero detected shorts or copper-clearance errors. The phase-B amplifier positive input, buck switch node and flash data bit zero remain open. The older pinned export also reports a ground split after refill. The 0.0.284 export preserves all 88 ground terminals. [Gerber and drill readback](cam-readback.json) · [Blue status route](blue-led-connection.json) · [Motor driver enable](driver-enable-connection.json)
 
 All 336 assigned terminals are present and all 96 fitted components match the assembly export. Of 59 placement targets, 44 pass. Adjacent ground covers the full width of 29 of 55 USB data segments. The 90 Ω USB impedance, winding current capability, Kelvin sensing, and fabrication process still require verification. [Placement distances](locality.json) · [Critical paths](critical-routing.json)
 
