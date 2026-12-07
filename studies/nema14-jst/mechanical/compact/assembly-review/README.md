@@ -1,6 +1,6 @@
 # NEMA14 JST assembly review
 
-The compact board has 96 fitted placements across 44 manufacturer and supplier part combinations. There are 53 top-side and 43 bottom-side placements. The seven probe pads, optional encoder and two encoder capacitors are excluded from the fitted BOM. The [verification record](verification.json) identifies the exact compact Circuit JSON by SHA-256.
+The compact board has 96 fitted placements across 44 manufacturer and supplier part combinations. There are 52 top-side and 44 bottom-side placements. The seven probe pads, optional encoder and two encoder capacitors are excluded from the fitted BOM. The [verification record](verification.json) identifies the exact compact Circuit JSON by SHA-256.
 
 - [Fitted BOM](fitted-bom.csv) gives quantity, designators, manufacturer part number and LCSC code.
 - [Placement file](placements.csv) uses millimeters from the board center and the native CAD rotation viewed in board coordinates. KiCad POS agrees on both sides for every fitted designator. Machine-specific reel rotations still need assembly review.
@@ -52,4 +52,4 @@ The routing, fabrication-process and physical assembly qualification gates remai
 
 ## Component identification on the compact board
 
-The two-sided [assembly reference map](reference-locators.svg) locates the 37 designators provided on the component-side fabrication drawings. Each number is at the footprint center. The bottom drawing is viewed from underneath. The optional encoder capacitors are marked DNP. The PCB retains 62 component designators on its physical silkscreen, the square ts logo and the probe markings. Three designators moved to clear positions at full print size. The plotted artwork touches zero exposed lands on either face. The earlier artwork touched 52 top and 12 bottom lands. [Gerber readback](../cam-readback.json)
+The two-sided [assembly reference map](reference-locators.svg) locates the 38 designators provided on the component-side fabrication drawings. Each number is at the footprint center. The bottom drawing is viewed from underneath. The optional encoder capacitors are marked DNP. The PCB retains 61 component designators on its physical silkscreen, the square ts logo and the probe markings. Three designators moved to clear positions at full print size. The plotted artwork touches zero exposed lands on either face. The earlier artwork touched 52 top and 12 bottom lands. [Gerber readback](../cam-readback.json)

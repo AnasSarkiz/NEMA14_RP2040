@@ -1,0 +1,211 @@
+{
+  "parent_commit": "9223c8964b102a36f6e4405943961006f065872d",
+  "board_sha256": "a50420d24865abe7d3a8f88427855c26a02a979a7c69969f9d772cc4729f2ed9",
+  "part": "C_USB",
+  "purpose": "RP2040 USB_VDD bypass",
+  "previous_pose": {
+    "side": "top",
+    "xy_mm": [
+      -3.592514,
+      -9.577679
+    ],
+    "rotation_deg": 90
+  },
+  "current_pose": {
+    "side": "bottom",
+    "xy_mm": [
+      5.422494,
+      2.077611
+    ],
+    "rotation_deg": 90
+  },
+  "before": {
+    "a": "C_USB",
+    "pa": "pin1",
+    "b": "U_MCU",
+    "pb": "USB_VDD",
+    "limit": 3.5,
+    "weight": 8,
+    "distance_l1_mm": 19.990414,
+    "straight_distance_mm": 14.750305,
+    "pass": false
+  },
+  "after": {
+    "a": "C_USB",
+    "pa": "pin1",
+    "b": "U_MCU",
+    "pb": "USB_VDD",
+    "limit": 3.5,
+    "weight": 8,
+    "distance_l1_mm": 2.479884,
+    "straight_distance_mm": 2.056767,
+    "pass": true
+  },
+  "distance_measurement": "Manhattan and straight pad-center distances. Supply impedance has not been measured.",
+  "new_supply_trace": {
+    "layer": "bottom",
+    "width_mm": 0.3,
+    "length_mm": 1.164393,
+    "from_mm": [
+      5.422494,
+      2.497727
+    ],
+    "to_mm": [
+      4.64,
+      3.36
+    ]
+  },
+  "retained_ground_trace": {
+    "width_mm": 0.25,
+    "pad_overlap_mm2": 0.066059,
+    "barrel_center_mm": [
+      6.48,
+      0.24
+    ],
+    "width_screen": {
+      "native": {
+        "pad_overlap_mm2": 0.0,
+        "pad_to_ground_barrel_centers_after_width_erosion_mm": {
+          "0.16": [
+            [
+              6.48,
+              0.24
+            ]
+          ],
+          "0.2": [
+            [
+              6.48,
+              0.24
+            ]
+          ],
+          "0.25": [
+            [
+              6.48,
+              0.24
+            ]
+          ],
+          "0.3": []
+        }
+      },
+      "refilled": {
+        "pad_overlap_mm2": 0.0,
+        "pad_to_ground_barrel_centers_after_width_erosion_mm": {
+          "0.16": [
+            [
+              6.48,
+              0.24
+            ]
+          ],
+          "0.2": [
+            [
+              6.48,
+              0.24
+            ]
+          ],
+          "0.25": [
+            [
+              6.48,
+              0.24
+            ]
+          ],
+          "0.3": []
+        }
+      },
+      "scope": "Local bottom-layer metal envelope to plated ground barrel axes. The erosion screens lateral width; drill and full-net continuity are checked separately."
+    }
+  },
+  "added_drills": 0,
+  "fault_control": "Removing only the new bottom feed separated C_USB.pin1 from V3V3 in the independent native terminal-group check.",
+  "artwork": {
+    "bottom_assembly_locator": 7,
+    "nearby_label": "C_VREG_IN",
+    "label_shift_mm": [
+      0.48,
+      -0.54
+    ],
+    "unshifted_ink_over_new_lands_mm2": 0.019237,
+    "new_label_clearance_mm": {
+      "dx": 0.48,
+      "dy": -0.54,
+      "mask_gap": 0.4102010000000007,
+      "foreign_gap": 0.1305861022511774
+    }
+  },
+  "fitted_by_side": {
+    "top": 52,
+    "bottom": 44
+  },
+  "placement_targets_passed": 44,
+  "placement_targets_total": 59,
+  "assigned_plotted_ports": 336,
+  "native_short_count": 0,
+  "native_clearance_violations": 0,
+  "gerber_shorted_groups": [],
+  "previous_terminal_groups_lost": [],
+  "open_nets_by_terminal_island_count": {
+    "QSPI_SD0": 2,
+    "BUZZER_PWM": 2,
+    "ENABLE_N": 2,
+    "TEMP_SCL": 2,
+    "LED_B": 2,
+    "BUCK_SW": 2,
+    "B_DRV_PLUS": 3
+  },
+  "refilled_kicad": {
+    "exporter": "0.0.284",
+    "kicad": "10.0.8",
+    "error_level_violations": 0,
+    "unconnected_items": 8,
+    "warnings": {
+      "track_dangling": 2,
+      "via_dangling": 2,
+      "silk_edge_clearance": 6,
+      "lib_footprint_issues": 124,
+      "silk_overlap": 199,
+      "silk_over_copper": 48,
+      "nonmirrored_text_on_back_layer": 14
+    }
+  },
+  "changed_plot_files": [
+    "B_Cu.gbr",
+    "B_Fab.gbr",
+    "B_Mask.gbr",
+    "B_Paste.gbr",
+    "B_SilkScreen.gbr",
+    "F_Cu.gbr",
+    "F_Mask.gbr",
+    "F_Paste.gbr",
+    "F_SilkScreen.gbr"
+  ],
+  "unchanged_plot_files": [
+    "Edge_Cuts.gbr",
+    "F_Fab.gbr",
+    "In1_Cu.gbr",
+    "In2_Cu.gbr",
+    "drill-L1-L4.drl",
+    "drill_npth.drl"
+  ],
+  "ink_over_exposed_copper_mm2": {
+    "top": 0.0,
+    "bottom": 0.0
+  },
+  "usb_full_width_ground_segments": {
+    "native": [
+      29,
+      55
+    ],
+    "refilled_kicad": [
+      29,
+      55
+    ],
+    "plotted_gerber_ground_with_plated_via": [
+      29,
+      55
+    ]
+  },
+  "fitted_components": 96,
+  "assembly_3d_nodes": 112,
+  "assembly_glb_sha256": "77b391b3357f626f97256188f862b9afb21b37c0365a3136d60ddc7e0488aae6",
+  "closed_case_empty_motion_sweeps": 37,
+  "manufacturing_qualified": false
+}

@@ -1,6 +1,8 @@
 # NEMA14 JST compact service study
 
-C_IO42 now sits 3.020 mm from the RP2040 IOVDD42 pin by Manhattan distance, within the 3.5 mm placement target. Both capacitor terminals connect through 0.30 mm top copper. All 63 previously connected nets remain complete. The board meets 43 of 59 placement targets. [Native, Gerber and KiCad checks](rp2040-io42-bypass-check.json)
+C_USB now sits on the underside, 2.480 mm from the RP2040 USB_VDD pin by Manhattan distance. The board meets 44 of 59 placement targets. Its 1.164 mm supply trace joins the existing 3.3 V rail, and the other land meets a 0.25 mm ground trace. [USB bypass routing and artwork checks](rp2040-usb-bypass-check.json)
+
+C_IO42 now sits 3.020 mm from the RP2040 IOVDD42 pin by Manhattan distance, within the 3.5 mm placement target. Both capacitor terminals connect through 0.30 mm top copper. All 63 previously connected nets remain complete. [Native, Gerber and KiCad checks](rp2040-io42-bypass-check.json)
 
 The [two-sided assembly reference map](assembly-review/reference-locators.svg) identifies the parts whose names moved to the fabrication drawing. Both physical silkscreen layers clear all exposed lands. The [exact artwork and copper comparison](reference-artwork-check.json) retains eight missing copper joins across seven nets.
 
