@@ -1,18 +1,18 @@
 {
-  "board_sha256": "bfb38ab49d066e14116836696f60238ea59918563c647f897855b9ff88fe238f",
-  "prior_commit": "dd7693ca19b82044c626920717cd8ee0233bfccc",
+  "board_sha256": "b237a07830ddccf2e95fc9bb452e9875b644a8c80b16ebe12d6bec41c7a3fe23",
+  "prior_commit": "ecc37887e59af220752524a253d8fdd8a94dfede",
   "method": "Projection onto drilled Gerber regions assigned exclusively to GND through the plated-hole graph, including connector holes. Internal signal layers have no specified reference. Length sums individual segments, including connector branches.",
   "previous": {
-    "segments": 46,
-    "fully_covered_segments": 34,
-    "total_centerline_mm": 39.14170601767829,
-    "unsupported_centerline_mm": 6.130821958952975
-  },
-  "current": {
     "segments": 46,
     "fully_covered_segments": 35,
     "total_centerline_mm": 39.14170601767829,
     "unsupported_centerline_mm": 5.667258768466113
+  },
+  "current": {
+    "segments": 46,
+    "fully_covered_segments": 37,
+    "total_centerline_mm": 39.14170601767829,
+    "unsupported_centerline_mm": 4.673962786150148
   },
   "primary_top_runs": {
     "USB_DP_mm": 9.563848634118877,
@@ -23,12 +23,60 @@
     "impedance_verified": false
   },
   "files": {
-    "In1_Cu.gbr": "198dd86ce196248d115ff75c28ea707fc534ec03d45ccef307a87e1c6307b23a",
-    "In2_Cu.gbr": "682a053266f674da428125231d5e50140e7f10b73e3154bc79e80273da353dde",
-    "drill-L1-L4.drl": "675898fbb15d3cd3ffd14402d1ec89b7046624d6b96bef44432fdde196bf19e8",
-    "drill_npth.drl": "761040080ffc5872357638bcc04ae57432f8292f26b9b1c50a3bc4975bfe2f63"
+    "In1_Cu.gbr": "3bd3306aa126fb86d96db9292204a41ba119f2fa3d0b54c083ef767030bea180",
+    "In2_Cu.gbr": "c3c79f3e4190def7c413fca7db7a958e3e0ccc9294d6db86f52689954ea25538",
+    "drill-L1-L4.drl": "cfdce42e66fd1cf944a3d53c6f7bcccbfe687d706e6c2f4be7a96c2bba46631d",
+    "drill_npth.drl": "af5fea4d61d35ceb52cd07eaa9b5ebb19d0b3139b16165d9ba2959df66a6f221"
   },
   "routes": {
+    "QSPI_SD3": {
+      "before_length_mm": 17.99750994082257,
+      "after_length_mm": 16.300574963678176,
+      "old_vias": [
+        {
+          "net": "QSPI_SD3",
+          "at": [
+            4.68,
+            4.88
+          ],
+          "outer": 0.6,
+          "hole": 0.3
+        },
+        {
+          "net": "QSPI_SD3",
+          "at": [
+            4.32,
+            -3.88
+          ],
+          "outer": 0.6,
+          "hole": 0.3
+        }
+      ],
+      "new_vias": [
+        {
+          "net": "QSPI_SD3",
+          "at": [
+            5.771566157744258,
+            3.678972080947366
+          ],
+          "outer": 0.45,
+          "hole": 0.3
+        },
+        {
+          "net": "QSPI_SD3",
+          "at": [
+            4.413501868203494,
+            -3.619546054133466
+          ],
+          "outer": 0.45,
+          "hole": 0.3
+        }
+      ],
+      "trace_width_mm": 0.16,
+      "other_nets_track_geometry_identical": true,
+      "ground_added_inner1_mm2": 5.624039581520623,
+      "ground_removed_inner1_mm2": 1.816791001391299
+    },
     "PD_VHV": {
       "assigned_pins": [
         "U_PD.VHV",
@@ -414,8 +462,8 @@
       "layer": "top",
       "reference_layer": "inner1",
       "length_mm": 3.4591089517061,
-      "unsupported_centerline_mm": 1.4492835944574605,
-      "unsupported_area_mm2": 0.23188537511319393,
+      "unsupported_centerline_mm": 0.9529761322356065,
+      "unsupported_area_mm2": 0.15247618115769734,
       "full_width_covered": false
     },
     {
@@ -437,8 +485,8 @@
       "reference_layer": "inner1",
       "length_mm": 0.8130228965466523,
       "unsupported_centerline_mm": 0.0,
-      "unsupported_area_mm2": 0.009658540351792207,
-      "full_width_covered": false
+      "unsupported_area_mm2": 0.0,
+      "full_width_covered": true
     },
     {
       "trace": "compact_routed_trace_527",
@@ -447,9 +495,9 @@
       "layer": "top",
       "reference_layer": "inner1",
       "length_mm": 0.4800000000000005,
-      "unsupported_centerline_mm": 0.4632695364151476,
-      "unsupported_area_mm2": 0.07902626137082377,
-      "full_width_covered": false
+      "unsupported_centerline_mm": 0.0,
+      "unsupported_area_mm2": 0.0,
+      "full_width_covered": true
     },
     {
       "trace": "compact_routed_trace_527",
@@ -458,8 +506,8 @@
       "layer": "top",
       "reference_layer": "inner1",
       "length_mm": 1.2020399327809372,
-      "unsupported_centerline_mm": 0.3403683022663116,
-      "unsupported_area_mm2": 0.07456461668993347,
+      "unsupported_centerline_mm": 0.306649318587348,
+      "unsupported_area_mm2": 0.05911673513763745,
       "full_width_covered": false
     },
     {

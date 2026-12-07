@@ -14,9 +14,11 @@ Native PCB copper, four-layer Gerber and Excellon readback, and independently re
 
 The PD supply connects U_PD.VHV, R_PD.pin2 and C_PD.pin1 through the retained top, bottom and inner1 copper. Removing a redundant branch and one through via reduced total authored PD_VHV trace length from 96.273 to 24.306 mm. The other nets retain their original trace geometry.
 
-The 226 remaining vias have 0.30 mm drills. Twenty-four use 0.45 mm pads and 202 use 0.60 mm pads. All 904 nominal layer rings passed Gerber and drill readback. The minimum nominal ring is 0.075 mm.
+The 226 remaining vias have 0.30 mm drills. Twenty-six use 0.45 mm pads and 200 use 0.60 mm pads. All 904 nominal layer rings passed Gerber and drill readback. The minimum nominal ring is 0.075 mm.
 
-Restoring 2.831 mm² of inner2 ground under the USB protection traces reduced unsupported centerline from 6.131 mm to 5.667 mm. The drilled Gerbers show 35 of 46 fully supported USB segments. Both RP2040 data pad exits retain continuous reference up to the series resistors. [USB measurements](plotted-usb-reference.json)
+The MCU-to-flash SD3 route now measures 16.301 mm across two vias, down from 17.998 mm. It clears the USB reference corridor. The first trial split the ground beneath the MCU data exits. The final inner1 fill connects that region along two clear paths, and the drilled Gerbers show zero floating inner-layer copper regions. Both RP2040 data pad exits retain continuous reference to the series resistors.
+
+Across all USB branches, the final plots show 37 of 46 segments fully referenced. Unsupported centerline fell from 5.667 mm to 4.674 mm. The earlier PD supply change restored a separate 2.831 mm² on inner2. [USB and flash route measurements](plotted-usb-reference.json)
 
 The primary D+ and D− traces measure 9.564 and 10.934 mm. Their minimum edge gap is 0.163 mm. Differential impedance requires the selected fabrication stackup.
 
