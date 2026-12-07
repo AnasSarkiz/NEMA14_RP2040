@@ -1,0 +1,182 @@
+{
+  "parent_commit": "32df693fd914312d7b2881f0ac3c2f49d289b0bc",
+  "board_sha256": "1b85ed3d000c4bd56e44bb2951ab225773b8a57293874b5c4b8bbaf31e6ba8d3",
+  "driver_enable": {
+    "terminals": [
+      "R_ENABLE.pin2",
+      "U_MCU.GPIO8",
+      "U_DRV.ENABLE_N"
+    ],
+    "width_mm": 0.16,
+    "layers": [
+      "top",
+      "inner1"
+    ],
+    "length_mm": 38.05393,
+    "through_via_center_mm": [
+      5.725,
+      -14.405
+    ],
+    "through_via_outer_drill_mm": [
+      0.6,
+      0.3
+    ],
+    "removed_via_control": [
+      {
+        "net": "ENABLE_N",
+        "previously_joined": [
+          "R_ENABLE.pin2",
+          "U_MCU.GPIO8",
+          "U_DRV.ENABLE_N"
+        ],
+        "measured_groups": [
+          [
+            "R_ENABLE.pin2",
+            "U_MCU.GPIO8"
+          ],
+          [
+            "U_DRV.ENABLE_N"
+          ]
+        ],
+        "missing": []
+      }
+    ]
+  },
+  "supporting_copper": {
+    "charge_pump_VBUS_branch_width_mm": 0.45,
+    "replacement_3V3_width_mm": 0.3,
+    "R_SA_to_ground_barrel_bottom_trace_width_mm": 0.6,
+    "ground_stitch_width_mm": 0.28,
+    "PD_VHV_via_center_mm": [
+      -7.175,
+      -12.83
+    ]
+  },
+  "connected_nets": 65,
+  "total_nets": 70,
+  "missing_joins": 5,
+  "open_nets_by_islands": {
+    "QSPI_SD0": 2,
+    "BUZZER_PWM": 2,
+    "LED_B": 2,
+    "BUCK_SW": 2,
+    "B_DRV_PLUS": 2
+  },
+  "native": {
+    "shorts": 0,
+    "clearance_violations": 0,
+    "prior_terminal_groups_lost": 0,
+    "native_copper_checks_passed": 13
+  },
+  "plotted": {
+    "shorts": 0,
+    "clearance_violations": 0,
+    "prior_terminal_groups_lost": 0,
+    "holes": {
+      "plated": 216,
+      "nonplated": 6
+    },
+    "mismatched_holes": 0
+  },
+  "refilled_kicad": {
+    "exporter": "0.0.284",
+    "kicad": "10.0.8",
+    "board_edge_rule_mm": 0.25,
+    "error_severity_violations": 0,
+    "open_connections": 5,
+    "warnings": 411,
+    "warnings_by_type": {
+      "track_dangling": 7,
+      "via_dangling": 1,
+      "isolated_copper": 8,
+      "silk_edge_clearance": 6,
+      "lib_footprint_issues": 124,
+      "silk_overlap": 199,
+      "silk_over_copper": 50,
+      "nonmirrored_text_on_back_layer": 16
+    },
+    "parent_warnings": 403
+  },
+  "USB_ground_comparison": {
+    "native": {
+      "before": 29,
+      "after": 29,
+      "total": 55,
+      "new_full_width_segments": [],
+      "lost_segments": [],
+      "three_esd_segments": {
+        "compact_routed_trace_168#2": {
+          "covered": true,
+          "uncovered_mm2": 0.0
+        },
+        "compact_routed_trace_168#3": {
+          "covered": true,
+          "uncovered_mm2": 0.0
+        },
+        "compact_routed_trace_168#4": {
+          "covered": true,
+          "uncovered_mm2": 0.0
+        }
+      },
+      "missing_relative_to_current_native": []
+    },
+    "refilled_kicad": {
+      "before": 29,
+      "after": 29,
+      "total": 55,
+      "new_full_width_segments": [],
+      "lost_segments": [],
+      "three_esd_segments": {
+        "compact_routed_trace_168#2": {
+          "covered": true,
+          "uncovered_mm2": 0.0
+        },
+        "compact_routed_trace_168#3": {
+          "covered": true,
+          "uncovered_mm2": 0.0
+        },
+        "compact_routed_trace_168#4": {
+          "covered": true,
+          "uncovered_mm2": 0.0
+        }
+      },
+      "missing_relative_to_current_native": []
+    },
+    "plotted_gerber_ground_with_plated_via": {
+      "before": 29,
+      "after": 29,
+      "total": 55,
+      "new_full_width_segments": [],
+      "lost_segments": [],
+      "three_esd_segments": {
+        "compact_routed_trace_168#2": {
+          "covered": true,
+          "uncovered_mm2": 0.0
+        },
+        "compact_routed_trace_168#3": {
+          "covered": true,
+          "uncovered_mm2": 0.0
+        },
+        "compact_routed_trace_168#4": {
+          "covered": true,
+          "uncovered_mm2": 0.0
+        }
+      },
+      "missing_relative_to_current_native": []
+    }
+  },
+  "placement_targets_passed": 44,
+  "placement_targets_total": 59,
+  "wago_part_references": 106,
+  "assigned_pins": 336,
+  "fitted_components": 96,
+  "modeled_motion_checks": 37,
+  "model_sha256": "e3d10ff1c7de3adf59536cd5443b5e1bc7746a586e37b7f82743259ff54eea5a",
+  "model_nodes": 112,
+  "case_and_fitted_geometry_matches_parent": true,
+  "manufacturing_qualified": false,
+  "limits": [
+    "Five electrical joins remain open. USB impedance, the motor-driver returns, thermal performance, the remaining placement targets and fabrication-process acceptance remain open.",
+    "Electrical clearance and routed connectivity do not qualify a physical assembly. Cable fit and rear motor attachment need bench measurements."
+  ]
+}

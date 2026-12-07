@@ -8,9 +8,9 @@ The full GLB comes from `assembly.circuit.json` through the project’s `circuit
 
 ## Copper on the 31.4 mm board
 
-The NEMA14 JST connects 64 of 70 nets. The RP2040 temperature clock now reaches the pull-up, temperature sensor and encoder clock pad. The two new 0.16 mm traces total 18.303 mm. Removing their through via disconnects only RP2040 GPIO5 from the other three clock terminals. Native copper, drilled Gerbers and refilled KiCad agree on six missing connections and zero detected shorts. [Temperature clock and fault control](temperature-clock-connection.json) · [Gerber and drill readback](cam-readback.json)
+The NEMA14 JST connects 65 of 70 nets. RP2040 GPIO8 and the enable pull resistor now reach the A4988 enable pin. Removing just the new through via disconnects that pin and preserves the other two terminals. Native copper, drilled Gerbers and refilled KiCad agree on five missing connections and zero detected shorts or copper-clearance errors. [Enable routing and fault control](driver-enable-connection.json) · [Gerber and drill readback](cam-readback.json)
 
-The remaining opens are the phase-B amplifier’s positive current-sense input, the buck switch node, flash data bit zero, buzzer PWM, motor enable and the blue status LED. The phase-B driver still reaches its shunt through 11.876 mm of 0.45 mm copper. [Phase-B routing](phase-b-driver-connection.json)
+The remaining opens are the phase-B amplifier’s positive current-sense input, buck switch node, flash data bit zero, buzzer PWM and blue status LED. The temperature clock and phase-B motor winding retain their connections. [Temperature clock](temperature-clock-connection.json) · [Phase-B winding](phase-b-driver-connection.json)
 
 All 336 assigned terminals are present and all 96 fitted components match the assembly export. Of 59 placement targets, 44 pass. Adjacent ground covers the full width of 29 of 55 USB data segments. The 90 Ω USB impedance, winding current capability, Kelvin sensing, and fabrication process still require verification. [Placement distances](locality.json) · [Critical paths](critical-routing.json)
 
