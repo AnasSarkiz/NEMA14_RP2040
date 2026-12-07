@@ -32,6 +32,21 @@ After refill, KiCad places the 362 ground pads, vias and track segments in a sin
 
 The route leaves the INA240 positive and negative inputs and the buzzer transistor gate disconnected. A 0.04 mm four-layer grid search with the winding, pads and vias fixed found no separate 0.20 mm shunt-land Kelvin routes or 0.16 mm gate route under the screened clearances. Shorter candidate windings of 19.202 mm and 31.216 mm would displace traces on seven and four nets respectively, including the buzzer gate. Those alternatives have geometric intersection counts only. The draft keeps its 13-open layout. [Load-side copper, cut control and physical pin groups](load-winding.json)
 
+## Shorter four-layer winding
+
+The shunt-to-JST route measures **31.216 mm**, with 10.232 mm on inner1 and three 0.60 mm through vias with 0.30 mm drills. The longer trial used 69.449 mm and 61.075 mm on inner1. The driver-to-shunt segment stays 0.674 mm long. Both winding segments are 0.45 mm wide.
+
+Restoring DATA_PRESENT and part of the green status trace, then moving both buzzer resistors and the power indicator resistor, brought the short-route trial from 19 opens to 14. KiCad 10.0.8 reported zero shorts, zero copper-clearance errors and 533 warnings. Ground, the three buzzer-gate terminals and both power-indicator terminals each form one connected group. Cutting only the shunt-side load via produces a fifteenth open on B_PLUS. The green status path and the two independent INA240 shunt pickups remain open. The compact draft still has 13 open joins.
+
+All eight pad centers on the four relocated supplier footprints matched the KiCad placements within 0.000001 mm. Their bounding boxes cleared the fastened fixture by at least 1.440 mm and all 37 modeled connector motions passed. The closest component-to-component gap among the four measured envelopes was 0.750 mm. These are nominal CAD results. The rear motor interface and production fit remain unverified. [Exact copper changes and measurements](short-load.json)
+
+To reproduce this comparison, first run the driver-side replay below. Pass the resulting PCB and a new directory to each of these commands, then run the same refill and DRC on both outputs.
+
+```sh
+python experiments/underside-winding/short-load.py <trial>/compact.kicad_pcb <short-load>
+python experiments/underside-winding/short-load.py <trial>/compact.kicad_pcb <short-cut> --cut-load-via
+```
+
 ## Reproduce the copper checks
 
 Start with the compact control PCB exported by circuit-json-to-kicad 0.0.284 and its matching KiCad project file. From the study directory, give each replay a new output directory.
