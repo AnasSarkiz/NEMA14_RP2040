@@ -1,5 +1,5 @@
 {
-  "input_sha256": "51b187209f0a83a97ff89050de857dd175481664de2d36c2b2a1ab3a16260c5b",
+  "input_sha256": "61c81fd377f274f5b5ec1054b33caf574fe819a26d1195adc69db32faba4a6a2",
   "exporter_version": "0.0.112",
   "reader_version": "1.6.3",
   "scope": "Terminal connectivity reconstructed from the polarity-composited four copper plots and distinct plated drill geometries. Aperture sampling does not qualify track impedance, current capacity, stencil thickness, assembly or a fabrication process.",
@@ -11,12 +11,12 @@
   ],
   "outline_pass": true,
   "distinct_drills": {
-    "plated": 211,
+    "plated": 212,
     "nonplated": 6
   },
   "drill_object_types": {
     "plated": {
-      "Flash": 211,
+      "Flash": 212,
       "Line": 8
     },
     "nonplated": {
@@ -29,8 +29,6 @@
   "terminal_shorted_net_groups": [],
   "open_nets_by_terminal_island_count": {
     "QSPI_SD0": 2,
-    "MCU_DP": 2,
-    "MCU_DM": 2,
     "BUZZER_PWM": 2,
     "ENABLE_N": 2,
     "TEMP_SCL": 2,
@@ -74,7 +72,7 @@
   "named_region_clearance_errors": [],
   "regions_without_assigned_terminals": {
     "top": 36,
-    "inner1": 3,
+    "inner1": 4,
     "inner2": 0,
     "bottom": 2
   },
@@ -123,6 +121,17 @@
       "layer": "inner1",
       "pins": [],
       "bounds_mm": [
+        3.171381,
+        -0.801465,
+        3.345143,
+        -0.600878
+      ],
+      "reason": "copper island does not belong to one isolated footprint land"
+    },
+    {
+      "layer": "inner1",
+      "pins": [],
+      "bounds_mm": [
         -7.70827,
         -3.152479,
         -7.67,
@@ -164,7 +173,7 @@
   "surfaces": {
     "top": {
       "stencil_and_mask_screen": {
-        "mask_openings": 268,
+        "mask_openings": 270,
         "multi_land_mask_openings": [],
         "closest_mask_web_within_0_20_mm": {
           "gap_mm": 0.199619,
@@ -182,7 +191,7 @@
           "0.13": 0,
           "0.20": 27
         },
-        "paste_openings": 258,
+        "paste_openings": 260,
         "limiting_paste_lands": [
           "Q_STATUS_G.pin1"
         ],
@@ -213,10 +222,10 @@
           }
         }
       },
-      "open_lands_checked": 262,
+      "open_lands_checked": 264,
       "insufficient_mask_coverage": [],
       "via_drills_exposed_by_mask": [],
-      "declared_paste_apertures": 258,
+      "declared_paste_apertures": 260,
       "native_minus_plotted_paste_mm2": 3.1e-05,
       "plotted_minus_native_paste_mm2": 5.7e-05,
       "probes_with_paste": [],
@@ -231,16 +240,16 @@
     },
     "bottom": {
       "stencil_and_mask_screen": {
-        "mask_openings": 126,
+        "mask_openings": 124,
         "multi_land_mask_openings": [],
         "closest_mask_web_within_0_20_mm": {
           "gap_mm": 0.199822,
           "lands": [
             [
-              "Q_STATUS_B.pin1"
+              "Q_STATUS_B.pin3"
             ],
             [
-              "Q_STATUS_B.pin3"
+              "Q_STATUS_B.pin1"
             ]
           ]
         },
@@ -249,7 +258,7 @@
           "0.13": 0,
           "0.20": 3
         },
-        "paste_openings": 105,
+        "paste_openings": 103,
         "limiting_paste_lands": [
           "Q_BUZZER.pin1"
         ],
@@ -280,12 +289,12 @@
           }
         }
       },
-      "open_lands_checked": 120,
+      "open_lands_checked": 118,
       "insufficient_mask_coverage": [],
       "via_drills_exposed_by_mask": [],
-      "declared_paste_apertures": 105,
-      "native_minus_plotted_paste_mm2": 1e-05,
-      "plotted_minus_native_paste_mm2": 1.9e-05,
+      "declared_paste_apertures": 103,
+      "native_minus_plotted_paste_mm2": 1.1e-05,
+      "plotted_minus_native_paste_mm2": 1.8e-05,
       "probes_with_paste": [],
       "dnp_lands_with_paste": {},
       "fitted_lands_without_paste": {},
@@ -300,7 +309,7 @@
   "silkscreen_coverage": {
     "top": {
       "protected_marks": {},
-      "ink_over_exposed_copper_mm2": 4.88641,
+      "ink_over_exposed_copper_mm2": 5.361467,
       "ink_outside_outline_mm2": 2.26855,
       "affected_lands": [
         {
@@ -312,6 +321,11 @@
           "component": "C_BUCK_IN",
           "land": "pcb_smtpad_177",
           "ink_over_exposed_copper_mm2": 0.425324
+        },
+        {
+          "component": "C_BUCK_OUT1",
+          "land": "pcb_smtpad_180",
+          "ink_over_exposed_copper_mm2": 0.419089
         },
         {
           "component": "C_BUCK_OUT1",
@@ -329,9 +343,9 @@
           "ink_over_exposed_copper_mm2": 0.243272
         },
         {
-          "component": "C_BUCK_OUT1",
-          "land": "pcb_smtpad_180",
-          "ink_over_exposed_copper_mm2": 0.237776
+          "component": "L_BUCK",
+          "land": "pcb_smtpad_173",
+          "ink_over_exposed_copper_mm2": 0.214756
         },
         {
           "component": "U_IB",
@@ -377,6 +391,11 @@
           "component": "R_SHUNT_B",
           "land": "pcb_smtpad_249",
           "ink_over_exposed_copper_mm2": 0.098073
+        },
+        {
+          "component": "R_DP",
+          "land": "pcb_smtpad_152",
+          "ink_over_exposed_copper_mm2": 0.095225
         },
         {
           "component": "U_FLASH",
@@ -459,11 +478,6 @@
           "ink_over_exposed_copper_mm2": 0.048268
         },
         {
-          "component": "R_CC1",
-          "land": "pcb_smtpad_153",
-          "ink_over_exposed_copper_mm2": 0.044806
-        },
-        {
           "component": "U_IA",
           "land": "pcb_smtpad_240",
           "ink_over_exposed_copper_mm2": 0.04473
@@ -504,14 +518,14 @@
           "ink_over_exposed_copper_mm2": 0.03036
         },
         {
+          "component": "R_CC1",
+          "land": "pcb_smtpad_153",
+          "ink_over_exposed_copper_mm2": 0.027439
+        },
+        {
           "component": "U_FLASH",
           "land": "pcb_smtpad_125",
           "ink_over_exposed_copper_mm2": 0.025011
-        },
-        {
-          "component": "U_MCU",
-          "land": "pcb_smtpad_56",
-          "ink_over_exposed_copper_mm2": 0.024886
         },
         {
           "component": "C_ESD",
@@ -529,6 +543,11 @@
           "ink_over_exposed_copper_mm2": 0.022633
         },
         {
+          "component": "U_MCU",
+          "land": "pcb_smtpad_48",
+          "ink_over_exposed_copper_mm2": 0.020338
+        },
+        {
           "component": "R_CC1",
           "land": "pcb_smtpad_154",
           "ink_over_exposed_copper_mm2": 0.017976
@@ -537,6 +556,11 @@
           "component": "U_IB",
           "land": "pcb_smtpad_257",
           "ink_over_exposed_copper_mm2": 0.013856
+        },
+        {
+          "component": "U_MCU",
+          "land": "pcb_smtpad_47",
+          "ink_over_exposed_copper_mm2": 0.005679
         },
         {
           "component": "C_ESD",

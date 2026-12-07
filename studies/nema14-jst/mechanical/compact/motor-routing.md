@@ -8,7 +8,7 @@ The full GLB comes from `assembly.circuit.json` through the project’s `circuit
 
 ## Copper on the 31.4 mm board
 
-The NEMA14 JST compact PCB connects 61 of 70 nets. Ten physical connections remain open on nine nets. All 336 assigned terminals are present. Native copper, the plotted Gerbers and drills, and refilled KiCad agree on continuity and find zero shorts or below-rule copper clearances. The manufacturing plots contain 211 plated drills and six nonplated drills. The new 0.28 mm trace connects the RP2040 regulator output to the existing 1.1 V rail. The revised flash data trace preserves the adjacent ground area for both MCU USB launches. Both USB data nets still need routing. Seventeen of 59 placement targets fail. [Regulator and flash measurements](core-supply-and-flash-check.json) · [ADC routing](adc-routing-check.json) · [Manufacturing-file readback](cam-readback.json)
+The NEMA14 JST compact PCB connects 63 of 70 nets. Seven nets need eight more copper joins. The native copper, plotted Gerbers and drills, and refilled KiCad board agree. All 336 assigned terminals are present, with zero shorts and zero below-rule copper clearances. Both USB data legs and the flash clock are connected. Of 55 USB trace segments, 26 have verified ground coverage across their full width. The assembly has 96 fitted components and the board has 212 plated drills and six nonplated drills. Seventeen of 59 placement checks still fail. [USB and flash-clock measurements](usb-data-and-clock-check.json) · [Manufacturing-file readback](cam-readback.json)
 
 ### Earlier copper checkpoints
 

@@ -6,6 +6,7 @@
   "regulator_feedback_join_evidence": "../../experiments/regulator-feedback/results.json",
   "adc_join_evidence": "adc-routing-check.json",
   "core_supply_join_evidence": "core-supply-and-flash-check.json",
+  "usb_and_clock_evidence": "usb-data-and-clock-check.json",
   "groups_by_net": {
     "A_DRV_PLUS": [["U_DRV.OUT1A", "R_SHUNT_A.pin1", "U_IA.IN_POS"]],
     "A_MINUS": [["J_MOTOR.A_MINUS", "U_DRV.OUT1B"]],
@@ -41,6 +42,8 @@
     "PD_VBUS": [["C_BULK.pin1", "C_VCP.pin2", "C_VM.pin1", "D_PD.anode", "D_TVS.pin2", "J_PD.VBUS1", "J_PD.VBUS2", "R_PD.pin1", "R_VM_H.pin1", "U_DRV.VBB1", "U_DRV.VBB2", "U_PD.VBUS"]],
     "PD_VHV": [["C_PD.pin1", "R_PD.pin2", "U_PD.VHV"]],
     "PWR_LED_A": [["D_PWR.anode", "R_PWR_LED.pin2"]],
+    "MCU_DM": [["R_DM.pin1", "U_MCU.USB_DM"]],
+    "MCU_DP": [["R_DP.pin1", "U_MCU.USB_DP"]],
     "QSPI_SCLK": [["U_FLASH.CLK", "U_MCU.QSPI_SCLK"]],
     "QSPI_SD1": [["U_FLASH.IO1", "U_MCU.QSPI_SD1"]],
     "QSPI_SD2": [["U_FLASH.IO2", "U_MCU.QSPI_SD2"]],

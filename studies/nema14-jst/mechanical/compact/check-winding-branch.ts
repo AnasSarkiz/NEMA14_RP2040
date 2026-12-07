@@ -13,7 +13,7 @@ const original: ReviewedCopper = read("reviewed-copper.json")
 const emit = (copper: ReviewedCopper) => addReviewedCopper([...base], copper)
 emit(original)
 
-for (const branch of ["POWER_A_DRV", "KELVIN_B_NEG", "ROUTE_B_ADC", "ROUTE_QSPI_SD3"]) {
+for (const branch of ["POWER_A_DRV", "KELVIN_B_NEG", "ROUTE_B_ADC", "ROUTE_QSPI_SD3", "ROUTE_QSPI_SCLK"]) {
   const path = (copper: ReviewedCopper) => copper.tracks.filter(track => track.sourceBranch === branch)
   const segments = path(original)
   const transitions = segments.flatMap((track, i) =>
