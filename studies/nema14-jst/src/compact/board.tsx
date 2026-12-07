@@ -2,8 +2,8 @@ import React from "react"
 import routedSignals from "./routed-signals.json"
 import { pinProps } from "./pin-attributes"
 import { SupplierPart } from "./supplier-parts"
-import placements from "./supplier-placement.json"
-const place=(name:string)=>(placements as Record<string,{pcbX:number,pcbY:number,pcbRotation:number,layer?:"top"|"bottom"}>)[name]
+import routedPlacements from "./supplier-placement.json"
+import singleSidedPlacements from "./single-sided-placement.json"
 import { SchematicNotes } from "./schematic-notes"
 import { SideUsb, MotorHeader } from "./interfaces"
 import probeMarks from "./bottom-probe-labels.json"
@@ -16,10 +16,11 @@ const mcuPins = {"pin1": "IOVDD1", "pin2": "GPIO0", "pin3": "GPIO1", "pin4": "GP
 const driverPins = {pin1:"OUT2B",pin2:"ENABLE_N",pin3:"GND",pin4:"CP1",pin5:"CP2",pin6:"VCP",pin7:"NC7",pin8:"VREG",pin9:"MS1",pin10:"MS2",pin11:"MS3",pin12:"RESET_N",pin13:"ROSC",pin14:"SLEEP",pin15:"VDD",pin16:"STEP",pin17:"REF",pin18:"GND18",pin19:"DIR",pin20:"NC20",pin21:"OUT1B",pin22:"VBB1",pin23:"SENSE1",pin24:"OUT1A",pin25:"NC25",pin26:"OUT2A",pin27:"SENSE2",pin28:"VBB2",pin29:"EP"} as const
 const pdPins = {pin1:"VHV",pin2:"CFG2",pin3:"CFG3",pin4:"DP",pin5:"DM",pin6:"CC2",pin7:"CC1",pin8:"VBUS",pin9:"CFG1",pin10:"PG",pin11:"GND"} as const
 const baseUsb = {GND1:n("GND"),GND2:n("GND"),EH1:n("GND"),EH2:n("GND"),EH3:n("GND"),EH4:n("GND")}
-const resistor = (name:string,value:string,a:string,b:string) => <SupplierPart key={name} name={name}  resistance={value} tolerance="1%" {...place(name)} connections={{pin1:n(a),pin2:n(b)}} />
-const cap = (name:string,value:string,a:string,b="GND") => <SupplierPart key={name} name={name}  capacitance={value} maxVoltageRating={['PD_VBUS','LOGIC_IN','BUCK_BST','CP1'].includes(a)||b==='PD_VBUS'?35:10} {...place(name)} connections={{pin1:n(a),pin2:n(b)}} />
-
-export default function Board({ routingDisabled = true } = {}) {
+export default function Board({ routingDisabled = true, routedCheckpoint = false } = {}) {
+ const placements = routedCheckpoint ? routedPlacements : singleSidedPlacements
+ const place=(name:string)=>(placements as Record<string,{pcbX:number,pcbY:number,pcbRotation:number,layer?:"top"|"bottom"}>)[name]
+ const resistor = (name:string,value:string,a:string,b:string) => <SupplierPart key={name} name={name}  resistance={value} tolerance="1%" {...place(name)} connections={{pin1:n(a),pin2:n(b)}} />
+ const cap = (name:string,value:string,a:string,b="GND") => <SupplierPart key={name} name={name}  capacitance={value} maxVoltageRating={['PD_VBUS','LOGIC_IN','BUCK_BST','CP1'].includes(a)||b==='PD_VBUS'?35:10} {...place(name)} connections={{pin1:n(a),pin2:n(b)}} />
  return <board outline={geometry.outline.map(([x,y])=>({x,y}))} width={mechanical.width} height={mechanical.height} layers={4} thickness={1.6}
   routingDisabled={routingDisabled} minTraceWidth={0.16} minTraceToPadEdgeClearance={0.15} minPadEdgeToPadEdgeClearance={0.15}
   minViaHoleDiameter={0.3} minViaPadDiameter={0.45} minViaHoleEdgeToViaHoleEdgeClearance={0.2} minPlatedHoleDrillEdgeToDrillEdgeClearance={0.45} minBoardEdgeClearance={0.25}
@@ -28,7 +29,7 @@ export default function Board({ routingDisabled = true } = {}) {
   {['A_DRV_PLUS','B_DRV_PLUS','I_A_RAW','I_B_RAW','I_A_ADC','I_B_ADC','GND','PD_VBUS','V3V3','LOGIC_IN','DATA_VBUS','PD_VHV','PD_CC1','PD_CC2','DATA_CC1','DATA_CC2','USB_DP','USB_DM','STEP','DIR','ENABLE_N','SLEEP','PD_GOOD','DATA_PRESENT','VM_SENSE','VREF','CP1','CP2','VCP','VREG','SENSE1','SENSE2','A_PLUS','A_MINUS','B_PLUS','B_MINUS','V1V1','QSPI_SS','QSPI_SCLK','QSPI_SD0','QSPI_SD1','QSPI_SD2','QSPI_SD3','MCU_DM','MCU_DP','XIN','XOUT','XTAL_OUT','RUN','SWCLK','SWDIO','BUCK_SW','BUCK_BST','BOOT_PAD','PWR_LED_A','TEMP_SDA','TEMP_SCL','BUZZER_PWM','BUZZER_GATE','BUZZER_SINK','LED_R','LED_G','LED_B','STATUS_R_K','STATUS_G_K','STATUS_B_K','STATUS_R_C','STATUS_G_C','STATUS_B_C','PD_CFG'].map(name=><React.Fragment key={name}><net name={name} isGroundNet={name==='GND'} isPowerNet={['PD_VBUS','V3V3','LOGIC_IN','DATA_VBUS','PD_VHV','V1V1'].includes(name)} nominalTraceWidth={['A_DRV_PLUS','B_DRV_PLUS','PD_VBUS','A_PLUS','A_MINUS','B_PLUS','B_MINUS','SENSE1','SENSE2'].includes(name)?0.45:0.16} /></React.Fragment>)}
   {/* Screw-head clearance applies to exposed surface copper and all through vias.
       Internal copper remains insulated by FR-4 and clears each mounting drill by 0.25 mm.
-      Full supplier courtyards still avoid the complete head envelope. */}
+      Check the USB shell, connector courtyard and screw tool separately. */}
   {[-1,1].map(sign => <React.Fragment key={sign}><hole name={sign > 0 ? "B_FRONT" : "B_BACK"} pcbX={-13*sign} pcbY={13*sign} diameter={4.4}/><keepout shape="circle" radius={mechanical.headEnvelopeRadius} pcbX={-13*sign} pcbY={13*sign} layers={["top","bottom"]} allowPlacements={true}/></React.Fragment>)}
   <SideUsb name="J_PD" {...pinProps("J_PD")}    noConnect={['DP1','DP2','DM1','DM2','SBU1','SBU2']} {...place("J_PD")} connections={{...baseUsb,VBUS1:n('PD_VBUS'),VBUS2:n('PD_VBUS'),CC1:n('PD_CC1'),CC2:n('PD_CC2')}} />
   <SideUsb name="J_DATA" {...pinProps("J_DATA")}    noConnect={['SBU1','SBU2']} {...place("J_DATA")} connections={{...baseUsb,VBUS1:n('DATA_VBUS'),VBUS2:n('DATA_VBUS'),CC1:n('DATA_CC1'),CC2:n('DATA_CC2'),DP1:n('USB_DP'),DP2:n('USB_DP'),DM1:n('USB_DM'),DM2:n('USB_DM')}} />
@@ -91,7 +92,7 @@ export default function Board({ routingDisabled = true } = {}) {
     <trace name={'POWER_'+phase+'_DRV'} from={'.U_DRV > .'+(phase==='A'?'OUT1A':'OUT2A')} to={'.R_SHUNT_'+phase+' > .pin1'} thickness={0.45} />
     <trace name={'POWER_'+phase+'_COIL'} from={'.R_SHUNT_'+phase+' > .pin2'} to={'.J_MOTOR > .'+phase+'_PLUS'} thickness={0.45} />
     <trace name={'KELVIN_'+phase+'_POS'} from={'.R_SHUNT_'+phase+' > .pin1'} to={'.U_I'+phase+' > .IN_POS'}
-      pcbPath={phase==='A' ? [{"x":-0.746193,"y":2.199002}] : undefined} thickness={0.16} />
+      pcbPath={routedCheckpoint && phase==='A' ? [{"x":-0.746193,"y":2.199002}] : undefined} thickness={0.16} />
     <trace name={'KELVIN_'+phase+'_NEG'} from={'.R_SHUNT_'+phase+' > .pin2'} to={'.U_I'+phase+' > .IN_NEG'} thickness={0.16} />
     <SupplierPart name={'U_I'+phase} {...pinProps('U_I'+phase)} {...place('U_I'+phase)} noConnect={['NC']}
       connections={{IN_POS:n(phase+'_DRV_PLUS'),IN_NEG:n(phase+'_PLUS'),GND:n('GND'),
@@ -162,7 +163,7 @@ export default function Board({ routingDisabled = true } = {}) {
   {routedSignals.map(signal => (
     <React.Fragment key={signal.branch ?? signal.net}>
       <trace name={"ROUTE_"+(signal.branch ?? signal.net)} from={signal.from} to={signal.to} thickness={signal.width}
-        pcbPath={signal.reviewedCopper ? undefined : signal.bends.map(([x,y]) => ({x,y}))} />
+        pcbPath={!routedCheckpoint || signal.reviewedCopper ? undefined : signal.bends.map(([x,y]) => ({x,y}))} />
     </React.Fragment>
   ))}
   <SchematicNotes />

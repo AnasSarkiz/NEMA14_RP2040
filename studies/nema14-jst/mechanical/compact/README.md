@@ -1,5 +1,9 @@
 # NEMA14 JST compact service study
 
+The active compact controller has 96 fitted components on top. Only the DNP encoder and seven probe pads are on the bottom. The first six traces pass the short and clearance screen, with 67 nets still open. [Single-sided assembly, PCB view and checks](single-sided.md)
+
+## Earlier two-sided routing checkpoint
+
 The four-layer board connects all 70 nets and all 336 assigned terminals. The 228 through vias have 0.30 mm drills and pads of 0.45 or 0.60 mm. All 912 plotted rings passed readback. Electrical release remains open on the driver’s two wide current-sense returns, the remaining USB reference gaps, placement and fabrication-process qualification. [Current verification and remaining checks](motor-routing.md) · [Copper SVG](board-copper.svg) · [3D snapshot](board-assembly.png)
 
 ### Earlier bypass and artwork checks

@@ -1,5 +1,9 @@
 # NEMA14 JST
 
+The active compact controller has 96 fitted components on top. Only the DNP encoder and seven probe pads are on the bottom. The first six traces pass the short and clearance screen, with 67 nets still open. [Single-sided assembly, PCB view and checks](mechanical/compact/single-sided.md)
+
+## Earlier two-sided routing checkpoint
+
 The active controller and assembled CAD use a 31.4 mm PCB in a 35 mm case with a small service-tool opening for the motor harness. The A4988 charge-pump pair, the buck bootstrap feed, the power-port CC1 and CC2 lines and the phase-B raw and ADC sense nets have pad-to-pad copper. The phase-A positive Kelvin pickup is also routed. Full routing remains open. [Dimensioned comparison, measurements, assembly and coupon](mechanical/compact/README.md)
 
 [WAGO component and wiring audit](mechanical/compact/wago-audit.md) · [Motor assembly, 3D download and routed copper](mechanical/compact/motor-routing.md)

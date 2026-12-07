@@ -77,7 +77,16 @@ jobs:
           sudo apt-get update -qq
           sudo apt-get install -y --no-install-recommends openscad
           python -m pip install -r mechanical/compact/requirements-flat.txt -r requirements-cam.txt
-      - name: Build the compact board and check native placement
+      - name: Build and audit single-sided assembly from the current board entry point
+        run: |
+          bun mechanical/compact/build-single-sided.ts "$RUNNER_TEMP/single-sided.circuit.json"
+          python mechanical/compact/check-single-sided.py "$RUNNER_TEMP/single-sided.circuit.json"
+      - name: Save the single-sided placement and schematic
+        uses: actions/upload-artifact@v4
+        with:
+          name: single-sided-development-board
+          path: ${{ runner.temp }}/single-sided.circuit.json
+      - name: Rebuild the previous routed checkpoint to check for regressions
         run: npm run source:check
       - name: Check WAGO part parity, compact schematic and physical copper
         run: |
@@ -145,6 +154,12 @@ jobs:
               print(f"COMPACT_BOARD={board}", file=env)
               print(f"COMPACT_COPPER={report}", file=env)
           PY
+      - uses: actions/download-artifact@v4
+        with:
+          name: single-sided-development-board
+          path: ${{ runner.temp }}/single-sided
+      - name: Require full continuity and clearance on the single-sided production candidate
+        run: python scripts/inspect-copper.py "$RUNNER_TEMP/single-sided/single-sided.circuit.json" "$RUNNER_TEMP/single-sided-copper.json"
       - name: Require every assigned terminal, full copper continuity and zero shorts
         run: |
           python - <<'PY'

@@ -13,7 +13,7 @@ import Board from "../../controller"
 const circuit = new Circuit({platform:{partsEngineDisabled:true}})
 circuit.pcbRoutingDisabled=true
 circuit._featureMspSchematicTraceRouting=false
-circuit.add(Board({routingDisabled:true}))
+circuit.add(Board({routingDisabled:true, routedCheckpoint:true}))
 await circuit.renderUntilSettled()
 const layout=prepareCompactStencil(prepareSchematic(circuit.getCircuitJson()))
 placeCompactReferenceText(layout)
