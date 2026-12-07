@@ -10,6 +10,8 @@ The native board build calls the same functional-sheet preparation used by the [
 
 ## Copper and placement
 
+The upright J_MOTOR marking clears the plotted solder-mask openings by 0.162 mm. Moving it reduces ink on the R_BOOT and R_SHUNT_B contacts by 0.172 mm². Other markings still touch both contacts. All four copper plots, both drills, the mask and paste layers retain their geometry. [Connector marking before and after](motor-connector-marking.png) · [Measured clearances](motor-connector-marking.json)
+
 The temperature sensor moved 0.15 mm toward +X. Its 0.16 mm clock route now connects to the encoder and pull-up. RP2040 GPIO5 still needs to join them. The 0.30 mm power trunk retains its original endpoints, and the original C_IO33 feed extends 0.248 mm to its new centerline. On this layout, native copper, Gerbers and refilled KiCad report 13 missing joins. Cutting the clock raises the count to 14. [Clock artwork](sensor-clock.png) · [Electrical and mechanical measurements](sensor-clock-check.json)
 
 The top trace now enters the center of the RP2040 DVDD23 pad. Its continuous plotted width increased from 0.1570 to 0.1600 mm at the measured landing. Cutting that trace isolates DVDD23. The regulator output still needs its own connection to this island. The other copper layers, both drill files, mask and paste plots keep the previous geometry. [Landing measurements and cut control](core-landing-check.json)
