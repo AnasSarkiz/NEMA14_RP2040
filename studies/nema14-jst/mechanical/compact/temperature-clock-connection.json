@@ -1,0 +1,206 @@
+{
+  "parent_commit": "e1f7c78b5c5be04842180a04a4f2a2910d364cb7",
+  "board_sha256": "9e92a9466a7e84cd6e87b9a7262fdb44fe8ae993146547bc5f20345cf912a781",
+  "native_source_traces": 487,
+  "native_source_through_vias": 206,
+  "clock_terminal_group": [
+    "R_TEMP_SCL.pin1",
+    "U_ENCODER.SCL",
+    "U_MCU.GPIO5",
+    "U_TEMP.SCL"
+  ],
+  "added_clock_trace_centerline_mm": 18.302962,
+  "clock_width_mm": 0.16,
+  "clock_layers": [
+    "top",
+    "inner1"
+  ],
+  "clock_barrel_center_mm": [
+    0.3725,
+    7.8675
+  ],
+  "plated_via_outer_drill_mm": [
+    0.6,
+    0.3
+  ],
+  "related_routes": [
+    "DIR",
+    "STEP",
+    "TEMP_SDA",
+    "V3V3",
+    "GND"
+  ],
+  "restored_supply_width_mm": 0.3,
+  "USB_ground_ribbon_width_mm": 0.22,
+  "USB_GND_contact_bridge_width_mm": 0.5,
+  "USB_GND_contact_bridge_length_mm": 3.836119,
+  "new_ground_barrel_mm": [
+    10.25,
+    4.215
+  ],
+  "all_protected_terminal_groups_retained": true,
+  "native_Gerber_and_KiCad_open_connections": 6,
+  "open_nets_by_terminal_islands": {
+    "QSPI_SD0": 2,
+    "BUZZER_PWM": 2,
+    "ENABLE_N": 2,
+    "LED_B": 2,
+    "BUCK_SW": 2,
+    "B_DRV_PLUS": 2
+  },
+  "fully_connected_nets": 64,
+  "total_nets": 70,
+  "native_shorts": 0,
+  "native_clearance_violations": 0,
+  "plotted_shorted_groups": [],
+  "plotted_named_region_clearance_errors": [],
+  "drills": {
+    "plated": 214,
+    "nonplated": 6
+  },
+  "refilled_kicad": {
+    "exporter": "0.0.284",
+    "kicad": "10.0.8",
+    "open_items": 6,
+    "error_level_violations": 0,
+    "warnings": {
+      "track_dangling": 2,
+      "via_dangling": 1,
+      "isolated_copper": 5,
+      "silk_edge_clearance": 6,
+      "lib_footprint_issues": 124,
+      "silk_overlap": 199,
+      "silk_over_copper": 50,
+      "nonmirrored_text_on_back_layer": 16
+    }
+  },
+  "negative_control": {
+    "removed": "Only the clock through barrel at (0.3725, 7.8675) mm",
+    "result": [
+      {
+        "net": "TEMP_SCL",
+        "previously_joined": [
+          "R_TEMP_SCL.pin1",
+          "U_ENCODER.SCL",
+          "U_MCU.GPIO5",
+          "U_TEMP.SCL"
+        ],
+        "measured_groups": [
+          [
+            "R_TEMP_SCL.pin1",
+            "U_ENCODER.SCL",
+            "U_TEMP.SCL"
+          ],
+          [
+            "U_MCU.GPIO5"
+          ]
+        ],
+        "missing": []
+      }
+    ],
+    "shorts": 0
+  },
+  "USB_adjacent_ground_comparison": {
+    "native": {
+      "before": 29,
+      "after": 29,
+      "total": 55,
+      "new_full_width_segments": [],
+      "lost_segments": [],
+      "three_esd_segments": {
+        "compact_routed_trace_168#2": {
+          "covered": true,
+          "uncovered_mm2": 0.0
+        },
+        "compact_routed_trace_168#3": {
+          "covered": true,
+          "uncovered_mm2": 0.0
+        },
+        "compact_routed_trace_168#4": {
+          "covered": true,
+          "uncovered_mm2": 0.0
+        }
+      },
+      "missing_relative_to_current_native": []
+    },
+    "refilled_kicad": {
+      "before": 29,
+      "after": 29,
+      "total": 55,
+      "new_full_width_segments": [],
+      "lost_segments": [],
+      "three_esd_segments": {
+        "compact_routed_trace_168#2": {
+          "covered": true,
+          "uncovered_mm2": 0.0
+        },
+        "compact_routed_trace_168#3": {
+          "covered": true,
+          "uncovered_mm2": 0.0
+        },
+        "compact_routed_trace_168#4": {
+          "covered": true,
+          "uncovered_mm2": 0.0
+        }
+      },
+      "missing_relative_to_current_native": []
+    },
+    "plotted_gerber_ground_with_plated_via": {
+      "before": 29,
+      "after": 29,
+      "total": 55,
+      "new_full_width_segments": [],
+      "lost_segments": [],
+      "three_esd_segments": {
+        "compact_routed_trace_168#2": {
+          "covered": true,
+          "uncovered_mm2": 0.0
+        },
+        "compact_routed_trace_168#3": {
+          "covered": true,
+          "uncovered_mm2": 0.0
+        },
+        "compact_routed_trace_168#4": {
+          "covered": true,
+          "uncovered_mm2": 0.0
+        }
+      },
+      "missing_relative_to_current_native": []
+    }
+  },
+  "fitted_components": 96,
+  "same_side_and_solid_overlap_check": {
+    "kicad_courtyards": 106,
+    "same_side_pairs": 2756,
+    "positive_area_overlaps": [],
+    "fitted_3d_bounds": 96,
+    "fitted_3d_pairs": 4560,
+    "positive_volume_overlaps": [],
+    "native_log_pairs_courtyard_gap_mm": {
+      "R_SHUNT_A / C_IADC_B": 7.025988,
+      "C_TEMP / D_PWR": 1.998905
+    }
+  },
+  "placement_targets_passed": 44,
+  "placement_targets": 59,
+  "model": {
+    "file": "nema14-jst-board-motor.glb",
+    "sha256": "ff6b0f5df13dc37bfc162f7010d1c7326e1e26d86973d987069004fc9cdf233d",
+    "bytes": 5574576,
+    "nodes": 112
+  },
+  "mechanical_CAD_and_fitted_bounds_byte_match_parent": true,
+  "closed_case_motion_checks": 37,
+  "manufacturing_qualified": false,
+  "actual_refilled_USB_ground_contacts": [
+    "J_DATA.EH2",
+    "J_DATA.GND2"
+  ],
+  "ground_check": "Ground contact islands were measured again after KiCad refilled the exported polygons. A 0.50 mm top-side trace joins the two USB contacts to main ground.",
+  "native_log_overlap_reconciliation": "The native build logs two overlap warnings during generation. The final 106 KiCad courtyards and all 96 fitted bounds were independently intersected. Final same-side courtyard gaps for both named pairs are recorded above.",
+  "limits": [
+    "Copper continuity, clearances and plotted holes were checked against the authored board rules.",
+    "The remaining 26 USB segments lack full-width adjacent ground. The 90 ohm differential impedance and winding current, thermal and Kelvin performance remain unverified.",
+    "The assembly is a CAD fit check. Exact kit cables, housing/tool tolerances, rear motor threads and the completed fabrication process still require physical or process evidence."
+  ]
+}

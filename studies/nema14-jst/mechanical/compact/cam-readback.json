@@ -1,5 +1,5 @@
 {
-  "input_sha256": "9b40c14c19e27ebc40afcd49f7c105892936a89b98f4331ef3d48a4e2c3a1594",
+  "input_sha256": "9e92a9466a7e84cd6e87b9a7262fdb44fe8ae993146547bc5f20345cf912a781",
   "exporter_version": "0.0.112",
   "reader_version": "1.6.3",
   "scope": "Terminal connectivity reconstructed from the polarity-composited four copper plots and distinct plated drill geometries. Aperture sampling does not qualify track impedance, current capacity, stencil thickness, assembly or a fabrication process.",
@@ -11,12 +11,12 @@
   ],
   "outline_pass": true,
   "distinct_drills": {
-    "plated": 212,
+    "plated": 214,
     "nonplated": 6
   },
   "drill_object_types": {
     "plated": {
-      "Flash": 212,
+      "Flash": 214,
       "Line": 8
     },
     "nonplated": {
@@ -31,7 +31,6 @@
     "QSPI_SD0": 2,
     "BUZZER_PWM": 2,
     "ENABLE_N": 2,
-    "TEMP_SCL": 2,
     "LED_B": 2,
     "BUCK_SW": 2,
     "B_DRV_PLUS": 2
@@ -72,7 +71,7 @@
   "named_region_clearance_errors": [],
   "regions_without_assigned_terminals": {
     "top": 36,
-    "inner1": 6,
+    "inner1": 10,
     "inner2": 0,
     "bottom": 2
   },
@@ -132,6 +131,39 @@
       "layer": "inner1",
       "pins": [],
       "bounds_mm": [
+        4.457161,
+        -10.59388,
+        7.195424,
+        -7.328666
+      ],
+      "reason": "copper island does not belong to one isolated footprint land"
+    },
+    {
+      "layer": "inner1",
+      "pins": [],
+      "bounds_mm": [
+        5.443837,
+        -7.1404,
+        7.619526,
+        -5.341858
+      ],
+      "reason": "copper island does not belong to one isolated footprint land"
+    },
+    {
+      "layer": "inner1",
+      "pins": [],
+      "bounds_mm": [
+        -4.654493,
+        -3.418377,
+        -4.3243,
+        -3.273622
+      ],
+      "reason": "copper island does not belong to one isolated footprint land"
+    },
+    {
+      "layer": "inner1",
+      "pins": [],
+      "bounds_mm": [
         -7.70827,
         -3.152479,
         -7.67,
@@ -154,10 +186,10 @@
       "layer": "inner1",
       "pins": [],
       "bounds_mm": [
-        -4.654493,
-        -3.418377,
-        -4.3243,
-        -3.273622
+        -5.198553,
+        2.721212,
+        -3.44619,
+        4.787965
       ],
       "reason": "copper island does not belong to one isolated footprint land"
     },
@@ -165,10 +197,10 @@
       "layer": "inner1",
       "pins": [],
       "bounds_mm": [
-        4.457161,
-        -10.59388,
-        7.195424,
-        -7.328666
+        -1.57075,
+        6.399534,
+        -1.465372,
+        6.418498
       ],
       "reason": "copper island does not belong to one isolated footprint land"
     },
@@ -176,18 +208,29 @@
       "layer": "inner1",
       "pins": [],
       "bounds_mm": [
-        5.443837,
-        -7.1404,
-        7.619526,
-        -5.341858
+        -3.525734,
+        6.330664,
+        -0.625022,
+        9.367619
+      ],
+      "reason": "copper island does not belong to one isolated footprint land"
+    },
+    {
+      "layer": "inner1",
+      "pins": [],
+      "bounds_mm": [
+        0.337459,
+        6.533136,
+        1.897386,
+        9.003075
       ],
       "reason": "copper island does not belong to one isolated footprint land"
     }
   ],
   "minimum_isolated_pad_gap": {
-    "gap_mm": 0.15435354447394967,
+    "gap_mm": 0.154976337908772,
     "layer": "top",
-    "pin": "U_MCU.GPIO0"
+    "pin": "U_DRV.NC25"
   },
   "unreviewed_reader_warnings": [],
   "split_pins": [],
