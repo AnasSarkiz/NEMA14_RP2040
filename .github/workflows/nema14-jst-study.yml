@@ -96,7 +96,7 @@ jobs:
         run: npm run compact:verify
 
       - name: Measure freshly plotted compact Gerber and drill files
-        run: python mechanical/compact/check-cam-export.py "$RUNNER_TEMP/compact-cam" --report-only --preserve-joins mechanical/compact/connected-terminal-groups.json
+        run: python mechanical/compact/check-cam-export.py "$RUNNER_TEMP/compact-cam" --report-only --require-clean-silkscreen --preserve-joins mechanical/compact/connected-terminal-groups.json
       - name: Stage freshly built compact copper and short-check report
         run: |
           mkdir -p "$RUNNER_TEMP/compact-input"

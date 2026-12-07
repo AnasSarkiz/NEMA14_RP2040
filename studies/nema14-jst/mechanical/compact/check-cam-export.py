@@ -28,6 +28,7 @@ parser.add_argument(
     help="New empty directory for review-only plots and their electrical report",
 )
 parser.add_argument("--report-only", action="store_true", help="Write the measured release result for the separate CI release job")
+parser.add_argument("--require-clean-silkscreen", action="store_true", help="Reject ink on exposed lands or outside the board, including in report mode")
 parser.add_argument("--preserve-joins", type=Path, help="Fail if plotted copper disconnects a reference terminal group")
 args = parser.parse_args()
 plot_dir = args.output_directory.resolve()
@@ -604,4 +605,5 @@ print(
     "fitted lands missing paste",
     sum(sum(v["fitted_lands_without_paste"].values()) for v in surfaces.values()),
 )
-raise SystemExit(0 if not lost_groups and not esd_failures and protected_marks_pass and (args.report_only or report["cam_checks_pass"]) else 1)
+silkscreen_ok = all(face["pass"] for face in printed_legends.values())
+raise SystemExit(0 if (silkscreen_ok or not args.require_clean_silkscreen) and not lost_groups and not esd_failures and protected_marks_pass and (args.report_only or report["cam_checks_pass"]) else 1)

@@ -1,3 +1,4 @@
+import { placeAssemblyReferenceText } from "./assembly-reference-text"
 import { Circuit } from "tscircuit"
 import { runAllPlacementChecks } from "@tscircuit/checks"
 import { writeFileSync } from "node:fs"
@@ -14,8 +15,9 @@ circuit.pcbRoutingDisabled=true
 circuit._featureMspSchematicTraceRouting=false
 circuit.add(Board({routingDisabled:true}))
 await circuit.renderUntilSettled()
-const records=prepareCompactStencil(prepareSchematic(circuit.getCircuitJson()))
-placeCompactReferenceText(records)
+const layout=prepareCompactStencil(prepareSchematic(circuit.getCircuitJson()))
+placeCompactReferenceText(layout)
+const records=placeAssemblyReferenceText(layout)
 trimUsbFrontSilkscreen(records)
 addReviewedSeeds(records)
 addReviewedCopper(records, routedCopper as ReviewedCopper)

@@ -49,3 +49,7 @@ kicad-cli pcb export pos --format csv --units mm --side both --exclude-dnp \
 ```
 
 The routing, fabrication-process and physical assembly qualification gates remain open. These files support design review.
+
+## Component identification on the compact board
+
+The two-sided [assembly reference map](reference-locators.svg) locates the 36 designators provided on the component-side fabrication drawings. Each number is at the footprint center. The bottom drawing is viewed from underneath. The optional encoder capacitors are marked DNP. The PCB retains 63 component designators on its physical silkscreen, the square ts logo and the probe markings. Three designators moved to clear positions at full print size. The plotted artwork touches zero exposed lands on either face. The earlier artwork touched 52 top and 12 bottom lands. [Gerber readback](../cam-readback.json)
