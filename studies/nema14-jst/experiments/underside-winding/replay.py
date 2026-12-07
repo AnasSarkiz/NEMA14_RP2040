@@ -1,5 +1,6 @@
 """Build the isolated NEMA14 JST underside-winding trial in a new directory."""
 import argparse
+import hashlib
 import json
 import math
 from pathlib import Path
@@ -10,8 +11,11 @@ import pcbnew as pcb
 parser = argparse.ArgumentParser(description=__doc__)
 parser.add_argument("compact_pcb", type=Path)
 parser.add_argument("output", type=Path)
-parser.add_argument("--omit", choices=("winding", "rail"))
+parser.add_argument("--load-winding", action="store_true", help="Also route shunt pin 2 to the JST and reconnect ground.")
+parser.add_argument("--omit", choices=("winding", "rail", "load-via"))
 args = parser.parse_args()
+if args.omit == "load-via" and not args.load_winding:
+    parser.error("--omit load-via requires --load-winding")
 edits = json.loads(Path(__file__).with_name("geometry.json").read_bytes())
 board = pcb.LoadBoard(str(args.compact_pcb))
 footprints = {fp.GetReference(): fp for fp in board.GetFootprints()}
@@ -54,9 +58,37 @@ for old in edits["remove_tracks"]:
     assert len(matches) == 1
     board.Remove(matches[0])
 
+if args.load_winding:
+    load = json.loads(Path(__file__).with_name("load-winding.json").read_bytes())
+    sense = load["remove_sense_tracks"]
+    selected = [t for t in board.GetTracks() if not isinstance(t, pcb.PCB_VIA)
+                and t.GetNetname() == sense["net"] and t.GetWidth() == pcb.FromMM(sense["width"])]
+    signatures = sorted([t.GetLayerName(), *sorted((position(t.GetStart()), position(t.GetEnd())))]
+                        for t in selected)
+    encoded = json.dumps(signatures, separators=(",", ":")).encode()
+    assert len(selected) == sense["count"]
+    assert hashlib.sha256(encoded).hexdigest() == sense["sha256"]
+    for point in load["remove_sense_vias"]:
+        matches = [t for t in board.GetTracks() if isinstance(t, pcb.PCB_VIA)
+                   and t.GetNetname() == sense["net"] and position(t.GetPosition()) == tuple(point)]
+        assert len(matches) == 1
+        assert matches[0].GetWidth(pcb.F_Cu) == pcb.FromMM(.60)
+        assert matches[0].GetDrillValue() == pcb.FromMM(.30)
+        selected.extend(matches)
+    gate = load["remove_gate_track"]
+    ends = {tuple(point) for point in gate["points"]}
+    matches = [t for t in board.GetTracks() if not isinstance(t, pcb.PCB_VIA)
+               and t.GetNetname() == gate["net"] and t.GetLayerName() == gate["layer"]
+               and t.GetWidth() == pcb.FromMM(gate["width"])
+               and {position(t.GetStart()), position(t.GetEnd())} == ends]
+    assert len(matches) == 1
+    for track in selected + matches:
+        board.Remove(track)
+    edits["add_tracks"].extend(load["add_tracks"])
+
 created = []
 for route in edits["add_tracks"]:
-    if route["id"] == args.omit:
+    if args.omit and route.get("id") == args.omit:
         continue
     for start, end in zip(route["points"], route["points"][1:]):
         track = pcb.PCB_TRACK(board)
@@ -67,6 +99,20 @@ for route in edits["add_tracks"]:
         track.SetWidth(pcb.FromMM(route["width"]))
         board.Add(track)
         track.SetNetCode(net_codes[route["net"]])
+
+if args.load_winding:
+    barrels = load["add_vias"]
+    for i, point in enumerate(barrels["points"]):
+        if args.omit == "load-via" and i == 1:
+            continue
+        via = pcb.PCB_VIA(board)
+        created.append(via)
+        via.SetViaType(pcb.VIATYPE_THROUGH)
+        via.SetPosition(vector(point))
+        via.SetWidth(pcb.FromMM(barrels["diameter"]))
+        via.SetDrill(pcb.FromMM(barrels["drill"]))
+        board.Add(via)
+        via.SetNetCode(net_codes[barrels["net"]])
 
 args.output.mkdir()
 shutil.copyfile(args.compact_pcb.with_suffix(".kicad_pro"), args.output / "compact.kicad_pro")
