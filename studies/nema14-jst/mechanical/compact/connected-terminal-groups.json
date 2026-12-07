@@ -1,6 +1,6 @@
 {
-  "parent_commit": "32df693fd914312d7b2881f0ac3c2f49d289b0bc",
-  "board_sha256": "1b85ed3d000c4bd56e44bb2951ab225773b8a57293874b5c4b8bbaf31e6ba8d3",
+  "parent_commit": "9b2f312f2c4548b8bd817fc05df94190d7bc4faf",
+  "board_sha256": "475f412d447667283fb53bab4af84fcd6781b78e0c35c574f6d26bded7d215c0",
   "additional_join_evidence": "rp2040-core-pin-check.json",
   "sensor_clock_join_evidence": "sensor-clock-check.json",
   "regulator_feedback_join_evidence": "../../experiments/regulator-feedback/results.json",
@@ -256,7 +256,8 @@
     "LED_B": [
       [
         "Q_STATUS_B.pin1",
-        "R_STATUS_PD_B.pin1"
+        "R_STATUS_PD_B.pin1",
+        "U_MCU.GPIO3"
       ]
     ],
     "LED_G": [
@@ -611,5 +612,6 @@
       ]
     ]
   },
-  "enable_join_evidence": "driver-enable-connection.json"
+  "enable_join_evidence": "driver-enable-connection.json",
+  "blue_led_join_evidence": "blue-led-connection.json"
 }

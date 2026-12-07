@@ -8,9 +8,9 @@ The full GLB comes from `assembly.circuit.json` through the project’s `circuit
 
 ## Copper on the 31.4 mm board
 
-The NEMA14 JST connects 65 of 70 nets. RP2040 GPIO8 and the enable pull resistor now reach the A4988 enable pin. Removing just the new through via disconnects that pin and preserves the other two terminals. Native copper, drilled Gerbers and refilled KiCad agree on five missing connections and zero detected shorts or copper-clearance errors. [Enable routing and fault control](driver-enable-connection.json) · [Gerber and drill readback](cam-readback.json)
+The NEMA14 JST connects 66 of 70 nets. The RP2040 GPIO3 route now reaches the blue status LED driver gate and its pull-down. Removing either of its two new vias disconnects only GPIO3 from that group. A ground stitch across inner-layer copper preserves the ground return after KiCad refills the plane. [Blue status route and fault controls](blue-led-connection.json)
 
-The remaining opens are the phase-B amplifier’s positive current-sense input, buck switch node, flash data bit zero, buzzer PWM and blue status LED. The temperature clock and phase-B motor winding retain their connections. [Temperature clock](temperature-clock-connection.json) · [Phase-B winding](phase-b-driver-connection.json)
+Native copper, drilled Gerbers and refilled KiCad agree on four missing connections and zero detected shorts or copper-clearance errors. The phase-B amplifier positive input, buck switch node, flash data bit zero and buzzer PWM remain open. [Gerber and drill readback](cam-readback.json) · [Motor driver enable](driver-enable-connection.json) · [Temperature clock](temperature-clock-connection.json) · [Phase-B winding](phase-b-driver-connection.json)
 
 All 336 assigned terminals are present and all 96 fitted components match the assembly export. Of 59 placement targets, 44 pass. Adjacent ground covers the full width of 29 of 55 USB data segments. The 90 Ω USB impedance, winding current capability, Kelvin sensing, and fabrication process still require verification. [Placement distances](locality.json) · [Critical paths](critical-routing.json)
 

@@ -1,0 +1,207 @@
+{
+  "parent_commit": "9b2f312f2c4548b8bd817fc05df94190d7bc4faf",
+  "board_sha256": "475f412d447667283fb53bab4af84fcd6781b78e0c35c574f6d26bded7d215c0",
+  "connected_nets": 66,
+  "total_nets": 70,
+  "open_nets_by_islands": {
+    "QSPI_SD0": 2,
+    "BUZZER_PWM": 2,
+    "BUCK_SW": 2,
+    "B_DRV_PLUS": 2
+  },
+  "blue_led": {
+    "terminals": [
+      "Q_STATUS_B.pin1",
+      "R_STATUS_PD_B.pin1",
+      "U_MCU.GPIO3"
+    ],
+    "width_mm": 0.16,
+    "length_mm": 22.610757,
+    "layers": [
+      "F.Cu",
+      "In1.Cu",
+      "B.Cu"
+    ],
+    "through_vias_outer_drill_mm": [
+      0.6,
+      0.3
+    ],
+    "single_barrel_removal_controls": [
+      {
+        "removed_via_xy_mm": [
+          2.315,
+          12.65
+        ],
+        "result": {
+          "net": "LED_B",
+          "previously_joined": [
+            "Q_STATUS_B.pin1",
+            "R_STATUS_PD_B.pin1",
+            "U_MCU.GPIO3"
+          ],
+          "measured_groups": [
+            [
+              "Q_STATUS_B.pin1",
+              "R_STATUS_PD_B.pin1"
+            ],
+            [
+              "U_MCU.GPIO3"
+            ]
+          ],
+          "missing": []
+        }
+      },
+      {
+        "removed_via_xy_mm": [
+          -9.84,
+          11.22
+        ],
+        "result": {
+          "net": "LED_B",
+          "previously_joined": [
+            "Q_STATUS_B.pin1",
+            "R_STATUS_PD_B.pin1",
+            "U_MCU.GPIO3"
+          ],
+          "measured_groups": [
+            [
+              "Q_STATUS_B.pin1",
+              "R_STATUS_PD_B.pin1"
+            ],
+            [
+              "U_MCU.GPIO3"
+            ]
+          ],
+          "missing": []
+        }
+      }
+    ]
+  },
+  "supporting_copper": {
+    "sleep_width_mm": 0.16,
+    "V1V1_width_mm": 0.3,
+    "PD_GOOD_width_mm": 0.16,
+    "inner1_ground_stitch_mm": {
+      "width": 0.28,
+      "start": [
+        4.98,
+        -14.88
+      ],
+      "end": [
+        4.98,
+        -14.04
+      ],
+      "effect": "Removing this 0.84 mm stitch splits GND during the independent KiCad refill."
+    }
+  },
+  "native": {
+    "shorts": 0,
+    "clearance_violations": 0,
+    "previous_terminal_groups_lost": 0,
+    "all_endpoints_covered": true
+  },
+  "plotted": {
+    "shorts": 0,
+    "clearance_violations": 0,
+    "holes": {
+      "plated": 221,
+      "nonplated": 6
+    },
+    "lost_terminal_groups": 0,
+    "drill_mismatches": 0
+  },
+  "refilled_kicad": {
+    "exporter": "0.0.284",
+    "kicad": "10.0.8",
+    "unconnected": 4,
+    "error_severity_violations": 0,
+    "warnings": 417,
+    "parent_warnings": 411,
+    "warnings_by_type": {
+      "track_dangling": 10,
+      "via_dangling": 2,
+      "isolated_copper": 10,
+      "silk_edge_clearance": 6,
+      "lib_footprint_issues": 124,
+      "silk_overlap": 199,
+      "silk_over_copper": 50,
+      "nonmirrored_text_on_back_layer": 16
+    }
+  },
+  "usb_ground_comparison": {
+    "native": {
+      "before": 29,
+      "after": 29,
+      "total": 55,
+      "new_full_width_segments": [],
+      "lost_segments": [],
+      "three_esd_segments": {
+        "compact_routed_trace_168#2": {
+          "covered": true,
+          "uncovered_mm2": 0.0
+        },
+        "compact_routed_trace_168#3": {
+          "covered": true,
+          "uncovered_mm2": 0.0
+        },
+        "compact_routed_trace_168#4": {
+          "covered": true,
+          "uncovered_mm2": 0.0
+        }
+      },
+      "missing_relative_to_current_native": []
+    },
+    "refilled_kicad": {
+      "before": 29,
+      "after": 29,
+      "total": 55,
+      "new_full_width_segments": [],
+      "lost_segments": [],
+      "three_esd_segments": {
+        "compact_routed_trace_168#2": {
+          "covered": true,
+          "uncovered_mm2": 0.0
+        },
+        "compact_routed_trace_168#3": {
+          "covered": true,
+          "uncovered_mm2": 0.0
+        },
+        "compact_routed_trace_168#4": {
+          "covered": true,
+          "uncovered_mm2": 0.0
+        }
+      },
+      "missing_relative_to_current_native": []
+    },
+    "plotted_gerber_ground_with_plated_via": {
+      "before": 29,
+      "after": 29,
+      "total": 55,
+      "new_full_width_segments": [],
+      "lost_segments": [],
+      "three_esd_segments": {
+        "compact_routed_trace_168#2": {
+          "covered": true,
+          "uncovered_mm2": 0.0
+        },
+        "compact_routed_trace_168#3": {
+          "covered": true,
+          "uncovered_mm2": 0.0
+        },
+        "compact_routed_trace_168#4": {
+          "covered": true,
+          "uncovered_mm2": 0.0
+        }
+      },
+      "missing_relative_to_current_native": []
+    }
+  },
+  "placement_targets_passed": 44,
+  "placement_targets_total": 59,
+  "assigned_pins": 336,
+  "fitted_components": 96,
+  "case_sweeps": 37,
+  "model_sha256": "d69e62f82a1241554a7516cb1e6db22753d1c90b4d57337c72e5fcdce2c016da",
+  "model_nodes": 112,
+  "manufacturing_qualified": false
+}
