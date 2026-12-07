@@ -22,6 +22,7 @@ from shapely.strtree import STRtree
 
 from stencil_geometry import mask_and_stencil
 from via_plot_geometry import required_copper
+from usb_plot_reference import measure_usb_reference
 
 parser = argparse.ArgumentParser(description=__doc__)
 parser.add_argument(
@@ -546,6 +547,12 @@ report = {
         "complete_nominal_rings_by_layer": ring_matches,
         "errors": via_plot_errors,
     },
+    "usb_ground_reference": measure_usb_reference(
+        rows("pcb_trace"), net_names,
+        {layer: [geometry for i, geometry in enumerate(indexes[layer].geometries)
+                 if assigned[root(offset[layer] + i)] == {"GND"}]
+         for layer in ("inner1", "inner2")},
+    ),
     "terminal_net_count": len(groups),
     "unseen_source_nets": unseen,
     "terminal_shorted_net_groups": shorts,

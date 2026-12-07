@@ -95,8 +95,10 @@ jobs:
       - name: Check compact electrical intent, development copper, coupon and native 3D
         run: npm run compact:verify
 
-      - name: Check via plot geometry controls
-        run: python mechanical/compact/test-via-plots.py
+      - name: Check via and USB plot geometry controls
+        run: |
+          python mechanical/compact/test-via-plots.py
+          python mechanical/compact/test-usb-plot-reference.py
       - name: Measure freshly plotted compact Gerber and drill files
         run: python mechanical/compact/check-cam-export.py "$RUNNER_TEMP/compact-cam" --report-only --require-clean-silkscreen --preserve-joins mechanical/compact/connected-terminal-groups.json
       - name: Stage freshly built compact copper and short-check report
@@ -170,7 +172,10 @@ jobs:
           print("Shorted terminal groups:", report["terminal_shorted_net_groups"])
           for side, result in report["surfaces"].items():
               print(side, "fitted lands without paste:", result["fitted_lands_without_paste"])
-          raise SystemExit(0 if report["cam_checks_pass"] else 1)
+          usb = report["usb_ground_reference"]
+          print("USB segments fully covered by adjacent ground:", usb["fully_covered_segments"], "/", usb["segments"])
+          print("USB centerline without adjacent ground (mm):", usb["unsupported_centerline_mm"])
+          raise SystemExit(0 if report["cam_checks_pass"] and usb["full_width_coverage_pass"] else 1)
           PYTHON
       - name: Check compact electrical placement distances
         if: ${{ !cancelled() && steps.verify.outcome == 'success' }}
