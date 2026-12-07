@@ -1,5 +1,17 @@
 {
   "groups_by_net": {
+    "BOOT_PAD": [
+      [
+        "R_BOOT.pin2",
+        "TP_BOOT.pin1"
+      ]
+    ],
+    "BUZZER_PWM": [
+      [
+        "R_BUZZER_GATE.pin1",
+        "U_MCU.GPIO16"
+      ]
+    ],
     "BUZZER_SINK": [
       [
         "BZ1.pin2",
@@ -164,6 +176,12 @@
         "R_PWR_LED.pin2"
       ]
     ],
+    "QSPI_SD0": [
+      [
+        "U_FLASH.IO0",
+        "U_MCU.QSPI_SD0"
+      ]
+    ],
     "QSPI_SD3": [
       [
         "U_FLASH.IO3",
@@ -180,6 +198,7 @@
     "RUN": [
       [
         "R_RUN.pin2",
+        "TP_RUN.pin1",
         "U_MCU.RUN"
       ]
     ],
@@ -219,6 +238,18 @@
         "R_STATUS_R.pin1"
       ]
     ],
+    "SWCLK": [
+      [
+        "TP_SWCLK.pin1",
+        "U_MCU.SWCLK"
+      ]
+    ],
+    "SWDIO": [
+      [
+        "TP_SWDIO.pin1",
+        "U_MCU.SWDIO"
+      ]
+    ],
     "TEMP_SCL": [
       [
         "R_TEMP_SCL.pin1",
@@ -245,6 +276,12 @@
         "U_ESD.DP2"
       ]
     ],
+    "V3V3": [
+      [
+        "C_FLASH.pin1",
+        "TP_3V3.pin1"
+      ]
+    ],
     "VM_SENSE": [
       [
         "C_VM_SENSE.pin1",
@@ -262,18 +299,6 @@
       [
         "C_VREG.pin1",
         "U_DRV.VREG"
-      ]
-    ],
-    "BUZZER_PWM": [
-      [
-        "R_BUZZER_GATE.pin1",
-        "U_MCU.GPIO16"
-      ]
-    ],
-    "QSPI_SD0": [
-      [
-        "U_FLASH.IO0",
-        "U_MCU.QSPI_SD0"
       ]
     ]
   }

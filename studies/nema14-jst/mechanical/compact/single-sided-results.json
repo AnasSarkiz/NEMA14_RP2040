@@ -49,16 +49,16 @@
     "J_PD"
   ],
   "native_copper": {
-    "pcb_traces": 159,
-    "pcb_vias": 93,
+    "pcb_traces": 170,
+    "pcb_vias": 99,
     "geometric_clearance_pass": true,
     "endpoint_coverage_pass": true,
-    "input_sha256": "5035c97744d790c0b632d1f26da217e24bb0f00b5cee2a84bd0b22fe5dc68d36"
+    "input_sha256": "1bc73b125f5e9383adf2911fb3b4ae35a966dcb2cb683af6024d567f81381547"
   },
   "shorts": 0,
   "clearance_violations": 0,
-  "open_nets": 48,
-  "kicad_unconnected_items": 160,
+  "open_nets": 44,
+  "kicad_unconnected_items": 155,
   "kicad_violations_by_type": {
     "lib_footprint_issues": 116
   },
@@ -69,26 +69,26 @@
   "continuous_connector_sweeps_clear": 37,
   "bulk_capacitor_to_roof_mm": 0.799,
   "via_pad_mm_counts": {
-    "0.6": 72,
-    "0.45": 21
+    "0.6": 75,
+    "0.45": 24
   },
   "via_drill_mm": 0.3,
   "ground_terminal_islands": 27,
   "gerber": {
-    "open_nets": 48,
+    "open_nets": 44,
     "shorted_groups": [],
     "clearance_errors": [],
     "drill_mismatches": [],
     "through_via_plots": {
       "design_pad_min_mm": 0.45,
       "circular_plated_drill_mm": 0.3,
-      "via_count": 93,
-      "matched_drills": 93,
+      "via_count": 99,
+      "matched_drills": 99,
       "complete_nominal_rings_by_layer": {
-        "top": 93,
-        "inner1": 93,
-        "inner2": 93,
-        "bottom": 93
+        "top": 99,
+        "inner1": 99,
+        "inner2": 99,
+        "bottom": 99
       },
       "errors": []
     },
@@ -264,5 +264,30 @@
     }
   ],
   "local_ground_stitches": 54,
-  "inner1_ground_mm2": 873.26
+  "inner1_ground_mm2": 856.298033,
+  "bottom_probe_connectivity": {
+    "complete_nets": [
+      "BOOT_PAD",
+      "RUN",
+      "SWCLK",
+      "SWDIO"
+    ],
+    "partial_supply_groups": {
+      "V3V3": [
+        "TP_3V3.pin1",
+        "C_FLASH.pin1"
+      ],
+      "GND": {
+        "probes": [
+          "TP_GND.pin1",
+          "TP_BOOT_GND.pin1"
+        ],
+        "connected_to_main_inner1_ground": true
+      }
+    },
+    "inner1_signal_crossing_lengths_mm": {
+      "BOOT_PAD": 19.308,
+      "SWCLK": 11.447
+    }
+  }
 }

@@ -1,6 +1,6 @@
 # NEMA14 JST
 
-The active compact controller has 96 fitted components on top. Only the DNP encoder and seven probe pads are on the bottom. The 159 traces and 93 through vias pass the native and plotted short and clearance checks. There are 22 connected nets and 48 still open. [Single-sided assembly, PCB view and checks](mechanical/compact/single-sided.md)
+The active compact controller has 96 fitted components on top. Only the DNP encoder and seven probe pads are on the bottom. The 170 traces and 99 through vias pass the native and plotted short and clearance checks. There are 26 connected nets and 44 still open. [Single-sided assembly, PCB view and checks](mechanical/compact/single-sided.md)
 
 ## Earlier two-sided routing checkpoint
 
