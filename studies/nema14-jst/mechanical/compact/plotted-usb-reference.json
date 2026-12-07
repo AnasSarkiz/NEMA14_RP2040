@@ -1,18 +1,18 @@
 {
-  "board_sha256": "48f1e5e94c17ca1a6dfc7b0cf7aedcecf6144f6e85cf45894d580ccfe98c77c3",
-  "prior_commit": "13b3a424a3e4118aa16033c1d15c93ae77b5b48a",
+  "board_sha256": "673ded60e2a378f013c9d0f914e38937ee503583eda934a0bb626fb9aa736368",
+  "prior_commit": "4f164daff6ef89cec0f79a0d4ed094e48795bc41",
   "method": "Projection onto drilled Gerber regions assigned exclusively to GND through the plated-hole graph, including connector holes. Internal signal layers have no specified reference. Length sums individual segments, including connector branches.",
   "previous": {
-    "segments": 46,
-    "fully_covered_segments": 30,
-    "total_centerline_mm": 39.14170601767829,
-    "unsupported_centerline_mm": 10.963739518102392
-  },
-  "current": {
     "segments": 46,
     "fully_covered_segments": 32,
     "total_centerline_mm": 39.14170601767829,
     "unsupported_centerline_mm": 6.181833958952975
+  },
+  "current": {
+    "segments": 46,
+    "fully_covered_segments": 34,
+    "total_centerline_mm": 39.14170601767829,
+    "unsupported_centerline_mm": 6.130821958952975
   },
   "primary_top_runs": {
     "USB_DP_mm": 9.563848634118877,
@@ -23,27 +23,21 @@
     "impedance_verified": false
   },
   "files": {
-    "In1_Cu.gbr": "3c10370495178fad589bb3ee0dd21b1850948122a4b43e2a02396a5da14c06aa",
-    "In2_Cu.gbr": "2c8b25f630facb46de92aa2faab5af294772310401dba07d2aa8e3087f8ff648",
-    "drill-L1-L4.drl": "12747b0f199afce219c9b3738acfadd24f952085d1c0eb411bbb1bce9a087e2a",
-    "drill_npth.drl": "5f01ffb8e1413e9a0a9f0bb612c70e300a16c90cfe9c995889a4b67ca93f6357"
+    "In1_Cu.gbr": "41edff620b95e03b447d7dccd82a71e66768b7b4249b9123663a1d50eeca708d",
+    "In2_Cu.gbr": "827153ed6ab733f52798b073a95ffba8fd666ea0a8ecd80bd50be2cebd448001",
+    "drill-L1-L4.drl": "df38eea5c99d93159cfd8eeb44b30577828e52aaf5ce265f5292ace7d960b4b1",
+    "drill_npth.drl": "9be6c59788e0a112d6d8569045bab21e208dc79c001518e2e44402009f27976c"
   },
   "routes": {
-    "TEMP_SCL": {
-      "old_layer": "inner1",
-      "new_layer": "inner2",
-      "new_length_mm": 23.162,
-      "added_vias": 0
-    },
-    "ENABLE_N": {
+    "QSPI_SD2": {
       "layer": "inner1",
-      "old_length_mm": 37.409,
-      "new_length_mm": 38.385,
+      "track_index": 519,
+      "before_length_mm": 9.138583545719793,
+      "after_length_mm": 9.26947503142969,
       "added_vias": 0
     }
   },
   "independent_direct_through_land_check": true,
-  "previous_via_only_unsupported_mm": 12.906150637769894,
   "measured_segments": [
     {
       "trace": "compact_routed_trace_0",
@@ -349,9 +343,9 @@
       "layer": "top",
       "reference_layer": "inner1",
       "length_mm": 0.27750600000000025,
-      "unsupported_centerline_mm": 0.02550600000000003,
-      "unsupported_area_mm2": 0.014133804163661766,
-      "full_width_covered": false
+      "unsupported_centerline_mm": 0.0,
+      "unsupported_area_mm2": 0.0,
+      "full_width_covered": true
     },
     {
       "trace": "compact_routed_trace_422",
@@ -382,9 +376,9 @@
       "layer": "top",
       "reference_layer": "inner1",
       "length_mm": 0.27750600000000025,
-      "unsupported_centerline_mm": 0.02550600000000003,
-      "unsupported_area_mm2": 0.014133804163661766,
-      "full_width_covered": false
+      "unsupported_centerline_mm": 0.0,
+      "unsupported_area_mm2": 0.0,
+      "full_width_covered": true
     },
     {
       "trace": "compact_routed_trace_423",

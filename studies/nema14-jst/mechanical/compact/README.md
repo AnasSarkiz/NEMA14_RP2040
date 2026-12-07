@@ -1,5 +1,9 @@
 # NEMA14 JST compact service study
 
+The four-layer board connects all 70 nets and all 336 assigned terminals. The 227 through vias have 0.30 mm drills and pads of 0.45 or 0.60 mm. All 908 plotted rings passed readback. Electrical release remains open on the driver’s two wide current-sense returns, the remaining USB reference gaps, placement and fabrication-process qualification. [Current verification and remaining checks](motor-routing.md) · [Copper SVG](board-copper.svg) · [3D snapshot](board-assembly.png)
+
+### Earlier bypass and artwork checks
+
 C_USB now sits on the underside, 2.480 mm from the RP2040 USB_VDD pin by Manhattan distance. The board meets 44 of 59 placement targets. Its 1.164 mm supply trace joins the existing 3.3 V rail, and the other land meets a 0.25 mm ground trace. [USB bypass routing and artwork checks](rp2040-usb-bypass-check.json)
 
 C_IO42 now sits 3.020 mm from the RP2040 IOVDD42 pin by Manhattan distance, within the 3.5 mm placement target. Both capacitor terminals connect through 0.30 mm top copper. All 63 previously connected nets remain complete. [Native, Gerber and KiCad checks](rp2040-io42-bypass-check.json)
@@ -31,6 +35,10 @@ The gray receiver is a **bench fixture**. The 14HM11-0404S C14 drawing verifies 
 ### Electrical integration and verification
 
 The controller derives from the [frozen NEMA14 WAGO source](https://github.com/AnasSarkiz/NEMA14_RP2040_V2/tree/1bedc87e95d88da2487e9e01c44a7dc101105816). The compact access predecessor was local commit `38178b2`. The four motor pins remain 1 black A+, 2 green A−, 3 red B+, 4 blue B−. Two 50 mΩ shunts, both INA240A1 PW channels, 100 Ω/10 nF filters, GPIO26/27 sensing and eight authored power/Kelvin branches remain present. The optional bottom encoder, its top DNP capacitors, seven paste-free bottom probe points and mirrored square bottom ts logo remain in the board. [Electrical and mechanical comparison against the earlier project entry](checks.json)
+
+The current placement meets 46 of 59 targets. Both motor winding paths are connected and both current-sense resistor returns still need continuous 0.60 mm copper to the exposed driver pad. The current assembly retains 96 fitted components. [Placement distances](locality.json) · [Critical copper paths](critical-routing.json) · [Manufacturing readback](cam-readback.json)
+
+### Earlier routing measurements
 
 Phase A now connects from U_DRV.OUT1A through the 50 mΩ shunt to the JST A+ land. OUT1B reaches the JST A− land. The shunt-to-A+ leg adds 37.816 mm of 0.45 mm copper and four 0.60/0.30 mm through vias. A 2.565 mm inner2 crossing keeps the inner1 ground connected. Each INA240 input senses its own shunt land, with zero measured shared copper outside either land. The adjacent B+ connector lead remains connected at 0.45 mm. [Phase A routing and shunt detail](a-winding-to-jst.png) · [Native, Gerber, drill and Kelvin checks](a-winding-to-jst-check.json)
 
