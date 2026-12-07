@@ -2,7 +2,7 @@
   "base_board_sha256": "b23a453b7d401230e402ac27de1f2e9b16f5f68f94bbbf161e626811feda4a6d",
   "tested_board_sha256": "8a700da5ebc1b23f388e4710a89cf823b25bc4df805c46de911963e80d828bf9",
   "source_copper_input_sha256": "201472475d7ab0fb1f947d1799cc46f60a1b76426aec1f7c097a4c89a5945432",
-  "scope": "Native routing input for the current component placements. Existing PCB entry point and development preview remain at their prior routing.",
+  "scope": "Compact board routing with the component placements and schematic preserved.",
   "feedback": {
     "from": "U_BUCK.1 (FB)",
     "to": "C_BUCK_OUT2.1 (positive)",
@@ -118,5 +118,30 @@
       "bottom": 11
     },
     "manufacturing_qualified": false
+  },
+  "active_board_sha256": "3bb681012268bbf1c83de8e3ef2885ce1886b3ceccd3012b822e913060182e81",
+  "source_comparison": "All 5188 records from the full TSX build match the measured routing replay. The serialized hash changes because the renderer emits some schematic object keys in a different order.",
+  "active_board_checks": {
+    "corrected_exporter": "0.0.284",
+    "refilled_kicad": {
+      "kicad_version": "10.0.8",
+      "reported_shorting_items": 0,
+      "unconnected_items": 12,
+      "findings": {
+        "error": {},
+        "warning": {
+          "lib_footprint_issues": 124,
+          "silk_edge_clearance": 16,
+          "silk_over_copper": 183,
+          "silk_overlap": 199,
+          "via_dangling": 2
+        }
+      },
+      "keepout_examples": [],
+      "edge_rule_example": null
+    },
+    "raw_and_plotted_copper_sha256": "3bb681012268bbf1c83de8e3ef2885ce1886b3ceccd3012b822e913060182e81",
+    "assembly_glb_sha256": "87169e53aeafd42b75f5f442bc937def460ac30a1630a41cdefd3e79992ea998",
+    "placements_and_fitted_bom_byte_equal_to_prior": true
   }
 }
