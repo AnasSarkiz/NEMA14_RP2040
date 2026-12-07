@@ -95,6 +95,8 @@ jobs:
       - name: Check compact electrical intent, development copper, coupon and native 3D
         run: npm run compact:verify
 
+      - name: Check via plot geometry controls
+        run: python mechanical/compact/test-via-plots.py
       - name: Measure freshly plotted compact Gerber and drill files
         run: python mechanical/compact/check-cam-export.py "$RUNNER_TEMP/compact-cam" --report-only --require-clean-silkscreen --preserve-joins mechanical/compact/connected-terminal-groups.json
       - name: Stage freshly built compact copper and short-check report

@@ -15,11 +15,13 @@ from pathlib import Path
 
 from gerbonara import ExcellonFile, GerberFile
 from gerbonara.utils import MM
+from shapely import prepare
 from shapely.geometry import GeometryCollection, LineString, Point, Polygon, box
 from shapely.ops import clip_by_rect, polygonize, unary_union
 from shapely.strtree import STRtree
 
 from stencil_geometry import mask_and_stencil
+from via_plot_geometry import required_copper
 
 parser = argparse.ArgumentParser(description=__doc__)
 parser.add_argument(
@@ -120,6 +122,7 @@ drills = {
     for k, g in drill_polys.items()
 }
 drill_errors = []
+matched_via_drills = {}
 for key, expected in [
     ("plated", rows("pcb_via") + rows("pcb_plated_hole")),
     ("nonplated", rows("pcb_hole")),
@@ -132,11 +135,22 @@ for key, expected in [
         ]
         if len(matches) == 1:
             remaining.remove(matches[0])
+            if e["type"] == "pcb_via":
+                matched_via_drills[e["pcb_via_id"]] = drills[key][matches[0]]
         else:
             drill_errors.append(e[e["type"] + "_id"])
     if remaining:
         drill_errors.append(f"{len(remaining)} unexpected {key} holes")
 all_holes = unary_union(list(drill_polys.values()))
+via_rings = {}
+via_plot_errors = []
+for via in rows("pcb_via"):
+    via_id = via["pcb_via_id"]
+    try:
+        via_rings[via_id] = required_copper(via, matched_via_drills.get(via_id))
+    except ValueError as error:
+        via_plot_errors.append({"via": via_id, "reason": str(error)})
+ring_matches = {}
 regions = []
 indexes = {}
 offset = {}
@@ -144,6 +158,13 @@ surface_copper = {}
 for layer, name in plots.items():
     _, ps, warn[name] = plot(name)
     g = compose(ps).difference(all_holes)
+    prepare(g)
+    missing_rings = [via_id for via_id, ring in via_rings.items() if not g.covers(ring)]
+    ring_matches[layer] = len(via_rings) - len(missing_rings)
+    via_plot_errors.extend(
+        {"via": via_id, "layer": layer, "reason": "Incomplete plotted copper ring"}
+        for via_id in missing_rings
+    )
     if layer in ("top", "bottom"):
         surface_copper[layer] = g
     components = list(g.geoms) if g.geom_type == "MultiPolygon" else [g]
@@ -517,6 +538,14 @@ report = {
     "distinct_drills": {k: len(v) for k, v in drills.items()},
     "drill_object_types": drill_counts,
     "drill_shape_or_position_mismatches": drill_errors,
+    "through_via_plots": {
+        "design_pad_min_mm": 0.45,
+        "circular_plated_drill_mm": 0.30,
+        "via_count": len(rows("pcb_via")),
+        "matched_drills": len(via_rings),
+        "complete_nominal_rings_by_layer": ring_matches,
+        "errors": via_plot_errors,
+    },
     "terminal_net_count": len(groups),
     "unseen_source_nets": unseen,
     "terminal_shorted_net_groups": shorts,
@@ -562,6 +591,7 @@ if args.preserve_joins:
 report["cam_checks_pass"] = not lost_groups and not any(
     (
         drill_errors,
+        via_plot_errors,
         esd_failures,
         not outline_pass,
         any(not legend["pass"] for legend in printed_legends.values()),
@@ -606,4 +636,4 @@ print(
     sum(sum(v["fitted_lands_without_paste"].values()) for v in surfaces.values()),
 )
 silkscreen_ok = all(face["pass"] for face in printed_legends.values())
-raise SystemExit(0 if (silkscreen_ok or not args.require_clean_silkscreen) and not lost_groups and not esd_failures and protected_marks_pass and (args.report_only or report["cam_checks_pass"]) else 1)
+raise SystemExit(0 if (silkscreen_ok or not args.require_clean_silkscreen) and not via_plot_errors and not lost_groups and not esd_failures and protected_marks_pass and (args.report_only or report["cam_checks_pass"]) else 1)
