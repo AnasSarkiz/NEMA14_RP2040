@@ -25,6 +25,15 @@ jobs:
           python-version: '3.12'
       - run: python -m pip install -r requirements-geometry.txt -r requirements-cam.txt
       - run: npm run typecheck
+      - name: Check the single-sided placement and motor-sense routing option
+        run: |
+          trial=experiments/compact-locality-routing
+          board="$RUNNER_TEMP/locality-routing.json"
+          bun "$trial/build.ts" "$board"
+          python mechanical/compact/check-single-sided.py "$board" --positions "$trial/top-placements.csv"
+          python scripts/measure-locality.py "$board" "$RUNNER_TEMP/locality-distances.json"
+          python scripts/inspect-copper.py "$board" "$RUNNER_TEMP/locality-copper.json" --development-clearance
+          python "$trial/check-snapshot.py" "$board" "$RUNNER_TEMP/locality-copper.json" "$trial/review.json"
       - run: npm run test:gate
       - run: npm run test:plug
       - run: npm run test:copper

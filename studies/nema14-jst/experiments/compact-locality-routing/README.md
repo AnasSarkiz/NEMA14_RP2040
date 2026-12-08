@@ -6,7 +6,9 @@ The compact 31.4 mm board has all 96 fitted components on top. Its underside con
 
 ## Routed development board
 
-The source changes 86 top-side placements relative to the previous layout. Native pad measurements pass all 59 electrical distance targets. Independent native and Gerber geometry agree on **32 of 70 connected nets**, zero electrical shorts and zero copper clearance violations. The 99 plated vias have 0.30 mm drills and pads of at least 0.45 mm. All 396 annular rings were found across four copper layers. KiCad reports 148 unconnected items after refill and 116 library warnings. Nine conflicting top footprint outlines were retained on the assembly drawing. Both plotted legend layers pass.
+The source changes 86 top-side placements relative to the previous layout. Native pad measurements pass all 59 electrical distance targets. Independent native and Gerber geometry agree on **33 of 70 connected nets**, zero electrical shorts and zero copper clearance violations. The 99 plated vias have 0.30 mm drills and pads of at least 0.45 mm. All 396 annular rings were found across four copper layers. KiCad reports 147 unconnected items after refill and 116 library warnings. Nine conflicting top footprint outlines were retained on the assembly drawing. Both plotted legend layers pass.
+
+The A4988 SENSE1 pin now connects to its current-sense resistor on top. Moving one ground via made room for the trace. The motor supply capacitor retains a 0.45 mm ground escape, with a new 0.60 mm pad and 0.30 mm drill. A comparison of physical terminal groups found every previous connection intact. SENSE2 and both shunt-to-driver ground returns still require routing.
 
 USB CC1 and CC2 for the power connector are connected. The USB data pair still needs completion and impedance qualification. Motor outputs, driver ground returns, Kelvin paths and supply routing also remain open. The separate phase-B power trial retains 43 connected nets and passes 46 of the 59 placement targets. Its copper belongs to different component positions.
 
