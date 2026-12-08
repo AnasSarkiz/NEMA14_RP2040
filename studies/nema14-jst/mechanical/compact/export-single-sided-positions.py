@@ -4,6 +4,7 @@ import csv
 import io
 import json
 import math
+import re
 from pathlib import Path
 import subprocess
 import tempfile
@@ -11,6 +12,8 @@ import tempfile
 
 def check_rows(board, rows):
     source_names = {r["source_component_id"]: r["name"] for r in board if r["type"] == "source_component"}
+    part_numbers = {r["name"]: r["manufacturer_part_number"] for r in board
+                    if r["type"] == "source_component" and r.get("manufacturer_part_number")}
     components = {r["pcb_component_id"]: r for r in board if r["type"] == "pcb_component"}
     fitted = {source_names[r["source_component_id"]]: r for r in components.values() if r["do_not_place"] is False}
     if len(fitted) != 96 or any(r["layer"] != "top" for r in fitted.values()):
@@ -54,6 +57,10 @@ def check_rows(board, rows):
             continue
         if ref not in fitted or ref in placed or not row["Package"]:
             raise ValueError(f"Unexpected, duplicate or unidentified placement: {ref}")
+        # KiCad substitutes underscores for spaces and parentheses in library IDs.
+        package = re.sub(r"[ ()]+", "_", part_numbers[ref]).strip("_")
+        if row["Package"] != package:
+            raise ValueError(f"Wrong manufacturer part number for {ref}: {row['Package']}")
         part = fitted[ref]
         angle = (float(row["Rot"]) - part["rotation"] + 180) % 360 - 180
         if not math.dist(native_xy(row), xy(part["center"])) <= 0.000002 or not abs(angle) <= 0.000002:

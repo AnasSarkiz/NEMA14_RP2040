@@ -1,5 +1,6 @@
 """Require single-sided assembly and the exact compact electrical inventory."""
 import argparse
+import csv
 import json
 import runpy
 from pathlib import Path
@@ -46,5 +47,13 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("board", type=Path)
     parser.add_argument("--reference", type=Path, default=root / "board.circuit.json")
+    parser.add_argument("--positions", type=Path, help="Verify the handed-off CSV against this native placement")
     args = parser.parse_args()
-    check(json.loads(args.board.read_text()), json.loads(args.reference.read_text()))
+    board = json.loads(args.board.read_text())
+    check(board, json.loads(args.reference.read_text()))
+    if args.positions:
+        verify = runpy.run_path(str(root / "export-single-sided-positions.py"))["check_rows"]
+        with args.positions.open(newline="") as source:
+            placements, helpers = verify(board, csv.DictReader(source))
+        require(helpers == 0, "The handed-off CSV contains stencil aperture helpers")
+        print(f"Verified {len(placements)} placement rows, part numbers, faces, centres and rotations.")

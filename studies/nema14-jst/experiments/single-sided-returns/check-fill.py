@@ -19,7 +19,7 @@ here = Path(__file__).resolve().parent
 digest = hashlib.sha256(args.board.read_bytes()).hexdigest()
 cam = json.loads((args.plots / "cam-readback.json").read_text())
 assert digest == cam["input_sha256"] == json.loads((here / "candidate.json").read_text())["trialBoardSha256"]
-assert cam["through_via_plots"]["matched_drills"] == 130 and not cam["through_via_plots"]["errors"]
+assert cam["through_via_plots"]["matched_drills"] == 131 and not cam["through_via_plots"]["errors"]
 assert not cam["disconnected_reference_groups"] and not cam["terminal_shorted_net_groups"]
 assert not cam["named_region_clearance_errors"] and len(cam["open_nets_by_terminal_island_count"]) == 39
 vias = [r for r in json.loads(args.board.read_text()) if r["type"] == "pcb_via"]
@@ -27,7 +27,7 @@ plated = ExcellonFile.open(args.plots / "drill-L1-L4.drl")
 npth = ExcellonFile.open(args.plots / "drill_npth.drl")
 circles = [(r.x, r.y) for r in plated.objects if isinstance(r, Flash)
            and r.unit == MM and math.isclose(r.tool.diameter, .30)]
-assert len(circles) == len(vias) == 130
+assert len(circles) == len(vias) == 131
 matches = {}
 for v in vias:
     assert v["hole_diameter"] == .30 and v["outer_diameter"] >= .45

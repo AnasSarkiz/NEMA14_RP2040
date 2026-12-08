@@ -49,16 +49,16 @@
     "J_PD"
   ],
   "native_copper": {
-    "pcb_traces": 228,
-    "pcb_vias": 122,
+    "pcb_traces": 232,
+    "pcb_vias": 123,
     "geometric_clearance_pass": true,
     "endpoint_coverage_pass": true,
-    "input_sha256": "fe1fb77b1f82a07696b13594a1f2c912e2c797642ec13b69bc99bc220530c39e"
+    "input_sha256": "acaa8132f127abb4a476b1047db2f2c9b24b130c11b322126f590e858b926ffe"
   },
   "shorts": 0,
   "clearance_violations": 0,
   "open_nets": 39,
-  "kicad_unconnected_items": 117,
+  "kicad_unconnected_items": 113,
   "kicad_violations_by_type": {
     "lib_footprint_issues": 116
   },
@@ -70,10 +70,10 @@
   "bulk_capacitor_to_roof_mm": 0.799,
   "via_pad_mm_counts": {
     "0.6": 84,
-    "0.45": 38
+    "0.45": 39
   },
   "via_drill_mm": 0.3,
-  "ground_terminal_islands": 18,
+  "ground_terminal_islands": 14,
   "gerber": {
     "open_nets": 39,
     "shorted_groups": [],
@@ -82,13 +82,13 @@
     "through_via_plots": {
       "design_pad_min_mm": 0.45,
       "circular_plated_drill_mm": 0.3,
-      "via_count": 122,
-      "matched_drills": 122,
+      "via_count": 123,
+      "matched_drills": 123,
       "complete_nominal_rings_by_layer": {
-        "top": 122,
-        "inner1": 122,
-        "inner2": 122,
-        "bottom": 122
+        "top": 123,
+        "inner1": 123,
+        "inner2": 123,
+        "bottom": 123
       },
       "errors": []
     },
@@ -257,7 +257,6 @@
       "pass": true
     }
   ],
-  "local_ground_stitches": 63,
   "inner1_ground_mm2": 845.905611,
   "bottom_probe_connectivity": {
     "complete_nets": [
@@ -323,6 +322,21 @@
       "buck_vin_enable_width_mm": 0.45,
       "logic_in_terminal_groups_before": 5,
       "logic_in_terminal_groups_after": 4
+    },
+    "ground_branches": {
+      "previous_ground_terminal_groups": 18,
+      "current_ground_terminal_groups": 14,
+      "existing_plane_via_from": "U_MCU.TESTEN",
+      "new_shared_plane_via_at_mm": [
+        -6.825,
+        4.425
+      ],
+      "new_shared_plane_via_from": [
+        "C_IO10.pin2",
+        "C_IO22.pin2",
+        "C_DV23.pin2"
+      ],
+      "branch_width_mm": 0.2
     }
   },
   "assembly_positions": {
@@ -332,5 +346,6 @@
     "xy_tolerance_mm": 2e-06,
     "rotation_tolerance_deg": 2e-06,
     "csv_sha256": "7cbca3490d597a2d5e11cd8c59774ba5aaa13bfead70df3c3f3a582924a6fb7b"
-  }
+  },
+  "ground_vias": 37
 }

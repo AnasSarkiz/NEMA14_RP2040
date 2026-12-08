@@ -80,7 +80,7 @@ jobs:
       - name: Build and audit single-sided assembly from the current board entry point
         run: |
           bun mechanical/compact/build-single-sided.ts "$RUNNER_TEMP/single-sided.circuit.json"
-          python mechanical/compact/check-single-sided.py "$RUNNER_TEMP/single-sided.circuit.json"
+          python mechanical/compact/check-single-sided.py "$RUNNER_TEMP/single-sided.circuit.json" --positions mechanical/compact/single-sided-positions-review.csv
       - name: Plot and read back the single-sided candidate
         run: |
           python mechanical/compact/test-single-sided-stencil.py
