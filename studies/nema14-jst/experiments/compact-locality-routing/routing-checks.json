@@ -1,9 +1,11 @@
 {
-  "board_sha256": "1b283c68f6594a46d64cafa60307eaec6af1f37ee910bc0ffafee183b99d3d0c",
-  "parent_board_sha256": "3513933fce4963057ccf1e3646a7ba49449b8271fc2886eb9864030f580971e9",
+  "board_sha256": "42fd554acbce917974163a5fce85444f7f5eff0749b4425080ef0c185324da11",
+  "parent_board_sha256": "1b283c68f6594a46d64cafa60307eaec6af1f37ee910bc0ffafee183b99d3d0c",
   "previous_complete_nets": 44,
-  "complete_nets": 44,
-  "newly_connected_nets": [],
+  "complete_nets": 45,
+  "newly_connected_nets": [
+    "SENSE2"
+  ],
   "previous_terminal_groups_split": 0,
   "largest_ground_terminal_group_before_after": [
     69,
@@ -43,21 +45,6 @@
       "same_layer_width_mm": null
     }
   ],
-  "sense2_screen": {
-    "top_path_with_fixed_copper": false,
-    "tested_driver_off_pad_via_escape_widths_mm": [
-      0.45,
-      0.32,
-      0.28
-    ],
-    "tested_driver_off_pad_escapes_found": 0,
-    "cap_offset_mm_with_trial_top_corridor": [
-      0.25,
-      0.08
-    ],
-    "available_cap_only_positive_x_travel_mm": 0.07,
-    "placement_changed": false
-  },
   "swdio": {
     "terminals": [
       "U_MCU.SWDIO",
@@ -92,5 +79,68 @@
       "C_BUCK_OUT1.pin1",
       "C_BUCK_OUT2.pin1"
     ]
-  ]
+  ],
+  "sense2_routing": {
+    "terminals": [
+      "U_DRV.SENSE2",
+      "R_SB.pin1"
+    ],
+    "placement_changes_xy_mm": {
+      "C_BUCK_IN": [
+        0.125,
+        0
+      ],
+      "C_BUCK_OUT1": [
+        0.05,
+        0
+      ],
+      "Q_STATUS_B": [
+        0.05,
+        0
+      ]
+    },
+    "tracks": [
+      {
+        "layer": "top",
+        "width_mm": 0.32,
+        "length_mm": 1.558191
+      },
+      {
+        "layer": "inner2",
+        "width_mm": 0.45,
+        "length_mm": 1.340657
+      },
+      {
+        "layer": "top",
+        "width_mm": 0.32,
+        "length_mm": 0.553395
+      }
+    ],
+    "through_vias": [
+      {
+        "net": "SENSE2",
+        "at": [
+          -1.85735481,
+          -9.18200742
+        ],
+        "outer": 0.45,
+        "hole": 0.3
+      },
+      {
+        "net": "SENSE2",
+        "at": [
+          -2.506939577218799,
+          -8.009232745756744
+        ],
+        "outer": 0.45,
+        "hole": 0.3
+      }
+    ],
+    "restored_connections": [
+      "TP_GND.pin1",
+      "STATUS_B_C",
+      "LED_B"
+    ],
+    "driver_return_corridors_passing": 0
+  }
 }
