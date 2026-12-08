@@ -1,23 +1,14 @@
 {
-  "board_sha256": "e5739900ac67d0cf6f898bd94fad716f1f0a0ee699ec6f69cd5853ae99eaaa51",
-  "parent_board_sha256": "c12a1af0e20347253213d559744f0f214b6915428d87546a5ab1c4f38b123e12",
-  "previous_complete_nets": 33,
-  "complete_nets": 43,
+  "board_sha256": "3513933fce4963057ccf1e3646a7ba49449b8271fc2886eb9864030f580971e9",
+  "parent_board_sha256": "e5739900ac67d0cf6f898bd94fad716f1f0a0ee699ec6f69cd5853ae99eaaa51",
+  "previous_complete_nets": 43,
+  "complete_nets": 44,
   "newly_connected_nets": [
-    "BOOT_PAD",
-    "BUCK_BST",
-    "LED_R",
-    "MCU_DP",
-    "PD_GOOD",
-    "QSPI_SS",
-    "RUN",
-    "SWCLK",
-    "TEMP_SCL",
-    "TEMP_SDA"
+    "SWDIO"
   ],
   "previous_terminal_groups_split": 0,
   "largest_ground_terminal_group_before_after": [
-    59,
+    69,
     69
   ],
   "usb_ground_reference": {
@@ -68,5 +59,22 @@
     ],
     "available_cap_only_positive_x_travel_mm": 0.07,
     "placement_changed": false
+  },
+  "swdio": {
+    "terminals": [
+      "U_MCU.SWDIO",
+      "TP_SWDIO.pin1"
+    ],
+    "trace_width_mm": 0.16,
+    "layers": [
+      "top",
+      "inner2",
+      "top",
+      "bottom"
+    ],
+    "new_through_vias": 3,
+    "pad_mm": 0.45,
+    "drill_mm": 0.3,
+    "previous_terminal_groups_split_in_gerber": 0
   }
 }
