@@ -52,3 +52,21 @@ bun run compact:guarded-winding /tmp/nema14-jst-guarded.json
 ~~~
 
 The builder invokes the existing board, schematic, single-sided stencil and placement logic. It applies the saved traces and plane only when the native routing-input digest matches. An isolated replay of the source produced the exact SHA-256 in review.json. The hosted checkpoint rebuilds the board and checks its copper against the control terminal groups. The manufacturing review archive contains the refilled KiCad report, native and CAM results, and a SHA-256 manifest for its contents.
+
+## RP2040 bypass and debug-clock comparison
+
+The [top-copper comparison](mcu-bypass-comparison.svg) shows why the 54-net checkpoint is retained. Shifting only R_XOUT from (−0.345, 3.380) to (−0.545, 3.380) mm allowed two 0.24 mm bypasses to reach DVDD23 and IOVDD22. Their lengths are 2.100 and 1.930 mm. Both capacitor grounds reach the existing ground barrel on 0.25 mm traces. The two supply islands still need their rail feeds.
+
+| Measurement | Retained board | Isolated trial |
+| --- | ---: | ---: |
+| Native and plotted complete nets | 54/70 | 53/70 |
+| Refilled KiCad unconnected items | 40 | 39 |
+| Native and plotted shorts | 0 | 0 |
+| Native and measured plotted clearance failures | 0 | 0 |
+| Dangling vias reported by KiCad | 0 | 1 |
+
+The old SWCLK escape crosses the added supply routes. Native continuity and Gerber readback both show the lost connection between U_MCU.SWCLK and TP_SWCLK. Moving the resistor leaves 0.630 mm to its nearest modeled body. All 59 placement targets pass. Every source and schematic record matches the retained board. Both boards have 210 through vias with 0.30 mm drills and at least 0.45 mm lands.
+
+With those four new traces fixed, the SWCLK pad has zero reachable area for a regular masked through via in the local screen. Temporarily removing the ground barrel at (3.745, 1.655) mm and its two tracks opens a 2.818 mm top escape to a proposed clock barrel. That displaces the grounds of the MCU and the optional bottom encoder’s DIR pin. The local search found no replacement ground barrel or direct clock reconnection on inner2 or bottom. Both grounds and the debug path must be preserved before adopting this placement.
+
+The [rejected trial and independent reports](mcu-bypass-trial.zip) include its exact route patch, native and plotted continuity, and refilled KiCad DRC. From the extracted archive, run `python3 replay.py /path/to/guarded-winding-routing /tmp/mcu-bypass-trial.json` with the project dependencies and Bun 1.4.2 on PATH. The replay checks the emitted board against SHA-256 `e4bf5bc02c0e5f167e4d9470a547413a1c410e13cf9958a64e08c494d6634a1e`.
