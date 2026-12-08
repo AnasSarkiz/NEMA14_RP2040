@@ -49,17 +49,17 @@
     "J_PD"
   ],
   "native_copper": {
-    "pcb_traces": 286,
+    "pcb_traces": 287,
     "pcb_vias": 143,
     "geometric_clearance_pass": true,
     "endpoint_coverage_pass": true,
-    "input_sha256": "5b7e39f56f3129e2cd60173af1ee1556467469a16a8b31420eee4b90ffd4bd0c",
+    "input_sha256": "c0aaecfc9170c1fae9a6760f23eebd20edb44951f1359555aece6ffd55a4c5f8",
     "full_board_connectivity_pass": false
   },
   "shorts": 0,
   "clearance_violations": 0,
   "open_nets": 32,
-  "kicad_unconnected_items": 82,
+  "kicad_unconnected_items": 81,
   "kicad_violations_by_type": {
     "lib_footprint_issues": 116
   },
@@ -74,7 +74,7 @@
     "0.45": 56
   },
   "via_drill_mm": 0.3,
-  "ground_terminal_islands": 6,
+  "ground_terminal_islands": 5,
   "gerber": {
     "open_nets": 32,
     "shorted_groups": [],
@@ -383,12 +383,12 @@
     ],
     "remaining_rail_groups": {
       "V1V1": 4,
-      "GND": 6,
+      "GND": 5,
       "V3V3": 20,
       "LOGIC_IN": 3
     },
     "encoder_supply_group_members": 20,
-    "encoder_ground_group_members": 83,
+    "encoder_ground_group_members": 84,
     "mcu_usb_series": {
       "top_trace_length_mm": {
         "MCU_DP": 0.765648,
@@ -449,6 +449,15 @@
       ],
       "same_layer_width_mm": 0.299997,
       "layer": "top"
+    },
+    "pd_configuration_ground": {
+      "pins": [
+        "R_PD_CFG.pin2",
+        "C_VM_SENSE.pin2"
+      ],
+      "width_mm": 0.2,
+      "length_mm": 1.92516,
+      "new_vias": 0
     }
   },
   "assembly_positions": {

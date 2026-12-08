@@ -290,6 +290,7 @@ export default {
     {"net":"GND","width":0.4,"layer":"top","points":[[7.580876,-10.78887],[7.040876,-10.78887]],"start":"pcb_port_212","end":"pcb_port_223"},
     {"net":"GND","width":0.3,"layer":"top","points":[[6.452876,-12.882994],[6.452876,-12.342994]],"start":"pcb_port_207","end":"pcb_port_223"},
     {"net":"GND","width":0.3,"layer":"top","points":[[7.040876,-12.340115],[8.324876,-13.396115],[8.996876,-13.444115]],"start":"pcb_port_223","end":"pcb_port_231"},
+    {"net":"GND","width":0.2,"layer":"top","points":[[-3.852184,-13.96],[-3.326573,-14.485388],[-2.727205,-14.508099],[-2.449884,-15.02]],"start":"pcb_port_371","end":"pcb_port_174"},
   ],
   vias: [
     {"net":"I_A_ADC","at":[0.72,1.16],"outer":0.6,"hole":0.3},
