@@ -118,6 +118,13 @@ for t, mark in zip(targets, readback):
         assert math.isclose(t["fraction_of_drill_overlapped_by_paste"], 1, abs_tol=1e-6)
 net_names = {r["subcircuit_connectivity_map_key"]: r["name"] for r in board if r["type"] == "source_net"}
 sense_names = {"SENSE1", "SENSE2"} if five_fill else {"SENSE2"}
+source_names = {r["source_component_id"]: r["name"] for r in board if r["type"] == "source_component"}
+pcb_names = {r["pcb_component_id"]: source_names[r["source_component_id"]] for r in board if r["type"] == "pcb_component"}
+connectors = {
+    pcb_names[r["pcb_component_id"]]: Polygon([(v["x"], v["y"]) for v in r["outline"]])
+    for r in board if r["type"] == "pcb_courtyard_outline" and pcb_names[r["pcb_component_id"]] in {"J_MOTOR", "J_PD", "J_DATA"}
+}
+assert set(connectors) == {"J_MOTOR", "J_PD", "J_DATA"}
 sense_vias = []
 for via in vias:
     net = net_names[via["subcircuit_connectivity_map_key"]]
@@ -127,6 +134,10 @@ for via in vias:
     point = matches[via_id]
     hole = Point(point).buffer(.15, quad_segs=256)
     entry = {"net": net, "id": via_id, "native_mm": [via["x"], via["y"]], "drill_mm": point}
+    via_pad = Point(via["x"], via["y"]).buffer(via["outer_diameter"] / 2, quad_segs=256)
+    gap, closest = min((via_pad.distance(polygon), name) for name, polygon in connectors.items())
+    assert gap >= .15
+    entry.update(nearest_connector=closest, pad_to_connector_courtyard_mm=gap)
     for name, geometry in (("top_mask_opening", front_mask), ("bottom_mask_opening", back_mask), ("top_paste", paste)):
         entry[name + "_distance_mm"] = hole.distance(geometry)
         entry[name + "_fraction"] = hole.intersection(geometry).area / hole.area

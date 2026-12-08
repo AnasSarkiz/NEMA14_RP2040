@@ -19,15 +19,17 @@ Both trial outputs retain full plots of each via pad on four layers, with a mini
 | Native copper segment | SENSE1, five-fill | SENSE2, both trials |
 | --- | ---: | ---: |
 | 0.28 mm top escape at the driver | 0.120 mm | 0.285 mm |
-| Inner2 trace length and width | 3.297 × 0.60 mm | 2.984 × 0.45 mm |
-| 0.45 mm top escape at the shunt | 0.338 mm | 0.489 mm |
-| Total trace length excluding barrel height | 3.755 mm | 3.759 mm |
+| Inner2 trace length and width | 2.019 × 0.60 mm | 2.984 × 0.45 mm |
+| 0.45 mm top escape at the shunt | 0.627 mm | 0.489 mm |
+| Total trace length excluding barrel height | 2.766 mm | 3.759 mm |
 
-Each net joins the A4988 sense pin to pin 1 of its corresponding shunt through two 0.45/0.30 mm vias. The five-fill geometry locally reroutes the 3.3 V inner2 connection at its existing 0.45 mm width. The manufacturer's accepted plating thickness and current/temperature margin for the barrels and short driver escapes remain open. SENSE1 stays open in the four-fill layout. [Five-fill drill and trace measurements](overlay/sense-vias.json) · [Four-fill measurements](four-fill/overlay/sense-vias.json)
+Each net joins the A4988 sense pin to pin 1 of its corresponding shunt through two 0.45/0.30 mm vias. The five-fill geometry locally reroutes the 3.3 V inner2 connection at its existing 0.45 mm width. A local bottom-layer flash-select detour retains its endpoints and 0.16 mm width. The manufacturer's accepted plating thickness and current/temperature margin for the barrels and short driver escapes remain open. SENSE1 stays open in the four-fill layout. [Five-fill drill and trace measurements](overlay/sense-vias.json) · [Four-fill measurements](four-fill/overlay/sense-vias.json)
 
 ![Comparison of plotted SENSE1 and SENSE2 driver vias](driver-toe.svg)
 
-The SENSE2 driver drill clears top mask and paste by 0.1104 mm. Its shunt drill clears the nearest top mask opening by 0.2754 mm. On the five-fill board, 11.95% of the new SENSE1 driver drill disk overlaps the plotted lead paste and top mask opening. Its shunt drill clears the top mask by 0.1400 mm. Both measurements use actual plotted drill positions. The bottom mask covers all four sense drills.
+The SENSE2 driver drill clears top mask and paste by 0.1104 mm. Its shunt drill clears the nearest top mask opening by 0.2754 mm. On the five-fill board, 11.95% of the new SENSE1 driver drill disk overlaps the plotted lead paste and top mask opening. Its shunt drill clears the top mask by 0.3018 mm. Both measurements use actual plotted drill positions. The bottom mask covers all four sense drills.
+
+The nearest new sense via is the SENSE1 shunt via. Its pad edge is 0.8998 mm from the JST courtyard. The new native board was combined with the existing 30 enclosure and motor records, and all 96 populated supplier meshes were rebuilt from their pinned sources. The closed-lid test found zero intersection in all 37 modeled USB and JST motions with the hardware installed. The deliberately oversized USB control intersected the case by 36.005 mm³. The test covers its specified plug shapes, tool and tolerances. Kit overmolds and motor rear threads still need physical verification. [Closed-case motion readback](closed-case-motion.json)
 
 ## Motor current returns and control
 
