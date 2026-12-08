@@ -58,7 +58,14 @@ if (JSON.stringify(findings.map(f => f.message).sort()) !== JSON.stringify(expec
 const copper: ReviewedCopper = JSON.parse(readFileSync(new URL("copper.json", trialDirectory), "utf8"))
 if (useOutputFeed) {
   const folder = new URL("../mcu-output-routing/", import.meta.url)
-  const feed: Pick<ReviewedCopper, "tracks" | "vias"> = JSON.parse(readFileSync(new URL("feed.json", folder), "utf8"))
+  type Track = ReviewedCopper["tracks"][number]
+  type OutputFeed = Pick<ReviewedCopper, "tracks" | "vias"> & { voltageSense: { index: number, previous: Track, updated: Track } }
+  const feed: OutputFeed = JSON.parse(readFileSync(new URL("feed.json", folder), "utf8"))
+  const sense = feed.voltageSense
+  if (JSON.stringify(copper.tracks[sense.index]) !== JSON.stringify(sense.previous)) {
+    throw Error("Voltage-sense copper differs from the reviewed control")
+  }
+  copper.tracks[sense.index] = sense.updated
   copper.tracks.push(...feed.tracks)
   copper.vias.push(...feed.vias)
   copper.plane = JSON.parse(gunzipSync(readFileSync(new URL("inner1-plane.json.gz", folder))).toString("utf8"))

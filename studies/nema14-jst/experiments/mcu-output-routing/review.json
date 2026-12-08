@@ -1,5 +1,5 @@
 {
-  "board_sha256": "36b38512ca40ebc748814c01f64c0f87f76c0d2c5f6c413385c04518b6f8f7f7",
+  "board_sha256": "5c481ef1dae8b72c25f9f46ebcfeff7e4234d74208e770f085068fbaab47f6fc",
   "connected_nets": 54,
   "open_nets": [
     "A_MINUS",
@@ -20,7 +20,7 @@
     "VREF"
   ],
   "open_terminal_islands": {
-    "GND": 5,
+    "GND": 4,
     "PD_VBUS": 3,
     "USB_DM": 2,
     "USB_DP": 3,
@@ -197,5 +197,26 @@
     "removed_ground_mm2": 6.845458609205641
   },
   "fully_connected": false,
-  "fabrication_qualified": false
+  "fabrication_qualified": false,
+  "regulator_output_capacitor_ground": {
+    "original_sense": {
+      "width_mm": 0.16,
+      "length_mm": 5.207594507479412,
+      "unsupported_centerline_mm": 0.40306688136530977,
+      "unsupported_full_width_length_mm": 0.49780824694794434
+    },
+    "new_sense": {
+      "width_mm": 0.16,
+      "length_mm": 1.4801482903143495,
+      "unsupported_centerline_mm": 0.41309088377888475,
+      "unsupported_full_width_length_mm": 0.49660629514376936
+    },
+    "new_ground": {
+      "width_mm": 0.25,
+      "length_mm": 0.7159982222778211,
+      "unsupported_centerline_mm": 0.0,
+      "unsupported_full_width_length_mm": 0.0
+    }
+  },
+  "kicad_unconnected_items": 36
 }
