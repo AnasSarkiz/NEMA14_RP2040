@@ -1,10 +1,10 @@
 {
-  "board_sha256": "799daae81e361029ba49a5e345258230c1806a0acbd0255ec66322f02b7130b3",
-  "parent_board_sha256": "53c1242a89c1dbf02ed018666e0f52b9ddd0805100bc8567bb7419467bc93831",
-  "previous_complete_nets": 47,
-  "complete_nets": 48,
+  "board_sha256": "46c737df761cbd5f55dde079b21dbceb1859f75dafbca942524750e222d59ca1",
+  "parent_board_sha256": "799daae81e361029ba49a5e345258230c1806a0acbd0255ec66322f02b7130b3",
+  "previous_complete_nets": 48,
+  "complete_nets": 49,
   "newly_connected_nets": [
-    "VM_SENSE"
+    "BUCK_SW"
   ],
   "previous_terminal_groups_split": 0,
   "largest_ground_terminal_group_before_after": [
@@ -33,7 +33,7 @@
         "U_BUCK.SW",
         "C_BOOTSTRAP.pin2"
       ],
-      "same_layer_width_mm": 0.186185,
+      "same_layer_width_mm": 0.259999,
       "layer": "top"
     },
     {
@@ -42,7 +42,8 @@
         "U_BUCK.SW",
         "L_BUCK.pin1"
       ],
-      "same_layer_width_mm": null
+      "same_layer_width_mm": 0.259999,
+      "layer": "top"
     }
   ],
   "swdio": {
@@ -562,5 +563,105 @@
       }
     ],
     "regulator_output_connected_to_bypass": false
+  },
+  "buck_switch_to_inductor": {
+    "terminals": [
+      "U_BUCK.SW",
+      "C_BOOTSTRAP.pin2",
+      "L_BUCK.pin1"
+    ],
+    "new_switch_trace_sections": [
+      {
+        "width_mm": 0.35,
+        "layer": "top",
+        "length_mm": 0.215736
+      },
+      {
+        "width_mm": 0.26,
+        "layer": "top",
+        "length_mm": 0.411592
+      },
+      {
+        "width_mm": 0.35,
+        "layer": "top",
+        "length_mm": 0.103228
+      },
+      {
+        "width_mm": 0.45,
+        "layer": "top",
+        "length_mm": 1.452
+      }
+    ],
+    "new_switch_vias": 0,
+    "restored_STATUS_B_C": [
+      {
+        "net": "STATUS_B_C",
+        "tracks": [
+          {
+            "net": "STATUS_B_C",
+            "layer": "top",
+            "width": 0.16,
+            "points": [
+              [
+                1.806,
+                -2.73
+              ],
+              [
+                4.242,
+                -2.772
+              ],
+              [
+                4.452,
+                -3.024
+              ],
+              [
+                5.082,
+                -5.208
+              ]
+            ],
+            "start": "pcb_port_331"
+          },
+          {
+            "net": "STATUS_B_C",
+            "layer": "bottom",
+            "width": 0.16,
+            "points": [
+              [
+                5.082,
+                -5.208
+              ],
+              [
+                5.292,
+                -5.67
+              ],
+              [
+                5.46,
+                -7.602
+              ],
+              [
+                5.124,
+                -7.896
+              ],
+              [
+                3.402,
+                -8.358
+              ],
+              [
+                2.478,
+                -8.022
+              ]
+            ]
+          }
+        ],
+        "vias": [
+          [
+            5.082,
+            -5.208
+          ]
+        ]
+      }
+    ],
+    "new_status_vias": 1,
+    "power_loss_and_switching_waveform_verified": false
   }
 }
