@@ -1,0 +1,201 @@
+{
+  "board_sha256": "36b38512ca40ebc748814c01f64c0f87f76c0d2c5f6c413385c04518b6f8f7f7",
+  "connected_nets": 54,
+  "open_nets": [
+    "A_MINUS",
+    "A_PLUS",
+    "B_DRV_PLUS",
+    "B_MINUS",
+    "DATA_VBUS",
+    "DIR",
+    "GND",
+    "PD_VBUS",
+    "PD_VHV",
+    "QSPI_SD0",
+    "STEP",
+    "USB_DM",
+    "USB_DP",
+    "V1V1",
+    "V3V3",
+    "VREF"
+  ],
+  "open_terminal_islands": {
+    "GND": 5,
+    "PD_VBUS": 3,
+    "USB_DM": 2,
+    "USB_DP": 3,
+    "DATA_VBUS": 2,
+    "PD_VHV": 2,
+    "V3V3": 16,
+    "QSPI_SD0": 2,
+    "V1V1": 3,
+    "DIR": 2,
+    "STEP": 2,
+    "B_DRV_PLUS": 3,
+    "A_MINUS": 2,
+    "VREF": 2,
+    "B_MINUS": 2,
+    "A_PLUS": 2
+  },
+  "pcb_feed": {
+    "from_pad": "C_IO22.pin1",
+    "to_pad": "via162",
+    "width_mm": 0.25,
+    "length_mm": 27.381531833045997,
+    "via_sites": [
+      [
+        -2.1976109212613113,
+        -1.3439505410285548
+      ],
+      [
+        0.8155426239353535,
+        -9.499587340292212
+      ]
+    ],
+    "tracks": [
+      {
+        "net": "V3V3",
+        "layer": "top",
+        "width": 0.25,
+        "points": [
+          [
+            -0.40988349999999996,
+            2.009998
+          ],
+          [
+            -0.5424699045138174,
+            2.784868587565861
+          ],
+          [
+            -1.02038075,
+            2.815
+          ],
+          [
+            -1.5363583836320833,
+            2.820223139686872
+          ],
+          [
+            -1.7954911747080728,
+            -0.296850396228479
+          ],
+          [
+            -1.9444249478482614,
+            -1.125396751501341
+          ],
+          [
+            -2.1976109212613113,
+            -1.3439505410285548
+          ]
+        ],
+        "start": "pcb_port_110"
+      },
+      {
+        "net": "V3V3",
+        "layer": "bottom",
+        "width": 0.25,
+        "points": [
+          [
+            -2.1976109212613113,
+            -1.3439505410285548
+          ],
+          [
+            -2.4805287070243036,
+            -1.846899999999989
+          ],
+          [
+            -2.5605287070243037,
+            -6.166899999999993
+          ],
+          [
+            0.8155426239353535,
+            -9.499587340292212
+          ]
+        ]
+      },
+      {
+        "net": "V3V3",
+        "layer": "inner1",
+        "width": 0.25,
+        "points": [
+          [
+            0.8155426239353535,
+            -9.499587340292212
+          ],
+          [
+            6.154140991924097,
+            -10.524899999999995
+          ],
+          [
+            9.914140991924102,
+            -7.804899999999993
+          ],
+          [
+            11.3541409919241,
+            -7.804899999999993
+          ],
+          [
+            11.429999999999952,
+            -7.920000000000013
+          ]
+        ]
+      }
+    ]
+  },
+  "ground_webs": {
+    "method": "Plotted inner1 copper polygons intersecting actual GND barrel centres. Erode copper by half the screening width and count GND barrel-centre pairs sharing a residual polygon. This diagnostic excludes drill modelling, impedance, current capacity and EMI.",
+    "ground_barrels": 50,
+    "by_width_mm": {
+      "0": {
+        "before": 1225,
+        "after": 1225,
+        "lost_count": 0,
+        "gained_count": 0,
+        "example_lost": []
+      },
+      "0.2": {
+        "before": 1225,
+        "after": 1225,
+        "lost_count": 0,
+        "gained_count": 0,
+        "example_lost": []
+      },
+      "0.3": {
+        "before": 1225,
+        "after": 1225,
+        "lost_count": 0,
+        "gained_count": 0,
+        "example_lost": []
+      },
+      "0.45": {
+        "before": 1176,
+        "after": 1176,
+        "lost_count": 0,
+        "gained_count": 0,
+        "example_lost": []
+      },
+      "0.6": {
+        "before": 820,
+        "after": 820,
+        "lost_count": 0,
+        "gained_count": 0,
+        "example_lost": []
+      },
+      "1.0": {
+        "before": 194,
+        "after": 194,
+        "lost_count": 0,
+        "gained_count": 0,
+        "example_lost": []
+      }
+    }
+  },
+  "reference_projection": {
+    "centerline_over_newly_removed_ground_mm": {
+      "GND": 1.1293129256100256,
+      "LED_G": 1.1405948167491833
+    },
+    "removed_ground_mm2": 6.845458609205641
+  },
+  "fully_connected": false,
+  "fabrication_qualified": false
+}

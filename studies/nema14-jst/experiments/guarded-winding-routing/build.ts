@@ -1,4 +1,5 @@
 import { readFileSync, writeFileSync } from "node:fs"
+import { gunzipSync } from "node:zlib"
 import { runAllPlacementChecks } from "@tscircuit/checks"
 import { Circuit } from "tscircuit"
 import Board from "../../controller"
@@ -11,7 +12,8 @@ import placement from "../../src/compact/single-sided-placement.json"
 import positions from "./positions.json"
 import probePositions from "../mcu-probe-routing/positions.json"
 
-const useProbePlacement = process.argv[2] === "--probe-access"
+const useOutputFeed = process.argv[2] === "--output-feed"
+const useProbePlacement = useOutputFeed || process.argv[2] === "--probe-access"
 const output = process.argv[useProbePlacement ? 3 : 2]
 if (!output || process.argv.length !== (useProbePlacement ? 4 : 3)) {
   throw Error("Provide an output Circuit JSON filename")
@@ -54,5 +56,12 @@ if (JSON.stringify(findings.map(f => f.message).sort()) !== JSON.stringify(expec
 }
 
 const copper: ReviewedCopper = JSON.parse(readFileSync(new URL("copper.json", trialDirectory), "utf8"))
+if (useOutputFeed) {
+  const folder = new URL("../mcu-output-routing/", import.meta.url)
+  const feed: Pick<ReviewedCopper, "tracks" | "vias"> = JSON.parse(readFileSync(new URL("feed.json", folder), "utf8"))
+  copper.tracks.push(...feed.tracks)
+  copper.vias.push(...feed.vias)
+  copper.plane = JSON.parse(gunzipSync(readFileSync(new URL("inner1-plane.json.gz", folder))).toString("utf8"))
+}
 addReviewedCopper(board, copper)
 writeFileSync(output, JSON.stringify(board))

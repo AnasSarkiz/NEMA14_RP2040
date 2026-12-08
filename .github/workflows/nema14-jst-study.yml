@@ -41,6 +41,14 @@ jobs:
           bun run compact:mcu-probe "$board"
           python scripts/inspect-copper.py "$board" "$report" --development-clearance --preserve-joins "$trial/verified-terminal-groups.json"
           python experiments/compact-locality-routing/check-snapshot.py "$board" "$report" "$trial/review.json"
+      - name: Verify the MCU 3.3 V output-feed candidate
+        run: |
+          trial=experiments/mcu-output-routing
+          board="$RUNNER_TEMP/mcu-output-routing.json"
+          report="$RUNNER_TEMP/mcu-output-native.json"
+          bun run compact:mcu-output "$board"
+          python scripts/inspect-copper.py "$board" "$report" --development-clearance --preserve-joins "$trial/verified-terminal-groups.json"
+          python experiments/compact-locality-routing/check-snapshot.py "$board" "$report" "$trial/review.json"
       - name: Check the single-sided placement and motor-sense routing option
         run: |
           trial=experiments/compact-locality-routing
