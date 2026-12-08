@@ -1,12 +1,12 @@
 {
   "disconnected_reference_groups": [],
-  "input_sha256": "bd2c00d09c76386083e4755878c1f5fa48d637873aff715f1f877059c3e27bbf",
+  "input_sha256": "c8a6e781db162aa5d567c9884e4f2acbcf6762b7093935c76b79041a6be91002",
   "scope": "Independent Circuit JSON polygonal copper; not CAM, impedance, thermal or hardware validation",
   "round_curve_quad_segments": 128,
   "numerical_comparison_tolerance_mm": 1e-06,
-  "pcb_traces": 276,
+  "pcb_traces": 279,
   "pcb_vias": 143,
-  "copper_primitives": 1101,
+  "copper_primitives": 1114,
   "layers_checked": [
     "top",
     "inner1",
@@ -56,6 +56,7 @@
           "C_VREG.pin2",
           "C_VREG_IN.pin2",
           "C_VREG_OUT.pin2",
+          "C_XIN.pin2",
           "C_XOUT.pin2",
           "D_PWR.cathode",
           "D_TVS.pin1",
@@ -71,8 +72,10 @@
           "J_PD.EH4",
           "J_PD.GND1",
           "J_PD.GND2",
+          "Q_BUZZER.pin3",
           "Q_STATUS_B.pin3",
           "Q_STATUS_G.pin3",
+          "Q_STATUS_R.pin3",
           "R_BUZZER_PD.pin2",
           "R_CC1.pin2",
           "R_REF_L.pin2",
@@ -102,9 +105,6 @@
           "Y_MCU.pin4"
         ],
         [
-          "C_XIN.pin2"
-        ],
-        [
           "R_CC2.pin2"
         ],
         [
@@ -126,13 +126,7 @@
           "R_SB.pin2"
         ],
         [
-          "Q_STATUS_R.pin3"
-        ],
-        [
           "R_STATUS_PD_G.pin2"
-        ],
-        [
-          "Q_BUZZER.pin3"
         ],
         [
           "R_PD_CFG.pin2"

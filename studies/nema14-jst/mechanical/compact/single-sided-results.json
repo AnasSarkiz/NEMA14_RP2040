@@ -49,17 +49,17 @@
     "J_PD"
   ],
   "native_copper": {
-    "pcb_traces": 276,
+    "pcb_traces": 279,
     "pcb_vias": 143,
     "geometric_clearance_pass": true,
     "endpoint_coverage_pass": true,
-    "input_sha256": "bd2c00d09c76386083e4755878c1f5fa48d637873aff715f1f877059c3e27bbf",
+    "input_sha256": "c8a6e781db162aa5d567c9884e4f2acbcf6762b7093935c76b79041a6be91002",
     "full_board_connectivity_pass": false
   },
   "shorts": 0,
   "clearance_violations": 0,
   "open_nets": 34,
-  "kicad_unconnected_items": 92,
+  "kicad_unconnected_items": 89,
   "kicad_violations_by_type": {
     "lib_footprint_issues": 116
   },
@@ -74,7 +74,7 @@
     "0.45": 56
   },
   "via_drill_mm": 0.3,
-  "ground_terminal_islands": 13,
+  "ground_terminal_islands": 10,
   "gerber": {
     "open_nets": 34,
     "shorted_groups": [],
@@ -305,6 +305,11 @@
     }
   },
   "current_routing_changes": {
+    "new_ground_connections": [
+      "C_XIN.pin2",
+      "Q_STATUS_R.pin3",
+      "Q_BUZZER.pin3"
+    ],
     "charge_pump": {
       "CP1": {
         "connected": true,
@@ -378,11 +383,11 @@
     ],
     "remaining_rail_groups": {
       "V1V1": 4,
-      "GND": 13,
+      "GND": 10,
       "V3V3": 20
     },
     "encoder_supply_group_members": 20,
-    "encoder_ground_group_members": 76
+    "encoder_ground_group_members": 79
   },
   "assembly_positions": {
     "fitted_top": 96,
