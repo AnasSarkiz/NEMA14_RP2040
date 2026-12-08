@@ -1,5 +1,5 @@
 {
-  "input_sha256": "0b75fade662aff618768afa64d6aeaab2ee4479a89e620678c1500676bc43ee9",
+  "input_sha256": "5b7e39f56f3129e2cd60173af1ee1556467469a16a8b31420eee4b90ffd4bd0c",
   "exporter_version": "0.0.112",
   "reader_version": "1.6.3",
   "scope": "Terminal connectivity reconstructed from the polarity-composited four copper plots and distinct plated drill geometries. Aperture sampling does not qualify track impedance, current capacity, stencil thickness, assembly or a fabrication process.",
@@ -107,7 +107,7 @@
   "unseen_source_nets": [],
   "terminal_shorted_net_groups": [],
   "open_nets_by_terminal_island_count": {
-    "GND": 10,
+    "GND": 6,
     "PD_VBUS": 11,
     "USB_DM": 4,
     "USB_DP": 4,
@@ -125,7 +125,7 @@
     "DIR": 2,
     "STEP": 2,
     "XTAL_OUT": 3,
-    "LOGIC_IN": 4,
+    "LOGIC_IN": 3,
     "SENSE2": 2,
     "B_DRV_PLUS": 3,
     "A_DRV_PLUS": 3,
@@ -414,6 +414,53 @@
   "usb_esd_narrow_connections": [],
   "disconnected_reference_groups": [],
   "cam_checks_pass": false,
+  "driver_ground_connections": [
+    {
+      "net": "GND",
+      "pins": [
+        "U_DRV.EP",
+        "U_DRV.GND"
+      ],
+      "same_layer_width_mm": 0.28001,
+      "layer": "top"
+    },
+    {
+      "net": "GND",
+      "pins": [
+        "U_DRV.EP",
+        "U_DRV.GND18"
+      ],
+      "same_layer_width_mm": 0.28001,
+      "layer": "top"
+    },
+    {
+      "net": "GND",
+      "pins": [
+        "U_DRV.EP",
+        "U_DRV.ROSC"
+      ],
+      "same_layer_width_mm": 0.272036,
+      "layer": "top"
+    },
+    {
+      "net": "GND",
+      "pins": [
+        "U_DRV.EP",
+        "C_DRV_LOGIC.pin2"
+      ],
+      "same_layer_width_mm": 0.265397,
+      "layer": "top"
+    }
+  ],
+  "buck_input_connection": {
+    "net": "LOGIC_IN",
+    "pins": [
+      "U_BUCK.VIN",
+      "C_BUCK_IN.pin1"
+    ],
+    "same_layer_width_mm": 0.299997,
+    "layer": "top"
+  },
   "core_supply_connections": [
     {
       "net": "V1V1",

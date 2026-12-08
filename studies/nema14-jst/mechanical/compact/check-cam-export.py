@@ -639,6 +639,11 @@ report["cam_checks_pass"] = not lost_groups and not any(
 protected_marks_pass = all(mark["pass"] for mark in printed_legends["bottom"]["protected_marks"].values())
 report["cam_checks_pass"] = report["cam_checks_pass"] and protected_marks_pass
 if args.measure_single_sided_power:
+    report["driver_ground_connections"] = [
+        surface_pad_neck("GND", "U_DRV.EP", pin)
+        for pin in ("U_DRV.GND", "U_DRV.GND18", "U_DRV.ROSC", "C_DRV_LOGIC.pin2")
+    ]
+    report["buck_input_connection"] = surface_pad_neck("LOGIC_IN", "U_BUCK.VIN", "C_BUCK_IN.pin1")
     report["core_supply_connections"] = [
         surface_pad_neck("V1V1", "U_MCU.DVDD50", pin)
         for pin in ("U_MCU.VREG_OUT", "C_DV50.pin1")

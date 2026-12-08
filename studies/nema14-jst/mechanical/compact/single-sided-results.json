@@ -49,17 +49,17 @@
     "J_PD"
   ],
   "native_copper": {
-    "pcb_traces": 281,
+    "pcb_traces": 286,
     "pcb_vias": 143,
     "geometric_clearance_pass": true,
     "endpoint_coverage_pass": true,
-    "input_sha256": "0b75fade662aff618768afa64d6aeaab2ee4479a89e620678c1500676bc43ee9",
+    "input_sha256": "5b7e39f56f3129e2cd60173af1ee1556467469a16a8b31420eee4b90ffd4bd0c",
     "full_board_connectivity_pass": false
   },
   "shorts": 0,
   "clearance_violations": 0,
   "open_nets": 32,
-  "kicad_unconnected_items": 87,
+  "kicad_unconnected_items": 82,
   "kicad_violations_by_type": {
     "lib_footprint_issues": 116
   },
@@ -74,7 +74,7 @@
     "0.45": 56
   },
   "via_drill_mm": 0.3,
-  "ground_terminal_islands": 10,
+  "ground_terminal_islands": 6,
   "gerber": {
     "open_nets": 32,
     "shorted_groups": [],
@@ -383,11 +383,12 @@
     ],
     "remaining_rail_groups": {
       "V1V1": 4,
-      "GND": 10,
-      "V3V3": 20
+      "GND": 6,
+      "V3V3": 20,
+      "LOGIC_IN": 3
     },
     "encoder_supply_group_members": 20,
-    "encoder_ground_group_members": 79,
+    "encoder_ground_group_members": 83,
     "mcu_usb_series": {
       "top_trace_length_mm": {
         "MCU_DP": 0.765648,
@@ -401,6 +402,53 @@
       "full_width_ground_reference": true,
       "connector_to_mcu_complete": false,
       "impedance_qualified": false
+    },
+    "driver_ground_connections": [
+      {
+        "net": "GND",
+        "pins": [
+          "U_DRV.EP",
+          "U_DRV.GND"
+        ],
+        "same_layer_width_mm": 0.28001,
+        "layer": "top"
+      },
+      {
+        "net": "GND",
+        "pins": [
+          "U_DRV.EP",
+          "U_DRV.GND18"
+        ],
+        "same_layer_width_mm": 0.28001,
+        "layer": "top"
+      },
+      {
+        "net": "GND",
+        "pins": [
+          "U_DRV.EP",
+          "U_DRV.ROSC"
+        ],
+        "same_layer_width_mm": 0.272036,
+        "layer": "top"
+      },
+      {
+        "net": "GND",
+        "pins": [
+          "U_DRV.EP",
+          "C_DRV_LOGIC.pin2"
+        ],
+        "same_layer_width_mm": 0.265397,
+        "layer": "top"
+      }
+    ],
+    "buck_input_connection": {
+      "net": "LOGIC_IN",
+      "pins": [
+        "U_BUCK.VIN",
+        "C_BUCK_IN.pin1"
+      ],
+      "same_layer_width_mm": 0.299997,
+      "layer": "top"
     }
   },
   "assembly_positions": {

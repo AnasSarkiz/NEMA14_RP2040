@@ -285,6 +285,11 @@ export default {
     {"net":"GND","layer":"top","width":0.16,"points":[[-5.175,6.225],[-4.95,6.125],[-4.875,5.875],[-4.85,4.8],[-4.675,4.675],[-4.580068,4.654998]],"start":"pcb_port_342"},
     {"net":"MCU_DP","width":0.2,"layer":"top","points":[[3.034058,2.657002],[3.286058,2.705002],[3.646058,3.065002]],"start":"pcb_port_95","end":"pcb_port_159"},
     {"net":"MCU_DM","width":0.2,"layer":"top","points":[[3.034058,2.186987],[3.646058,2.186987]],"start":"pcb_port_94","end":"pcb_port_157"},
+    {"net":"LOGIC_IN","width":0.3,"layer":"top","points":[[1.299075,-8.293994],[0.891075,-8.689994],[0.855075,-8.881994],[0.855075,-10.273994]],"start":"pcb_port_177","end":"pcb_port_185"},
+    {"net":"GND","width":0.4,"layer":"top","points":[[3.387006,-10.28487],[3.927006,-10.28487]],"start":"pcb_port_197","end":"pcb_port_223"},
+    {"net":"GND","width":0.4,"layer":"top","points":[[7.580876,-10.78887],[7.040876,-10.78887]],"start":"pcb_port_212","end":"pcb_port_223"},
+    {"net":"GND","width":0.3,"layer":"top","points":[[6.452876,-12.882994],[6.452876,-12.342994]],"start":"pcb_port_207","end":"pcb_port_223"},
+    {"net":"GND","width":0.3,"layer":"top","points":[[7.040876,-12.340115],[8.324876,-13.396115],[8.996876,-13.444115]],"start":"pcb_port_223","end":"pcb_port_231"},
   ],
   vias: [
     {"net":"I_A_ADC","at":[0.72,1.16],"outer":0.6,"hole":0.3},

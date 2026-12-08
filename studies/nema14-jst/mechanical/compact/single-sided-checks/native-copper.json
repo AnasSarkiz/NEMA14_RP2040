@@ -1,12 +1,12 @@
 {
   "disconnected_reference_groups": [],
-  "input_sha256": "0b75fade662aff618768afa64d6aeaab2ee4479a89e620678c1500676bc43ee9",
+  "input_sha256": "5b7e39f56f3129e2cd60173af1ee1556467469a16a8b31420eee4b90ffd4bd0c",
   "scope": "Independent Circuit JSON polygonal copper; not CAM, impedance, thermal or hardware validation",
   "round_curve_quad_segments": 128,
   "numerical_comparison_tolerance_mm": 1e-06,
-  "pcb_traces": 281,
+  "pcb_traces": 286,
   "pcb_vias": 143,
-  "copper_primitives": 1117,
+  "copper_primitives": 1125,
   "layers_checked": [
     "top",
     "inner1",
@@ -87,6 +87,10 @@
           "TP_BOOT_GND.pin1",
           "TP_GND.pin1",
           "U_BUCK.GND",
+          "U_DRV.EP",
+          "U_DRV.GND",
+          "U_DRV.GND18",
+          "U_DRV.ROSC",
           "U_ENCODER.DIR",
           "U_ENCODER.GND",
           "U_ESD.GND",
@@ -106,18 +110,6 @@
         ],
         [
           "R_CC2.pin2"
-        ],
-        [
-          "U_DRV.EP"
-        ],
-        [
-          "U_DRV.GND18"
-        ],
-        [
-          "U_DRV.ROSC"
-        ],
-        [
-          "U_DRV.GND"
         ],
         [
           "R_SA.pin2"
@@ -488,11 +480,9 @@
       "net": "LOGIC_IN",
       "islands": [
         [
+          "C_BUCK_IN.pin1",
           "U_BUCK.EN",
           "U_BUCK.VIN"
-        ],
-        [
-          "C_BUCK_IN.pin1"
         ],
         [
           "D_PD.cathode"
