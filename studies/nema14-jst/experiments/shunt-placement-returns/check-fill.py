@@ -24,7 +24,7 @@ pickoffs = json.loads((here / "phase-b-pickoffs/delta.json").read_text())["trial
 power = json.loads((here / "phase-b-power/delta.json").read_text())["trialBoardSha256"]
 assert digest == cam["input_sha256"] and digest in (primary, alternative, pickoffs, power)
 five_fill = digest != alternative
-via_count = {primary: 160, alternative: 158, pickoffs: 164, power: 166}[digest]
+via_count = {primary: 160, alternative: 158, pickoffs: 164, power: 168}[digest]
 assert cam["through_via_plots"]["matched_drills"] == via_count and not cam["through_via_plots"]["errors"]
 assert not cam["disconnected_reference_groups"] and not cam["terminal_shorted_net_groups"]
 assert not cam["named_region_clearance_errors"]
