@@ -40,3 +40,8 @@ for net, pins in [('V3V3', ['U_IB.VS', 'U_IB.REF1', 'L_BUCK.pin2']), ('V3V3', ['
 rail = {'U_IA.VS', 'C_IA.pin1', 'U_ENCODER.VDD3V3', 'L_BUCK.pin2', 'C_ENCODER_BULK.pin1'}
 if "V3V3" in islands and not any(rail <= set(group) for group in islands["V3V3"]):
     raise ValueError("Lost a reviewed 3.3 V bypass connection")
+
+# Both bypass lands must stay joined to the main regulator-output island.
+rail = {'U_MCU.IOVDD42', 'U_MCU.ADC_AVDD', 'U_MCU.USB_VDD', 'C_USB.pin1', 'L_BUCK.pin2', 'U_MCU.IOVDD49', 'C_VREG_IN.pin1', 'U_MCU.VREG_IN', 'C_FLASH.pin1'}
+if "V3V3" in islands and not any(rail <= set(group) for group in islands["V3V3"]):
+    raise ValueError("Lost a reviewed 3.3 V bypass connection")

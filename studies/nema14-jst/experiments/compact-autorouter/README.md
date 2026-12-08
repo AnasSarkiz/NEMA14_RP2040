@@ -1,5 +1,10 @@
 # NEMA14 JST autorouter comparison
 
+## RP2040 supply feed
+
+The 5.5 mm local search reached two legal through-via positions on the isolated seven-terminal MCU rail. Twelve single-via routing alternatives were found across that group and the previously isolated flash bypass capacitor. The retained 0.25 mm inner2 routes join both groups to the regulator output and preserve existing copper. Refilled KiCad now has 50 unconnected items. The flash IC still needs a supply connection. [Branch measurements](mcu-supply.json) · [Source geometry, plotted copper, drills and router replays](mcu-supply.zip)
+
+
 The surface-mask-only Freerouting replay finished one pass in 144.08 s at 528,616 KiB peak RSS. All 57 new via rings cleared the plotted solder openings. Fifteen via positions crossed protected return corridors, and refilled KiCad found 62 opens on 33 nets. The retained board uses the two independently checked bypass landings documented in [masked-landings.json](masked-landings.json).
 
 ## Fully masked capacitor vias
