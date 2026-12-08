@@ -1,0 +1,174 @@
+{
+  "board_sha256": "1268260253c317b48e66ee0b5023e69347098508da99d62f4b0716f2899fd099",
+  "control_sha256": "e23775c0d17ab7a0dfb844df59ecb92ab21ec98faec9d717ae3044b69afcd658",
+  "fully_connected_nets_before_after": [
+    50,
+    51
+  ],
+  "kicad_unconnected_before_after": [
+    50,
+    49
+  ],
+  "kicad_findings": {
+    "lib_footprint_issues": 116
+  },
+  "completed_net": "LOGIC_IN",
+  "plotted_buck_input": {
+    "net": "LOGIC_IN",
+    "pins": [
+      "U_BUCK.VIN",
+      "C_BUCK_IN.pin1"
+    ],
+    "same_layer_width_mm": 0.310065,
+    "layer": "top"
+  },
+  "terminal_groups": {
+    "V3V3": 18,
+    "GND": 7
+  },
+  "measured_conductors": [
+    {
+      "index": 109,
+      "net": "PWR_LED_A",
+      "layer": "inner1",
+      "width": 0.16,
+      "length": 25.220632565790318
+    },
+    {
+      "index": 369,
+      "net": "V3V3",
+      "layer": "top",
+      "width": 0.25,
+      "length": 0.7411574837337793
+    },
+    {
+      "index": 370,
+      "net": "V3V3",
+      "layer": "inner2",
+      "width": 0.25,
+      "length": 5.841996419967542
+    },
+    {
+      "index": 373,
+      "net": "LOGIC_IN",
+      "layer": "top",
+      "width": 0.45,
+      "length": 4.466880344061106
+    },
+    {
+      "index": 374,
+      "net": "LOGIC_IN",
+      "layer": "top",
+      "width": 0.45,
+      "length": 1.821046317234719
+    },
+    {
+      "index": 375,
+      "net": "LOGIC_IN",
+      "layer": "bottom",
+      "width": 0.45,
+      "length": 24.55672336163878
+    }
+  ],
+  "total_logic_feed_planar_mm": 30.844650022934605,
+  "rerouted_net": "PWR_LED_A",
+  "new_and_relocated_vias": [
+    {
+      "index": 178,
+      "net": "V3V3",
+      "at": [
+        11.164601575466179,
+        2.3198310778087854
+      ],
+      "hole": 0.3,
+      "outer": 0.45,
+      "measured_mm": {
+        "ring_to_top_mask": 0.17039642453382164,
+        "ring_to_bottom_mask": 6.730182743697811,
+        "hole_to_top_mask": 0.24539642453382093,
+        "hole_to_top_paste": 0.32639692453382096,
+        "ring_to_outline": 4.310398424533821,
+        "drill_edge_to_nearest_other_drill": 1.1392508760968407
+      }
+    },
+    {
+      "index": 180,
+      "net": "LOGIC_IN",
+      "at": [
+        -11.340041915231694,
+        -3.3253493642745147
+      ],
+      "outer": 0.45,
+      "hole": 0.3,
+      "measured_mm": {
+        "ring_to_top_mask": 1.4500514152316963,
+        "ring_to_bottom_mask": 3.3203369568798897,
+        "hole_to_top_mask": 1.5250514152316956,
+        "hole_to_top_paste": 1.6320951210853116,
+        "ring_to_outline": 4.1349580847683045,
+        "drill_edge_to_nearest_other_drill": 1.4023326476801126
+      }
+    },
+    {
+      "index": 181,
+      "net": "LOGIC_IN",
+      "at": [
+        0.5282890362548526,
+        -11.721690273681352
+      ],
+      "outer": 0.45,
+      "hole": 0.3,
+      "measured_mm": {
+        "ring_to_top_mask": 0.27204422631864844,
+        "ring_to_bottom_mask": 1.447347936757338,
+        "hole_to_top_mask": 0.3470442263186478,
+        "hole_to_top_paste": 0.5169242263186486,
+        "ring_to_outline": 3.7533097263186477,
+        "drill_edge_to_nearest_other_drill": 0.35226997812965455
+      }
+    }
+  ],
+  "retained_drill_count": 182,
+  "ground_area_lost_mm2": 20.733979649962457,
+  "ground_area_restored_mm2": 0.4608165216149025,
+  "overlap_of_removed_ground_with_protected_traces_mm2": 0.0,
+  "main_ground_region_area_mm2": 793.118827975356,
+  "manufacturing_qualified": false,
+  "indicator_to_conditional_shunt_edges_mm": {
+    "a": 8.010325238208502,
+    "b": 3.4129188116434404
+  },
+  "reserved_return_conflicts_unchanged": true,
+  "floating_ground_fill_removed": {
+    "kicad_warning": {
+      "description": "Isolated copper fill",
+      "items": [
+        {
+          "description": "Zone [GND] on In1.Cu, priority 0",
+          "pos": {
+            "x": 95.849786,
+            "y": 104.680133
+          },
+          "uuid": "599b9c20-2c77-d2c1-00ab-f69e2dcfbffd"
+        }
+      ],
+      "severity": "warning",
+      "type": "isolated_copper"
+    },
+    "removed_area_mm2": 8.317628668760797,
+    "intersecting_ground_vias": 0,
+    "nearby_projected_track_areas_mm2": {
+      "ENABLE_N": 0.16522857661978596,
+      "STATUS_G_C": 0.3204779791769881,
+      "STATUS_G_K": 0.15112122076463783,
+      "TEMP_SDA": 0.22001244918154705,
+      "DATA_PRESENT": 0.09563816603371893,
+      "LOGIC_IN": 1.7571524189117556,
+      "DATA_VBUS": 0.0064226189550608,
+      "V3V3": 0.2538909699442767,
+      "PD_VBUS": 0.22027953157091984
+    },
+    "source_masked_stitch_options": 0,
+    "short_ligament_options": 0
+  }
+}

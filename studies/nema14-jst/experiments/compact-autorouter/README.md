@@ -1,5 +1,10 @@
 # NEMA14 JST autorouter comparison
 
+## Regulator input and power indicator
+
+The retained routing closes the diode-to-regulator power net at 0.45 mm on the outer copper. The original power-indicator endpoints remain joined. The lower-risk MCU via position improves mask clearance. Refilled KiCad measures 49 unconnected items and the native and plotted checks agree on 51 complete nets. [Measured check results](logic-feed.json) · [Route candidates, input files and independent plot readback](logic-feed.zip)
+
+
 ## RP2040 supply feed
 
 The 5.5 mm local search reached two legal through-via positions on the isolated seven-terminal MCU rail. Twelve single-via routing alternatives were found across that group and the previously isolated flash bypass capacitor. The retained 0.25 mm inner2 routes join both groups to the regulator output and preserve existing copper. Refilled KiCad now has 50 unconnected items. The flash IC still needs a supply connection. [Branch measurements](mcu-supply.json) · [Source geometry, plotted copper, drills and router replays](mcu-supply.zip)

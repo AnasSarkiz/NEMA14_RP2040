@@ -45,3 +45,8 @@ if "V3V3" in islands and not any(rail <= set(group) for group in islands["V3V3"]
 rail = {'U_MCU.IOVDD42', 'U_MCU.ADC_AVDD', 'U_MCU.USB_VDD', 'C_USB.pin1', 'L_BUCK.pin2', 'U_MCU.IOVDD49', 'C_VREG_IN.pin1', 'U_MCU.VREG_IN', 'C_FLASH.pin1'}
 if "V3V3" in islands and not any(rail <= set(group) for group in islands["V3V3"]):
     raise ValueError("Lost a reviewed 3.3 V bypass connection")
+
+# Both the new regulator-input feed and the displaced LED connection must stay whole.
+for net in ("LOGIC_IN", "PWR_LED_A"):
+    if net in islands:
+        raise ValueError(f"{net} lost its verified physical connection")
