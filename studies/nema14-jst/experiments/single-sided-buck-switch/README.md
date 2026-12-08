@@ -1,0 +1,7 @@
+# NEMA14 JST regulator-to-inductor routing experiment
+
+**Development only. Full CAM acceptance fails.** Native copper and the Gerbers both show 33 of 70 connected nets. The 37 open nets include the USB data pair, 3.3 V and ground. KiCad reports 110 unconnected items and 116 supplier footprint library warnings. The unchanged assembly has 96 fitted parts on top, an unpopulated bottom AS5600 and seven bare bottom test pads. Both encoder capacitors remain DNP on top. The stencil has 355 top apertures and zero bottom apertures.
+
+The separate regulator SW-to-inductor trace measures 3.867 mm between pad centres. The minimum plotted width is 0.549985 mm. The adjacent SW-to-bootstrap branch measures 0.864 mm in length. Removing the inductor trace isolates L_BUCK.pin1. Separately removing the capacitor branch isolates C_BOOTSTRAP.pin2 while U_BUCK.SW remains connected to the inductor. The regulator ground escape moved to a 0.45 mm pad and 0.30 mm drill at (2.20, −4.22) mm. All 121 plotted drills measure 0.30 mm and all 484 via rings matched the design. Neither native copper nor the Gerbers show a short or spacing violation.
+
+The patch is relative to 2fa2fd82e33f79e57696d2f5a616f9f11696446a. Apply it in a separate checkout at that commit using git apply, then use the normal single-sided build and full electrical release checks. The preserved readbacks below contain the failing full-connectivity status. Only the traces and vias differ from the parent board.
