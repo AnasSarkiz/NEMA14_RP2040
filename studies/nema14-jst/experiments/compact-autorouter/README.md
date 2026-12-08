@@ -45,3 +45,11 @@ python mechanical/compact/check-cam-export.py "$out/plots" --board "$out/usb.jso
 ~~~
 
 [Download the exact router requests, emitted route data, board deltas and native, KiCad and Gerber measurements](routing-evidence.zip). The archive manifest records a SHA-256 for each included member. Use this folder for review. The active TSX build does not import the experimental copper.
+
+## Continued routing and clearance repairs
+
+On the clean placement, two corrections to the routed PD_VBUS escapes removed all 11 KiCad copper-to-edge findings at the authored 0.25 mm rule. Moving a same-net drill also removed the drill-to-drill finding. All thirteen requested power and motor nets still have physical continuity, with zero shorts in the native and plotted copper. The remaining two plotted gaps are 0.0812 mm to U_DRV.VBB1 and 0.1150 mm to R_SA.pin1, both at the A_DRV_PLUS via near (−1.6322, −12.9312) mm. That via accounts for the remaining KiCad copper clearance and two hole-clearance findings. Some winding copper still falls below 0.45 mm.
+
+The staged solver reached 36 connected nets on the clean placement, with 53 native short pairs and three shorted groups in the Gerbers. Registering each previously confirmed plated barrel on all four layers yielded another candidate with 35 connected nets and three plotted shorted groups. Preloaded trace IDs survived stages in which their physical geometry changed. On the original 50-net control, transferring only the new flash or USB traces produced 51 connected nets in each case, but each introduced one plotted shorted group. The active board continues to use the checked control copper.
+
+[Download the continued route history, board deltas, KiCad reports and Gerber measurements](continued-routing.zip). [See the numeric comparison and per-stage elapsed times](continued-results.json). Use the same replay commands above with `clean-second-edge`, `clean-bank-06`, `clean-plated-08`, `flash-new-only` or `usb-new-only`. The measured board representation for a staged bank includes its proven plated transitions. The exact unmodified solver requests and responses for these banks are in the archive under `solver-history/`.

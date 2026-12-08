@@ -18,7 +18,13 @@ def main():
     parser.add_argument("--control", type=Path, help="Exact control Circuit JSON, required to reconstruct a board")
     args = parser.parse_args()
     summary = json.loads((HERE / "results.json").read_bytes())
-    with ZipFile(HERE / "routing-evidence.zip") as archive:
+    archive_name = "routing-evidence.zip"
+    if args.case not in summary["evidence"] and args.case not in summary["runs"]:
+        summary = json.loads((HERE / "continued-results.json").read_bytes())
+        if args.case not in summary["evidence"]:
+            parser.error(f"Unknown measured case {args.case}")
+        archive_name = "continued-routing.zip"
+    with ZipFile(HERE / archive_name) as archive:
         manifest = json.loads(archive.read("manifest.json"))
         def verified(name):
             data = archive.read(name)
