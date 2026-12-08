@@ -1,5 +1,8 @@
 # NEMA14 JST paired shunt return study
 
+This study is pinned to the [paired-shunt experiment commit](https://github.com/AnasSarkiz/NEMA14_RP2040/tree/63ff41971fbe049537987498e34a6e36094e504e). To reproduce its measurements from a newer checkout, create an isolated checkout with `git worktree add --detach ../nema14-paired-shunt 63ff41971fbe049537987498e34a6e36094e504e` and run the commands below from its `studies/nema14-jst` directory. The build checks the exact baseline copper fingerprint.
+
+
 Both A4988 current-sense resistors have a continuous path to the exposed pad in this isolated 31.4 mm board. Each path uses its own source and driver vias. Both use the inner1 ground plane. This study adds four plated through vias to the active board. All four drill openings intersect top paste. Their use depends on a qualified selective fill and planar copper cap process.
 
 | Phase | Source pad center to source via | Inner1 copper | Planar total | Inner1 width |

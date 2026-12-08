@@ -1,6 +1,6 @@
 {
-  "board_sha256": "8af44719d54eb8ae435b0088b8fa4da1da985cd73cc06a9206ac90c2792cc92d",
-  "parent_board_sha256": "4b61b78a87b1b2009d3b5e84e19ac30ffc6be58c1024853b35f379c51c6c8b9e",
+  "board_sha256": "58559235868b1a0ae26fd62f74ca2185d845446c2f44db611fb4ba3c243d6f03",
+  "parent_board_sha256": "8af44719d54eb8ae435b0088b8fa4da1da985cd73cc06a9206ac90c2792cc92d",
   "previous_complete_nets": 50,
   "complete_nets": 50,
   "newly_connected_nets": [],
@@ -1175,7 +1175,7 @@
       "method": "Pad and barrel centerline witnesses on drilled Gerber polygons. Vertical travel excluded from planar sums. Plane path is one demonstrated path, not a current or inductance measurement."
     },
     "after": {
-      "board_sha256": "8af44719d54eb8ae435b0088b8fa4da1da985cd73cc06a9206ac90c2792cc92d",
+      "board_sha256": "58559235868b1a0ae26fd62f74ca2185d845446c2f44db611fb4ba3c243d6f03",
       "power_pad_center_distance_mm": 3.627897137992891,
       "ground_pad_center_distance_mm": 1.193621798487696,
       "supply_plotted_segments_mm": [
@@ -1773,5 +1773,136 @@
         ]
       }
     ]
+  },
+  "driver_control_supply": {
+    "new_traces": [
+      {
+        "layer": "top",
+        "width_mm": 0.25,
+        "length_mm": 1.0717045013125022,
+        "start_xy": [
+          -6.3781281,
+          -4.863013
+        ],
+        "end_xy": [
+          -7.0571803,
+          -4.0338938
+        ]
+      },
+      {
+        "layer": "bottom",
+        "width_mm": 0.25,
+        "length_mm": 5.370809849526208,
+        "start_xy": [
+          -7.0571803,
+          -4.0338938
+        ],
+        "end_xy": [
+          -5.144273,
+          -9.0524976
+        ]
+      },
+      {
+        "layer": "inner1",
+        "width_mm": 0.25,
+        "length_mm": 9.50762154274681,
+        "start_xy": [
+          0.74,
+          -6.34
+        ],
+        "end_xy": [
+          -7.0571803,
+          -4.0338938
+        ]
+      }
+    ],
+    "tented_new_via": {
+      "net": "V3V3",
+      "outer": 0.45,
+      "hole": 0.3,
+      "at": [
+        -7.0571803,
+        -4.0338938
+      ],
+      "drill_edge_to_aperture_mm": {
+        "mask": 0.1981039844513631,
+        "bottom_mask": 1.2283614195648211,
+        "paste": 0.3152211950714861
+      }
+    },
+    "rail_groups_before_after": [
+      28,
+      26
+    ],
+    "regulator_connected_terminals": [
+      "BZ1.pin1",
+      "C_ADC.pin1",
+      "C_BUCK_OUT1.pin1",
+      "C_BUCK_OUT2.pin1",
+      "C_BUZZER.pin1",
+      "C_ENCODER.pin1",
+      "C_IO33.pin1",
+      "L_BUCK.pin2",
+      "R_ENABLE.pin1",
+      "R_PWR_LED.pin1",
+      "R_REF_H.pin1",
+      "R_TEMP_SCL.pin2",
+      "R_TEMP_SDA.pin2",
+      "TP_3V3.pin1",
+      "U_BUCK.FB",
+      "U_DRV.MS1",
+      "U_DRV.MS2",
+      "U_DRV.MS3",
+      "U_DRV.RESET_N",
+      "U_ENCODER.VDD3V3",
+      "U_ENCODER.VDD5V",
+      "U_MCU.IOVDD33"
+    ],
+    "kicad_unconnected_before_after": [
+      62,
+      60
+    ],
+    "largest_ground_plane_mm2": 821.8299755742,
+    "protected_projection_new_loss_mm2": 0,
+    "protected_nets": [
+      "BUCK_BST",
+      "BUCK_SW",
+      "CP1",
+      "CP2",
+      "I_A_ADC",
+      "I_A_RAW",
+      "I_B_ADC",
+      "I_B_RAW",
+      "MCU_DM",
+      "MCU_DP",
+      "QSPI_SCLK",
+      "QSPI_SD1",
+      "QSPI_SD2",
+      "QSPI_SD3",
+      "QSPI_SS",
+      "SENSE1",
+      "SENSE2",
+      "USB_DM",
+      "USB_DP",
+      "VCP",
+      "VREF",
+      "XIN",
+      "XOUT",
+      "XTAL_OUT"
+    ],
+    "other_projected_centerline_over_removed_ground_mm": {
+      "ENABLE_N": 0.8359085954650964,
+      "TEMP_SDA": 1.5480688807768606,
+      "LED_B": 0.36519760517372196,
+      "SLEEP": 0.6047428926206837,
+      "RUN": 0.6166538486452751,
+      "LOGIC_IN": 0.06699999999999973,
+      "DATA_VBUS": 0.41432615522286365,
+      "V3V3": 1.0312553943696021
+    },
+    "previous_shunt_corridor_to_removed_ground_mm": {
+      "a": 5.15525252289927,
+      "b": 0.47028859353038144
+    }
   }
 }
