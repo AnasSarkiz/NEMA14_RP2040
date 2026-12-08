@@ -49,16 +49,16 @@
     "J_PD"
   ],
   "native_copper": {
-    "pcb_traces": 212,
+    "pcb_traces": 228,
     "pcb_vias": 122,
     "geometric_clearance_pass": true,
     "endpoint_coverage_pass": true,
-    "input_sha256": "e76c5426c60a2b0042e5c8d18468251ebd1e5c4359804bd6ea39080f39b73c5b"
+    "input_sha256": "fe1fb77b1f82a07696b13594a1f2c912e2c797642ec13b69bc99bc220530c39e"
   },
   "shorts": 0,
   "clearance_violations": 0,
   "open_nets": 39,
-  "kicad_unconnected_items": 133,
+  "kicad_unconnected_items": 117,
   "kicad_violations_by_type": {
     "lib_footprint_issues": 116
   },
@@ -314,6 +314,23 @@
       "ground C_REF.pin2 0.2 3.059 existing via",
       "ground D_PWR.cathode 0.2 3.965 existing via",
       "ground C_ESD.pin2 0.2 1.672 existing via"
-    ]
+    ],
+    "supply_branches": {
+      "top_3v3_traces_added": 15,
+      "width_mm": 0.25,
+      "terminal_groups_before": 46,
+      "terminal_groups_after": 31,
+      "buck_vin_enable_width_mm": 0.45,
+      "logic_in_terminal_groups_before": 5,
+      "logic_in_terminal_groups_after": 4
+    }
+  },
+  "assembly_positions": {
+    "fitted_top": 96,
+    "fitted_bottom": 0,
+    "usb_shield_paste_helpers_excluded": 8,
+    "xy_tolerance_mm": 2e-06,
+    "rotation_tolerance_deg": 2e-06,
+    "csv_sha256": "7cbca3490d597a2d5e11cd8c59774ba5aaa13bfead70df3c3f3a582924a6fb7b"
   }
 }

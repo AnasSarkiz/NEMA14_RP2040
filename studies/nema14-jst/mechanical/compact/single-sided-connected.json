@@ -302,9 +302,16 @@
     ],
     "V3V3": [
       [
+        "U_MCU.IOVDD49",
+        "U_MCU.USB_VDD"
+      ],
+      [
         "C_ADC.pin1",
+        "C_IO1.pin1",
         "C_VREG_IN.pin1",
+        "D_BUZZER.cathode",
         "U_MCU.ADC_AVDD",
+        "U_MCU.IOVDD42",
         "U_MCU.VREG_IN"
       ],
       [
@@ -312,17 +319,46 @@
         "U_MCU.IOVDD22"
       ],
       [
+        "C_IO10.pin1",
+        "R_FLASH_CS.pin1"
+      ],
+      [
         "C_FLASH.pin1",
         "TP_3V3.pin1",
         "U_FLASH.VCC"
       ],
       [
+        "C_ENCODER.pin1",
+        "R_RUN.pin1",
+        "U_IB.REF1",
+        "U_IB.VS"
+      ],
+      [
         "C_BUCK_OUT1.pin1",
-        "L_BUCK.pin2"
+        "L_BUCK.pin2",
+        "R_TEMP_SCL.pin2"
       ],
       [
         "C_DRV_LOGIC.pin1",
         "U_DRV.VDD"
+      ],
+      [
+        "U_DRV.MS1",
+        "U_DRV.MS2",
+        "U_DRV.MS3",
+        "U_DRV.RESET_N"
+      ],
+      [
+        "C_BUZZER.pin1",
+        "C_IB.pin1"
+      ],
+      [
+        "R_ENABLE.pin1",
+        "R_TEMP_SDA.pin2"
+      ],
+      [
+        "C_TEMP.pin1",
+        "U_TEMP.V_POS"
       ]
     ],
     "VM_SENSE": [
@@ -343,6 +379,12 @@
       [
         "C_VREG.pin1",
         "U_DRV.VREG"
+      ]
+    ],
+    "LOGIC_IN": [
+      [
+        "U_BUCK.EN",
+        "U_BUCK.VIN"
       ]
     ]
   }
