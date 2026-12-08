@@ -6,9 +6,11 @@ The compact 31.4 mm board has all 96 fitted components on top. Its underside con
 
 ## Routed development board
 
-The source changes 86 top-side placements relative to the previous layout. Native pad measurements pass all 59 electrical distance targets. Independent native and Gerber geometry agree on **44 of 70 connected nets**, zero electrical shorts and zero copper clearance violations. The 137 plated vias have 0.30 mm drills and pads of at least 0.45 mm. All 548 annular rings were found across four copper layers. KiCad reports 107 unconnected items after refill and 116 library warnings. Nine conflicting top footprint outlines were retained on the assembly drawing. Both plotted legend layers pass.
+The source changes 86 top-side placements relative to the previous layout. Native pad measurements pass all 59 electrical distance targets. Independent native and Gerber geometry agree on **44 of 70 connected nets**, zero electrical shorts and zero copper clearance violations. The 137 plated vias have 0.30 mm drills and pads of at least 0.45 mm. All 548 annular rings were found across four copper layers. KiCad reports 104 unconnected items after refill and 116 library warnings. Nine conflicting top footprint outlines were retained on the assembly drawing. Both plotted legend layers pass.
 
 The SWDIO connection now reaches its bare underside probe from the RP2040 across top, inner2 and bottom copper. Three 0.45 mm pad / 0.30 mm drill vias carry the 0.16 mm trace. Gerber readback preserved every previously joined terminal group.
+
+Three 0.30 mm supply traces join both buck output capacitors, the optional encoder supply lands, and the VREG input capacitor to the existing MCU supply island. This reduces the number of disconnected 3.3 V terminal groups from 46 to 43. The supply still needs distribution to the remaining groups.
 
 The A4988 SENSE1 pin now connects to its current-sense resistor on top. Moving one ground via made room for the trace. The motor supply capacitor retains a 0.45 mm ground escape, with a new 0.60 mm pad and 0.30 mm drill. A comparison of physical terminal groups found every previous connection intact. SENSE2 and both shunt-to-driver ground returns still require routing.
 

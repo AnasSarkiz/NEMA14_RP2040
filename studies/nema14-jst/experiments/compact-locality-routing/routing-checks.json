@@ -1,11 +1,9 @@
 {
-  "board_sha256": "3513933fce4963057ccf1e3646a7ba49449b8271fc2886eb9864030f580971e9",
-  "parent_board_sha256": "e5739900ac67d0cf6f898bd94fad716f1f0a0ee699ec6f69cd5853ae99eaaa51",
-  "previous_complete_nets": 43,
+  "board_sha256": "1b283c68f6594a46d64cafa60307eaec6af1f37ee910bc0ffafee183b99d3d0c",
+  "parent_board_sha256": "3513933fce4963057ccf1e3646a7ba49449b8271fc2886eb9864030f580971e9",
+  "previous_complete_nets": 44,
   "complete_nets": 44,
-  "newly_connected_nets": [
-    "SWDIO"
-  ],
+  "newly_connected_nets": [],
   "previous_terminal_groups_split": 0,
   "largest_ground_terminal_group_before_after": [
     69,
@@ -76,5 +74,23 @@
     "pad_mm": 0.45,
     "drill_mm": 0.3,
     "previous_terminal_groups_split_in_gerber": 0
-  }
+  },
+  "V3V3_terminal_groups_before_after": [
+    46,
+    43
+  ],
+  "added_V3V3_pairs": [
+    [
+      "U_MCU.ADC_AVDD",
+      "C_VREG_IN.pin1"
+    ],
+    [
+      "U_ENCODER.VDD5V",
+      "U_ENCODER.VDD3V3"
+    ],
+    [
+      "C_BUCK_OUT1.pin1",
+      "C_BUCK_OUT2.pin1"
+    ]
+  ]
 }
