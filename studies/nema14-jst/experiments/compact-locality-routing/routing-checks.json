@@ -1,6 +1,6 @@
 {
-  "board_sha256": "a0c776550aa31fa71e5aabad92672d59b096627bf8f70ce615d1ecc5d4fa20db",
-  "parent_board_sha256": "8e8552546cd004c94384fce367f52abffc5a125cc6f73d2fb322a2a40ae8636f",
+  "board_sha256": "13ae2102111ba4c461a9854f7dfaa84c345e1bdd6aff268931f24164ba97f551",
+  "parent_board_sha256": "a0c776550aa31fa71e5aabad92672d59b096627bf8f70ce615d1ecc5d4fa20db",
   "previous_complete_nets": 50,
   "complete_nets": 50,
   "newly_connected_nets": [],
@@ -804,5 +804,105 @@
     },
     "VBB1_connected_to_PD_input": false,
     "VBB2_and_motor_supply_bypass_pin1_open": true
+  },
+  "driver_second_motor_supply": {
+    "terminal_group": [
+      "U_DRV.VBB1",
+      "U_DRV.VBB2",
+      "C_VCP.pin2"
+    ],
+    "PD_VBUS_terminal_groups_before_after": [
+      8,
+      7
+    ],
+    "kicad_unconnected_before_after": [
+      81,
+      80
+    ],
+    "new_through_vias": 1,
+    "pad_drill_mm": [
+      0.45,
+      0.3
+    ],
+    "bottom_branch_length_mm": 1.4263659132004332,
+    "SENSE2_inner2_added_length_mm": 0.018144680182482498,
+    "widths_and_mask_paste_clearances_mm": {
+      "VBB2": {
+        "F_Mask": {
+          "drill_edge_to_opening_mm": 0.248,
+          "pad_edge_to_opening_mm": 0.173
+        },
+        "F_Paste": {
+          "drill_edge_to_opening_mm": 0.248,
+          "pad_edge_to_opening_mm": 0.173
+        },
+        "B_Mask": {
+          "drill_edge_to_opening_mm": 0.243228,
+          "pad_edge_to_opening_mm": 0.168229
+        },
+        "B_Paste": {
+          "drill_edge_to_opening_mm": null,
+          "pad_edge_to_opening_mm": null
+        }
+      },
+      "VBB1": {
+        "F_Mask": {
+          "drill_edge_to_opening_mm": 0.157,
+          "pad_edge_to_opening_mm": 0.082
+        },
+        "F_Paste": {
+          "drill_edge_to_opening_mm": 0.157,
+          "pad_edge_to_opening_mm": 0.082
+        },
+        "B_Mask": {
+          "drill_edge_to_opening_mm": 2.920245,
+          "pad_edge_to_opening_mm": 2.845246
+        },
+        "B_Paste": {
+          "drill_edge_to_opening_mm": null,
+          "pad_edge_to_opening_mm": null
+        }
+      },
+      "C_VCP.pin2": {
+        "F_Mask": {
+          "drill_edge_to_opening_mm": 0.233,
+          "pad_edge_to_opening_mm": 0.158
+        },
+        "F_Paste": {
+          "drill_edge_to_opening_mm": 0.314,
+          "pad_edge_to_opening_mm": 0.239001
+        },
+        "B_Mask": {
+          "drill_edge_to_opening_mm": 2.125936,
+          "pad_edge_to_opening_mm": 2.050936
+        },
+        "B_Paste": {
+          "drill_edge_to_opening_mm": null,
+          "pad_edge_to_opening_mm": null
+        }
+      },
+      "red-status": {
+        "F_Mask": {
+          "drill_edge_to_opening_mm": 0.461707,
+          "pad_edge_to_opening_mm": 0.386707
+        },
+        "F_Paste": {
+          "drill_edge_to_opening_mm": 0.461707,
+          "pad_edge_to_opening_mm": 0.386707
+        },
+        "B_Mask": {
+          "drill_edge_to_opening_mm": 3.509572,
+          "pad_edge_to_opening_mm": 3.434574
+        },
+        "B_Paste": {
+          "drill_edge_to_opening_mm": null,
+          "pad_edge_to_opening_mm": null
+        }
+      },
+      "bottom_composed_copper_width_between_via_centers_mm": 0.44996,
+      "bottom_VBB1_to_VBB2_width_mm": 0.44996,
+      "inner2_SENSE2_width_mm": 0.449971
+    },
+    "power_inlet_and_motor_bypass_connected": false
   }
 }
