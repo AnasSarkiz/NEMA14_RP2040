@@ -49,17 +49,17 @@
     "J_PD"
   ],
   "native_copper": {
-    "pcb_traces": 287,
-    "pcb_vias": 143,
+    "pcb_traces": 289,
+    "pcb_vias": 145,
     "geometric_clearance_pass": true,
     "endpoint_coverage_pass": true,
-    "input_sha256": "c0aaecfc9170c1fae9a6760f23eebd20edb44951f1359555aece6ffd55a4c5f8",
+    "input_sha256": "e4a70501fc9e6e1b0823c5205f21e8bd168770d64b3c7b44c395e1b0fa1e4137",
     "full_board_connectivity_pass": false
   },
   "shorts": 0,
   "clearance_violations": 0,
   "open_nets": 32,
-  "kicad_unconnected_items": 81,
+  "kicad_unconnected_items": 79,
   "kicad_violations_by_type": {
     "lib_footprint_issues": 116
   },
@@ -70,11 +70,11 @@
   "continuous_connector_sweeps_clear": 37,
   "bulk_capacitor_to_roof_mm": 0.799,
   "via_pad_mm_counts": {
-    "0.6": 87,
+    "0.6": 89,
     "0.45": 56
   },
   "via_drill_mm": 0.3,
-  "ground_terminal_islands": 5,
+  "ground_terminal_islands": 3,
   "gerber": {
     "open_nets": 32,
     "shorted_groups": [],
@@ -83,13 +83,13 @@
     "through_via_plots": {
       "design_pad_min_mm": 0.45,
       "circular_plated_drill_mm": 0.3,
-      "via_count": 143,
-      "matched_drills": 143,
+      "via_count": 145,
+      "matched_drills": 145,
       "complete_nominal_rings_by_layer": {
-        "top": 143,
-        "inner1": 143,
-        "inner2": 143,
-        "bottom": 143
+        "top": 145,
+        "inner1": 145,
+        "inner2": 145,
+        "bottom": 145
       },
       "errors": []
     },
@@ -383,12 +383,12 @@
     ],
     "remaining_rail_groups": {
       "V1V1": 4,
-      "GND": 5,
+      "GND": 3,
       "V3V3": 20,
       "LOGIC_IN": 3
     },
     "encoder_supply_group_members": 20,
-    "encoder_ground_group_members": 84,
+    "encoder_ground_group_members": 86,
     "mcu_usb_series": {
       "top_trace_length_mm": {
         "MCU_DP": 0.765648,
@@ -458,7 +458,41 @@
       "width_mm": 0.2,
       "length_mm": 1.92516,
       "new_vias": 0
-    }
+    },
+    "pull_down_grounds": [
+      {
+        "pin": "R_STATUS_PD_G.pin2",
+        "escape_length_mm": 0.853717,
+        "width_mm": 0.2,
+        "via": {
+          "net": "GND",
+          "at": [
+            -5.889591,
+            -8.978257
+          ],
+          "outer": 0.6,
+          "hole": 0.3
+        },
+        "rerouted_net": "BUZZER_SINK",
+        "rerouted_layer": "inner2"
+      },
+      {
+        "pin": "R_CC2.pin2",
+        "escape_length_mm": 3.568103,
+        "width_mm": 0.2,
+        "via": {
+          "net": "GND",
+          "at": [
+            -12.711729,
+            -4.615398
+          ],
+          "outer": 0.6,
+          "hole": 0.3
+        },
+        "rerouted_net": "STATUS_G_C",
+        "rerouted_layer": "top"
+      }
+    ]
   },
   "assembly_positions": {
     "fitted_top": 96,
@@ -468,5 +502,5 @@
     "rotation_tolerance_deg": 2e-06,
     "csv_sha256": "db3291f2a184c520aee8ab9efde835bfc7e89057cdc72a5685736c40d34d536f"
   },
-  "ground_vias": 37
+  "ground_vias": 39
 }
