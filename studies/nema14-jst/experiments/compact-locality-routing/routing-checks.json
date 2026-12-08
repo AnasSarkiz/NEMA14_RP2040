@@ -1,10 +1,10 @@
 {
-  "board_sha256": "42fd554acbce917974163a5fce85444f7f5eff0749b4425080ef0c185324da11",
-  "parent_board_sha256": "1b283c68f6594a46d64cafa60307eaec6af1f37ee910bc0ffafee183b99d3d0c",
-  "previous_complete_nets": 44,
-  "complete_nets": 45,
+  "board_sha256": "18fdd312608aec0f49b9ebcd9979f88048ae03c603acab493c890079b1ec7bb9",
+  "parent_board_sha256": "42fd554acbce917974163a5fce85444f7f5eff0749b4425080ef0c185324da11",
+  "previous_complete_nets": 45,
+  "complete_nets": 46,
   "newly_connected_nets": [
-    "SENSE2"
+    "QSPI_SD2"
   ],
   "previous_terminal_groups_split": 0,
   "largest_ground_terminal_group_before_after": [
@@ -142,5 +142,74 @@
       "LED_B"
     ],
     "driver_return_corridors_passing": 0
+  },
+  "flash_data_2": {
+    "tracks": [
+      {
+        "layer": "top",
+        "length_mm": 1.372753,
+        "width_mm": 0.16
+      },
+      {
+        "layer": "top",
+        "length_mm": 0.333,
+        "width_mm": 0.16
+      },
+      {
+        "layer": "inner2",
+        "length_mm": 13.50387,
+        "width_mm": 0.16
+      }
+    ],
+    "vias": [
+      {
+        "net": "QSPI_SD2",
+        "outer": 0.45,
+        "hole": 0.3,
+        "at": [
+          7.0534825,
+          6.23129581
+        ]
+      },
+      {
+        "net": "QSPI_SD2",
+        "outer": 0.45,
+        "hole": 0.3,
+        "at": [
+          14.07394805,
+          0.9537993
+        ]
+      }
+    ],
+    "chip_select_via_move_xy_mm": [
+      [
+        7.54,
+        6.055
+      ],
+      [
+        7.64,
+        6.075
+      ]
+    ],
+    "plotted_ground_projection": {
+      "reference_layer": "inner1",
+      "signal_layers": [
+        "top",
+        "inner2"
+      ],
+      "transition_radius_mm": 0.5,
+      "measures": {
+        "QSPI_SD2": {
+          "length": 15.209623,
+          "unsupported_length": 1.481972,
+          "unsupported_area": 0.28379,
+          "unsupported_length_outside_transition": 0.0,
+          "unsupported_area_outside_transition": 0.0,
+          "segments": 13,
+          "through_vias": 2
+        }
+      }
+    },
+    "timing_verified": false
   }
 }
