@@ -1,0 +1,513 @@
+{
+  "control_commit": "6160ec110675773a33482b4ab31803504e8983e3",
+  "control_board_sha256": "58559235868b1a0ae26fd62f74ca2185d845446c2f44db611fb4ba3c243d6f03",
+  "current_board_sha256": "573198aeced0d94cceea1497e00ed86c3c68bc1925db335995414ddf8bc1accc",
+  "stage": {
+    "board_sha256": "573198aeced0d94cceea1497e00ed86c3c68bc1925db335995414ddf8bc1accc",
+    "parent_board_sha256": "58559235868b1a0ae26fd62f74ca2185d845446c2f44db611fb4ba3c243d6f03",
+    "vias": 176,
+    "tracks": 334,
+    "nets_complete": 50,
+    "kicad_opens_before_after": [
+      60,
+      57
+    ],
+    "vias_added": [
+      {
+        "at": [
+          11.339999999999957,
+          -1.7100000000000222
+        ],
+        "mask": 0.33962249999997823,
+        "bottom_mask": 9.005715464892962,
+        "paste": 0.4561941057034481
+      },
+      {
+        "at": [
+          11.429999999999957,
+          -7.920000000000012
+        ],
+        "mask": 0.17488649999998707,
+        "bottom_mask": 2.967133618595076,
+        "paste": 0.2798864999999875
+      },
+      {
+        "at": [
+          7.019999999999964,
+          -13.410000000000004
+        ],
+        "mask": 0.7338406144517984,
+        "bottom_mask": 3.6440904915400267,
+        "paste": 0.7338406144517965
+      },
+      {
+        "at": [
+          10.979999999999958,
+          -10.170000000000009
+        ],
+        "mask": 0.449354999999958,
+        "bottom_mask": 1.127082493794877,
+        "paste": 0.5342034999999576
+      },
+      {
+        "at": [
+          10.364999999999753,
+          10.589999999999751
+        ],
+        "mask": 1.1512583404182168,
+        "bottom_mask": 2.5140058788027337,
+        "paste": 1.3491294254055863
+      },
+      {
+        "at": [
+          -10.260000000000051,
+          -5.835000000000093
+        ],
+        "mask": 0.6670736852456968,
+        "bottom_mask": 2.8621419806119786,
+        "paste": 0.9243332175760086
+      }
+    ],
+    "V3V3_groups_before_after": [
+      26,
+      24
+    ],
+    "DATA_VBUS_groups_before_after": [
+      3,
+      2
+    ],
+    "new_trace_lengths_mm": [
+      {
+        "net": "V3V3",
+        "layer": "top",
+        "width": 0.25,
+        "length": 0.9178235124467016
+      },
+      {
+        "net": "V3V3",
+        "layer": "top",
+        "width": 0.25,
+        "length": 1.4136056883551937
+      },
+      {
+        "net": "V3V3",
+        "layer": "top",
+        "width": 0.25,
+        "length": 0.08999999999999986
+      },
+      {
+        "net": "V3V3",
+        "layer": "top",
+        "width": 0.25,
+        "length": 0.35999999999999943
+      },
+      {
+        "net": "V3V3",
+        "layer": "bottom",
+        "width": 0.25,
+        "length": 6.210652139671002
+      },
+      {
+        "net": "V3V3",
+        "layer": "inner1",
+        "width": 0.25,
+        "length": 5.449077696968692
+      },
+      {
+        "net": "DATA_VBUS",
+        "layer": "top",
+        "width": 0.25,
+        "length": 2.748804229764958
+      },
+      {
+        "net": "DATA_VBUS",
+        "layer": "inner2",
+        "width": 0.25,
+        "length": 41.028575238279295
+      },
+      {
+        "net": "DATA_VBUS",
+        "layer": "inner1",
+        "width": 0.25,
+        "length": 3.12939690675376
+      }
+    ],
+    "return_plane_removed_mm2": 6.766727425464653,
+    "additional_void_on_prior_critical_projections_mm2": {
+      "USB_DM": 0.0,
+      "USB_DP": 0.0,
+      "CP1": 0.0,
+      "MCU_DM": 0.0,
+      "CP2": 0.0,
+      "XOUT": 0.0,
+      "XTAL_OUT": 0.0,
+      "XIN": 0.0,
+      "I_B_ADC": 0.0,
+      "I_A_ADC": 0.0,
+      "VREF": 0.0,
+      "I_B_RAW": 0.0,
+      "QSPI_SD3": 0.0,
+      "QSPI_SCLK": 0.0,
+      "QSPI_SS": 0.0,
+      "QSPI_SD1": 0.0,
+      "I_A_RAW": 0.0,
+      "SENSE1": 0.0,
+      "BUCK_BST": 0.0,
+      "BUCK_SW": 0.0,
+      "MCU_DP": 0.0,
+      "SENSE2": 0.0,
+      "QSPI_SD2": 0.0,
+      "VCP": 0.0
+    },
+    "connected_pins": {
+      "V3V3": [
+        "L_BUCK.pin2",
+        "D_BUZZER.cathode",
+        "U_IA.VS"
+      ],
+      "DATA_VBUS": [
+        "J_DATA.VBUS1",
+        "U_ESD.VBUS",
+        "C_ESD.pin1",
+        "D_DATA.anode",
+        "R_USB_SENSE_H.pin1"
+      ]
+    },
+    "remaining_DATA_VBUS_pin": "D_STATUS._POS",
+    "fabrication_qualified": false
+  },
+  "cases": {
+    "exchange-targeted": {
+      "board_sha256": "c0c1cbe9f4df54c0e3743569b8b013d33f2f856c7ad9748e329339aa6860c8ec",
+      "nets_complete": 50,
+      "plotted_nets_complete": 50,
+      "native_shorts": 0,
+      "native_spacing": 0,
+      "plotted_short_groups": 0,
+      "plotted_spacing": 0,
+      "kicad_unconnected": 60,
+      "kicad_findings": {
+        "lib_footprint_issues": 116
+      }
+    },
+    "exchange-reduced": {
+      "board_sha256": "a2dc03ace6d48d12b736d6eb76f477db715648852926383bcb2b056c1b4a91ea",
+      "nets_complete": 51,
+      "plotted_nets_complete": 51,
+      "native_shorts": 0,
+      "native_spacing": 0,
+      "plotted_short_groups": 0,
+      "plotted_spacing": 0,
+      "kicad_unconnected": 54,
+      "kicad_findings": {
+        "track_dangling": 2,
+        "isolated_copper": 1,
+        "lib_footprint_issues": 116
+      }
+    },
+    "exchange-selected": {
+      "board_sha256": "4bb3ec1606c6da5ac1b11e42a5f8253be90d90d2db618283eafac4cdfdc10f03",
+      "nets_complete": 50,
+      "plotted_nets_complete": 50,
+      "native_shorts": 0,
+      "native_spacing": 0,
+      "plotted_short_groups": 0,
+      "plotted_spacing": 0,
+      "kicad_unconnected": 59,
+      "kicad_findings": {
+        "isolated_copper": 1,
+        "lib_footprint_issues": 116
+      }
+    },
+    "exchange-buzzer": {
+      "board_sha256": "13e18c29f49cc075b900febf3b27e94a5da1b2109193c0cfdb10de7d1ed92e77",
+      "nets_complete": 50,
+      "plotted_nets_complete": 50,
+      "native_shorts": 0,
+      "native_spacing": 0,
+      "plotted_short_groups": 0,
+      "plotted_spacing": 0,
+      "kicad_unconnected": 59,
+      "kicad_findings": {
+        "lib_footprint_issues": 116
+      }
+    },
+    "exchange-return-safe": {
+      "board_sha256": "65df9d99a3603f945d609ea19f9a1466967ab94913d07611a752f22c675f0ead",
+      "nets_complete": 50,
+      "plotted_nets_complete": 50,
+      "native_shorts": 0,
+      "native_spacing": 0,
+      "plotted_short_groups": 0,
+      "plotted_spacing": 0,
+      "kicad_unconnected": 58,
+      "kicad_findings": {
+        "isolated_copper": 1,
+        "lib_footprint_issues": 116
+      }
+    },
+    "exchange-protected": {
+      "board_sha256": "573198aeced0d94cceea1497e00ed86c3c68bc1925db335995414ddf8bc1accc",
+      "nets_complete": 50,
+      "plotted_nets_complete": 50,
+      "native_shorts": 0,
+      "native_spacing": 0,
+      "plotted_short_groups": 0,
+      "plotted_spacing": 0,
+      "kicad_unconnected": 57,
+      "kicad_findings": {
+        "lib_footprint_issues": 116
+      }
+    }
+  },
+  "capacity": {
+    "version": "0.0.1169",
+    "control_version": "0.0.958",
+    "peak_rss_limit_kib": 2553204,
+    "original_fixed": {
+      "effort": 2,
+      "budget_s": 120,
+      "elapsed_ms": 21245,
+      "solved": false,
+      "failed": false,
+      "phase": "portPointPathingSolver",
+      "error": null,
+      "input_sha256": "756eeacc0c9c90604a77818dcf6c2d953e48e7405b8e0b3a0568d90b855ab6d5",
+      "exit_code": 137
+    },
+    "original_immutable": {
+      "effort": 1,
+      "budget_s": 80,
+      "elapsed_ms": 11986,
+      "solved": false,
+      "failed": false,
+      "phase": "topologyMergingSolver",
+      "error": null,
+      "input_sha256": "20f9bd8fb552c79e5780f5f576add3b890a5828140630e290e0f3a3adc85efb2",
+      "exit_code": -9,
+      "wall_seconds": 12.442,
+      "maximum_rss_kib": 2553204
+    },
+    "runs": {
+      "batch-0": {
+        "input_sha256": "8245061280f2d6ce1d7e19f6ddb2d61d350c01926921818e2942776c87c73149",
+        "effort": 1,
+        "seconds_budget": 55,
+        "wall_seconds": 17.141,
+        "exit_code": -9,
+        "monitor_termination": null,
+        "maximum_rss_kib": 1464308,
+        "phase": "edgeSolver",
+        "reported_version": "0.0.1169",
+        "solved": false,
+        "failed": false,
+        "error": null,
+        "has_output": false
+      },
+      "batch-1": {
+        "input_sha256": "92b224f761c68279cbdc0788b137457b5d06bf69069e12e418f90f88c1f79deb",
+        "effort": 1,
+        "seconds_budget": 55,
+        "wall_seconds": 16.459,
+        "exit_code": -9,
+        "monitor_termination": null,
+        "maximum_rss_kib": 1728616,
+        "phase": "necessaryCrampedPortPointSolver",
+        "reported_version": "0.0.1169",
+        "solved": false,
+        "failed": false,
+        "error": null,
+        "has_output": false
+      },
+      "batch-2": {
+        "input_sha256": "e2aaf9a3c1004d78335f5e54db92d2fbbb768f222da2bda3c49f3e714f30edb0",
+        "effort": 1,
+        "seconds_budget": 55,
+        "wall_seconds": 13.263,
+        "exit_code": 0,
+        "monitor_termination": null,
+        "maximum_rss_kib": 1166124,
+        "phase": "portPointPathingSolver",
+        "reported_version": "0.0.1169",
+        "solved": false,
+        "failed": true,
+        "error": "No path for 1 (B_PLUS__0_1__B_PLUS__0_2_mst1) after allowing movable routes to be rerouted",
+        "has_output": false
+      },
+      "batch-3": {
+        "input_sha256": "2cfc004d19dd66ee395db700bcfed25665344a0f8d1c010b622becda3c88b34e",
+        "effort": 1,
+        "seconds_budget": 55,
+        "wall_seconds": 14.027,
+        "exit_code": 0,
+        "monitor_termination": null,
+        "maximum_rss_kib": 1165812,
+        "phase": "portPointPathingSolver",
+        "reported_version": "0.0.1169",
+        "solved": false,
+        "failed": true,
+        "error": "No path for 0 (USB_DP__1_2__USB_DP__0_2_mst0) after allowing movable routes to be rerouted",
+        "has_output": false
+      },
+      "batch-4": {
+        "input_sha256": "2e3afad891dc3b41c038d93aadd736e315b3d78574cbf176e5db783c9b425e0e",
+        "effort": 1,
+        "seconds_budget": 55,
+        "wall_seconds": 12.924,
+        "exit_code": 0,
+        "monitor_termination": null,
+        "maximum_rss_kib": 1177412,
+        "phase": "portPointPathingSolver",
+        "reported_version": "0.0.1169",
+        "solved": false,
+        "failed": true,
+        "error": "No path for 0 (QSPI_SD0__0_1) after allowing movable routes to be rerouted",
+        "has_output": false
+      },
+      "batch-5": {
+        "input_sha256": "fb900931a1007911112f9d7e69fe85fb56d9188b68b716cd6cc1910fd2d86cb5",
+        "effort": 1,
+        "seconds_budget": 55,
+        "wall_seconds": 16.184,
+        "exit_code": -9,
+        "monitor_termination": null,
+        "maximum_rss_kib": 1711940,
+        "phase": "mutatedPreloadedTraceSimplificationSolver",
+        "reported_version": "0.0.1169",
+        "solved": false,
+        "failed": false,
+        "error": null,
+        "has_output": false
+      },
+      "batch-6": {
+        "input_sha256": "0b2dcadae6baabef75d534ba374e9e5420b723334e281c3bcd614bdf52b647dd",
+        "effort": 1,
+        "seconds_budget": 55,
+        "wall_seconds": 13.785,
+        "exit_code": 0,
+        "monitor_termination": null,
+        "maximum_rss_kib": 1155576,
+        "phase": "portPointPathingSolver",
+        "reported_version": "0.0.1169",
+        "solved": false,
+        "failed": true,
+        "error": "Static reachability precheck failed: 2 route(s) have no legal path under the current reservation and start-region rules V1V1__0_1__V1V1__2_3__V1V1__1_4__V1V1__0_2_mst0 (pcb_port_93->pcb_port_98), V1V1__0_1__V1V1__2_3__V1V1__1_4__V1V1__0_2_mst2 (pcb_port_128->pcb_port_93)",
+        "has_output": false
+      },
+      "batch-7": {
+        "input_sha256": "e929bd76175fa6358582aaf945192c0791e2fd2b0f96468b3b1403c73eaa38cf",
+        "effort": 1,
+        "seconds_budget": 55,
+        "wall_seconds": 13.266,
+        "exit_code": 0,
+        "monitor_termination": null,
+        "maximum_rss_kib": 1179420,
+        "phase": "portPointPathingSolver",
+        "reported_version": "0.0.1169",
+        "solved": false,
+        "failed": true,
+        "error": "Static reachability precheck failed: 3 route(s) have no legal path under the current reservation and start-region rules V3V3__10_11__V3V3__1_9__V3V3__0_4__V3V3__5_6__V3V3__11_12__V3V3__9_10__V3V3__6_9__V3V3__4_5_mst4 (pcb_port_137->pcb_port_139), V3V3__10_11__V3V3__1_9__V3V3__0_4__V3V3__5_6__V3V3__11_12__V3V3__9_10__V3V3__6_9__V3V3__4_5_mst5 (pcb_port_116->pcb_port_122), V3V3__10_11__V3V3__1_9__V3V3__0_4__V3V3__5_6__V3V3__11_12__V3V3__9_10__V3V3__6_9__V3V3__4_5_mst6 (pcb_port_116->pcb_port_106)",
+        "has_output": false
+      },
+      "batch-8": {
+        "input_sha256": "e5aa935eff7e920146e92e6d9c14c4dbd86576184ca873036713c03dae8de5a6",
+        "effort": 1,
+        "seconds_budget": 55,
+        "wall_seconds": 14.0,
+        "exit_code": 0,
+        "monitor_termination": null,
+        "maximum_rss_kib": 1130076,
+        "phase": "portPointPathingSolver",
+        "reported_version": "0.0.1169",
+        "solved": false,
+        "failed": true,
+        "error": "No path for 3 (GND__0_1) after allowing movable routes to be rerouted",
+        "has_output": false
+      },
+      "fixed": {
+        "input_sha256": "756eeacc0c9c90604a77818dcf6c2d953e48e7405b8e0b3a0568d90b855ab6d5",
+        "effort": 2,
+        "seconds_budget": 120,
+        "wall_seconds": 6.317,
+        "exit_code": 0,
+        "monitor_termination": null,
+        "maximum_rss_kib": 546484,
+        "phase": "portPointPathingSolver",
+        "reported_version": "0.0.1169",
+        "solved": false,
+        "failed": true,
+        "error": "No path for 7 (V3V3__1_8) after allowing movable routes to be rerouted",
+        "has_output": false
+      },
+      "immutable": {
+        "input_sha256": "20f9bd8fb552c79e5780f5f576add3b890a5828140630e290e0f3a3adc85efb2",
+        "effort": 1,
+        "seconds_budget": 80,
+        "wall_seconds": 31.124,
+        "exit_code": -9,
+        "monitor_termination": null,
+        "maximum_rss_kib": 1893236,
+        "phase": "portPointPathingSolver",
+        "reported_version": "0.0.1169",
+        "solved": false,
+        "failed": false,
+        "error": null,
+        "has_output": false
+      },
+      "owned": {
+        "input_sha256": "662a19f873cbb165e9331c30a3a3c1b28df06f3771074ffadb5ef038840635ba",
+        "effort": 2,
+        "seconds_budget": 120,
+        "wall_seconds": 15.542,
+        "exit_code": 0,
+        "monitor_termination": null,
+        "maximum_rss_kib": 1299484,
+        "phase": "portPointPathingSolver",
+        "reported_version": "0.0.1169",
+        "solved": false,
+        "failed": true,
+        "error": "Static reachability precheck failed: 2 route(s) have no legal path under the current reservation and start-region rules V1V1__0_1__V1V1__2_3__V1V1__1_4__V1V1__0_2_mst0 (pcb_port_93->pcb_port_98), V1V1__0_1__V1V1__2_3__V1V1__1_4__V1V1__0_2_mst2 (pcb_port_128->pcb_port_93)",
+        "has_output": false
+      }
+    },
+    "owned_input_verification": {
+      "control_sha": "58559235868b1a0ae26fd62f74ca2185d845446c2f44db611fb4ba3c243d6f03",
+      "trace_records": 325,
+      "vias": 170,
+      "original_obstacles": 552,
+      "reference_reservations": 133,
+      "requested_joins": 60,
+      "explicit_rules": {
+        "minViaPadDiameter": 0.45,
+        "minViaHoleDiameter": 0.3,
+        "allowViaInPad": false,
+        "allowBlindAndBuriedVias": false,
+        "minBoardEdgeClearance": 0.25,
+        "minTraceToPadEdgeClearance": 0.15,
+        "minTraceToHoleEdgeClearance": 0.2,
+        "minViaHoleEdgeToViaHoleEdgeClearance": 0.2
+      },
+      "version": "0.0.1169"
+    }
+  },
+  "exchange": {
+    "version": "Freerouting 2.6.0",
+    "jar_sha256": "a2929fe37767a71d119f52ac99a1615a9aa2b0538742fa514ddafd72a7785729",
+    "clean_transfer_tolerance_mm": 0.0011,
+    "original_native_segments": 734,
+    "original_through_vias": 170,
+    "targeted_measured_segments_added": 25,
+    "reduced_plane_search": {
+      "holes": 87,
+      "input_chars": 516655,
+      "reduced_chars": 82967,
+      "nominal_simplification_um": 5,
+      "removed_copper_mm2": 0.0,
+      "added_search_copper_mm2": 3.2116468313523465
+    },
+    "untouched_reference_two_pass_termination": "240 s wall timeout before any session was saved",
+    "untouched_reference_one_pass_retry": "process exited 137; no serialized session",
+    "validated_active_input": "tscircuit builder and original native ground plane with only measured antipads added"
+  },
+  "manufacturing_qualified": false
+}

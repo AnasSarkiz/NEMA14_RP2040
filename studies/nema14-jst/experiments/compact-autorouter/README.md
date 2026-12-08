@@ -61,3 +61,26 @@ The updated 13-net stage replaces the offending A_DRV_PLUS barrel with a 0.45 mm
 On the active 50-net control, twenty single-layer router requests emitted three branches. KiCad opens dropped from 60 to 57 when all three were added, but the Gerbers contained two shorted groups. The proposed 0.25 mm ground branches would make the signal wiring the only return for the two shunts. The IOVDD22 bypass crossed SWCLK at the microcontroller, including when widened to 0.25 mm. Spot checks found no qualifying two-via escape at those endpoints under the search limits. Reducing the full fixed-copper request from 96,195 to 7,254 redundant and retained obstacle identifiers kept every obstacle, requested connection owner and pin, but still produced no solution before process termination. The checked active board retains its original copper.
 
 [Download the repaired routes, replay data and raw measurements](repaired-routing.zip). [See the full width, connectivity and DRC comparison](repair-results.json). Use `clean-width` with the replay helper to recreate the 14-net board.
+
+
+## Locked-copper replay and power routing
+
+The updated board brings DATA_VBUS from the USB-C inlet and ESD bypass to the input diode and voltage divider. The 3.3 V regulator also reaches the buzzer clamp and phase-A current amplifier supply. Nine additional 0.25 mm traces and six 0.45/0.30 mm vias reduce refilled KiCad unconnected items from 60 to 57 on the same placement. Native copper and Gerber readback both count 50 of 70 complete nets, zero shorts and zero copper-spacing violations. The DATA_VBUS pin at the status LED remains open. The 46.907 mm data-port supply route still needs an operating voltage-drop check.
+
+Capacity Autorouter 0.0.1169 was installed separately. The version-only replay took the archived 60-join request byte for byte at effort 2 with a 120-second limit. It reported the blocked V3V3 connection between IOVDD42 and its bypass after 6.317 seconds at 546,484 KiB peak RSS. The corresponding 0.0.958 process exited 137 without a result. On the tiled request at effort 1 with an 80-second limit, 0.0.1169 was killed with signal 9 after 31.124 seconds at 1,893,236 KiB. With 325 owned paths explicitly fixed, 170 retained four-layer barrels and 133 protected reference areas, it reported two unreachable 1.1 V escapes after 15.542 seconds. None of these three runs produced copper for independent DRC. The project's dependency lockfile remains at its existing versions.
+
+A separate local Freerouting 2.6.0 comparison retained the 734 KiCad segments and 170 barrels. Raw exchange outputs were rebuilt in tscircuit and checked. The first 25 segments reduced the secondary router's unrouted count but left all 60 KiCad opens. A broader trial exposed a useful DATA_VBUS connection and left an isolated ground-fill island. The active layout uses the corrected route and protected 3.3 V connections. The archived active Gerbers and drills are development measurements.
+
+[Machine-readable comparison, memory, failed connections and physical checks](locked-power-results.json) · [Exact requests, routing sessions, measured plots and SHA-256 manifest](locked-power-evidence.zip)
+
+To rerun the version comparison, install the pinned solver in a temporary directory and copy the archived runner there. The example uses the project's Bun executable. The monitor recorded peak RSS with wait4 and a 2,553,204 KiB ceiling. The regular source build and board snapshot checks reproduce the active layout.
+
+~~~sh
+study=experiments/compact-autorouter
+tmp=$(mktemp -d)
+unzip -q "$study/locked-power-evidence.zip" -d "$tmp"
+npm install --prefix "$tmp/capacity" --no-save --no-package-lock --ignore-scripts @tscircuit/capacity-autorouter@0.0.1169
+bun "$tmp/capacity/route.ts" "$tmp/capacity/fixed/input.srj.json" "$tmp/fixed-replay" 120 2
+bun "$tmp/capacity/route.ts" "$tmp/capacity/immutable/input.srj.json" "$tmp/tiled-replay" 80 1
+bun "$tmp/capacity/route.ts" "$tmp/capacity/owned/input.srj.json" "$tmp/owned-replay" 120 2
+~~~
