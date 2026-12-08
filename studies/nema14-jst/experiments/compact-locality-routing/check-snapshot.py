@@ -15,8 +15,8 @@ print(f"Verified the plotted board fingerprint and {reference['connected_nets']}
 # Guard both capacitor terminals against silently becoming their own islands again.
 islands = {row["net"]: row["islands"] for row in result["disconnected_nets"]}
 for net, group in {
-    "DATA_VBUS": {"C_ESD.pin1", "U_ESD.VBUS", "J_DATA.VBUS1"},
-    "GND": {"C_ESD.pin2", "U_ESD.GND", "J_DATA.GND1", "J_DATA.EH3"},
+    "DATA_VBUS": {"C_ESD.pin1", "U_ESD.VBUS", "J_DATA.VBUS1", "J_DATA.VBUS2"},
+    "GND": {"C_ESD.pin2", "U_ESD.GND", "J_DATA.GND1", "J_DATA.GND2", "J_DATA.EH3", "C_IO10.pin2", "U_MCU.TESTEN", "U_MCU.GND"},
 }.items():
     if net in islands and not any(group <= set(pins) for pins in islands[net]):
         raise ValueError(f"The dedicated USB protection bypass has lost its {net} connection")

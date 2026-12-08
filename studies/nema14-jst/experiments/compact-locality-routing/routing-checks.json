@@ -1,6 +1,6 @@
 {
-  "board_sha256": "5d2b3cc2210317fe75526d5783d6a7d6588cad368aa28155fddfa2f43ec3eec6",
-  "parent_board_sha256": "abea3d2cb2beb27fb6ca28d8039dd8f8eeec513af85cba007622c6d27921c15f",
+  "board_sha256": "5ea3ec8c1d56dcdae8b42a3585cf6fd3b21509b818dfb78b34d8011cbe87506c",
+  "parent_board_sha256": "5d2b3cc2210317fe75526d5783d6a7d6588cad368aa28155fddfa2f43ec3eec6",
   "previous_complete_nets": 50,
   "complete_nets": 50,
   "newly_connected_nets": [],
@@ -1175,7 +1175,7 @@
       "method": "Pad and barrel centerline witnesses on drilled Gerber polygons. Vertical travel excluded from planar sums. Plane path is one demonstrated path, not a current or inductance measurement."
     },
     "after": {
-      "board_sha256": "5d2b3cc2210317fe75526d5783d6a7d6588cad368aa28155fddfa2f43ec3eec6",
+      "board_sha256": "5ea3ec8c1d56dcdae8b42a3585cf6fd3b21509b818dfb78b34d8011cbe87506c",
       "power_pad_center_distance_mm": 3.627897137992891,
       "ground_pad_center_distance_mm": 1.193621798487696,
       "supply_plotted_segments_mm": [
@@ -1469,5 +1469,57 @@
         }
       }
     ]
+  },
+  "receptacle_and_logic_grounds": {
+    "routed_segments": [
+      {
+        "net": "GND",
+        "start": "pcb_port_29",
+        "end": "pcb_port_16",
+        "width_mm": 0.45,
+        "length_mm": 1.33491067575061
+      },
+      {
+        "net": "DATA_VBUS",
+        "start": "pcb_port_31",
+        "end": "pcb_port_372",
+        "width_mm": 0.3,
+        "length_mm": 2.697432228511644
+      },
+      {
+        "net": "GND",
+        "start": "pcb_port_109",
+        "end": null,
+        "width_mm": 0.3,
+        "length_mm": 1.6126654743147146
+      },
+      {
+        "net": "GND",
+        "start": "pcb_port_67",
+        "end": "pcb_port_105",
+        "width_mm": 0.2,
+        "length_mm": 2.7503322191462978
+      }
+    ],
+    "GND_terminal_groups_before_after": [
+      18,
+      15
+    ],
+    "DATA_VBUS_terminal_groups_before_after": [
+      4,
+      3
+    ],
+    "kicad_unconnected_before_after": [
+      75,
+      71
+    ],
+    "fresh_io_ground_via_xy_mm": [
+      5.477182010261268,
+      10.725147064398136
+    ],
+    "top_drill_to_mask_mm": 0.3166358198032636,
+    "top_drill_to_paste_mm": 0.3166358198032636,
+    "usb_reference_equal": true,
+    "flash_reference_equal": true
   }
 }
