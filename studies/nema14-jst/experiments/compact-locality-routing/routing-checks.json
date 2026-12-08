@@ -1,6 +1,6 @@
 {
-  "board_sha256": "5ea3ec8c1d56dcdae8b42a3585cf6fd3b21509b818dfb78b34d8011cbe87506c",
-  "parent_board_sha256": "5d2b3cc2210317fe75526d5783d6a7d6588cad368aa28155fddfa2f43ec3eec6",
+  "board_sha256": "4b61b78a87b1b2009d3b5e84e19ac30ffc6be58c1024853b35f379c51c6c8b9e",
+  "parent_board_sha256": "5ea3ec8c1d56dcdae8b42a3585cf6fd3b21509b818dfb78b34d8011cbe87506c",
   "previous_complete_nets": 50,
   "complete_nets": 50,
   "newly_connected_nets": [],
@@ -1175,7 +1175,7 @@
       "method": "Pad and barrel centerline witnesses on drilled Gerber polygons. Vertical travel excluded from planar sums. Plane path is one demonstrated path, not a current or inductance measurement."
     },
     "after": {
-      "board_sha256": "5ea3ec8c1d56dcdae8b42a3585cf6fd3b21509b818dfb78b34d8011cbe87506c",
+      "board_sha256": "4b61b78a87b1b2009d3b5e84e19ac30ffc6be58c1024853b35f379c51c6c8b9e",
       "power_pad_center_distance_mm": 3.627897137992891,
       "ground_pad_center_distance_mm": 1.193621798487696,
       "supply_plotted_segments_mm": [
@@ -1521,5 +1521,97 @@
     "top_drill_to_paste_mm": 0.3166358198032636,
     "usb_reference_equal": true,
     "flash_reference_equal": true
+  },
+  "driver_ground_and_local_supply": {
+    "measured_segments": [
+      {
+        "net": "BUZZER_SINK",
+        "start": "BZ1.pin2",
+        "end": "Q_BUZZER.pin2",
+        "width_mm": 0.16,
+        "length_mm": 9.03022545858428
+      },
+      {
+        "net": "GND",
+        "start": "U_DRV.ROSC",
+        "end": "U_DRV.EP",
+        "width_mm": 0.25,
+        "length_mm": 0.5205267626425281
+      },
+      {
+        "net": "GND",
+        "start": "C_DRV_LOGIC.pin2",
+        "end": "U_DRV.GND18",
+        "width_mm": 0.3,
+        "length_mm": 0.5954045626425266
+      },
+      {
+        "net": "V3V3",
+        "start": "U_IB.REF1",
+        "end": "U_IB.VS",
+        "width_mm": 0.2,
+        "length_mm": 2.564653470029418
+      },
+      {
+        "net": "V3V3",
+        "start": "U_MCU.IOVDD33",
+        "end": "C_IO33.pin1",
+        "width_mm": 0.25,
+        "length_mm": 2.389498718191485
+      },
+      {
+        "net": "GND",
+        "start": "U_DRV.GND",
+        "end": "U_DRV.EP",
+        "width_mm": 0.4,
+        "length_mm": 0.5202727626425272
+      },
+      {
+        "net": "GND",
+        "start": "U_DRV.GND18",
+        "end": "U_DRV.EP",
+        "width_mm": 0.4,
+        "length_mm": 0.520526762642529
+      },
+      {
+        "net": "GND",
+        "start": "U_DRV.EP",
+        "end": "ground via",
+        "width_mm": 0.375,
+        "length_mm": 2.744413426162033
+      }
+    ],
+    "GND_terminal_groups_before_after": [
+      15,
+      10
+    ],
+    "V3V3_terminal_groups_before_after": [
+      30,
+      28
+    ],
+    "kicad_unconnected_before_after": [
+      71,
+      64
+    ],
+    "new_tented_via": {
+      "net": "GND",
+      "outer": 0.45,
+      "hole": 0.3,
+      "at": [
+        -8.190000000000001,
+        -11.435000000000006
+      ]
+    },
+    "top_drill_to_mask_opening_mm": 0.32789549716819294,
+    "top_drill_to_paste_mm": 0.3278954971681938,
+    "core_warning_pairs_on_fitted_board_mm": {
+      "R_SHUNT_A / C_IADC_B": 11.298665850444529,
+      "C_TEMP / D_PWR": 15.902194212400055
+    },
+    "still_open": [
+      "R_SA.pin2 and R_SB.pin2 dedicated 0.60 mm returns",
+      "C_VREG_OUT ground return",
+      "driver thermal/process qualification"
+    ]
   }
 }

@@ -20,3 +20,11 @@ for net, group in {
 }.items():
     if net in islands and not any(group <= set(pins) for pins in islands[net]):
         raise ValueError(f"The dedicated USB protection bypass has lost its {net} connection")
+
+for net, required in (
+    ("GND", {"U_DRV.EP", "U_DRV.GND", "U_DRV.GND18", "U_DRV.ROSC", "C_DRV_LOGIC.pin2", "TP_GND.pin1"}),
+    ("V3V3", {"U_MCU.IOVDD33", "C_IO33.pin1"}),
+    ("V3V3", {"U_IB.REF1", "U_IB.VS"}),
+):
+    if net in islands and not any(required <= set(group) for group in islands[net]):
+        raise ValueError(f"Lost reviewed {net} copper between {sorted(required)}")
