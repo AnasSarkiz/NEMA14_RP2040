@@ -1,5 +1,11 @@
 # NEMA14 JST autorouter comparison
 
+## Coordinated rerouting and three retained power connections
+
+Freerouting 2.6.0 attempted routes on 35 named nets on the 31.4 mm board with 522 KiCad copper objects fixed, after removing 411 objects on 30 signal nets. KiCad read back 55 unconnected items across 28 nets with the original LED orientation, and 64 across 35 nets after rotating the LED 180° at the same center. Both trials recovered every fixed object. The original orientation left one 0.000036 mm dangling segment. Both retained the existing 116 footprint-library findings. KiCad net completion fell from 50/70 to 42/70 and 35/70 respectively. The active design retains the original placement and every previous trace and via. It incorporates three separately reconstructed, width-graded top branches and has 54 unconnected items with 50/70 complete. The compact native, CAM, assembly and refill checks are recorded for the active board. The full reroutes are comparison-only KiCad runs.
+
+[Results and per-net counts](coordinated-results.json) · [Solver inputs, outputs, DRC and engineering plots](coordinated-evidence.zip)
+
 The control is the 31.4 mm, four-layer, single-sided board at [6160ec1](https://github.com/AnasSarkiz/NEMA14_RP2040/commit/6160ec110675773a33482b4ab31803504e8983e3). It has 325 trace records, 170 through vias, 96 fitted parts on top and seven bare test points plus the DNP encoder on the bottom. All candidates retain the control's component placements. The active assembly and copper are selected independently of this experiment directory.
 
 ## Measured results

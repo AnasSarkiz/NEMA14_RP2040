@@ -30,3 +30,8 @@ for net, required in (
 ):
     if net in islands and not any(required <= set(group) for group in islands[net]):
         raise ValueError(f"Lost reviewed {net} copper between {sorted(required)}")
+
+# Preserve the measured main-rail, local USB supply and sensor ground joins.
+for net, pins in [('V3V3', ['U_IB.VS', 'U_IB.REF1', 'L_BUCK.pin2']), ('V3V3', ['C_USB.pin1', 'U_MCU.USB_VDD']), ('GND', ['C_TEMP.pin2', 'U_MCU.GND', 'Q_BUZZER.pin3'])]:
+    if net in islands and not any(set(pins) <= set(group) for group in islands[net]):
+        raise ValueError(f"Lost local {net} connection for {pins}")
