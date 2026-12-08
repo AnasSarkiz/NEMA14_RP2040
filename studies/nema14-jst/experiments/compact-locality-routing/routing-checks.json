@@ -1,6 +1,6 @@
 {
-  "board_sha256": "abea3d2cb2beb27fb6ca28d8039dd8f8eeec513af85cba007622c6d27921c15f",
-  "parent_board_sha256": "2dc912b62300835a5ba869cfbc429a90b612ad65542addf4deb986c80b83d62c",
+  "board_sha256": "5d2b3cc2210317fe75526d5783d6a7d6588cad368aa28155fddfa2f43ec3eec6",
+  "parent_board_sha256": "abea3d2cb2beb27fb6ca28d8039dd8f8eeec513af85cba007622c6d27921c15f",
   "previous_complete_nets": 50,
   "complete_nets": 50,
   "newly_connected_nets": [],
@@ -1155,5 +1155,319 @@
       "nearest_trace": "compact_routed_trace_254"
     },
     "second_power_contact_connected": false
+  },
+  "usb_protection_bypass": {
+    "before": {
+      "board_sha256": "abea3d2cb2beb27fb6ca28d8039dd8f8eeec513af85cba007622c6d27921c15f",
+      "power_pad_center_distance_mm": 20.35024760514154,
+      "ground_pad_center_distance_mm": 21.15156365828704,
+      "supply_plotted_segments_mm": null,
+      "ground_plotted_segments_mm": [
+        0.9394603416089469,
+        21.77342295067423,
+        1.0310982384743945
+      ],
+      "supply_planar_length_mm": null,
+      "ground_planar_length_mm": 23.743981530757573,
+      "supply_full_stack_transitions": 0,
+      "ground_top_to_inner1_transitions": 2,
+      "bypass_loop_connected": false,
+      "method": "Pad and barrel centerline witnesses on drilled Gerber polygons. Vertical travel excluded from planar sums. Plane path is one demonstrated path, not a current or inductance measurement."
+    },
+    "after": {
+      "board_sha256": "5d2b3cc2210317fe75526d5783d6a7d6588cad368aa28155fddfa2f43ec3eec6",
+      "power_pad_center_distance_mm": 3.627897137992891,
+      "ground_pad_center_distance_mm": 1.193621798487696,
+      "supply_plotted_segments_mm": [
+        0.6401964803527112,
+        2.8420635109018924,
+        1.1691066364472504
+      ],
+      "ground_plotted_segments_mm": [
+        1.193621798487696
+      ],
+      "supply_planar_length_mm": 4.651366627701854,
+      "ground_planar_length_mm": 1.193621798487696,
+      "supply_full_stack_transitions": 2,
+      "ground_top_to_inner1_transitions": 0,
+      "bypass_loop_connected": true,
+      "method": "Pad and barrel centerline witnesses on drilled Gerber polygons. Vertical travel excluded from planar sums. Plane path is one demonstrated path, not a current or inductance measurement."
+    },
+    "new_position_mm": [
+      14.56,
+      6.66
+    ],
+    "old_position_mm": [
+      0.83,
+      -11.29
+    ],
+    "buzzer_trace_extra_mm": 4.281764544356513,
+    "plane_mm2": 826.9188871040932,
+    "DATA_VBUS_islands_before_after": [
+      5,
+      4
+    ],
+    "impedance_reference": {
+      "source": "https://docs.oshpark.com/services/four-layer/",
+      "vendor_table": "https://docs.oshpark.com/resources/four-layer-impedance-table.png",
+      "vendor_nominal_ohms": 91.5,
+      "model": "2D odd-mode electrostatic finite difference, rectangular copper; assumed conformal mask Dk 3.6. Reference stack only. Copper trapezoid, dispersion and package omitted.",
+      "grids": [
+        {
+          "width_mm": 0.2286,
+          "gap_mm": 0.127,
+          "grid_mm": 0.006,
+          "ohms": 96.86
+        },
+        {
+          "width_mm": 0.2286,
+          "gap_mm": 0.127,
+          "grid_mm": 0.004,
+          "ohms": 93.29
+        },
+        {
+          "width_mm": 0.2,
+          "gap_mm": 1.7,
+          "grid_mm": 0.006,
+          "ohms": 138.98
+        },
+        {
+          "width_mm": 0.2,
+          "gap_mm": 1.7,
+          "grid_mm": 0.004,
+          "ohms": 136.72
+        },
+        {
+          "width_mm": 0.275,
+          "gap_mm": 0.16,
+          "grid_mm": 0.006,
+          "ohms": 95.43
+        },
+        {
+          "width_mm": 0.275,
+          "gap_mm": 0.16,
+          "grid_mm": 0.004,
+          "ohms": 92.53
+        },
+        {
+          "width_mm": 0.285,
+          "gap_mm": 0.16,
+          "grid_mm": 0.006,
+          "ohms": 94.46
+        },
+        {
+          "width_mm": 0.285,
+          "gap_mm": 0.16,
+          "grid_mm": 0.004,
+          "ohms": 90.92
+        },
+        {
+          "width_mm": 0.28,
+          "gap_mm": 0.16,
+          "grid_mm": 0.006,
+          "ohms": 94.58
+        },
+        {
+          "width_mm": 0.28,
+          "gap_mm": 0.16,
+          "grid_mm": 0.004,
+          "ohms": 91.52
+        }
+      ]
+    },
+    "corridor_screen": [
+      {
+        "width_mm": 0.28,
+        "gap_mm": 0.16,
+        "pair_outside_width_mm": 0.7200000000000001,
+        "fanout_search_radius_mm": 1.0,
+        "pairs": {
+          "device_side_A to resistors": {
+            "shared_regions": 0,
+            "nearest_centers_within_mm": 1.0
+          },
+          "device_side_A to connector_A": {
+            "shared_regions": 1,
+            "nearest_centers_within_mm": 1.0
+          },
+          "device_side_A to connector_B": {
+            "shared_regions": 1,
+            "nearest_centers_within_mm": 1.0
+          },
+          "device_side_B to resistors": {
+            "shared_regions": 0,
+            "nearest_centers_within_mm": 1.0
+          },
+          "device_side_B to connector_A": {
+            "shared_regions": 1,
+            "nearest_centers_within_mm": 1.0
+          },
+          "device_side_B to connector_B": {
+            "shared_regions": 1,
+            "nearest_centers_within_mm": 1.0
+          }
+        }
+      },
+      {
+        "width_mm": 0.28,
+        "gap_mm": 0.16,
+        "pair_outside_width_mm": 0.7200000000000001,
+        "fanout_search_radius_mm": 1.5,
+        "pairs": {
+          "device_side_A to resistors": {
+            "shared_regions": 0,
+            "nearest_centers_within_mm": 1.5
+          },
+          "device_side_A to connector_A": {
+            "shared_regions": 1,
+            "nearest_centers_within_mm": 1.5
+          },
+          "device_side_A to connector_B": {
+            "shared_regions": 1,
+            "nearest_centers_within_mm": 1.5
+          },
+          "device_side_B to resistors": {
+            "shared_regions": 0,
+            "nearest_centers_within_mm": 1.5
+          },
+          "device_side_B to connector_A": {
+            "shared_regions": 1,
+            "nearest_centers_within_mm": 1.5
+          },
+          "device_side_B to connector_B": {
+            "shared_regions": 1,
+            "nearest_centers_within_mm": 1.5
+          }
+        }
+      },
+      {
+        "width_mm": 0.285,
+        "gap_mm": 0.16,
+        "pair_outside_width_mm": 0.73,
+        "fanout_search_radius_mm": 1.0,
+        "pairs": {
+          "device_side_A to resistors": {
+            "shared_regions": 0,
+            "nearest_centers_within_mm": 1.0
+          },
+          "device_side_A to connector_A": {
+            "shared_regions": 1,
+            "nearest_centers_within_mm": 1.0
+          },
+          "device_side_A to connector_B": {
+            "shared_regions": 1,
+            "nearest_centers_within_mm": 1.0
+          },
+          "device_side_B to resistors": {
+            "shared_regions": 0,
+            "nearest_centers_within_mm": 1.0
+          },
+          "device_side_B to connector_A": {
+            "shared_regions": 1,
+            "nearest_centers_within_mm": 1.0
+          },
+          "device_side_B to connector_B": {
+            "shared_regions": 1,
+            "nearest_centers_within_mm": 1.0
+          }
+        }
+      },
+      {
+        "width_mm": 0.285,
+        "gap_mm": 0.16,
+        "pair_outside_width_mm": 0.73,
+        "fanout_search_radius_mm": 1.5,
+        "pairs": {
+          "device_side_A to resistors": {
+            "shared_regions": 0,
+            "nearest_centers_within_mm": 1.5
+          },
+          "device_side_A to connector_A": {
+            "shared_regions": 1,
+            "nearest_centers_within_mm": 1.5
+          },
+          "device_side_A to connector_B": {
+            "shared_regions": 1,
+            "nearest_centers_within_mm": 1.5
+          },
+          "device_side_B to resistors": {
+            "shared_regions": 0,
+            "nearest_centers_within_mm": 1.5
+          },
+          "device_side_B to connector_A": {
+            "shared_regions": 1,
+            "nearest_centers_within_mm": 1.5
+          },
+          "device_side_B to connector_B": {
+            "shared_regions": 1,
+            "nearest_centers_within_mm": 1.5
+          }
+        }
+      },
+      {
+        "width_mm": 0.275,
+        "gap_mm": 0.16,
+        "pair_outside_width_mm": 0.7100000000000001,
+        "fanout_search_radius_mm": 1.0,
+        "pairs": {
+          "device_side_A to resistors": {
+            "shared_regions": 0,
+            "nearest_centers_within_mm": 1.0
+          },
+          "device_side_A to connector_A": {
+            "shared_regions": 1,
+            "nearest_centers_within_mm": 1.0
+          },
+          "device_side_A to connector_B": {
+            "shared_regions": 1,
+            "nearest_centers_within_mm": 1.0
+          },
+          "device_side_B to resistors": {
+            "shared_regions": 0,
+            "nearest_centers_within_mm": 1.0
+          },
+          "device_side_B to connector_A": {
+            "shared_regions": 1,
+            "nearest_centers_within_mm": 1.0
+          },
+          "device_side_B to connector_B": {
+            "shared_regions": 1,
+            "nearest_centers_within_mm": 1.0
+          }
+        }
+      },
+      {
+        "width_mm": 0.275,
+        "gap_mm": 0.16,
+        "pair_outside_width_mm": 0.7100000000000001,
+        "fanout_search_radius_mm": 1.5,
+        "pairs": {
+          "device_side_A to resistors": {
+            "shared_regions": 0,
+            "nearest_centers_within_mm": 1.5
+          },
+          "device_side_A to connector_A": {
+            "shared_regions": 1,
+            "nearest_centers_within_mm": 1.5
+          },
+          "device_side_A to connector_B": {
+            "shared_regions": 1,
+            "nearest_centers_within_mm": 1.5
+          },
+          "device_side_B to resistors": {
+            "shared_regions": 0,
+            "nearest_centers_within_mm": 1.5
+          },
+          "device_side_B to connector_A": {
+            "shared_regions": 1,
+            "nearest_centers_within_mm": 1.5
+          },
+          "device_side_B to connector_B": {
+            "shared_regions": 1,
+            "nearest_centers_within_mm": 1.5
+          }
+        }
+      }
+    ]
   }
 }

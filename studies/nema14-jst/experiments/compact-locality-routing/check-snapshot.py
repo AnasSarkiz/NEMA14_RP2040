@@ -10,3 +10,13 @@ assert hashlib.sha256(board.read_bytes()).hexdigest() == result["input_sha256"] 
 assert result["geometric_clearance_pass"] and result["endpoint_coverage_pass"]
 assert sorted(row["net"] for row in result["disconnected_nets"]) == reference["open_nets"]
 print(f"Verified the plotted board fingerprint and {reference['connected_nets']} physically connected nets.")
+
+# A net can remain open elsewhere while the local ESD bypass is correctly joined.
+# Guard both capacitor terminals against silently becoming their own islands again.
+islands = {row["net"]: row["islands"] for row in result["disconnected_nets"]}
+for net, group in {
+    "DATA_VBUS": {"C_ESD.pin1", "U_ESD.VBUS", "J_DATA.VBUS1"},
+    "GND": {"C_ESD.pin2", "U_ESD.GND", "J_DATA.GND1", "J_DATA.EH3"},
+}.items():
+    if net in islands and not any(group <= set(pins) for pins in islands[net]):
+        raise ValueError(f"The dedicated USB protection bypass has lost its {net} connection")
