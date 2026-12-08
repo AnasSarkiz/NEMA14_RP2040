@@ -2,6 +2,7 @@ import { Circuit } from "tscircuit"
 import { createHash } from "node:crypto"
 import { readFileSync, writeFileSync } from "node:fs"
 import Board from "../../controller"
+import { trialPlacement } from "../single-sided-trial-placement"
 import activeCopper from "../../mechanical/compact/single-sided-copper"
 import { addReviewedCopper, type ReviewedCopper } from "../../mechanical/compact/reviewed-copper"
 import { prepareSchematic } from "../../mechanical/compact/prepare-schematic"
@@ -38,7 +39,7 @@ function restore<T>(baseline: readonly T[], entries: (number | T)[]): T[] {
 const circuit = new Circuit({ platform: { partsEngineDisabled: true } })
 circuit.pcbRoutingDisabled = true
 circuit._featureMspSchematicTraceRouting = false
-circuit.add(Board())
+circuit.add(Board({ singleSidedPlacement: trialPlacement }))
 await circuit.renderUntilSettled()
 const board = singleSidedAssemblyLegend(singleSidedStencil(prepareSchematic(circuit.getCircuitJson())))
 trimUsbFrontSilkscreen(board)

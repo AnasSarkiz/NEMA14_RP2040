@@ -1,6 +1,6 @@
 # NEMA14 JST compact service study
 
-The compact board has 96 fitted top-side parts. The bottom carries the DNP encoder and seven bare test pads. Native copper and Gerber readback agree on 36 of 70 nets connected, with zero shorts and zero copper-clearance violations. The remaining 34 nets block fabrication. [Single-sided assembly, PCB views and checks](single-sided.md)
+The compact board has 96 fitted top-side parts. The bottom carries the DNP encoder and seven bare test pads. Native copper and Gerber readback agree on 38 of 70 nets connected, with zero shorts and zero copper-clearance violations. The remaining 32 nets block fabrication. [Single-sided assembly, PCB views and checks](single-sided.md)
 
 ## Earlier two-sided routing checkpoint
 
@@ -40,7 +40,7 @@ The gray receiver is a **bench fixture**. The 14HM11-0404S C14 drawing verifies 
 
 The controller derives from the [frozen NEMA14 WAGO source](https://github.com/AnasSarkiz/NEMA14_RP2040_V2/tree/1bedc87e95d88da2487e9e01c44a7dc101105816). The compact access predecessor was local commit `38178b2`. The four motor pins remain 1 black A+, 2 green A−, 3 red B+, 4 blue B−. Two 50 mΩ shunts, both INA240A1 PW channels, 100 Ω/10 nF filters, GPIO26/27 sensing and eight authored power/Kelvin branches remain present. The optional bottom encoder, its top DNP capacitors, seven paste-free bottom probe points and mirrored square bottom ts logo remain in the board. [Electrical and mechanical comparison against the earlier project entry](checks.json)
 
-The current placement meets 46 of 59 targets. Both motor winding paths are connected and both current-sense resistor returns still need continuous 0.60 mm copper to the exposed driver pad. The current assembly retains 96 fitted components. [Placement distances](locality.json) · [Critical copper paths](critical-routing.json) · [Manufacturing readback](cam-readback.json)
+The earlier two-sided placement met 46 of 59 targets. On that board both motor winding paths are connected and both current-sense resistor returns still need continuous 0.60 mm copper to the exposed driver pad. The current assembly retains 96 fitted components. [Placement distances](locality.json) · [Critical copper paths](critical-routing.json) · [Manufacturing readback](cam-readback.json)
 
 ### Earlier routing measurements
 

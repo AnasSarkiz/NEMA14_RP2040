@@ -1,7 +1,7 @@
 {
     "$schema": "https://schemas.kicad.org/drc.v1.json",
     "coordinate_units": "mm",
-    "date": "2026-12-08T03:15:02",
+    "date": "2026-12-08T03:37:42",
     "ignored_checks": [
         {
             "description": "Footprint has no courtyard defined",
@@ -551,12 +551,12 @@
                     "uuid": "05fec050-1969-b310-2cd4-a5d0403f9890"
                 },
                 {
-                    "description": "Pad 1 [V3V3] of C_IO22 on F.Cu",
+                    "description": "Track [V3V3] on F.Cu, length 0.8652 mm",
                     "pos": {
                         "x": 94.610116,
                         "y": 96.15
                     },
-                    "uuid": "00673efa-6100-bd06-3d97-46fa23d0b506"
+                    "uuid": "505c8b82-63c7-7e42-7732-710275629c3e"
                 }
             ],
             "severity": "error",
@@ -1072,52 +1072,6 @@
             "description": "Missing connection between items",
             "items": [
                 {
-                    "description": "Pad 46 [MCU_DM] of U_MCU on F.Cu",
-                    "pos": {
-                        "x": 102.655063,
-                        "y": 97.775048
-                    },
-                    "uuid": "227e02c0-6a95-a781-4d52-b3be053b0efd"
-                },
-                {
-                    "description": "Pad 1 [MCU_DM] of R_DM on F.Cu",
-                    "pos": {
-                        "x": 103.87,
-                        "y": 98.647816
-                    },
-                    "uuid": "1cd715d4-3042-0894-43ac-fb545717ee14"
-                }
-            ],
-            "severity": "error",
-            "type": "unconnected_items"
-        },
-        {
-            "description": "Missing connection between items",
-            "items": [
-                {
-                    "description": "Pad 47 [MCU_DP] of U_MCU on F.Cu",
-                    "pos": {
-                        "x": 102.655063,
-                        "y": 97.374998
-                    },
-                    "uuid": "5a63e9a0-03e4-1a81-622c-1ea23f8bdd3d"
-                },
-                {
-                    "description": "Pad 1 [MCU_DP] of R_DP on F.Cu",
-                    "pos": {
-                        "x": 103.87,
-                        "y": 96.697816
-                    },
-                    "uuid": "381cf420-03b4-783f-30b4-03a2651c7f83"
-                }
-            ],
-            "severity": "error",
-            "type": "unconnected_items"
-        },
-        {
-            "description": "Missing connection between items",
-            "items": [
-                {
                     "description": "Pad 1 [XIN] of C_XIN on F.Cu",
                     "pos": {
                         "x": 94.610116,
@@ -1195,12 +1149,12 @@
                     "uuid": "36de2e60-69e3-4641-0aa4-bae25499d07d"
                 },
                 {
-                    "description": "Track [QSPI_SS] on B.Cu, length 13.1854 mm",
+                    "description": "Track [QSPI_SS] on B.Cu, length 5.5365 mm",
                     "pos": {
-                        "x": 103.14,
-                        "y": 93.175
+                        "x": 107.98,
+                        "y": 105.44
                     },
-                    "uuid": "642795a0-1233-4ae1-3fc0-ffde6e4ab563"
+                    "uuid": "305d730e-43c8-65ce-5733-588e6a9e4b4e"
                 }
             ],
             "severity": "error",
@@ -1954,12 +1908,12 @@
                     "uuid": "5769bd9a-6ad4-b05a-7e3f-a31a6e556a26"
                 },
                 {
-                    "description": "Pad 6 [USB_DP] of U_ESD on F.Cu",
+                    "description": "Track [USB_DP] on F.Cu, length 2.2982 mm",
                     "pos": {
-                        "x": 106.485904,
+                        "x": 108.784096,
                         "y": 96.314973
                     },
-                    "uuid": "09c000a4-7478-8084-20ce-ff9c49e98044"
+                    "uuid": "44949520-084a-4181-3400-121e704a65bd"
                 }
             ],
             "severity": "error",
@@ -1969,12 +1923,12 @@
             "description": "Missing connection between items",
             "items": [
                 {
-                    "description": "Track [USB_DP] on F.Cu, length 2.2982 mm",
+                    "description": "Pad 1 [USB_DP] of U_ESD on F.Cu",
                     "pos": {
                         "x": 108.784096,
                         "y": 96.314973
                     },
-                    "uuid": "44949520-084a-4181-3400-121e704a65bd"
+                    "uuid": "6460e540-3d57-169f-20f0-ed827f38f1a3"
                 },
                 {
                     "description": "Pad 10 [USB_DP] of J_DATA on F.Cu",
@@ -2026,9 +1980,9 @@
                     "description": "Pad 2 [USB_DM] of R_DM on F.Cu",
                     "pos": {
                         "x": 103.87,
-                        "y": 97.782184
+                        "y": 98.647816
                     },
-                    "uuid": "667fd740-148b-8c81-3d68-be3e70a2f703"
+                    "uuid": "26910600-7885-50bf-3586-64821c6de63d"
                 }
             ],
             "severity": "error",

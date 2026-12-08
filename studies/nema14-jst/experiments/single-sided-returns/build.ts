@@ -3,6 +3,7 @@ import { Circuit } from "tscircuit"
 import { createHash } from "node:crypto"
 import { readFileSync, writeFileSync } from "node:fs"
 import Board from "../../controller"
+import { trialPlacement } from "../single-sided-trial-placement"
 import activeCopper from "../../mechanical/compact/single-sided-copper"
 import { addReviewedCopper, type ReviewedCopper } from "../../mechanical/compact/reviewed-copper"
 import { prepareSchematic } from "../../mechanical/compact/prepare-schematic"
@@ -54,7 +55,7 @@ function rotateSenseResistors(node: React.ReactNode): React.ReactNode {
 const circuit = new Circuit({ platform: { partsEngineDisabled: true } })
 circuit.pcbRoutingDisabled = true
 circuit._featureMspSchematicTraceRouting = false
-const layout = rotateSenseResistors(Board())
+const layout = rotateSenseResistors(Board({ singleSidedPlacement: trialPlacement }))
 if (!React.isValidElement(layout) || found.size !== 2) throw Error("Expected two native sense resistor rotations")
 circuit.add(layout)
 await circuit.renderUntilSettled()
