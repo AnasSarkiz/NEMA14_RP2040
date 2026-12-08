@@ -12,6 +12,8 @@ The trial connects 53 of 70 nets. Refilled KiCad reports 41 unconnected items. T
 | Physical nets joined | 52 / 70 | 53 / 70 |
 | KiCad unconnected items | 44 | 41 |
 
+[Top PCB SVG](top.svg) · [Motor assembly and exact trial copper](motor-routing.png)
+
 ## Electrical result
 
 The new 0.20 mm negative sense trace runs 9.747 mm from the shunt to the amplifier with two layer changes. Removing the actual shunt pad disconnects the amplifier input from the winding. The phase-A positive pickup passes the same physical test. The other two power-to-sense pickups remain open. The 0.60 mm phase-B ground escape from the earlier trial remains in place.
@@ -23,6 +25,10 @@ Capacity Autorouter 0.0.1169 received 21 requests around 386 saved paths, includ
 ## Remaining placement constraint
 
 The open I_B_RAW connection runs from U_IB.OUT to R_IB.pin1. Reusing the control trace crosses the relocated data-diode anode, winding copper and sleep copper. On the copper before driver-enable repair, the filter pad reaches one region on each signal layer with the USB and current-return ground guards applied. A 0.065 mm search with digital traces eligible to move still found no route. A separate 0.04 mm resistor-position scan on the final copper found 553 poses within the existing 12 mm amplifier and 2 mm filter-capacitor limits. None reached both sides. A 0.06 mm scan moving both filter passives also found no combination under the documented direct-top ADC constraint. These are bounded searches. A revised escape for the filter or a change to the adjacent conductors needs its own physical connectivity and clearance check.
+
+A follow-up retained all original drilled barrels and compared subsets of eleven crossed digital traces. Two groups of four allowed an amplifier route on the 0.065 mm grid. The shorter route was 39.71 mm with seven new vias versus 17.99 mm and no vias on the control. Its closest coplanar edge spacing to the screened winding and switch tracks was 0.897 mm. The component placement and all four Kelvin tests stayed the same.
+
+Three of the four displaced digital branches could be restored directly. The fourth ran to SCL on the underside DNP encoder. One tested clock repair connected the encoder but split U_MCU.GPIO9 from the driver SLEEP group. Its independent plots showed 53 complete nets and 212 matched 0.30 mm vias. Refilled KiCad reported 41 open items, two dangling tracks, three dangling vias, seven silkscreen overlaps and zero copper-clearance violations. A second clock repair preserved SLEEP and split the buzzer pull-down. A 0.065 mm top-only scan found no legal pull-down pose with direct paths to the MOSFET and a grounded via. Neither alternative replaces the selected trial. The interaction to resolve is the clock escape under the encoder and its crossing of SLEEP or the buzzer gate. The [alternative copper and comparisons](output-corridor-review.zip) include both cases.
 
 The open nets include two USB data nets, motor outputs, ground, RP2040 supplies and the phase-B sense output. All 15 currently routed USB segments project over plotted ground. The pair still requires complete routing and stackup impedance verification.
 
