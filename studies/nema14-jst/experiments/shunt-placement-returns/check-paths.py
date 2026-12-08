@@ -12,7 +12,7 @@ args.add_argument("result", type=Path)
 opt = args.parse_args()
 here = Path(__file__).resolve().parent
 data = opt.board.read_bytes()
-assert hashlib.sha256(data).hexdigest() in {json.loads((here / path).read_text())["trialBoardSha256"] for path in ("candidate.json", "four-fill/delta.json")}
+assert hashlib.sha256(data).hexdigest() in {json.loads((here / path).read_text())["trialBoardSha256"] for path in ("candidate.json", "four-fill/delta.json", "phase-b-pickoffs/delta.json")}
 board = json.loads(data)
 rows = lambda t: [r for r in board if r["type"] == t]
 owners = {r["source_component_id"]:r["name"] for r in rows("source_component")}

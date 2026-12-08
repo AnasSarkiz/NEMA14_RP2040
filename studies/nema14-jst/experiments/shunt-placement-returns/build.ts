@@ -12,8 +12,9 @@ import { runAllPlacementChecks } from "@tscircuit/checks"
 
 const output = process.argv[2]
 const fourFill = process.argv[3] === "--four-fill"
-if (!output || process.argv.length > 4 || (process.argv[3] && !fourFill))
-  throw Error("Provide an output path and optionally --four-fill")
+const phaseBPickoffs = process.argv[3] === "--phase-b-pickoffs"
+if (!output || process.argv.length > 4 || (process.argv[3] && !fourFill && !phaseBPickoffs))
+  throw Error("Provide an output path and optionally --four-fill or --phase-b-pickoffs")
 const hash = (value: string | Buffer) => createHash("sha256").update(value).digest("hex")
 type Track = ReviewedCopper["tracks"][number]
 type Via = ReviewedCopper["vias"][number]
@@ -74,9 +75,10 @@ function restoreCopper(saved: ReviewedCopper, change: Delta): ReviewedCopper {
 
 let copper = restoreCopper(activeCopper, delta)
 let expected = delta.trialBoardSha256
-if (fourFill) {
-  const alternative: Delta = JSON.parse(readFileSync(new URL("./four-fill/delta.json", import.meta.url), "utf8"))
-  if (alternative.baseCopperSha256 !== expected) throw Error("Incompatible four-fill route delta")
+if (fourFill || phaseBPickoffs) {
+  const path = fourFill ? "./four-fill/delta.json" : "./phase-b-pickoffs/delta.json"
+  const alternative: Delta = JSON.parse(readFileSync(new URL(path, import.meta.url), "utf8"))
+  if (alternative.baseCopperSha256 !== expected) throw Error("Incompatible trial route delta")
   copper = restoreCopper(copper, alternative)
   expected = alternative.trialBoardSha256
 }

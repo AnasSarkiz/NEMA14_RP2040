@@ -20,9 +20,10 @@ digest = hashlib.sha256(args.board.read_bytes()).hexdigest()
 cam = json.loads((args.plots / "cam-readback.json").read_text())
 primary = json.loads((here / "candidate.json").read_text())["trialBoardSha256"]
 alternative = json.loads((here / "four-fill/delta.json").read_text())["trialBoardSha256"]
-assert digest == cam["input_sha256"] and digest in (primary, alternative)
-five_fill = digest == primary
-via_count = 160 if five_fill else 158
+pickoffs = json.loads((here / "phase-b-pickoffs/delta.json").read_text())["trialBoardSha256"]
+assert digest == cam["input_sha256"] and digest in (primary, alternative, pickoffs)
+five_fill = digest != alternative
+via_count = {primary: 160, alternative: 158, pickoffs: 164}[digest]
 assert cam["through_via_plots"]["matched_drills"] == via_count and not cam["through_via_plots"]["errors"]
 assert not cam["disconnected_reference_groups"] and not cam["terminal_shorted_net_groups"]
 assert not cam["named_region_clearance_errors"]

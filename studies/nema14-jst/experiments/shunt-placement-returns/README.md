@@ -31,6 +31,10 @@ The SENSE2 driver drill clears top mask and paste by 0.1104 mm. Its shunt drill 
 
 The nearest new sense via is the SENSE1 shunt via. Its pad edge is 0.8998 mm from the JST courtyard. The new native board was combined with the existing 30 enclosure and motor records, and all 96 populated supplier meshes were rebuilt from their pinned sources. The closed-lid test found zero intersection in all 37 modeled USB and JST motions with the hardware installed. The deliberately oversized USB control intersected the case by 36.005 mm³. The test covers its specified plug shapes, tool and tolerances. Kit overmolds and motor rear threads still need physical verification. [Closed-case motion readback](closed-case-motion.json)
 
+## Phase-B amplifier connections
+
+An optional build adds both shunt-to-INA240 voltage pickoffs. KiCad unconnected items fall from 74 to 72. Both winding-current connections remain open. [Exact routes and copper checks](phase-b-pickoffs/README.md)
+
 ## Motor current returns and control
 
 The separate R_SA and R_SB ground paths measure 4.565 mm and 4.218 mm, both at 0.60 mm width. They join general ground inside the driver exposed pad. The overlap with the ground plane outside that pad is zero for each strip. The two shunt-side via annuli sit 0.085 mm inside the copper land edge at their closest point, and the complete drill disks lie under top paste. Both driver exposed-pad annuli clear the nearest paste by 0.1073 mm and 0.1109 mm. [Dedicated path measurements](paths.json)
