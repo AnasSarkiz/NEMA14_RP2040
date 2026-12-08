@@ -1,0 +1,258 @@
+{
+  "accepted_control": {
+    "sha256": "5c481ef1dae8b72c25f9f46ebcfeff7e4234d74208e770f085068fbaab47f6fc",
+    "native_complete": 54,
+    "plotted_net_islands": {
+      "GND": 4,
+      "PD_VBUS": 3,
+      "USB_DM": 2,
+      "USB_DP": 3,
+      "DATA_VBUS": 2,
+      "PD_VHV": 2,
+      "V3V3": 16,
+      "QSPI_SD0": 2,
+      "V1V1": 3,
+      "DIR": 2,
+      "STEP": 2,
+      "B_DRV_PLUS": 3,
+      "A_MINUS": 2,
+      "VREF": 2,
+      "B_MINUS": 2,
+      "A_PLUS": 2
+    },
+    "kicad_open_items": 36,
+    "kicad_report_types": {
+      "lib_footprint_issues": 116
+    },
+    "native_clearance": 0,
+    "native_shorts": 0,
+    "cam_clearance": 0,
+    "cam_short_groups": 0,
+    "missing_terminals": 0,
+    "lost_reviewed_native_groups": 0,
+    "lost_reviewed_gerber_groups": 0,
+    "drills": {
+      "design_pad_min_mm": 0.45,
+      "circular_plated_drill_mm": 0.3,
+      "via_count": 212,
+      "matched_drills": 212,
+      "complete_nominal_rings_by_layer": {
+        "top": 212,
+        "inner1": 212,
+        "inner2": 212,
+        "bottom": 212
+      },
+      "errors": []
+    },
+    "paste_by_side": {
+      "top": 355,
+      "bottom": 0
+    },
+    "routed_usb_segments": 15,
+    "usb_segments_over_reference": 15,
+    "fabrication_qualified": false
+  },
+  "isolated_trial": {
+    "sha256": "d10e0af4d8a4c0633903f737f40388f65c27f12dcce085d655fad02541407a09",
+    "native_complete": 54,
+    "plotted_net_islands": {
+      "GND": 4,
+      "PD_VBUS": 3,
+      "USB_DM": 2,
+      "USB_DP": 3,
+      "DATA_VBUS": 2,
+      "PD_VHV": 2,
+      "V3V3": 15,
+      "QSPI_SD0": 2,
+      "V1V1": 2,
+      "DIR": 2,
+      "STEP": 2,
+      "B_DRV_PLUS": 3,
+      "A_MINUS": 2,
+      "VREF": 2,
+      "B_MINUS": 2,
+      "A_PLUS": 2
+    },
+    "kicad_open_items": 34,
+    "kicad_report_types": {
+      "lib_footprint_issues": 116
+    },
+    "native_clearance": 0,
+    "native_shorts": 0,
+    "cam_clearance": 0,
+    "cam_short_groups": 0,
+    "missing_terminals": 0,
+    "lost_reviewed_native_groups": 0,
+    "lost_reviewed_gerber_groups": 0,
+    "drills": {
+      "design_pad_min_mm": 0.45,
+      "circular_plated_drill_mm": 0.3,
+      "via_count": 213,
+      "matched_drills": 213,
+      "complete_nominal_rings_by_layer": {
+        "top": 213,
+        "inner1": 213,
+        "inner2": 213,
+        "bottom": 213
+      },
+      "errors": []
+    },
+    "paste_by_side": {
+      "top": 355,
+      "bottom": 0
+    },
+    "routed_usb_segments": 16,
+    "usb_segments_over_reference": 16,
+    "fabrication_qualified": false
+  },
+  "router": {
+    "command": [
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+      "/workspace/scratch/07b71d1575ce/nema14-compact-resume/routing-lab/offline.py",
+      "/tmp/n14-dec8/node_modules/.bin/bun",
+      "/tmp/n14-dec8/capacity1169/route.ts",
+      "/tmp/n14-dec8/regulator-site-exchange/coordinated/input.srj.json",
+      "/tmp/n14-dec8/regulator-site-exchange/coordinated/router",
+      "100",
+      "2"
+    ],
+    "elapsed_s": 3.8598131939979794,
+    "peak_kib": 588164,
+    "returncode": 0,
+    "resource_stop": null,
+    "has_output": false,
+    "sha256_input": "f78c92dbbd4b36546bc9f93114a950bddbfbe80807064b3e579347961bb43111",
+    "status": {
+      "input_sha256": "f78c92dbbd4b36546bc9f93114a950bddbfbe80807064b3e579347961bb43111",
+      "router": "0.0.1169",
+      "effort": 2,
+      "seconds_budget": 100,
+      "elapsed_ms": 3609,
+      "solved": false,
+      "failed": true,
+      "error": "No path for 5 (shunt_return_A) after allowing movable routes to be rerouted",
+      "phase": "portPointPathingSolver",
+      "phases": [
+        {
+          "phase": "preprocessSimpleRouteJsonSolver",
+          "elapsed_ms": 0
+        },
+        {
+          "phase": "topologyPlanningSolver",
+          "elapsed_ms": 500
+        },
+        {
+          "phase": "topologyMergingSolver",
+          "elapsed_ms": 1500
+        },
+        {
+          "phase": "edgeSolver",
+          "elapsed_ms": 2000
+        },
+        {
+          "phase": "necessaryCrampedPortPointSolver",
+          "elapsed_ms": 2548
+        },
+        {
+          "phase": "portPointPathingSolver",
+          "elapsed_ms": 3156
+        }
+      ]
+    }
+  },
+  "assembly": {
+    "source": "Native CAD and pad geometry from rebuilt capacitor exchange compared as multisets at 0.0000001 mm precision to the previous control. Both 1 uF capacitors have identical bodies, height, footprint and supplier CAD. Enclosure and hardware geometry reused.",
+    "component_model_and_land_comparison": {
+      "cad_component": {
+        "identical": true,
+        "count": 96
+      },
+      "pcb_smtpad": {
+        "identical": true,
+        "count": 366
+      },
+      "pcb_plated_hole": {
+        "identical": true,
+        "count": 8
+      },
+      "pcb_hole": {
+        "identical": true,
+        "count": 6
+      },
+      "pcb_keepout": {
+        "identical": true,
+        "count": 2
+      }
+    },
+    "capacitor_mpn": [
+      [
+        "C_VREG_IN",
+        "CL05A105KA5NQNC",
+        {
+          "jlcpcb": [
+            "C52923"
+          ]
+        }
+      ],
+      [
+        "C_VREG_OUT",
+        "CL05A105KA5NQNC",
+        {
+          "jlcpcb": [
+            "C52923"
+          ]
+        }
+      ]
+    ],
+    "fitted_top": 96,
+    "bottom": {
+      "TP_3V3": true,
+      "TP_GND": true,
+      "TP_SWCLK": true,
+      "TP_SWDIO": true,
+      "TP_RUN": true,
+      "TP_BOOT": true,
+      "TP_BOOT_GND": true,
+      "U_ENCODER": true
+    },
+    "wago": [
+      "106 schematic component boxes on 7 sheets have no positive-area overlap.",
+      "106 WAGO references, physical mating contacts and all other numbered pins match. Three connector substitutions and two encoder capacitor DNP changes verified."
+    ],
+    "pairs": 4560,
+    "minimum_gap_mm": [
+      0.5220744999998956,
+      "BZ1",
+      "R_USB_SENSE_H"
+    ],
+    "previous_closed_lid_sweeps": 37,
+    "previous_sweep_maximum_intersection_mm3": 0,
+    "rear_motor_thread_verified": false
+  },
+  "routed_pad_centre_xy_mm": {
+    "control": {
+      "U_MCU.VREG_IN -> C_VREG_IN.pin1": 2.351286,
+      "U_MCU.ADC_AVDD -> C_ADC.pin1": 13.596123,
+      "U_MCU.IOVDD42 -> L_BUCK.pin2": 25.577262,
+      "U_MCU.VREG_OUT -> C_VREG_OUT.pin1": null,
+      "U_MCU.VREG_OUT -> C_DV23.pin1": null,
+      "U_MCU.USB_DM -> R_DM.pin1": 1.577228,
+      "U_MCU.GPIO28 -> R_VM_L.pin1": 29.83348
+    },
+    "trial": {
+      "U_MCU.VREG_IN -> C_VREG_IN.pin1": 23.659916,
+      "U_MCU.ADC_AVDD -> C_ADC.pin1": 19.837601,
+      "U_MCU.IOVDD42 -> L_BUCK.pin2": 31.13393,
+      "U_MCU.VREG_OUT -> C_VREG_OUT.pin1": 2.285017,
+      "U_MCU.VREG_OUT -> C_DV23.pin1": null,
+      "U_MCU.USB_DM -> R_DM.pin1": 1.766201,
+      "U_MCU.GPIO28 -> R_VM_L.pin1": 29.957836
+    }
+  },
+  "new_files_sha256": {
+    "engineering-checks.zip": "c1078616658f44b2388e65984e3e7d6135ccffb334c4e8c6964210f617bf6065",
+    "source-and-router.zip": "39551c2093a48df47d1764f503301ed020f1d1e5693b72bc0d4c1e511468c0db"
+  },
+  "disposition": "hold trial: input bypass widened from 2.351 to 23.660 mm nominal routed length; retain c29a144 board",
+  "replay_sha256": "d10e0af4d8a4c0633903f737f40388f65c27f12dcce085d655fad02541407a09"
+}
