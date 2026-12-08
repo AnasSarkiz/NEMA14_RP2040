@@ -1,0 +1,274 @@
+{
+  "control_commit": "6160ec110675773a33482b4ab31803504e8983e3",
+  "control_board_sha256": "58559235868b1a0ae26fd62f74ca2185d845446c2f44db611fb4ba3c243d6f03",
+  "router": "@tscircuit/capacity-autorouter@0.0.958",
+  "core": "@tscircuit/core@0.0.2110",
+  "tscircuit": "0.0.2764",
+  "evidence": {
+    "control": {
+      "board_sha256": "58559235868b1a0ae26fd62f74ca2185d845446c2f44db611fb4ba3c243d6f03",
+      "connected_nets": 50,
+      "plotted_connected_nets": 50,
+      "native_short_pairs": 0,
+      "native_spacing": 0,
+      "plotted_shorted_groups": 0,
+      "plotted_spacing": 0,
+      "native_drill_spacing": 0,
+      "native_board_edge": 0,
+      "lost_control_terminal_groups": 0,
+      "kicad_unconnected": 60,
+      "kicad_findings": {
+        "lib_footprint_issues": 116
+      },
+      "through_vias": 170
+    },
+    "logic-input": {
+      "board_sha256": "04058be87e8aae3c7ac091befb5d1e91152c56ba130987535d384da70309dea9",
+      "connected_nets": 50,
+      "plotted_connected_nets": 50,
+      "native_short_pairs": 0,
+      "native_spacing": 0,
+      "plotted_shorted_groups": 0,
+      "plotted_spacing": 0,
+      "native_drill_spacing": 0,
+      "native_board_edge": 0,
+      "lost_control_terminal_groups": 0,
+      "kicad_unconnected": 60,
+      "kicad_findings": {
+        "track_width": 8,
+        "lib_footprint_issues": 116
+      },
+      "through_vias": 170
+    },
+    "flash": {
+      "board_sha256": "f967c0a835582d5424e1e4764131edb7d02cf42605a8d1d2b5581121964dd8a8",
+      "connected_nets": 50,
+      "plotted_connected_nets": 50,
+      "native_short_pairs": 4,
+      "native_spacing": 36,
+      "plotted_shorted_groups": 1,
+      "plotted_spacing": 2,
+      "native_drill_spacing": 0,
+      "native_board_edge": 0,
+      "lost_control_terminal_groups": 1,
+      "kicad_unconnected": 60,
+      "kicad_findings": {
+        "clearance": 11,
+        "shorting_items": 3,
+        "hole_clearance": 3,
+        "solder_mask_bridge": 2,
+        "lib_footprint_issues": 116
+      },
+      "through_vias": 174
+    },
+    "usb": {
+      "board_sha256": "dd83cd3c85415be5063a01e26e2acf4d62965034b44cef3324e8542c889c1e41",
+      "connected_nets": 51,
+      "plotted_connected_nets": 51,
+      "native_short_pairs": 0,
+      "native_spacing": 6,
+      "plotted_shorted_groups": 0,
+      "plotted_spacing": 5,
+      "native_drill_spacing": 2,
+      "native_board_edge": 0,
+      "lost_control_terminal_groups": 0,
+      "kicad_unconnected": 58,
+      "kicad_findings": {
+        "clearance": 6,
+        "hole_clearance": 3,
+        "hole_to_hole": 1,
+        "lib_footprint_issues": 116
+      },
+      "through_vias": 180
+    },
+    "clean-four-windings": {
+      "board_sha256": "8621e11266a913fe7b1ac9af28a90f2278c58cc6b46fbba1baddd0aa8adc8706",
+      "connected_nets": 4,
+      "plotted_connected_nets": 4,
+      "native_short_pairs": 0,
+      "native_spacing": 0,
+      "plotted_shorted_groups": 0,
+      "plotted_spacing": 0,
+      "native_drill_spacing": 0,
+      "native_board_edge": 0,
+      "lost_control_terminal_groups": 67,
+      "kicad_unconnected": 260,
+      "kicad_findings": {
+        "lib_footprint_issues": 116
+      },
+      "through_vias": 4
+    },
+    "clean-windings": {
+      "board_sha256": "c85edd738c51b466643c263fbbf8645bc52a2571360ded30a0d3cebc6c6b65ce",
+      "connected_nets": 13,
+      "plotted_connected_nets": 13,
+      "native_short_pairs": 0,
+      "native_spacing": 2,
+      "plotted_shorted_groups": 0,
+      "plotted_spacing": 2,
+      "native_drill_spacing": 0,
+      "native_board_edge": 11,
+      "lost_control_terminal_groups": 59,
+      "kicad_unconnected": 236,
+      "kicad_findings": {
+        "clearance": 1,
+        "hole_clearance": 2,
+        "copper_edge_clearance": 11,
+        "hole_to_hole": 1,
+        "lib_footprint_issues": 116
+      },
+      "through_vias": 28
+    }
+  },
+  "runs": {
+    "native": {
+      "effort": 2,
+      "budget_s": 120,
+      "elapsed_ms": 7426,
+      "solved": false,
+      "failed": true,
+      "phase": "portPointPathingSolver",
+      "error": "Static reachability precheck failed: 1 route(s) have no legal path under the current reservation and start-region rules source_net_24_mst1 (pcb_port_171->pcb_port_88)",
+      "input_sha256": "a722c7684bb06512b6d42f86127b757e775bd86f72eca492827263713de0ced6"
+    },
+    "fixed": {
+      "effort": 2,
+      "budget_s": 120,
+      "elapsed_ms": 21245,
+      "solved": false,
+      "failed": false,
+      "phase": "portPointPathingSolver",
+      "error": null,
+      "input_sha256": "756eeacc0c9c90604a77818dcf6c2d953e48e7405b8e0b3a0568d90b855ab6d5",
+      "exit_code": 137
+    },
+    "immutable": {
+      "effort": 1,
+      "budget_s": 80,
+      "elapsed_ms": 11986,
+      "solved": false,
+      "failed": false,
+      "phase": "topologyMergingSolver",
+      "error": null,
+      "input_sha256": "20f9bd8fb552c79e5780f5f576add3b890a5828140630e290e0f3a3adc85efb2",
+      "exit_code": -9,
+      "wall_seconds": 12.442,
+      "maximum_rss_kib": 2553204
+    },
+    "clean": {
+      "effort": 2,
+      "budget_s": 180,
+      "elapsed_ms": 2718,
+      "solved": false,
+      "failed": true,
+      "phase": "portPointPathingSolver",
+      "error": "Static reachability precheck failed: 2 route(s) have no legal path under the current reservation and start-region rules V3V3_mst18 (pcb_port_114->pcb_port_90), V3V3_mst32 (pcb_port_114->pcb_port_124)",
+      "input_sha256": "cc57652d44b63173268ea0ac891953e2f2a8835cc485846703a1e4461cbaa7b6"
+    },
+    "logic-input": {
+      "effort": 2,
+      "budget_s": 80,
+      "elapsed_ms": 8740,
+      "solved": true,
+      "failed": false,
+      "phase": "none",
+      "error": null,
+      "input_sha256": "e4cc5fb19934c38728fe5db595145555cf5e1cb2e4fa9f9b7d80292e76150e4e",
+      "output_sha256": "58dd10ad0f68c48f57cc67859d8f95f4fad0524cfcbef6e3b584fe27abae3fe1",
+      "output_traces": 325
+    },
+    "flash": {
+      "effort": 2,
+      "budget_s": 80,
+      "elapsed_ms": 34452,
+      "solved": true,
+      "failed": false,
+      "phase": "none",
+      "error": null,
+      "input_sha256": "23323cc78c0c0972c89cee4b675fd892eeacf62eae15b02e7a3f562bfeaf2e81",
+      "output_sha256": "8ecb8c65f82b6f9e79a77e80162ffd7e1efd10e98ecd15f601a82259a657ad76",
+      "output_traces": 326
+    },
+    "usb": {
+      "effort": 2,
+      "budget_s": 80,
+      "elapsed_ms": 31867,
+      "solved": true,
+      "failed": false,
+      "phase": "none",
+      "error": null,
+      "input_sha256": "cccb68a10cb083a008b8968838a2be936d8939f6a83099920929b1e98d9ee45f",
+      "output_sha256": "dd68d27e9de07f72c4feba3a08c1dd8cc02c213e5d04385a16dd00fe11540321",
+      "output_traces": 327
+    },
+    "clean-four-windings": {
+      "effort": 1,
+      "budget_s": 80,
+      "elapsed_ms": 8649,
+      "solved": true,
+      "failed": false,
+      "phase": "none",
+      "error": null,
+      "input_sha256": "84205fa1fbaec3155bd9abc9d96cb578f3d769b874cfa9c8f32bf499d88dd2cf",
+      "exit_code": 0,
+      "wall_seconds": 8.878,
+      "maximum_rss_kib": 647228,
+      "output_sha256": "fe1eeb7da0b98d61486ae4d69bfd05acda7e38a05a22b6dac9d26bf7fb20deaf",
+      "output_traces": 6
+    },
+    "clean-windings": {
+      "effort": 1,
+      "budget_s": 80,
+      "elapsed_ms": 48527,
+      "solved": true,
+      "failed": false,
+      "phase": "none",
+      "error": null,
+      "input_sha256": "533b23d14aa2098b5050dd765f0ee2cf006cb37d8451802be429d25df6bd100b",
+      "exit_code": 0,
+      "wall_seconds": 48.763,
+      "maximum_rss_kib": 943876,
+      "output_sha256": "1972967b89abaeabd6d7e62dc61a39c9deffb04312f7951149686727224ff01c",
+      "output_traces": 30
+    },
+    "top-usb-pair": {
+      "effort": 1,
+      "budget_s": 80,
+      "elapsed_ms": 7092,
+      "solved": false,
+      "failed": true,
+      "phase": "portPointPathingSolver",
+      "error": "aJ ran out of iterations",
+      "input_sha256": "5fdacfed57d7e29f805e7b53a0c4803efae4af102a1a7cce1cc318031d0545fc",
+      "exit_code": 0,
+      "wall_seconds": 7.342,
+      "maximum_rss_kib": 293436
+    },
+    "clean-outer-windings": {
+      "effort": 1,
+      "budget_s": 80,
+      "elapsed_ms": 1119,
+      "solved": false,
+      "failed": true,
+      "phase": "portPointPathingSolver",
+      "error": "Static reachability precheck failed: 1 route(s) have no legal path under the current reservation and start-region rules A_PLUS_mst0 (pcb_port_241->pcb_port_244)",
+      "input_sha256": "af8eb34258e3e7c7eddc7335d760c1f00c4da0583279ad1e1a9a6d2474bc537c",
+      "exit_code": 0,
+      "wall_seconds": 1.405,
+      "maximum_rss_kib": 271748
+    },
+    "stage-two": {
+      "effort": 1,
+      "budget_s": 80,
+      "elapsed_ms": 80000,
+      "solved": false,
+      "failed": false,
+      "phase": "highDensityRouteSolver",
+      "error": null,
+      "input_sha256": "4ef1ac9173d1fed699447fdca53b3fe3623c849b28e8aba98e567454d2ffd9fa",
+      "exit_code": 0,
+      "wall_seconds": 80.372,
+      "maximum_rss_kib": 1589856
+    }
+  }
+}
