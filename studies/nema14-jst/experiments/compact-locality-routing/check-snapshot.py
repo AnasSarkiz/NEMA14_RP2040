@@ -35,3 +35,8 @@ for net, required in (
 for net, pins in [('V3V3', ['U_IB.VS', 'U_IB.REF1', 'L_BUCK.pin2']), ('V3V3', ['C_USB.pin1', 'U_MCU.USB_VDD']), ('GND', ['C_TEMP.pin2', 'U_MCU.GND', 'Q_BUZZER.pin3'])]:
     if net in islands and not any(set(pins) <= set(group) for group in islands[net]):
         raise ValueError(f"Lost local {net} connection for {pins}")
+
+# Both bypass lands must stay joined to the main regulator-output island.
+rail = {'U_IA.VS', 'C_IA.pin1', 'U_ENCODER.VDD3V3', 'L_BUCK.pin2', 'C_ENCODER_BULK.pin1'}
+if "V3V3" in islands and not any(rail <= set(group) for group in islands["V3V3"]):
+    raise ValueError("Lost a reviewed 3.3 V bypass connection")

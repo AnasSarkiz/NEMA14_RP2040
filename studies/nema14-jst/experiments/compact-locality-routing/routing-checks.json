@@ -1,6 +1,6 @@
 {
-  "board_sha256": "a2b9c96fe13710105060b08e4d238b7080330450764583082e9e53b0b775bb9d",
-  "parent_board_sha256": "573198aeced0d94cceea1497e00ed86c3c68bc1925db335995414ddf8bc1accc",
+  "board_sha256": "7b0461cec150a199ebe9eb34461d4101d87385e29dc50e1c13fef0981d135735",
+  "parent_board_sha256": "a2b9c96fe13710105060b08e4d238b7080330450764583082e9e53b0b775bb9d",
   "previous_complete_nets": 50,
   "complete_nets": 50,
   "newly_connected_nets": [],
@@ -2578,5 +2578,112 @@
       ]
     },
     "qualified_for_manufacture": false
+  },
+  "masked_capacitor_landings": {
+    "board_sha256": "7b0461cec150a199ebe9eb34461d4101d87385e29dc50e1c13fef0981d135735",
+    "control_sha256": "a2b9c96fe13710105060b08e4d238b7080330450764583082e9e53b0b775bb9d",
+    "named_pins_in_same_main_rail_group": [
+      "C_IA.pin1",
+      "U_IA.VS",
+      "C_ENCODER_BULK.pin1",
+      "U_ENCODER.VDD3V3",
+      "L_BUCK.pin2"
+    ],
+    "native_and_cam_rail_groups_before_after": [
+      22,
+      20
+    ],
+    "kicad_unconnected_before_after": [
+      54,
+      52
+    ],
+    "ground_plane_removed_mm2": 0.8039473356918693,
+    "changed_copper_over_existing_critical_projection_mm2": 0.0,
+    "added_trace_records": 14,
+    "added_vias": 2,
+    "branches": [
+      {
+        "pad": "C_IA.pin1",
+        "new_via_index": 176,
+        "via": {
+          "net": "V3V3",
+          "at": [
+            6.75706445,
+            -12.90973827
+          ],
+          "hole": 0.3,
+          "outer": 0.45
+        },
+        "old_via_target": "compact_routed_via_172",
+        "via_center_spacing": 0.5651521051507995,
+        "trace_indices": [
+          355,
+          356,
+          357,
+          358,
+          359,
+          360,
+          361,
+          362,
+          363,
+          364
+        ],
+        "top_length": 2.8666666696076875,
+        "inner2_length": 0.5651524553236831,
+        "measured_mm": {
+          "pad_to_top_mask_open": 0.8965496896386301,
+          "pad_to_bottom_mask_open": 3.8187406571390783,
+          "hole_to_top_mask_open": 0.9715471796824351,
+          "hole_to_bottom_mask_open": 3.8937400296474047,
+          "hole_to_top_paste": 0.9715471796824333,
+          "pad_to_board_edge": 2.5652617299999996,
+          "drill_edge_to_nearest_other_drill": 0.26516172337850646
+        },
+        "trace_length_by_layer_width_mm": {
+          "top_0.25": 1.047911233279871,
+          "top_0.2": 0.3794350710270047,
+          "top_0.16": 1.439320275210309,
+          "inner2_0.25": 0.5651524553236831
+        }
+      },
+      {
+        "pad": "C_ENCODER_BULK.pin1",
+        "new_via_index": 177,
+        "via": {
+          "net": "V3V3",
+          "at": [
+            15.182463471087111,
+            -10.316993313028885
+          ],
+          "hole": 0.3,
+          "outer": 0.45
+        },
+        "old_via_target": "compact_routed_via_173",
+        "via_center_spacing": 4.205033443374391,
+        "trace_indices": [
+          365,
+          366,
+          367,
+          368
+        ],
+        "top_length": 1.1165835377631013,
+        "inner2_length": 4.2084868932855395,
+        "measured_mm": {
+          "pad_to_top_mask_open": 0.8318778130288855,
+          "pad_to_bottom_mask_open": 1.0336246341914648,
+          "hole_to_top_mask_open": 0.9068778130288848,
+          "hole_to_bottom_mask_open": 1.1086236154421494,
+          "hole_to_top_paste": 1.6857421287992869,
+          "pad_to_board_edge": 0.2925365289128887,
+          "drill_edge_to_nearest_other_drill": 0.4057645888215559
+        },
+        "trace_length_by_layer_width_mm": {
+          "top_0.25": 0.38145489191470294,
+          "top_0.2": 0.73512860664646,
+          "inner2_0.25": 4.2084868932855395
+        }
+      }
+    ],
+    "manufacturing_qualified": false
   }
 }

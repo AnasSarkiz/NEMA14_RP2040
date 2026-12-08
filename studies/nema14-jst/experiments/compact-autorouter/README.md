@@ -1,5 +1,11 @@
 # NEMA14 JST autorouter comparison
 
+The surface-mask-only Freerouting replay finished one pass in 144.08 s at 528,616 KiB peak RSS. All 57 new via rings cleared the plotted solder openings. Fifteen via positions crossed protected return corridors, and refilled KiCad found 62 opens on 33 nets. The retained board uses the two independently checked bypass landings documented in [masked-landings.json](masked-landings.json).
+
+## Fully masked capacitor vias
+
+Two added through vias connect the phase A amplifier bypass and top DNP encoder bulk capacitor to the regulator. Native copper and Gerber readback agree on 20 separate 3.3 V groups. Refilled KiCad reports 52 unconnected items and 116 footprint-library findings. No existing connection split. The via measurements and checks are specific to this development board. [Per-via and branch measurements](masked-landings.json) · [Engineering plots and replay evidence](masked-landings.zip)
+
 ## Coordinated rerouting and three retained power connections
 
 Freerouting 2.6.0 attempted routes on 35 named nets on the 31.4 mm board with 522 KiCad copper objects fixed, after removing 411 objects on 30 signal nets. KiCad read back 55 unconnected items across 28 nets with the original LED orientation, and 64 across 35 nets after rotating the LED 180° at the same center. Both trials recovered every fixed object. The original orientation left one 0.000036 mm dangling segment. Both retained the existing 116 footprint-library findings. KiCad net completion fell from 50/70 to 42/70 and 35/70 respectively. The active design retains the original placement and every previous trace and via. It incorporates three separately reconstructed, width-graded top branches and has 54 unconnected items with 50/70 complete. The compact native, CAM, assembly and refill checks are recorded for the active board. The full reroutes are comparison-only KiCad runs.
