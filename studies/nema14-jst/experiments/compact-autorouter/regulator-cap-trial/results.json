@@ -1,0 +1,204 @@
+{
+  "control_commit": "c0a5c9eed65bc73eaf7ec79f071b98898e911b9d",
+  "control_board_sha256": "679f211bf05b19cc15255a44bc7897102bb76c96ad4b21d11318dca30d5f4e73",
+  "trial_board_sha256": "f4554f86735c8a55276fe217a0216465c99384622a167f8ef32ae2d4ff7e515c",
+  "use": "Isolated electrical routing experiment; the control stays active.",
+  "control_and_trial": {
+    "fully_joined_nets": [
+      52,
+      52
+    ],
+    "v1v1_islands": [
+      4,
+      3
+    ],
+    "kicad_unconnected_items": [
+      44,
+      43
+    ],
+    "split_control_groups": [
+      0,
+      1
+    ],
+    "native_and_plotted_short_groups": [
+      0,
+      0
+    ],
+    "native_and_plotted_clearance_errors": [
+      0,
+      0
+    ],
+    "plated_vias": [
+      184,
+      186
+    ]
+  },
+  "trial": {
+    "top_and_bottom_paste": [
+      355,
+      0
+    ],
+    "usb_plotted_reference": [
+      15,
+      15
+    ],
+    "drc_type_counts": {
+      "lib_footprint_issues": 116
+    },
+    "via_plots": {
+      "design_pad_min_mm": 0.45,
+      "circular_plated_drill_mm": 0.3,
+      "via_count": 186,
+      "matched_drills": 186,
+      "complete_nominal_rings_by_layer": {
+        "top": 186,
+        "inner1": 186,
+        "inner2": 186,
+        "bottom": 186
+      },
+      "errors": []
+    },
+    "locality_targets": 59,
+    "ends_joined_to_plotted_annuli": [
+      true,
+      true
+    ],
+    "continuous_inner2_bridge": true,
+    "cad_via_centres_mm": [
+      [
+        7.474959063215303,
+        1.6783083418554643
+      ],
+      [
+        10.20945195729006,
+        -1.3421077426049806
+      ]
+    ],
+    "excellon_centres_mm": [
+      [
+        7.475,
+        1.6783
+      ],
+      [
+        10.2095,
+        -1.3421
+      ]
+    ],
+    "cad_to_plotted_centre_distance_mm": [
+      4.177806713886992e-05,
+      4.866261306455142e-05
+    ],
+    "route_width_mm": 0.25,
+    "planar_lengths_mm": {
+      "regulator": 1.0235721396626145,
+      "back": 5.006295699881899,
+      "capacitor": 1.3146621245048205
+    },
+    "restored_led_b_length_change_mm": 0.13293513480894603,
+    "lost_control_terminal": "C_ADC.pin2",
+    "supports": {
+      "C_ADC.pin1": {
+        "target": "U_MCU.IOVDD42",
+        "path": [
+          [
+            7.8100000000000005,
+            -0.9898840000000001
+          ],
+          [
+            7.610637971744936,
+            -0.3771165000000032
+          ],
+          [
+            7.610637971744936,
+            -0.25211650000000363
+          ],
+          [
+            7.64689819572251,
+            -0.20494150000000064
+          ]
+        ],
+        "length_mm": 0.8288831163613284
+      },
+      "C_ADC.pin2": {
+        "joined": false,
+        "region_areas": [
+          0.1785672630914284
+        ],
+        "possible_barrels": 0
+      },
+      "C_VREG_OUT.pin2": {
+        "target": "compact_routed_trace_217",
+        "path": [
+          [
+            8.93,
+            -1.8801160000000001
+          ],
+          [
+            10.458070800000034,
+            -1.8500000000000076
+          ],
+          [
+            10.708070800000037,
+            -1.5500000000000087
+          ],
+          [
+            10.758070800000038,
+            -1.1500000000000101
+          ],
+          [
+            10.508070800000034,
+            -0.900000000000011
+          ],
+          [
+            10.15807080000003,
+            -0.8000000000000114
+          ],
+          [
+            9.475744976431043,
+            -0.7547058463291095
+          ]
+        ],
+        "length_mm": 3.7233793275391127
+      },
+      "R_TEMP_SCL.pin2": {
+        "target": "compact_routed_trace_253",
+        "path": [
+          [
+            11.71,
+            0.3521840000000001
+          ],
+          [
+            11.622973736565116,
+            -0.5000000000000124
+          ],
+          [
+            11.339935774991856,
+            -0.8562916000354168
+          ]
+        ],
+        "length_mm": 1.3116481765338623
+      }
+    }
+  },
+  "autorouter": {
+    "version": "0.0.1169",
+    "request_branches": 17,
+    "fixed_traces": 376,
+    "sha256": "8eb7bd454b6e02db68e355fdacf8510d0e19822411ad39cec2aab734a80f9505",
+    "phase": "portPointPathingSolver",
+    "error": "tK ran out of iterations",
+    "wrote_routed_output": false,
+    "seconds": 8.489737883999624,
+    "peak_kib": 825252
+  },
+  "analog_pair_screen": {
+    "stats": {
+      "VM_SENSE": 42,
+      "joint": 0,
+      "V3V3": 42
+    },
+    "best": null,
+    "elapsed": 30.470005060999938
+  },
+  "release_qualified": false
+}
