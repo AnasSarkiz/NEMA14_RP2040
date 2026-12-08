@@ -25,6 +25,14 @@ jobs:
           python-version: '3.12'
       - run: python -m pip install -r requirements-geometry.txt -r requirements-cam.txt
       - run: npm run typecheck
+      - name: Replay the compact winding development checkpoint
+        run: |
+          trial=experiments/guarded-winding-routing
+          board="$RUNNER_TEMP/guarded-winding.json"
+          report="$RUNNER_TEMP/guarded-winding-native.json"
+          bun run compact:guarded-winding "$board"
+          python scripts/inspect-copper.py "$board" "$report" --development-clearance --preserve-joins "$trial/control-groups.json"
+          python experiments/compact-locality-routing/check-snapshot.py "$board" "$report" "$trial/review.json"
       - name: Check the single-sided placement and motor-sense routing option
         run: |
           trial=experiments/compact-locality-routing
