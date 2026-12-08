@@ -1,6 +1,6 @@
 # NEMA14 JST
 
-The compact board has 96 fitted top-side parts. The bottom carries the DNP encoder and seven bare test pads. Native copper and Gerber readback agree on 35 of 70 nets connected, with zero shorts and zero copper-clearance violations. The remaining 35 nets block fabrication. [Single-sided assembly, PCB views and checks](mechanical/compact/single-sided.md)
+The compact board has 96 fitted top-side parts. The bottom carries the DNP encoder and seven bare test pads. Native copper and Gerber readback agree on 36 of 70 nets connected, with zero shorts and zero copper-clearance violations. The remaining 34 nets block fabrication. [Single-sided assembly, PCB views and checks](mechanical/compact/single-sided.md)
 
 ## Earlier two-sided routing checkpoint
 

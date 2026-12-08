@@ -49,17 +49,17 @@
     "J_PD"
   ],
   "native_copper": {
-    "pcb_traces": 271,
-    "pcb_vias": 139,
+    "pcb_traces": 276,
+    "pcb_vias": 143,
     "geometric_clearance_pass": true,
     "endpoint_coverage_pass": true,
-    "input_sha256": "9c3b4d844d410267a32044b847e546a2f196341601b60fe67d17f1c6e00692fc",
+    "input_sha256": "bd2c00d09c76386083e4755878c1f5fa48d637873aff715f1f877059c3e27bbf",
     "full_board_connectivity_pass": false
   },
   "shorts": 0,
   "clearance_violations": 0,
-  "open_nets": 35,
-  "kicad_unconnected_items": 93,
+  "open_nets": 34,
+  "kicad_unconnected_items": 92,
   "kicad_violations_by_type": {
     "lib_footprint_issues": 116
   },
@@ -71,25 +71,25 @@
   "bulk_capacitor_to_roof_mm": 0.799,
   "via_pad_mm_counts": {
     "0.6": 87,
-    "0.45": 52
+    "0.45": 56
   },
   "via_drill_mm": 0.3,
   "ground_terminal_islands": 13,
   "gerber": {
-    "open_nets": 35,
+    "open_nets": 34,
     "shorted_groups": [],
     "clearance_errors": [],
     "drill_mismatches": [],
     "through_via_plots": {
       "design_pad_min_mm": 0.45,
       "circular_plated_drill_mm": 0.3,
-      "via_count": 139,
-      "matched_drills": 139,
+      "via_count": 143,
+      "matched_drills": 143,
       "complete_nominal_rings_by_layer": {
-        "top": 139,
-        "inner1": 139,
-        "inner2": 139,
-        "bottom": 139
+        "top": 143,
+        "inner1": 143,
+        "inner2": 143,
+        "bottom": 143
       },
       "errors": []
     },
@@ -260,7 +260,7 @@
       "pass": true
     }
   ],
-  "inner1_ground_mm2": 831.007911,
+  "inner1_ground_mm2": 829.21344,
   "bottom_probe_connectivity": {
     "complete_nets": [
       "BOOT_PAD",
@@ -305,6 +305,28 @@
     }
   },
   "current_routing_changes": {
+    "charge_pump": {
+      "CP1": {
+        "connected": true,
+        "routing_layers": [
+          "top",
+          "inner2"
+        ],
+        "planar_length_mm": 2.5274,
+        "via_count": 2
+      },
+      "CP2": {
+        "connected": true,
+        "routing_layers": [
+          "top",
+          "bottom"
+        ],
+        "planar_length_mm": 2.2618,
+        "via_count": 2
+      },
+      "width_mm": 0.2,
+      "process_and_hardware_verified": false
+    },
     "core_supply_connections": [
       {
         "net": "V1V1",
