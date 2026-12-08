@@ -49,6 +49,14 @@ jobs:
           bun run compact:mcu-output "$board"
           python scripts/inspect-copper.py "$board" "$report" --development-clearance --preserve-joins "$trial/verified-terminal-groups.json"
           python experiments/compact-locality-routing/check-snapshot.py "$board" "$report" "$trial/review.json"
+      - name: Verify the regulator capacitors and phase-A filter routing
+        run: |
+          trial=experiments/regulator-filter-routing
+          board="$RUNNER_TEMP/regulator-filter.json"
+          report="$RUNNER_TEMP/regulator-filter-native.json"
+          bun run compact:regulator-filter "$board"
+          python scripts/inspect-copper.py "$board" "$report" --development-clearance --preserve-joins "$trial/verified-terminal-groups.json"
+          python experiments/compact-locality-routing/check-snapshot.py "$board" "$report" "$trial/review.json"
       - name: Check the single-sided placement and motor-sense routing option
         run: |
           trial=experiments/compact-locality-routing

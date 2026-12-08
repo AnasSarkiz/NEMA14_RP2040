@@ -12,15 +12,20 @@ import placement from "../../src/compact/single-sided-placement.json"
 import positions from "./positions.json"
 import probePositions from "../mcu-probe-routing/positions.json"
 
+const useRegulatorFilter = process.argv[2] === "--regulator-filter"
 const useOutputFeed = process.argv[2] === "--output-feed"
 const useProbePlacement = useOutputFeed || process.argv[2] === "--probe-access"
-const output = process.argv[useProbePlacement ? 3 : 2]
-if (!output || process.argv.length !== (useProbePlacement ? 4 : 3)) {
+const hasMode = useProbePlacement || useRegulatorFilter
+const output = process.argv[hasMode ? 3 : 2]
+if (!output || process.argv.length !== (hasMode ? 4 : 3)) {
   throw Error("Provide an output Circuit JSON filename")
 }
 
 const trialDirectory = new URL(useProbePlacement ? "../mcu-probe-routing/" : "./", import.meta.url)
-const placementOverrides = useProbePlacement
+const regulatorDirectory = new URL("../regulator-filter-routing/", import.meta.url)
+const placementOverrides = useRegulatorFilter
+  ? JSON.parse(readFileSync(new URL("positions.json", regulatorDirectory), "utf8")) as typeof positions
+  : useProbePlacement
   ? { ...positions, ...probePositions }
   : positions
 const locations = { ...placement }
@@ -55,7 +60,9 @@ if (JSON.stringify(findings.map(f => f.message).sort()) !== JSON.stringify(expec
   throw Error("Unexpected placement findings: " + findings.map(f => f.message).join(", "))
 }
 
-const copper: ReviewedCopper = JSON.parse(readFileSync(new URL("copper.json", trialDirectory), "utf8"))
+const copper: ReviewedCopper = useRegulatorFilter
+  ? JSON.parse(gunzipSync(readFileSync(new URL("copper.json.gz", regulatorDirectory))).toString("utf8"))
+  : JSON.parse(readFileSync(new URL("copper.json", trialDirectory), "utf8"))
 if (useOutputFeed) {
   const folder = new URL("../mcu-output-routing/", import.meta.url)
   type Track = ReviewedCopper["tracks"][number]

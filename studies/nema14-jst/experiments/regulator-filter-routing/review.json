@@ -1,0 +1,535 @@
+{
+  "board_sha256": "a1ebe0d5d3bfb96f8b93a17a42c95dbac61d69b302f10595dc0a7acf7e757400",
+  "connected_nets": 54,
+  "open_nets": [
+    "A_MINUS",
+    "A_PLUS",
+    "B_DRV_PLUS",
+    "B_MINUS",
+    "DATA_VBUS",
+    "DIR",
+    "GND",
+    "PD_VBUS",
+    "PD_VHV",
+    "QSPI_SD0",
+    "STEP",
+    "USB_DM",
+    "USB_DP",
+    "V1V1",
+    "V3V3",
+    "VREF"
+  ],
+  "retained_control": "c29a144b6704bb76c698386282acb6febe1bfa22",
+  "native_preserved_groups": [],
+  "copper_checks": {
+    "through_via_plots": {
+      "design_pad_min_mm": 0.45,
+      "circular_plated_drill_mm": 0.3,
+      "via_count": 213,
+      "matched_drills": 213,
+      "complete_nominal_rings_by_layer": {
+        "top": 213,
+        "inner1": 213,
+        "inner2": 213,
+        "bottom": 213
+      },
+      "errors": []
+    },
+    "terminal_shorted_net_groups": [],
+    "open_nets_by_terminal_island_count": {
+      "GND": 4,
+      "PD_VBUS": 3,
+      "USB_DM": 2,
+      "USB_DP": 3,
+      "DATA_VBUS": 2,
+      "PD_VHV": 2,
+      "V3V3": 16,
+      "QSPI_SD0": 2,
+      "V1V1": 2,
+      "DIR": 2,
+      "STEP": 2,
+      "B_DRV_PLUS": 3,
+      "A_MINUS": 2,
+      "VREF": 2,
+      "B_MINUS": 2,
+      "A_PLUS": 2
+    },
+    "named_region_clearance_errors": [],
+    "disconnected_reference_groups": []
+  },
+  "native_traces": 410,
+  "native_vias": 213,
+  "kicad_unconnected": 35,
+  "paths": {
+    "method": "Nominal routed XY distance on the physically contacting same-net segments, measured between pad centres. Uses centreline distance along traces and planar distances between touching conductors. Excludes barrel depth, board material and ground-return inductance.",
+    "control": {
+      "U_MCU.VREG_IN -> C_VREG_IN.pin1": {
+        "length_mm": 2.3512856468054646,
+        "through_vias": [],
+        "path": [
+          "pcb_smtpad_54",
+          "compact_routed_trace_187",
+          "pcb_smtpad_55",
+          "compact_routed_trace_208",
+          "pcb_smtpad_119"
+        ]
+      },
+      "U_MCU.ADC_AVDD -> C_ADC.pin1": {
+        "length_mm": 13.59612319927247,
+        "through_vias": [
+          "compact_routed_via_169",
+          "compact_routed_via_161"
+        ],
+        "path": [
+          "pcb_smtpad_55",
+          "compact_routed_trace_208",
+          "compact_routed_trace_299",
+          "compact_routed_trace_300",
+          "compact_routed_trace_301",
+          "compact_routed_trace_302",
+          "compact_routed_trace_303",
+          "compact_routed_trace_304",
+          "compact_routed_trace_305",
+          "compact_routed_via_169",
+          "compact_routed_trace_325",
+          "compact_routed_via_161",
+          "compact_routed_trace_229",
+          "compact_routed_trace_226",
+          "pcb_smtpad_117"
+        ]
+      },
+      "U_MCU.IOVDD42 -> L_BUCK.pin2": {
+        "length_mm": 25.577261609449042,
+        "through_vias": [
+          "compact_routed_via_169",
+          "compact_routed_via_161"
+        ],
+        "path": [
+          "pcb_smtpad_56",
+          "compact_routed_trace_191",
+          "pcb_smtpad_55",
+          "compact_routed_trace_208",
+          "compact_routed_trace_299",
+          "compact_routed_trace_300",
+          "compact_routed_trace_301",
+          "compact_routed_trace_302",
+          "compact_routed_trace_303",
+          "compact_routed_trace_304",
+          "compact_routed_trace_305",
+          "compact_routed_via_169",
+          "compact_routed_trace_325",
+          "compact_routed_via_161",
+          "compact_routed_trace_285",
+          "compact_routed_trace_229",
+          "pcb_smtpad_182",
+          "compact_routed_trace_210",
+          "pcb_smtpad_180",
+          "compact_routed_trace_192",
+          "pcb_smtpad_174"
+        ]
+      },
+      "U_MCU.VREG_OUT -> C_VREG_OUT.pin1": null,
+      "U_MCU.VREG_OUT -> C_DV23.pin1": null,
+      "U_MCU.USB_DM -> R_DM.pin1": {
+        "length_mm": 1.577228400000001,
+        "through_vias": [],
+        "path": [
+          "pcb_smtpad_52",
+          "compact_routed_trace_3",
+          "pcb_smtpad_150"
+        ]
+      },
+      "U_MCU.GPIO28 -> R_VM_L.pin1": {
+        "length_mm": 29.83348004492217,
+        "through_vias": [
+          "compact_routed_via_100",
+          "compact_routed_via_149",
+          "compact_routed_via_148"
+        ],
+        "path": [
+          "pcb_smtpad_58",
+          "compact_routed_trace_166",
+          "compact_routed_via_100",
+          "compact_routed_trace_167",
+          "compact_routed_trace_247",
+          "compact_routed_via_149",
+          "compact_routed_trace_248",
+          "compact_routed_via_148",
+          "compact_routed_trace_246",
+          "pcb_smtpad_164"
+        ]
+      },
+      "R_IA.pin2 -> C_IADC_A.pin1": {
+        "length_mm": 1.2640181300000013,
+        "through_vias": [],
+        "path": [
+          "pcb_smtpad_244",
+          "compact_routed_trace_17",
+          "pcb_smtpad_247"
+        ]
+      },
+      "C_IADC_A.pin1 -> U_MCU.GPIO26": {
+        "length_mm": 8.720407100000278,
+        "through_vias": [
+          "compact_routed_via_1",
+          "compact_routed_via_0"
+        ],
+        "path": [
+          "pcb_smtpad_247",
+          "compact_routed_trace_17",
+          "compact_routed_trace_25",
+          "compact_routed_via_1",
+          "compact_routed_trace_24",
+          "compact_routed_via_0",
+          "compact_routed_trace_23",
+          "pcb_smtpad_60"
+        ]
+      }
+    },
+    "trial": {
+      "U_MCU.VREG_IN -> C_VREG_IN.pin1": {
+        "length_mm": 2.8368185949334324,
+        "through_vias": [],
+        "path": [
+          "pcb_smtpad_54",
+          "compact_routed_trace_181",
+          "compact_routed_trace_185",
+          "compact_routed_trace_406",
+          "pcb_smtpad_119"
+        ]
+      },
+      "U_MCU.ADC_AVDD -> C_ADC.pin1": {
+        "length_mm": 11.953755813039326,
+        "through_vias": [
+          "compact_routed_via_212",
+          "compact_routed_via_161"
+        ],
+        "path": [
+          "pcb_smtpad_55",
+          "compact_routed_trace_181",
+          "compact_routed_trace_402",
+          "compact_routed_via_212",
+          "compact_routed_trace_403",
+          "compact_routed_via_161",
+          "compact_routed_trace_222",
+          "compact_routed_trace_219",
+          "pcb_smtpad_117"
+        ]
+      },
+      "U_MCU.IOVDD42 -> L_BUCK.pin2": {
+        "length_mm": 23.245451575086488,
+        "through_vias": [
+          "compact_routed_via_212",
+          "compact_routed_via_161"
+        ],
+        "path": [
+          "pcb_smtpad_56",
+          "compact_routed_trace_185",
+          "compact_routed_trace_406",
+          "compact_routed_trace_402",
+          "compact_routed_via_212",
+          "compact_routed_trace_403",
+          "compact_routed_via_161",
+          "compact_routed_trace_278",
+          "compact_routed_trace_222",
+          "pcb_smtpad_182",
+          "compact_routed_trace_203",
+          "pcb_smtpad_180",
+          "compact_routed_trace_186",
+          "pcb_smtpad_174"
+        ]
+      },
+      "U_MCU.VREG_OUT -> C_VREG_OUT.pin1": {
+        "length_mm": 2.285016749082462,
+        "through_vias": [],
+        "path": [
+          "pcb_smtpad_53",
+          "compact_routed_trace_399",
+          "pcb_smtpad_121"
+        ]
+      },
+      "U_MCU.VREG_OUT -> C_DV23.pin1": null,
+      "U_MCU.USB_DM -> R_DM.pin1": {
+        "length_mm": 1.7662009467630793,
+        "through_vias": [],
+        "path": [
+          "pcb_smtpad_52",
+          "compact_routed_trace_400",
+          "pcb_smtpad_150"
+        ]
+      },
+      "U_MCU.GPIO28 -> R_VM_L.pin1": {
+        "length_mm": 28.883920408831095,
+        "through_vias": [
+          "compact_routed_via_100",
+          "compact_routed_via_149",
+          "compact_routed_via_148"
+        ],
+        "path": [
+          "pcb_smtpad_58",
+          "compact_routed_trace_407",
+          "compact_routed_via_100",
+          "compact_routed_trace_408",
+          "compact_routed_trace_240",
+          "compact_routed_via_149",
+          "compact_routed_trace_241",
+          "compact_routed_via_148",
+          "compact_routed_trace_239",
+          "pcb_smtpad_164"
+        ]
+      },
+      "R_IA.pin2 -> C_IADC_A.pin1": {
+        "length_mm": 1.4147574911478835,
+        "through_vias": [],
+        "path": [
+          "pcb_smtpad_244",
+          "compact_routed_trace_404",
+          "pcb_smtpad_247"
+        ]
+      },
+      "C_IADC_A.pin1 -> U_MCU.GPIO26": {
+        "length_mm": 9.023349710758701,
+        "through_vias": [
+          "compact_routed_via_1",
+          "compact_routed_via_0"
+        ],
+        "path": [
+          "pcb_smtpad_247",
+          "compact_routed_trace_405",
+          "compact_routed_via_1",
+          "compact_routed_trace_22",
+          "compact_routed_via_0",
+          "compact_routed_trace_21",
+          "pcb_smtpad_60"
+        ]
+      }
+    }
+  },
+  "monitor_via": {
+    "top": [
+      {
+        "edge_gap_mm": 0.15283938920928414,
+        "label": "compact_routed_trace_405",
+        "net": "I_A_ADC"
+      },
+      {
+        "edge_gap_mm": 0.15283972637917484,
+        "label": "compact_routed_trace_404",
+        "net": "I_A_ADC"
+      },
+      {
+        "edge_gap_mm": 0.15704635076837745,
+        "label": "C_VREG_IN.pin2",
+        "net": "GND"
+      }
+    ],
+    "inner1": [
+      {
+        "edge_gap_mm": 1.3003535101832693,
+        "label": "compact_routed_via_1",
+        "net": "I_A_ADC"
+      },
+      {
+        "edge_gap_mm": 1.4129370671371575,
+        "label": "compact_routed_via_187",
+        "net": "I_A_RAW"
+      },
+      {
+        "edge_gap_mm": 1.6984711636384264,
+        "label": "compact_routed_via_63",
+        "net": "GND"
+      }
+    ],
+    "inner2": [
+      {
+        "edge_gap_mm": 0.15817637117379812,
+        "label": "compact_routed_trace_22",
+        "net": "I_A_ADC"
+      },
+      {
+        "edge_gap_mm": 0.7876959941522567,
+        "label": "compact_routed_trace_360",
+        "net": "B_PLUS"
+      },
+      {
+        "edge_gap_mm": 0.9804078150319326,
+        "label": "compact_routed_trace_371",
+        "net": "V3V3"
+      }
+    ],
+    "bottom": [
+      {
+        "edge_gap_mm": 1.2303659223133439,
+        "label": "compact_routed_trace_359",
+        "net": "B_PLUS"
+      },
+      {
+        "edge_gap_mm": 1.3003535101832693,
+        "label": "compact_routed_via_1",
+        "net": "I_A_ADC"
+      },
+      {
+        "edge_gap_mm": 1.4129370671371575,
+        "label": "compact_routed_via_187",
+        "net": "I_A_RAW"
+      }
+    ],
+    "F_mask": {
+      "hole_edge_to_opening_mm": 0.23204531726040648,
+      "land_edge_to_opening_mm": 0.15704531726040646
+    },
+    "B_mask": {
+      "hole_edge_to_opening_mm": 4.938110749385994,
+      "land_edge_to_opening_mm": 4.863110749385995
+    },
+    "reference_void_to_center_mm": 0.3829927901332358
+  },
+  "assembly": {
+    "source": "Native supplier models and lands versus retained control. Identical regulator capacitors exchanged sites, and the phase-A filter translates 0.025 mm toward negative X. Bounding boxes taken from the supplier-model study with these exact translations. Recomputed all pair distances and closed-lid motion checks.",
+    "component_model_and_land_comparison": {
+      "cad_component": {
+        "count": 96,
+        "changed": 1
+      },
+      "pcb_smtpad": {
+        "count": 366,
+        "changed": 2
+      },
+      "pcb_plated_hole": {
+        "count": 8,
+        "changed": 0
+      },
+      "pcb_hole": {
+        "count": 6,
+        "changed": 0
+      },
+      "pcb_keepout": {
+        "count": 2,
+        "changed": 0
+      }
+    },
+    "capacitor_mpn": [
+      [
+        "C_VREG_IN",
+        "CL05A105KA5NQNC",
+        {
+          "jlcpcb": [
+            "C52923"
+          ]
+        }
+      ],
+      [
+        "C_VREG_OUT",
+        "CL05A105KA5NQNC",
+        {
+          "jlcpcb": [
+            "C52923"
+          ]
+        }
+      ]
+    ],
+    "fitted_top": 96,
+    "bottom": {
+      "TP_3V3": true,
+      "TP_GND": true,
+      "TP_SWCLK": true,
+      "TP_SWDIO": true,
+      "TP_RUN": true,
+      "TP_BOOT": true,
+      "TP_BOOT_GND": true,
+      "U_ENCODER": true
+    },
+    "wago": [
+      "106 schematic component boxes on 7 sheets have no positive-area overlap.",
+      "106 WAGO references, physical mating contacts and all other numbered pins match. Three connector substitutions and two encoder capacitor DNP changes verified."
+    ],
+    "pairs": 4560,
+    "minimum_gap_mm": [
+      0.5220744999998956,
+      "BZ1",
+      "R_USB_SENSE_H"
+    ],
+    "closed_lid_sweeps": 37,
+    "sweep_maximum_intersection_mm3": 0,
+    "rear_motor_thread_verified": false
+  },
+  "critical_return_corridors_pass": false,
+  "manufacturing_qualified": false,
+  "plotted_ground_returns": {
+    "board_sha256": "a1ebe0d5d3bfb96f8b93a17a42c95dbac61d69b302f10595dc0a7acf7e757400",
+    "method": "Validated finite paths over plotted top copper to a plated ground barrel and the plotted inner1 ground to the nearest reachable MCU ground barrel. Hole centres used only at the path endpoints after checking cover around each drill. XY distances exclude barrel depth and do not measure impedance or inductance.",
+    "ground_returns": {
+      "C_VREG_IN": [
+        {
+          "id": 65,
+          "xy": [
+            8.915,
+            -0.27
+          ],
+          "outer_mm": 0.6,
+          "drill_mm": 0.3,
+          "top_path_mm": 2.0738246735977226,
+          "inner1_to_mcu_ground_barrel_mm": 5.737252286471697
+        },
+        {
+          "id": 119,
+          "xy": [
+            8.650277,
+            0.308645
+          ],
+          "outer_mm": 0.6,
+          "drill_mm": 0.3,
+          "top_path_mm": 3.183111142181581
+        }
+      ],
+      "C_VREG_OUT": [
+        {
+          "id": 65,
+          "xy": [
+            8.915,
+            -0.27
+          ],
+          "outer_mm": 0.6,
+          "drill_mm": 0.3,
+          "top_path_mm": 2.237348877965721,
+          "inner1_to_mcu_ground_barrel_mm": 5.737252286471697
+        },
+        {
+          "id": 119,
+          "xy": [
+            8.650277,
+            0.308645
+          ],
+          "outer_mm": 0.6,
+          "drill_mm": 0.3,
+          "top_path_mm": 2.815238242897711
+        }
+      ],
+      "C_IADC_A": [
+        {
+          "id": 63,
+          "xy": [
+            5.065,
+            -2.58
+          ],
+          "outer_mm": 0.6,
+          "drill_mm": 0.3,
+          "top_path_mm": 0.7898412585160126,
+          "inner1_to_mcu_ground_barrel_mm": 7.727641232196621
+        }
+      ],
+      "U_MCU": [
+        {
+          "id": 60,
+          "xy": [
+            3.745,
+            1.655
+          ],
+          "outer_mm": 0.45,
+          "drill_mm": 0.3,
+          "top_path_mm": 2.352116367471856
+        }
+      ]
+    }
+  }
+}
