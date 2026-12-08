@@ -21,14 +21,15 @@ cam = json.loads((args.plots / "cam-readback.json").read_text())
 primary = json.loads((here / "candidate.json").read_text())["trialBoardSha256"]
 alternative = json.loads((here / "four-fill/delta.json").read_text())["trialBoardSha256"]
 pickoffs = json.loads((here / "phase-b-pickoffs/delta.json").read_text())["trialBoardSha256"]
-assert digest == cam["input_sha256"] and digest in (primary, alternative, pickoffs)
+power = json.loads((here / "phase-b-power/delta.json").read_text())["trialBoardSha256"]
+assert digest == cam["input_sha256"] and digest in (primary, alternative, pickoffs, power)
 five_fill = digest != alternative
-via_count = {primary: 160, alternative: 158, pickoffs: 164}[digest]
+via_count = {primary: 160, alternative: 158, pickoffs: 164, power: 166}[digest]
 assert cam["through_via_plots"]["matched_drills"] == via_count and not cam["through_via_plots"]["errors"]
 assert not cam["disconnected_reference_groups"] and not cam["terminal_shorted_net_groups"]
 assert not cam["named_region_clearance_errors"]
 open_nets = set(cam["open_nets_by_terminal_island_count"])
-assert len(open_nets) == (28 if five_fill else 29)
+assert len(open_nets) == {primary: 28, alternative: 29, pickoffs: 28, power: 27}[digest]
 assert not {"GND", "SLEEP", "SENSE2"}.intersection(open_nets)
 assert ("SENSE1" in open_nets) == (not five_fill)
 board = json.loads(args.board.read_bytes())

@@ -11,10 +11,14 @@ import { trimUsbFrontSilkscreen } from "../../mechanical/compact/usb-front-silks
 import { runAllPlacementChecks } from "@tscircuit/checks"
 
 const output = process.argv[2]
-const fourFill = process.argv[3] === "--four-fill"
-const phaseBPickoffs = process.argv[3] === "--phase-b-pickoffs"
-if (!output || process.argv.length > 4 || (process.argv[3] && !fourFill && !phaseBPickoffs))
-  throw Error("Provide an output path and optionally --four-fill or --phase-b-pickoffs")
+const option = process.argv[3]
+const variants = new Map<string, string[]>([
+  ["--four-fill", ["four-fill"]],
+  ["--phase-b-pickoffs", ["phase-b-pickoffs"]],
+  ["--phase-b-power", ["phase-b-pickoffs", "phase-b-power"]],
+])
+if (!output || process.argv.length > 4 || (option && !variants.has(option)))
+  throw Error("Provide an output path and optionally --four-fill, --phase-b-pickoffs or --phase-b-power")
 const hash = (value: string | Buffer) => createHash("sha256").update(value).digest("hex")
 type Track = ReviewedCopper["tracks"][number]
 type Via = ReviewedCopper["vias"][number]
@@ -75,8 +79,8 @@ function restoreCopper(saved: ReviewedCopper, change: Delta): ReviewedCopper {
 
 let copper = restoreCopper(activeCopper, delta)
 let expected = delta.trialBoardSha256
-if (fourFill || phaseBPickoffs) {
-  const path = fourFill ? "./four-fill/delta.json" : "./phase-b-pickoffs/delta.json"
+for (const variant of variants.get(option ?? "") ?? []) {
+  const path = "./" + variant + "/delta.json"
   const alternative: Delta = JSON.parse(readFileSync(new URL(path, import.meta.url), "utf8"))
   if (alternative.baseCopperSha256 !== expected) throw Error("Incompatible trial route delta")
   copper = restoreCopper(copper, alternative)

@@ -35,6 +35,8 @@ The nearest new sense via is the SENSE1 shunt via. Its pad edge is 0.8998 mm fro
 
 An optional build adds both shunt-to-INA240 voltage pickoffs. KiCad unconnected items fall from 74 to 72. Both winding-current connections remain open. [Exact routes and copper checks](phase-b-pickoffs/README.md)
 
+A further option completes B_PLUS from the motor JST to its shunt and amplifier. It reaches 43 of 70 complete nets and passes the shunt-pad cut test on the connector side. [Motor connector route and checks](phase-b-power/README.md)
+
 ## Motor current returns and control
 
 The separate R_SA and R_SB ground paths measure 4.565 mm and 4.218 mm, both at 0.60 mm width. They join general ground inside the driver exposed pad. The overlap with the ground plane outside that pad is zero for each strip. The two shunt-side via annuli sit 0.085 mm inside the copper land edge at their closest point, and the complete drill disks lie under top paste. Both driver exposed-pad annuli clear the nearest paste by 0.1073 mm and 0.1109 mm. [Dedicated path measurements](paths.json)
