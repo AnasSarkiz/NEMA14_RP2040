@@ -37,6 +37,12 @@ The 16 open nets include both USB data signals, motor outputs, driver control li
 
 At 0.24 mm width, neither RP2040 power pad DVDD23 or IOVDD22 nor its local bypass capacitor reaches a regular-via pocket with existing neighbouring copper fixed. Moving only the two capacitors produced no valid pair on a 0.035 mm position grid. Reopening R_XOUT and its attached traces yielded 120 clear positions for C_DV23 and 160 for C_IO22 individually. None of the capacitor pairs fit together. Altering the clock area requires checking the crystal and its return as a group.
 
+### Coordinated MCU supply experiment
+
+The fixed crystal, damping resistor and load capacitors can stay in place for a broader bypass-placement search. Reopening the single top SWCLK escape in addition to the two capacitor ground traces produced 23,193 pairs of capacitor positions that clear the fixed parts and copper. Reopening SWDIO alone produced none. These counts screen footprint space and each land’s individual access. They do not establish that two full-width power routes, their returns and SWCLK can coexist. The direct-top test could not construct both bypass routes at the original capacitor positions.
+
+Capacity Autorouter 0.0.1169 then received seven real joins covering both RP2040 supply feeds, both local bypasses, both ground returns and the displaced debug clock. The request retained 406 fixed copper paths and 444 inner1 reference-protection strips. The port-point solver reported no path for the core bypass and supply connection after 4.14 s of solver time. The monitored process used 581,276 KiB peak resident memory and took 4.41 s overall. It produced no routed copper. The 54-net board remains the measured checkpoint. The [exact router input, output status, opened traces and placement screens](mcu-supply-routing.zip) can be replayed with the archived runner and pinned package.
+
 ## Rebuild
 
 From studies/nema14-jst, install the frozen dependencies and run the following command with Bun 1.4.2.
