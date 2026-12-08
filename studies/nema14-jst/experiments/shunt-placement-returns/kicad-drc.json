@@ -1,7 +1,7 @@
 {
     "$schema": "https://schemas.kicad.org/drc.v1.json",
     "coordinate_units": "mm",
-    "date": "2026-12-08T04:21:53",
+    "date": "2026-12-08T04:42:00",
     "ignored_checks": [
         {
             "description": "Footprint has no courtyard defined",
@@ -26,8 +26,7 @@
     ],
     "included_severities": [
         "error",
-        "warning",
-        "exclusion"
+        "warning"
     ],
     "kicad_version": "10.0.8",
     "schematic_parity": [],
@@ -344,12 +343,12 @@
                     "uuid": "05fec050-1969-b310-2cd4-a5d0403f9890"
                 },
                 {
-                    "description": "Track [V3V3] on F.Cu, length 0.8652 mm",
+                    "description": "Pad 1 [V3V3] of C_IO22 on F.Cu",
                     "pos": {
                         "x": 94.610116,
                         "y": 96.15
                     },
-                    "uuid": "505c8b82-63c7-7e42-7732-710275629c3e"
+                    "uuid": "00673efa-6100-bd06-3d97-46fa23d0b506"
                 }
             ],
             "severity": "error",
@@ -689,12 +688,12 @@
                     "uuid": "1798816a-5fd4-9df6-28be-42aa4eaedcb6"
                 },
                 {
-                    "description": "Via [V3V3] on F.Cu - B.Cu",
+                    "description": "Track [V3V3] on In2.Cu, length 3.5407 mm",
                     "pos": {
-                        "x": 108.25,
-                        "y": 108.755
+                        "x": 105.0,
+                        "y": 107.35
                     },
-                    "uuid": "468f2020-6bf1-a601-1e72-6c222f0ccdbd"
+                    "uuid": "5eab24aa-124c-f9f6-7cba-e76a0bc2c8ca"
                 }
             ],
             "severity": "error",
@@ -819,35 +818,12 @@
             "description": "Missing connection between items",
             "items": [
                 {
-                    "description": "Pad 12 [SLEEP] of U_MCU on F.Cu",
+                    "description": "Track [VM_SENSE] on B.Cu, length 0.5590 mm",
                     "pos": {
-                        "x": 97.430029,
-                        "y": 92.950064
+                        "x": 107.9,
+                        "y": 98.85
                     },
-                    "uuid": "52959720-4f22-64bf-0f25-9f626d6da383"
-                },
-                {
-                    "description": "Track [SLEEP] on F.Cu, length 1.7426 mm",
-                    "pos": {
-                        "x": 106.986013,
-                        "y": 113.284995
-                    },
-                    "uuid": "7eb5e4c0-087f-183f-6db7-b4421c117f3d"
-                }
-            ],
-            "severity": "error",
-            "type": "unconnected_items"
-        },
-        {
-            "description": "Missing connection between items",
-            "items": [
-                {
-                    "description": "Track [VM_SENSE] on B.Cu, length 2.8504 mm",
-                    "pos": {
-                        "x": 107.95,
-                        "y": 101.7
-                    },
-                    "uuid": "7601ea9a-2c5f-52e6-313f-6f9a7121cde6"
+                    "uuid": "75473ed2-1f08-4eee-4ca8-235247a76a6e"
                 },
                 {
                     "description": "Pad 40 [VM_SENSE] of U_MCU on F.Cu",
@@ -942,12 +918,12 @@
                     "uuid": "36de2e60-69e3-4641-0aa4-bae25499d07d"
                 },
                 {
-                    "description": "Track [QSPI_SS] on B.Cu, length 5.5365 mm",
+                    "description": "Track [QSPI_SS] on B.Cu, length 13.1854 mm",
                     "pos": {
-                        "x": 107.98,
-                        "y": 105.44
+                        "x": 103.14,
+                        "y": 93.175
                     },
-                    "uuid": "305d730e-43c8-65ce-5733-588e6a9e4b4e"
+                    "uuid": "642795a0-1233-4ae1-3fc0-ffde6e4ab563"
                 }
             ],
             "severity": "error",
@@ -1417,12 +1393,12 @@
             "description": "Missing connection between items",
             "items": [
                 {
-                    "description": "Track [VREF] on In2.Cu, length 7.7071 mm",
+                    "description": "Track [VREF] on In2.Cu, length 12.1651 mm",
                     "pos": {
-                        "x": 97.42,
-                        "y": 113.8
+                        "x": 109.465,
+                        "y": 112.095
                     },
-                    "uuid": "5eb7f5e6-304f-eb7a-40a8-33264e5fae3a"
+                    "uuid": "26a0abc0-7f6b-ef1f-2578-89fe347adb23"
                 },
                 {
                     "description": "Pad 1 [VREF] of C_REF on F.Cu",

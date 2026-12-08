@@ -52,4 +52,4 @@ python mechanical/compact/check-cam-export.py /tmp/nema14-jst-plots --board /tmp
 
 The earlier two-sided routed checkpoint has its own explicit build switch. Its routing reports and dev.12 preview apply to that checkpoint. The hosted electrical release job also requires complete connectivity on the freshly generated single-sided board.
 
-The [optional motor-current return trial](../../experiments/shunt-placement-returns/README.md) connects all 88 ground terminals with both shunts at their original positions. It requires four selectively filled and planar-capped vias, including two under shunt paste.
+The [optional motor-current return trial](../../experiments/shunt-placement-returns/README.md) connects all 88 ground terminals with both shunts at their original positions and routes the three motor-driver SLEEP terminals. This trial has 40 of 70 complete nets. It requires four selectively filled and planar-capped vias, including two under shunt paste.
