@@ -1,6 +1,6 @@
 {
-  "board_sha256": "2dc912b62300835a5ba869cfbc429a90b612ad65542addf4deb986c80b83d62c",
-  "parent_board_sha256": "594555419ab10c323718f470f2c3e9defbc2388c6067f3bcc93baef0124b8300",
+  "board_sha256": "abea3d2cb2beb27fb6ca28d8039dd8f8eeec513af85cba007622c6d27921c15f",
+  "parent_board_sha256": "2dc912b62300835a5ba869cfbc429a90b612ad65542addf4deb986c80b83d62c",
   "previous_complete_nets": 50,
   "complete_nets": 50,
   "newly_connected_nets": [],
@@ -1096,5 +1096,64 @@
     "minimum_plotted_neck_mm": 0.449984,
     "branch_exposure_other_than_endpoint_openings_mm2": 0.0,
     "next_mask_opening_clearance_mm": 0.1531035004442614
+  },
+  "first_power_receptacle_feed": {
+    "terminal_group": [
+      "C_BULK.pin1",
+      "C_VCP.pin2",
+      "C_VM.pin1",
+      "D_PD.anode",
+      "D_TVS.pin2",
+      "J_PD.VBUS2",
+      "R_VM_H.pin1",
+      "U_DRV.VBB1",
+      "U_DRV.VBB2",
+      "U_PD.VBUS"
+    ],
+    "PD_VBUS_terminal_groups_before_after": [
+      4,
+      3
+    ],
+    "kicad_unconnected_before_after": [
+      77,
+      76
+    ],
+    "new_vias": 1,
+    "via_pad_drill_mm": [
+      0.45,
+      0.3
+    ],
+    "inner2_input_length_mm": 15.393896410635167,
+    "inner1_sensor_data_length_mm": 17.25227053308731,
+    "bottom_enable_length_increase_mm": 0.05966426895777488,
+    "new_via_artwork_mm": {
+      "F_Mask": {
+        "drill_edge_to_opening_mm": 0.157,
+        "pad_edge_to_opening_mm": 0.082
+      },
+      "F_Paste": {
+        "drill_edge_to_opening_mm": 0.375091,
+        "pad_edge_to_opening_mm": 0.300092
+      },
+      "B_Mask": {
+        "drill_edge_to_opening_mm": 1.153531,
+        "pad_edge_to_opening_mm": 1.078532
+      },
+      "B_Paste": {
+        "drill_edge_to_opening_mm": null,
+        "pad_edge_to_opening_mm": null
+      }
+    },
+    "minimum_plotted_input_copper_mm": 0.44996,
+    "minimum_plotted_sensor_copper_mm": 0.159995,
+    "reference": {
+      "inner1_ground_before_mm2": 835.5280732366182,
+      "inner1_ground_after_mm2": 827.3797036365329,
+      "removed_mm2": 8.148369600174481,
+      "minimum_gap_to_projected_critical_copper_mm": 1.085844746456995,
+      "nearest_net": "QSPI_SD2",
+      "nearest_trace": "compact_routed_trace_254"
+    },
+    "second_power_contact_connected": false
   }
 }
