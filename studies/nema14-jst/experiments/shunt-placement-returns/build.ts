@@ -11,19 +11,22 @@ import { trimUsbFrontSilkscreen } from "../../mechanical/compact/usb-front-silks
 import { runAllPlacementChecks } from "@tscircuit/checks"
 
 const output = process.argv[2]
-if (!output) throw Error("Provide a trial Circuit JSON output path")
+const fourFill = process.argv[3] === "--four-fill"
+if (!output || process.argv.length > 4 || (process.argv[3] && !fourFill))
+  throw Error("Provide an output path and optionally --four-fill")
 const hash = (value: string | Buffer) => createHash("sha256").update(value).digest("hex")
 type Track = ReviewedCopper["tracks"][number]
 type Via = ReviewedCopper["vias"][number]
 type Ring = ReviewedCopper["plane"][number]["outer"]
+type RingShift = { ring: number, start: number }
 type Delta = {
   baseCopperSha256: string
   trialBoardSha256: string
   boardDigest: string
   tracks: (number | Track)[]
   vias: (number | Via)[]
-  planeOuter: Ring | null
-  planeHoles: (number | Ring)[]
+  planeOuter: Ring | RingShift | null
+  planeHoles: (number | Ring | RingShift)[]
 }
 const delta: Delta = JSON.parse(readFileSync(new URL("./candidate.json", import.meta.url), "utf8"))
 const source = new URL("../../mechanical/compact/single-sided-routed-copper.ts", import.meta.url)
@@ -47,14 +50,37 @@ if (findings.length !== 2 || String(findings.map(e => e.message).sort()) !==
     String(["J_DATA", "J_PD"].map(name => "Component " + name + " extends outside board boundaries by 0.72mm. Try moving it 0.72mm down to fit within the board edge."))) {
   throw Error("Unexpected placement finding")
 }
-const saved: ReviewedCopper = activeCopper
-const plane = saved.plane[0]
-addReviewedCopper(board, {
-  inputDigest: delta.boardDigest,
-  tracks: restore(saved.tracks, delta.tracks),
-  vias: restore(saved.vias, delta.vias),
-  plane: [{ layer: "inner1", outer: delta.planeOuter ?? plane.outer, holes: restore(plane.holes, delta.planeHoles) }],
-})
+function restoreCopper(saved: ReviewedCopper, change: Delta): ReviewedCopper {
+  const plane = saved.plane[0]
+  const rings = [plane.outer, ...plane.holes]
+  function restoreRing(entry: Ring | RingShift): Ring {
+    if (Array.isArray(entry)) return entry
+    const ring = rings[entry.ring]
+    if (!ring || !Number.isInteger(entry.start) || entry.start < 0 || entry.start >= ring.length)
+      throw Error("Invalid ground boundary reference")
+    return [...ring.slice(entry.start), ...ring.slice(0, entry.start)]
+  }
+  return {
+    inputDigest: change.boardDigest,
+    tracks: restore(saved.tracks, change.tracks),
+    vias: restore(saved.vias, change.vias),
+    plane: [{
+      layer: "inner1",
+      outer: change.planeOuter ? restoreRing(change.planeOuter) : plane.outer,
+      holes: change.planeHoles.map(hole => typeof hole === "number" ? restoreRing({ ring: hole + 1, start: 0 }) : restoreRing(hole)),
+    }],
+  }
+}
+
+let copper = restoreCopper(activeCopper, delta)
+let expected = delta.trialBoardSha256
+if (fourFill) {
+  const alternative: Delta = JSON.parse(readFileSync(new URL("./four-fill/delta.json", import.meta.url), "utf8"))
+  if (alternative.baseCopperSha256 !== expected) throw Error("Incompatible four-fill route delta")
+  copper = restoreCopper(copper, alternative)
+  expected = alternative.trialBoardSha256
+}
+addReviewedCopper(board, copper)
 const serialized = JSON.stringify(board)
-if (hash(serialized) !== delta.trialBoardSha256) throw Error("Trial build differs from the board checked in CAM")
+if (hash(serialized) !== expected) throw Error("Trial build differs from the board checked in CAM")
 writeFileSync(output, serialized)

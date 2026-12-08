@@ -1,0 +1,268 @@
+{
+  "board_sha256": "372eb79e8808e7966d0a8eb85f9eb3ddc798678d0a17e368f9e665ede34551e8",
+  "placement_only": false,
+  "usb_return_path": {
+    "routed_traces": 4,
+    "segments": [
+      {
+        "trace": "compact_routed_trace_7",
+        "layer": "top",
+        "reference_layer": "inner1",
+        "full_width_ground_reference": true
+      },
+      {
+        "trace": "compact_routed_trace_8",
+        "layer": "top",
+        "reference_layer": "inner1",
+        "full_width_ground_reference": true
+      },
+      {
+        "trace": "compact_routed_trace_287",
+        "layer": "top",
+        "reference_layer": "inner1",
+        "full_width_ground_reference": true
+      },
+      {
+        "trace": "compact_routed_trace_287",
+        "layer": "top",
+        "reference_layer": "inner1",
+        "full_width_ground_reference": true
+      },
+      {
+        "trace": "compact_routed_trace_288",
+        "layer": "top",
+        "reference_layer": "inner1",
+        "full_width_ground_reference": true
+      }
+    ],
+    "uninterrupted_ground_reference_verified": true,
+    "differential_impedance_verified": false,
+    "limitation": "No fabricator dielectric stackup or impedance calculation is supplied. Empty copper is not a return-path pass."
+  },
+  "return_corridors": [
+    {
+      "source": "R_SA.pin2",
+      "source_pcb_port_id": "pcb_port_237",
+      "target": "U_DRV.EP",
+      "source_layer": "top",
+      "top_stub": [
+        [
+          8.889999999999999,
+          -5.411636
+        ],
+        [
+          8.947996800000002,
+          -5.5048737
+        ]
+      ],
+      "inner1_path": [
+        [
+          8.947996800000002,
+          -5.5048737
+        ],
+        [
+          6.839876200000025,
+          -9.429869799999887
+        ]
+      ],
+      "via_centers": [
+        [
+          8.947996800000002,
+          -5.5048737
+        ],
+        [
+          6.839876200000025,
+          -9.429869799999887
+        ]
+      ],
+      "reserved_width_mm": 0.6,
+      "via_pad_diameter_mm": 0.45,
+      "via_hole_diameter_mm": 0.3,
+      "path_length_mm": 4.565111621360998,
+      "locality_pass": true,
+      "engineering_length_target_mm": 5,
+      "source_layer_allowed": true,
+      "conflicts": [],
+      "corridor_geometry_pass": true,
+      "placement_corridor_pass": true,
+      "wide_ground_wire_segments_found": 4,
+      "routed_width_and_continuity_verified": true
+    },
+    {
+      "source": "R_SB.pin2",
+      "source_pcb_port_id": "pcb_port_239",
+      "target": "U_DRV.EP",
+      "source_layer": "top",
+      "top_stub": [
+        [
+          0.06663599999999992,
+          -9.28
+        ],
+        [
+          0.033398299999999936,
+          -9.4020032
+        ]
+      ],
+      "inner1_path": [
+        [
+          0.033398299999999936,
+          -9.4020032
+        ],
+        [
+          4.124876200000003,
+          -9.429869799999887
+        ]
+      ],
+      "via_centers": [
+        [
+          0.033398299999999936,
+          -9.4020032
+        ],
+        [
+          4.124876200000003,
+          -9.429869799999887
+        ]
+      ],
+      "reserved_width_mm": 0.6,
+      "via_pad_diameter_mm": 0.45,
+      "via_hole_diameter_mm": 0.3,
+      "path_length_mm": 4.21802249263004,
+      "locality_pass": true,
+      "engineering_length_target_mm": 5,
+      "source_layer_allowed": true,
+      "conflicts": [],
+      "corridor_geometry_pass": true,
+      "placement_corridor_pass": true,
+      "wide_ground_wire_segments_found": 4,
+      "routed_width_and_continuity_verified": true
+    }
+  ],
+  "return_corridor_screen_pass": true,
+  "bypass_ordering": [
+    {
+      "supply_pin": "VBB1",
+      "ceramic_distance_mm": 1.8988759999999987,
+      "bulk_distance_mm": 15.263931999999997,
+      "ceramic_closer_than_bulk": true
+    },
+    {
+      "supply_pin": "VBB2",
+      "ceramic_distance_mm": 4.9011559999999985,
+      "bulk_distance_mm": 18.266211999999996,
+      "ceramic_closer_than_bulk": true
+    }
+  ],
+  "bypass_ordering_pass": true,
+  "kelvin_pickups": [
+    {
+      "branch": "KELVIN_A_POS",
+      "source_pickup_port": "source_port_240",
+      "source_intent_starts_at_shunt": true,
+      "pickup_pad_ids": [
+        "pcb_smtpad_233"
+      ],
+      "routed_branch_traces": 0,
+      "routed_power_traces": 0,
+      "touches_actual_shunt_pad": false,
+      "shared_copper_outside_shunt_mm2": null,
+      "named_branch_overlap_measurement_available": false,
+      "pickup_geometry_pass": false,
+      "full_branch_continuity_verified": false,
+      "named_branch_continuity_verified": false,
+      "pad_cut_topology": {
+        "all_three_terminals_connected_before_cut": false,
+        "amplifier_connected_to_winding_without_shunt_pad": false,
+        "actual_shunt_pad_is_required_pickup": false,
+        "cut_layer": "top",
+        "method": "Remove actual SMT pad copper on its own layer; preserve physical barrels and split disconnected wire/pour pieces. Trace names are not used."
+      }
+    },
+    {
+      "branch": "KELVIN_A_NEG",
+      "source_pickup_port": "source_port_241",
+      "source_intent_starts_at_shunt": true,
+      "pickup_pad_ids": [
+        "pcb_smtpad_232"
+      ],
+      "routed_branch_traces": 0,
+      "routed_power_traces": 0,
+      "touches_actual_shunt_pad": false,
+      "shared_copper_outside_shunt_mm2": null,
+      "named_branch_overlap_measurement_available": false,
+      "pickup_geometry_pass": false,
+      "full_branch_continuity_verified": false,
+      "named_branch_continuity_verified": false,
+      "pad_cut_topology": {
+        "all_three_terminals_connected_before_cut": false,
+        "amplifier_connected_to_winding_without_shunt_pad": false,
+        "actual_shunt_pad_is_required_pickup": false,
+        "cut_layer": "top",
+        "method": "Remove actual SMT pad copper on its own layer; preserve physical barrels and split disconnected wire/pour pieces. Trace names are not used."
+      }
+    },
+    {
+      "branch": "KELVIN_B_POS",
+      "source_pickup_port": "source_port_256",
+      "source_intent_starts_at_shunt": true,
+      "pickup_pad_ids": [
+        "pcb_smtpad_249"
+      ],
+      "routed_branch_traces": 0,
+      "routed_power_traces": 0,
+      "touches_actual_shunt_pad": false,
+      "shared_copper_outside_shunt_mm2": null,
+      "named_branch_overlap_measurement_available": false,
+      "pickup_geometry_pass": false,
+      "full_branch_continuity_verified": false,
+      "named_branch_continuity_verified": false,
+      "pad_cut_topology": {
+        "all_three_terminals_connected_before_cut": false,
+        "amplifier_connected_to_winding_without_shunt_pad": false,
+        "actual_shunt_pad_is_required_pickup": false,
+        "cut_layer": "top",
+        "method": "Remove actual SMT pad copper on its own layer; preserve physical barrels and split disconnected wire/pour pieces. Trace names are not used."
+      }
+    },
+    {
+      "branch": "KELVIN_B_NEG",
+      "source_pickup_port": "source_port_257",
+      "source_intent_starts_at_shunt": true,
+      "pickup_pad_ids": [
+        "pcb_smtpad_248"
+      ],
+      "routed_branch_traces": 0,
+      "routed_power_traces": 0,
+      "touches_actual_shunt_pad": false,
+      "shared_copper_outside_shunt_mm2": null,
+      "named_branch_overlap_measurement_available": false,
+      "pickup_geometry_pass": false,
+      "full_branch_continuity_verified": false,
+      "named_branch_continuity_verified": false,
+      "pad_cut_topology": {
+        "all_three_terminals_connected_before_cut": false,
+        "amplifier_connected_to_winding_without_shunt_pad": false,
+        "actual_shunt_pad_is_required_pickup": false,
+        "cut_layer": "top",
+        "method": "Remove actual SMT pad copper on its own layer; preserve physical barrels and split disconnected wire/pour pieces. Trace names are not used."
+      }
+    }
+  ],
+  "sense_return_source_ground_pass": true,
+  "kelvin_source_intent_pass": true,
+  "routed_return_width_and_continuity_verified": true,
+  "routed_kelvin_full_continuity_verified": false,
+  "shared_copper_error_example": {
+    "shunt_ohms": 0.05,
+    "shared_ohms": 0.001,
+    "fractional_error": 0.02,
+    "current_A": 0.4,
+    "gain": 20,
+    "output_error_V": 0.008
+  },
+  "limits": [
+    "5 mm return length is an engineering placement target, not an Allegro numerical limit",
+    "Reserved top stubs, all-layer via barrels and inner1 strips must remain clear of unrelated future copper",
+    "Corridors are not actual vias or traces and do not prove width, physical continuity, return-plane integrity or thermal performance",
+    "Kelvin layer intersections screen shared winding copper, but full branch continuity requires independent routed connectivity"
+  ]
+}
