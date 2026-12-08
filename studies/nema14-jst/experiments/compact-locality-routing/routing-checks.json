@@ -1,6 +1,6 @@
 {
-  "board_sha256": "4b61b78a87b1b2009d3b5e84e19ac30ffc6be58c1024853b35f379c51c6c8b9e",
-  "parent_board_sha256": "5ea3ec8c1d56dcdae8b42a3585cf6fd3b21509b818dfb78b34d8011cbe87506c",
+  "board_sha256": "8af44719d54eb8ae435b0088b8fa4da1da985cd73cc06a9206ac90c2792cc92d",
+  "parent_board_sha256": "4b61b78a87b1b2009d3b5e84e19ac30ffc6be58c1024853b35f379c51c6c8b9e",
   "previous_complete_nets": 50,
   "complete_nets": 50,
   "newly_connected_nets": [],
@@ -1175,7 +1175,7 @@
       "method": "Pad and barrel centerline witnesses on drilled Gerber polygons. Vertical travel excluded from planar sums. Plane path is one demonstrated path, not a current or inductance measurement."
     },
     "after": {
-      "board_sha256": "4b61b78a87b1b2009d3b5e84e19ac30ffc6be58c1024853b35f379c51c6c8b9e",
+      "board_sha256": "8af44719d54eb8ae435b0088b8fa4da1da985cd73cc06a9206ac90c2792cc92d",
       "power_pad_center_distance_mm": 3.627897137992891,
       "ground_pad_center_distance_mm": 1.193621798487696,
       "supply_plotted_segments_mm": [
@@ -1612,6 +1612,166 @@
       "R_SA.pin2 and R_SB.pin2 dedicated 0.60 mm returns",
       "C_VREG_OUT ground return",
       "driver thermal/process qualification"
+    ]
+  },
+  "buck_output_and_buzzer_ground": {
+    "copper": [
+      {
+        "index": 55,
+        "net": "I_A_RAW",
+        "layer": "inner2",
+        "width_mm": 0.16,
+        "length_mm": 6.689553835217255,
+        "prior_length_mm": 6.608244850185225
+      },
+      {
+        "index": 97,
+        "net": "DATA_CC1",
+        "layer": "bottom",
+        "width_mm": 0.16,
+        "length_mm": 22.96517939139088,
+        "prior_length_mm": 22.90241375859932
+      },
+      {
+        "index": 320,
+        "net": "GND",
+        "layer": "top",
+        "width_mm": 0.45,
+        "length_mm": 0.7976064401114318,
+        "prior_length_mm": null
+      },
+      {
+        "index": 321,
+        "net": "GND",
+        "layer": "top",
+        "width_mm": 0.3,
+        "length_mm": 0.44630573816088237,
+        "prior_length_mm": null
+      }
+    ],
+    "vias": [
+      {
+        "position_mm": [
+          8.499875265527056,
+          -10.062606840111432
+        ],
+        "outer_mm": 0.45,
+        "hole_mm": 0.3,
+        "top_drill_to_mask_opening_mm": 0.2994797344729445,
+        "top_drill_to_paste_mm": 0.38432823447294423
+      },
+      {
+        "position_mm": [
+          -5.201035577387318,
+          5.711127238160882
+        ],
+        "outer_mm": 0.45,
+        "hole_mm": 0.3,
+        "top_drill_to_mask_opening_mm": 0.2261242737434257,
+        "top_drill_to_paste_mm": 0.2988077381608827
+      }
+    ],
+    "ground_groups_before_after": [
+      10,
+      8
+    ],
+    "kicad_unconnected_before_after": [
+      64,
+      62
+    ],
+    "wago_references": 106,
+    "wago_pin_groups": 380,
+    "witnesses": [
+      {
+        "source": "C_BUCK_OUT2.pin2",
+        "width": 0.45,
+        "points": [
+          [
+            8.499875265527056,
+            -9.2650004
+          ],
+          [
+            8.499875265527056,
+            -10.062606840111432
+          ]
+        ],
+        "new_via": true,
+        "via": [
+          8.499875265527056,
+          -10.062606840111432
+        ],
+        "length": 0.7976064401114318,
+        "replace": 55,
+        "replacement": [
+          [
+            8.584999999999877,
+            -10.995000000000022
+          ],
+          [
+            8.983585777312957,
+            -10.148493240817798
+          ],
+          [
+            8.914999999999875,
+            -4.395000000000056
+          ]
+        ]
+      },
+      {
+        "source": "Q_BUZZER.pin3",
+        "width": 0.3,
+        "points": [
+          [
+            -5.201035577387318,
+            5.2648215
+          ],
+          [
+            -5.201035577387318,
+            5.711127238160882
+          ]
+        ],
+        "new_via": true,
+        "via": [
+          -5.201035577387318,
+          5.711127238160882
+        ],
+        "length": 0.44630573816088237,
+        "replace": 97,
+        "replacement": [
+          [
+            11.115,
+            9.795
+          ],
+          [
+            2.873005695724655,
+            12.701154274077465
+          ],
+          [
+            2.5580056957246535,
+            12.946154274077465
+          ],
+          [
+            2.138005695724652,
+            13.051154274077465
+          ],
+          [
+            0.07300569572464344,
+            12.596154274077465
+          ],
+          [
+            -2.3769943042753665,
+            10.286154274077468
+          ],
+          [
+            -5.421994304275379,
+            4.231154274077472
+          ],
+          [
+            -6.21,
+            3.415
+          ]
+        ]
+      }
     ]
   }
 }

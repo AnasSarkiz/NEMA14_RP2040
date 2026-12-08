@@ -22,7 +22,7 @@ for net, group in {
         raise ValueError(f"The dedicated USB protection bypass has lost its {net} connection")
 
 for net, required in (
-    ("GND", {"U_DRV.EP", "U_DRV.GND", "U_DRV.GND18", "U_DRV.ROSC", "C_DRV_LOGIC.pin2", "TP_GND.pin1"}),
+    ("GND", {"U_DRV.EP", "U_DRV.GND", "U_DRV.GND18", "U_DRV.ROSC", "C_DRV_LOGIC.pin2", "TP_GND.pin1", "C_BUCK_OUT2.pin2", "Q_BUZZER.pin3"}),
     ("V3V3", {"U_MCU.IOVDD33", "C_IO33.pin1"}),
     ("V3V3", {"U_IB.REF1", "U_IB.VS"}),
 ):
