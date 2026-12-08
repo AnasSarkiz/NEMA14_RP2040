@@ -60,3 +60,10 @@ for net, terminals in {
         raise ValueError(f"Lost phase A sense pickup on {net}")
 if "STATUS_B_C" in islands:
     raise ValueError("Lost the status indicator connection")
+
+# The strap and both sensor-data branches must survive subsequent routing changes.
+ground_pins = {"U_TEMP.ADD0", "U_TEMP.GND", "C_TEMP.pin2", "U_MCU.GND"}
+if "GND" in islands and not any(ground_pins <= set(group) for group in islands["GND"]):
+    raise ValueError("Lost the temperature sensor address strap")
+if "TEMP_SDA" in islands:
+    raise ValueError("Lost temperature sensor data continuity")
