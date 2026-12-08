@@ -1,0 +1,518 @@
+{
+  "input_sha256": "7bc2be7527bb065c85d0bba874ac68f1664606d22a1ffdae9e56bcd658d844bc",
+  "exporter_version": "0.0.112",
+  "reader_version": "1.6.3",
+  "scope": "Terminal connectivity reconstructed from the polarity-composited four copper plots and distinct plated drill geometries. Aperture sampling does not qualify track impedance, current capacity, stencil thickness, assembly or a fabrication process.",
+  "outline_centerline_bounds_mm": [
+    -15.7,
+    -15.7,
+    15.7,
+    15.7
+  ],
+  "outline_pass": true,
+  "distinct_drills": {
+    "plated": 161,
+    "nonplated": 6
+  },
+  "drill_object_types": {
+    "plated": {
+      "Flash": 161,
+      "Line": 8
+    },
+    "nonplated": {
+      "Flash": 6
+    }
+  },
+  "drill_shape_or_position_mismatches": [],
+  "through_via_plots": {
+    "design_pad_min_mm": 0.45,
+    "circular_plated_drill_mm": 0.3,
+    "via_count": 153,
+    "matched_drills": 153,
+    "complete_nominal_rings_by_layer": {
+      "top": 153,
+      "inner1": 153,
+      "inner2": 153,
+      "bottom": 153
+    },
+    "errors": []
+  },
+  "usb_ground_reference": {
+    "method": "Projection onto drilled Gerber regions assigned exclusively to GND through the plated-hole graph, including connector holes. Internal signal layers have no specified reference. Length sums individual segments, including connector branches.",
+    "segments": 5,
+    "fully_covered_segments": 5,
+    "full_width_coverage_pass": true,
+    "total_centerline_mm": 5.974031582371499,
+    "unsupported_centerline_mm": 0.0,
+    "differential_impedance_verified": false,
+    "measurements": [
+      {
+        "trace": "compact_routed_trace_7",
+        "segment": 0,
+        "net": "USB_DP",
+        "layer": "top",
+        "reference_layer": "inner1",
+        "length_mm": 2.2981920000000002,
+        "unsupported_centerline_mm": 0.0,
+        "unsupported_area_mm2": 0.0,
+        "full_width_covered": true
+      },
+      {
+        "trace": "compact_routed_trace_8",
+        "segment": 0,
+        "net": "USB_DM",
+        "layer": "top",
+        "reference_layer": "inner1",
+        "length_mm": 2.2981920000000002,
+        "unsupported_centerline_mm": 0.0,
+        "unsupported_area_mm2": 0.0,
+        "full_width_covered": true
+      },
+      {
+        "trace": "compact_routed_trace_287",
+        "segment": 0,
+        "net": "MCU_DP",
+        "layer": "top",
+        "reference_layer": "inner1",
+        "length_mm": 0.25653069991718364,
+        "unsupported_centerline_mm": 0.0,
+        "unsupported_area_mm2": 0.0,
+        "full_width_covered": true
+      },
+      {
+        "trace": "compact_routed_trace_287",
+        "segment": 1,
+        "net": "MCU_DP",
+        "layer": "top",
+        "reference_layer": "inner1",
+        "length_mm": 0.5091168824543141,
+        "unsupported_centerline_mm": 0.0,
+        "unsupported_area_mm2": 0.0,
+        "full_width_covered": true
+      },
+      {
+        "trace": "compact_routed_trace_288",
+        "segment": 0,
+        "net": "MCU_DM",
+        "layer": "top",
+        "reference_layer": "inner1",
+        "length_mm": 0.6120000000000001,
+        "unsupported_centerline_mm": 0.0,
+        "unsupported_area_mm2": 0.0,
+        "full_width_covered": true
+      }
+    ]
+  },
+  "terminal_net_count": 70,
+  "unseen_source_nets": [],
+  "terminal_shorted_net_groups": [],
+  "open_nets_by_terminal_island_count": {
+    "PD_VBUS": 11,
+    "USB_DM": 4,
+    "USB_DP": 4,
+    "DATA_VBUS": 7,
+    "V3V3": 20,
+    "QSPI_SS": 2,
+    "QSPI_SD1": 2,
+    "QSPI_SD2": 2,
+    "QSPI_SCLK": 2,
+    "V1V1": 4,
+    "VM_SENSE": 2,
+    "XOUT": 2,
+    "XIN": 3,
+    "SLEEP": 2,
+    "DIR": 2,
+    "STEP": 2,
+    "XTAL_OUT": 3,
+    "LOGIC_IN": 3,
+    "SENSE2": 2,
+    "B_DRV_PLUS": 3,
+    "A_DRV_PLUS": 3,
+    "SENSE1": 2,
+    "A_MINUS": 2,
+    "VREF": 2,
+    "VCP": 2,
+    "B_MINUS": 2,
+    "A_PLUS": 3,
+    "I_A_RAW": 2,
+    "B_PLUS": 3,
+    "STATUS_B_K": 2,
+    "BUZZER_GATE": 3
+  },
+  "missing_pins": [],
+  "assigned_plotted_ports": 336,
+  "missing_endpoints": [],
+  "usb_esd_pad_connections": [
+    {
+      "net": "USB_DP",
+      "pins": [
+        "U_ESD.DP1",
+        "U_ESD.DP2"
+      ],
+      "same_layer_width_mm": 0.2,
+      "layer": "top"
+    },
+    {
+      "net": "USB_DM",
+      "pins": [
+        "U_ESD.DM1",
+        "U_ESD.DM2"
+      ],
+      "same_layer_width_mm": 0.2,
+      "layer": "top"
+    }
+  ],
+  "charge_pump_pad_connection": {
+    "net": "VCP",
+    "pins": [
+      "U_DRV.VCP",
+      "C_VCP.pin1"
+    ],
+    "same_layer_width_mm": null
+  },
+  "named_region_clearance_mm": 0.15,
+  "named_region_clearance_errors": [],
+  "regions_without_assigned_terminals": {
+    "top": 36,
+    "inner1": 0,
+    "inner2": 0,
+    "bottom": 2
+  },
+  "isolated_footprint_lands": [
+    "BZ1.pin3",
+    "J_DATA.SBU1",
+    "J_DATA.SBU2",
+    "J_MOTOR.MOUNT1",
+    "J_MOTOR.MOUNT2",
+    "J_PD.DM1",
+    "J_PD.DM2",
+    "J_PD.DP1",
+    "J_PD.DP2",
+    "J_PD.SBU1",
+    "J_PD.SBU2",
+    "U_DRV.NC20",
+    "U_DRV.NC25",
+    "U_DRV.NC7",
+    "U_ENCODER.OUT",
+    "U_ENCODER.PGO",
+    "U_IA.NC",
+    "U_IB.NC",
+    "U_MCU.GPIO0",
+    "U_MCU.GPIO1",
+    "U_MCU.GPIO11",
+    "U_MCU.GPIO12",
+    "U_MCU.GPIO13",
+    "U_MCU.GPIO14",
+    "U_MCU.GPIO15",
+    "U_MCU.GPIO17",
+    "U_MCU.GPIO18",
+    "U_MCU.GPIO19",
+    "U_MCU.GPIO20",
+    "U_MCU.GPIO21",
+    "U_MCU.GPIO22",
+    "U_MCU.GPIO23",
+    "U_MCU.GPIO24",
+    "U_PD.CFG2",
+    "U_PD.CFG3",
+    "U_PD.DM",
+    "U_PD.DP",
+    "U_TEMP.ALERT"
+  ],
+  "isolated_pad_errors": [],
+  "minimum_isolated_pad_gap": {
+    "gap_mm": 0.15220038976135253,
+    "layer": "top",
+    "pin": "U_PD.CFG2"
+  },
+  "unreviewed_reader_warnings": [],
+  "split_pins": [],
+  "lands_below_99_percent_plot_coverage": [],
+  "surfaces": {
+    "top": {
+      "stencil_and_mask_screen": {
+        "mask_openings": 365,
+        "multi_land_mask_openings": [],
+        "closest_mask_web_within_0_20_mm": {
+          "gap_mm": 0.199619,
+          "lands": [
+            [
+              "U_FLASH.IO2"
+            ],
+            [
+              "U_FLASH.GND"
+            ]
+          ]
+        },
+        "web_pairs_below_mm": {
+          "0.10": 0,
+          "0.13": 0,
+          "0.20": 30
+        },
+        "paste_openings": 355,
+        "limiting_paste_lands": [
+          "Q_BUZZER.pin1"
+        ],
+        "maximum_nominal_foil_mm_at_0_66": 0.081588,
+        "foil_thickness_mm": {
+          "0.08": {
+            "minimum_area_ratio": 0.673097,
+            "below_0_66": 0,
+            "by_component": {}
+          },
+          "0.10": {
+            "minimum_area_ratio": 0.538478,
+            "below_0_66": 64,
+            "by_component": {
+              "Q_BUZZER": 2,
+              "Q_STATUS_B": 2,
+              "Q_STATUS_G": 2,
+              "Q_STATUS_R": 2,
+              "U_MCU": 56
+            }
+          },
+          "0.12": {
+            "minimum_area_ratio": 0.448732,
+            "below_0_66": 78,
+            "by_component": {
+              "Q_BUZZER": 2,
+              "Q_STATUS_B": 2,
+              "Q_STATUS_G": 2,
+              "Q_STATUS_R": 2,
+              "U_FLASH": 8,
+              "U_MCU": 56,
+              "U_TEMP": 6
+            }
+          }
+        }
+      },
+      "open_lands_checked": 359,
+      "insufficient_mask_coverage": [],
+      "via_drills_exposed_by_mask": [
+        "compact_routed_via_141",
+        "compact_routed_via_142",
+        "compact_routed_via_143",
+        "compact_routed_via_144"
+      ],
+      "declared_paste_apertures": 355,
+      "native_minus_plotted_paste_mm2": 4e-05,
+      "plotted_minus_native_paste_mm2": 7.2e-05,
+      "probes_with_paste": [],
+      "dnp_lands_with_paste": {},
+      "fitted_lands_without_paste": {},
+      "warnings": {
+        "Paste": [
+          "Unknown statement found: \"LR0\", ignoring.",
+          "Unknown statement found: \"LR180\", ignoring."
+        ]
+      }
+    },
+    "bottom": {
+      "stencil_and_mask_screen": {
+        "mask_openings": 29,
+        "multi_land_mask_openings": [],
+        "closest_mask_web_within_0_20_mm": null,
+        "web_pairs_below_mm": {
+          "0.10": 0,
+          "0.13": 0,
+          "0.20": 0
+        },
+        "paste_openings": 0,
+        "limiting_paste_lands": [],
+        "maximum_nominal_foil_mm_at_0_66": null,
+        "foil_thickness_mm": {}
+      },
+      "open_lands_checked": 23,
+      "insufficient_mask_coverage": [],
+      "via_drills_exposed_by_mask": [],
+      "declared_paste_apertures": 0,
+      "native_minus_plotted_paste_mm2": 0.0,
+      "plotted_minus_native_paste_mm2": 0.0,
+      "probes_with_paste": [],
+      "dnp_lands_with_paste": {},
+      "fitted_lands_without_paste": {},
+      "warnings": {}
+    }
+  },
+  "silkscreen_coverage": {
+    "top": {
+      "protected_marks": {},
+      "ink_over_exposed_copper_mm2": 0.0,
+      "ink_outside_outline_mm2": 0.0,
+      "affected_lands": [],
+      "pass": true
+    },
+    "bottom": {
+      "protected_marks": {
+        "TP_3V3": {
+          "plotted_fraction": 1.0,
+          "mask_opening_overlap_mm2": 0.0,
+          "edge_overhang_mm2": 0.0,
+          "pass": true
+        },
+        "TP_GND": {
+          "plotted_fraction": 1.0,
+          "mask_opening_overlap_mm2": 0.0,
+          "edge_overhang_mm2": 0.0,
+          "pass": true
+        },
+        "TP_SWCLK": {
+          "plotted_fraction": 1.0,
+          "mask_opening_overlap_mm2": 0.0,
+          "edge_overhang_mm2": 0.0,
+          "pass": true
+        },
+        "TP_SWDIO": {
+          "plotted_fraction": 1.0,
+          "mask_opening_overlap_mm2": 0.0,
+          "edge_overhang_mm2": 0.0,
+          "pass": true
+        },
+        "TP_RUN": {
+          "plotted_fraction": 1.0,
+          "mask_opening_overlap_mm2": 0.0,
+          "edge_overhang_mm2": 0.0,
+          "pass": true
+        },
+        "TP_BOOT": {
+          "plotted_fraction": 1.0,
+          "mask_opening_overlap_mm2": 0.0,
+          "edge_overhang_mm2": 0.0,
+          "pass": true
+        },
+        "TP_BOOT_GND": {
+          "plotted_fraction": 1.0,
+          "mask_opening_overlap_mm2": 0.0,
+          "edge_overhang_mm2": 0.0,
+          "pass": true
+        },
+        "square ts": {
+          "plotted_fraction": 1.0,
+          "mask_opening_overlap_mm2": 0.0,
+          "edge_overhang_mm2": 0.0,
+          "pass": true
+        }
+      },
+      "ink_over_exposed_copper_mm2": 0.0,
+      "ink_outside_outline_mm2": 0.0,
+      "affected_lands": [],
+      "pass": true
+    }
+  },
+  "unsupported_paste_rotations": [],
+  "reader_warnings": {
+    "drill-L1-L4.drl": [
+      "G90 header statement found after end of header"
+    ],
+    "drill_npth.drl": [
+      "G90 header statement found after end of header"
+    ],
+    "F_Cu.gbr": [],
+    "In1_Cu.gbr": [],
+    "In2_Cu.gbr": [],
+    "B_Cu.gbr": [],
+    "Edge_Cuts.gbr": [],
+    "F_SilkScreen.gbr": [],
+    "B_SilkScreen.gbr": []
+  },
+  "usb_esd_minimum_connection_width_mm": 0.16,
+  "usb_esd_narrow_connections": [],
+  "disconnected_reference_groups": [],
+  "cam_checks_pass": false,
+  "driver_ground_connections": [
+    {
+      "net": "GND",
+      "pins": [
+        "U_DRV.EP",
+        "U_DRV.GND"
+      ],
+      "same_layer_width_mm": 0.28001,
+      "layer": "top"
+    },
+    {
+      "net": "GND",
+      "pins": [
+        "U_DRV.EP",
+        "U_DRV.GND18"
+      ],
+      "same_layer_width_mm": 0.28001,
+      "layer": "top"
+    },
+    {
+      "net": "GND",
+      "pins": [
+        "U_DRV.EP",
+        "U_DRV.ROSC"
+      ],
+      "same_layer_width_mm": 0.272036,
+      "layer": "top"
+    },
+    {
+      "net": "GND",
+      "pins": [
+        "U_DRV.EP",
+        "C_DRV_LOGIC.pin2"
+      ],
+      "same_layer_width_mm": 0.265397,
+      "layer": "top"
+    }
+  ],
+  "buck_input_connection": {
+    "net": "LOGIC_IN",
+    "pins": [
+      "U_BUCK.VIN",
+      "C_BUCK_IN.pin1"
+    ],
+    "same_layer_width_mm": 0.299997,
+    "layer": "top"
+  },
+  "core_supply_connections": [
+    {
+      "net": "V1V1",
+      "pins": [
+        "U_MCU.DVDD50",
+        "U_MCU.VREG_OUT"
+      ],
+      "same_layer_width_mm": 0.2,
+      "layer": "top"
+    },
+    {
+      "net": "V1V1",
+      "pins": [
+        "U_MCU.DVDD50",
+        "C_DV50.pin1"
+      ],
+      "same_layer_width_mm": 0.175906,
+      "layer": "top"
+    }
+  ],
+  "buck_surface_connections": [
+    {
+      "net": "BUCK_BST",
+      "pins": [
+        "U_BUCK.BST",
+        "C_BOOTSTRAP.pin1"
+      ],
+      "same_layer_width_mm": 0.22491,
+      "layer": "top"
+    },
+    {
+      "net": "BUCK_SW",
+      "pins": [
+        "U_BUCK.SW",
+        "C_BOOTSTRAP.pin2"
+      ],
+      "same_layer_width_mm": 0.224976,
+      "layer": "top"
+    },
+    {
+      "net": "BUCK_SW",
+      "pins": [
+        "U_BUCK.SW",
+        "L_BUCK.pin1"
+      ],
+      "same_layer_width_mm": 0.549985,
+      "layer": "top"
+    }
+  ],
+  "manufacturing_qualified": false
+}
