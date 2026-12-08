@@ -57,6 +57,14 @@ jobs:
           bun run compact:regulator-filter "$board"
           python scripts/inspect-copper.py "$board" "$report" --development-clearance --preserve-joins "$trial/verified-terminal-groups.json"
           python experiments/compact-locality-routing/check-snapshot.py "$board" "$report" "$trial/review.json"
+      - name: Verify the phase-A current return on the compact board
+        run: |
+          trial=experiments/shunt-return-routing
+          board="$RUNNER_TEMP/shunt-return.json"
+          report="$RUNNER_TEMP/shunt-return-native.json"
+          bun run compact:shunt-return "$board"
+          python scripts/inspect-copper.py "$board" "$report" --development-clearance --preserve-joins "$trial/verified-terminal-groups.json"
+          python experiments/compact-locality-routing/check-snapshot.py "$board" "$report" "$trial/review.json"
       - name: Check the single-sided placement and motor-sense routing option
         run: |
           trial=experiments/compact-locality-routing
