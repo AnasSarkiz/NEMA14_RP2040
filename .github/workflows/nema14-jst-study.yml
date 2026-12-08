@@ -84,7 +84,7 @@ jobs:
       - name: Plot and read back the single-sided candidate
         run: |
           python mechanical/compact/test-single-sided-stencil.py
-          python mechanical/compact/check-cam-export.py "$RUNNER_TEMP/single-sided-plots" --board "$RUNNER_TEMP/single-sided.circuit.json" --report-only --require-clean-silkscreen --preserve-joins mechanical/compact/single-sided-connected.json
+          python mechanical/compact/check-cam-export.py "$RUNNER_TEMP/single-sided-plots" --board "$RUNNER_TEMP/single-sided.circuit.json" --report-only --require-clean-silkscreen --preserve-joins mechanical/compact/single-sided-routed-groups.json --measure-single-sided-power
           cp "$RUNNER_TEMP/single-sided-plots/cam-readback.json" "$RUNNER_TEMP/single-sided-cam.json"
       - name: Save the single-sided board and measured plots
         uses: actions/upload-artifact@v4
@@ -189,7 +189,7 @@ jobs:
         run: python scripts/check-critical-paths.py "$RUNNER_TEMP/single-sided/single-sided.circuit.json" "$RUNNER_TEMP/single-sided-critical.json" --routed
       - name: Require full continuity and clearance on the single-sided production candidate
         if: ${{ !cancelled() }}
-        run: python scripts/inspect-copper.py "$RUNNER_TEMP/single-sided/single-sided.circuit.json" "$RUNNER_TEMP/single-sided-copper.json"
+        run: python scripts/inspect-copper.py "$RUNNER_TEMP/single-sided/single-sided.circuit.json" "$RUNNER_TEMP/single-sided-copper.json" --preserve-joins mechanical/compact/single-sided-routed-groups.json
       - name: Require every assigned terminal, full copper continuity and zero shorts
         run: |
           python - <<'PY'

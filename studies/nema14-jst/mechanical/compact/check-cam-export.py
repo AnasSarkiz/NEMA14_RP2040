@@ -35,6 +35,10 @@ parser.add_argument("--require-clean-silkscreen", action="store_true", help="Rej
 parser.add_argument("--preserve-joins", type=Path, help="Fail if plotted copper disconnects a reference terminal group")
 parser.add_argument("--board", type=Path, default=Path("mechanical/compact/board.circuit.json"),
                     help="Freshly built compact Circuit JSON to plot and measure")
+parser.add_argument(
+    "--measure-single-sided-power", action="store_true",
+    help="Measure plotted widths on the compact board's RP2040 core supply and buck surface connections",
+)
 args = parser.parse_args()
 plot_dir = args.output_directory.resolve()
 plot_dir.mkdir(parents=True, exist_ok=False)
@@ -634,6 +638,16 @@ report["cam_checks_pass"] = not lost_groups and not any(
 )
 protected_marks_pass = all(mark["pass"] for mark in printed_legends["bottom"]["protected_marks"].values())
 report["cam_checks_pass"] = report["cam_checks_pass"] and protected_marks_pass
+if args.measure_single_sided_power:
+    report["core_supply_connections"] = [
+        surface_pad_neck("V1V1", "U_MCU.DVDD50", pin)
+        for pin in ("U_MCU.VREG_OUT", "C_DV50.pin1")
+    ]
+    report["buck_surface_connections"] = [
+        surface_pad_neck("BUCK_BST", "U_BUCK.BST", "C_BOOTSTRAP.pin1"),
+        surface_pad_neck("BUCK_SW", "U_BUCK.SW", "C_BOOTSTRAP.pin2"),
+        surface_pad_neck("BUCK_SW", "U_BUCK.SW", "L_BUCK.pin1"),
+    ]
 report["manufacturing_qualified"] = False
 (plot_dir / "cam-readback.json").write_text(json.dumps(report, indent=2) + "\n")
 print(

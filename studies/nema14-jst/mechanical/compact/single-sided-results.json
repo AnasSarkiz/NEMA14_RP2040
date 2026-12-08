@@ -49,16 +49,17 @@
     "J_PD"
   ],
   "native_copper": {
-    "pcb_traces": 235,
-    "pcb_vias": 121,
+    "pcb_traces": 263,
+    "pcb_vias": 135,
     "geometric_clearance_pass": true,
     "endpoint_coverage_pass": true,
-    "input_sha256": "48c127dc1e9ac7a642f34029a1e337cbda431498002f43775e148f60c8648add"
+    "input_sha256": "2691423c36deca4b8768e2526916354b4802b84d7c8a1193d255a9ec8b35321a",
+    "full_board_connectivity_pass": false
   },
   "shorts": 0,
   "clearance_violations": 0,
-  "open_nets": 38,
-  "kicad_unconnected_items": 111,
+  "open_nets": 35,
+  "kicad_unconnected_items": 97,
   "kicad_violations_by_type": {
     "lib_footprint_issues": 116
   },
@@ -69,26 +70,26 @@
   "continuous_connector_sweeps_clear": 37,
   "bulk_capacitor_to_roof_mm": 0.799,
   "via_pad_mm_counts": {
-    "0.6": 82,
-    "0.45": 39
+    "0.6": 86,
+    "0.45": 49
   },
   "via_drill_mm": 0.3,
-  "ground_terminal_islands": 14,
+  "ground_terminal_islands": 13,
   "gerber": {
-    "open_nets": 38,
+    "open_nets": 35,
     "shorted_groups": [],
     "clearance_errors": [],
     "drill_mismatches": [],
     "through_via_plots": {
       "design_pad_min_mm": 0.45,
       "circular_plated_drill_mm": 0.3,
-      "via_count": 121,
-      "matched_drills": 121,
+      "via_count": 135,
+      "matched_drills": 135,
       "complete_nominal_rings_by_layer": {
-        "top": 121,
-        "inner1": 121,
-        "inner2": 121,
-        "bottom": 121
+        "top": 135,
+        "inner1": 135,
+        "inner2": 135,
+        "bottom": 135
       },
       "errors": []
     },
@@ -105,7 +106,9 @@
         "fitted_lands_without_paste": {},
         "dnp_lands_with_paste": {}
       }
-    }
+    },
+    "cam_checks_pass": false,
+    "manufacturing_qualified": false
   },
   "electrical_locality_failures": [
     {
@@ -257,7 +260,7 @@
       "pass": true
     }
   ],
-  "inner1_ground_mm2": 846.214919,
+  "inner1_ground_mm2": 833.018719,
   "bottom_probe_connectivity": {
     "complete_nets": [
       "BOOT_PAD",
@@ -267,9 +270,23 @@
     ],
     "partial_supply_groups": {
       "V3V3": [
+        "C_ADC.pin1",
+        "C_BUCK_OUT1.pin1",
+        "C_BUCK_OUT2.pin1",
+        "C_ENCODER_BULK.pin1",
         "C_FLASH.pin1",
+        "C_IO1.pin1",
+        "C_VREG_IN.pin1",
+        "D_BUZZER.cathode",
+        "L_BUCK.pin2",
+        "R_TEMP_SCL.pin2",
         "TP_3V3.pin1",
-        "U_FLASH.VCC"
+        "U_ENCODER.VDD3V3",
+        "U_ENCODER.VDD5V",
+        "U_FLASH.VCC",
+        "U_MCU.ADC_AVDD",
+        "U_MCU.IOVDD42",
+        "U_MCU.VREG_IN"
       ],
       "GND": {
         "probes": [
@@ -285,88 +302,62 @@
     }
   },
   "current_routing_changes": {
-    "new_complete_nets": [
-      "DATA_CC1",
-      "TEMP_SDA",
-      "DATA_PRESENT",
-      "I_B_ADC",
-      "PD_CFG"
-    ],
-    "buck_input_pin_distance_mm": 3.952497,
-    "new_direct_top_connections": [
-      "GND C_IA.pin2 U_IA.GND 0.28 2.6269",
-      "I_B_ADC C_IADC_B.pin1 U_MCU.GPIO27 0.16 2.753",
-      "V3V3 C_IO22.pin1 U_MCU.IOVDD22 0.22 1.3081",
-      "V3V3 C_ADC.pin1 U_MCU.ADC_AVDD 0.28 2.5661",
-      "V3V3 C_VREG_IN.pin1 U_MCU.VREG_IN 0.22 3.615",
-      "V3V3 C_DRV_LOGIC.pin1 U_DRV.VDD 0.28 1.3415",
-      "V3V3 C_BUCK_OUT1.pin1 L_BUCK.pin2 0.45 3.2924",
-      "V3V3 C_FLASH.pin1 U_FLASH.VCC 0.28 1.7638"
-    ],
-    "new_ground_stitches": [
-      "ground J_PD.GND1 0.45 4.277 existing via",
-      "ground J_PD.GND2 0.45 2.754 new via",
-      "ground C_VM_SENSE.pin2 0.2 4.126 existing via",
-      "ground C_VREG.pin2 0.2 3.694 new via",
-      "ground U_IA.REF2 0.2 2.638 new via",
-      "ground R_REF_L.pin2 0.2 2.466 existing via",
-      "ground C_REF.pin2 0.2 3.059 existing via",
-      "ground D_PWR.cathode 0.2 3.965 existing via",
-      "ground C_ESD.pin2 0.2 1.672 existing via"
-    ],
-    "supply_branches": {
-      "top_3v3_traces_added": 15,
-      "width_mm": 0.25,
-      "terminal_groups_before": 46,
-      "terminal_groups_after": 31,
-      "buck_vin_enable_width_mm": 0.45,
-      "logic_in_terminal_groups_before": 5,
-      "logic_in_terminal_groups_after": 4
-    },
-    "ground_branches": {
-      "previous_ground_terminal_groups": 18,
-      "current_ground_terminal_groups": 14,
-      "existing_plane_via_from": "U_MCU.TESTEN",
-      "new_shared_plane_via_at_mm": [
-        -6.825,
-        4.425
-      ],
-      "new_shared_plane_via_from": [
-        "C_IO10.pin2",
-        "C_IO22.pin2",
-        "C_DV23.pin2"
-      ],
-      "branch_width_mm": 0.2
-    },
-    "bootstrap": {
-      "placement_mm": {
-        "C_IO42.pin1 to U_MCU.IOVDD42": {
-          "actual_mm": 3.205109,
-          "limit_mm": 3.5
-        },
-        "C_BOOTSTRAP.pin1 to U_BUCK.BST": {
-          "actual_mm": 2.414935,
-          "limit_mm": 3
-        },
-        "C_BOOTSTRAP.pin2 to U_BUCK.SW": {
-          "actual_mm": 2.305207,
-          "limit_mm": 4
-        }
+    "core_supply_connections": [
+      {
+        "net": "V1V1",
+        "pins": [
+          "U_MCU.DVDD50",
+          "U_MCU.VREG_OUT"
+        ],
+        "same_layer_width_mm": 0.2,
+        "layer": "top"
       },
-      "net_branches": {
-        "BUCK_BST": {
-          "width_mm": 0.23,
-          "length_mm": 0.9338094023943005,
-          "layer": "top"
-        },
-        "BUCK_SW": {
-          "width_mm": 0.23,
-          "length_mm": 0.8637129152675679,
-          "layer": "top"
-        }
+      {
+        "net": "V1V1",
+        "pins": [
+          "U_MCU.DVDD50",
+          "C_DV50.pin1"
+        ],
+        "same_layer_width_mm": 0.175906,
+        "layer": "top"
+      }
+    ],
+    "buck_surface_connections": [
+      {
+        "net": "BUCK_BST",
+        "pins": [
+          "U_BUCK.BST",
+          "C_BOOTSTRAP.pin1"
+        ],
+        "same_layer_width_mm": 0.22491,
+        "layer": "top"
       },
-      "switch_to_inductor_connected": false
-    }
+      {
+        "net": "BUCK_SW",
+        "pins": [
+          "U_BUCK.SW",
+          "C_BOOTSTRAP.pin2"
+        ],
+        "same_layer_width_mm": 0.224976,
+        "layer": "top"
+      },
+      {
+        "net": "BUCK_SW",
+        "pins": [
+          "U_BUCK.SW",
+          "L_BUCK.pin1"
+        ],
+        "same_layer_width_mm": 0.549985,
+        "layer": "top"
+      }
+    ],
+    "remaining_rail_groups": {
+      "V1V1": 4,
+      "GND": 13,
+      "V3V3": 23
+    },
+    "encoder_supply_group_members": 17,
+    "encoder_ground_group_members": 76
   },
   "assembly_positions": {
     "fitted_top": 96,
