@@ -17,13 +17,16 @@ def main():
     parser.add_argument("destination", type=Path)
     parser.add_argument("--control", type=Path, help="Exact control Circuit JSON, required to reconstruct a board")
     args = parser.parse_args()
-    summary = json.loads((HERE / "results.json").read_bytes())
-    archive_name = "routing-evidence.zip"
-    if args.case not in summary["evidence"] and args.case not in summary["runs"]:
-        summary = json.loads((HERE / "continued-results.json").read_bytes())
-        if args.case not in summary["evidence"]:
-            parser.error(f"Unknown measured case {args.case}")
-        archive_name = "continued-routing.zip"
+    for index_name, archive_name in (
+        ("results.json", "routing-evidence.zip"),
+        ("continued-results.json", "continued-routing.zip"),
+        ("repair-results.json", "repaired-routing.zip"),
+    ):
+        summary = json.loads((HERE / index_name).read_bytes())
+        if args.case in summary["evidence"] or (index_name == "results.json" and args.case in summary["runs"]):
+            break
+    else:
+        parser.error(f"Unknown replay case {args.case}")
     with ZipFile(HERE / archive_name) as archive:
         manifest = json.loads(archive.read("manifest.json"))
         def verified(name):
