@@ -6,7 +6,9 @@ The compact 31.4 mm board has all 96 fitted components on top. Its underside con
 
 ## Routed development board
 
-The source changes 86 top-side placements relative to the previous layout. Native pad measurements pass all 59 electrical distance targets. Independent native and Gerber geometry agree on **46 of 70 connected nets**, zero electrical shorts and zero copper clearance violations. The 146 plated vias have 0.30 mm drills and pads of at least 0.45 mm. All 584 annular rings were found across four copper layers. KiCad reports 102 unconnected items after refill and 116 library warnings. Nine conflicting top footprint outlines were retained on the assembly drawing. Both plotted legend layers pass.
+The source changes 86 top-side placements relative to the previous layout. Native pad measurements pass all 59 electrical distance targets. Independent native and Gerber geometry agree on **46 of 70 connected nets**, zero electrical shorts and zero copper clearance violations. The 146 plated vias have 0.30 mm drills and pads of at least 0.45 mm. All 584 annular rings were found across four copper layers. KiCad reports 96 unconnected items after refill and 116 library warnings. Nine conflicting top footprint outlines were retained on the assembly drawing. Both plotted legend layers pass.
+
+Six additional 0.30 mm top traces merge six previously separate 3.3 V supply groups, taking the rail from 43 groups to 37. Native geometry and Gerber readback agree, and KiCad reports six fewer unconnected items after refill. These joins use no new vias. The full rail still needs routing and voltage-drop verification.
 
 The RP2040 QSPI_SD2 connection to flash now measures 15.210 mm on top and inner2. The previous chip-select and buzzer terminal groups remain connected after relocating their copper. Gerber readback shows full-width inner1 ground along SD2 outside a 0.50 mm radius around each of its two through vias. Inside those two regions, 1.482 mm of trace centerline projects beyond the ground copper. QSPI_SD0 remains open, and bus timing and return behavior at the vias still require verification.
 

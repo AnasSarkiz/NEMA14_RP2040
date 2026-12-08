@@ -1,11 +1,9 @@
 {
-  "board_sha256": "18fdd312608aec0f49b9ebcd9979f88048ae03c603acab493c890079b1ec7bb9",
-  "parent_board_sha256": "42fd554acbce917974163a5fce85444f7f5eff0749b4425080ef0c185324da11",
-  "previous_complete_nets": 45,
+  "board_sha256": "c212b28405b6cd18064034c53d5ca1e7e0bf1e74d4c32531e871bee56c101c6c",
+  "parent_board_sha256": "18fdd312608aec0f49b9ebcd9979f88048ae03c603acab493c890079b1ec7bb9",
+  "previous_complete_nets": 46,
   "complete_nets": 46,
-  "newly_connected_nets": [
-    "QSPI_SD2"
-  ],
+  "newly_connected_nets": [],
   "previous_terminal_groups_split": 0,
   "largest_ground_terminal_group_before_after": [
     69,
@@ -211,5 +209,62 @@
       }
     },
     "timing_verified": false
+  },
+  "six_top_supply_connections": {
+    "net": "V3V3",
+    "terminal_groups_before_after": [
+      43,
+      37
+    ],
+    "kicad_unconnected_items_before_after": [
+      102,
+      96
+    ],
+    "tracks": [
+      {
+        "layer": "top",
+        "width_mm": 0.3,
+        "length_mm": 0.32,
+        "from": "U_MCU.IOVDD49",
+        "to": "U_MCU.USB_VDD"
+      },
+      {
+        "layer": "top",
+        "width_mm": 0.3,
+        "length_mm": 0.56,
+        "from": "existing V3V3 copper",
+        "to": "C_ENCODER.pin1"
+      },
+      {
+        "layer": "top",
+        "width_mm": 0.3,
+        "length_mm": 0.68,
+        "from": "R_PG.pin1",
+        "to": "C_IO10.pin1"
+      },
+      {
+        "layer": "top",
+        "width_mm": 0.3,
+        "length_mm": 0.68,
+        "from": "C_BUCK_OUT1.pin1",
+        "to": "R_REF_H.pin1"
+      },
+      {
+        "layer": "top",
+        "width_mm": 0.3,
+        "length_mm": 1.962433,
+        "from": "existing V3V3 copper",
+        "to": "existing V3V3 copper"
+      },
+      {
+        "layer": "top",
+        "width_mm": 0.3,
+        "length_mm": 3.419654,
+        "from": "C_ADC.pin1",
+        "to": "R_TEMP_SCL.pin2"
+      }
+    ],
+    "vias_added": 0,
+    "supply_drop_verified": false
   }
 }
