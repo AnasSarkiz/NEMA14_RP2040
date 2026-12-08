@@ -1,6 +1,6 @@
 {
-  "board_sha256": "13ae2102111ba4c461a9854f7dfaa84c345e1bdd6aff268931f24164ba97f551",
-  "parent_board_sha256": "a0c776550aa31fa71e5aabad92672d59b096627bf8f70ce615d1ecc5d4fa20db",
+  "board_sha256": "bcc2fe5d56d3be7562cd507b11ecc1b7af83c9d80aba04617bd519986b62ae3a",
+  "parent_board_sha256": "13ae2102111ba4c461a9854f7dfaa84c345e1bdd6aff268931f24164ba97f551",
   "previous_complete_nets": 50,
   "complete_nets": 50,
   "newly_connected_nets": [],
@@ -904,5 +904,140 @@
       "inner2_SENSE2_width_mm": 0.449971
     },
     "power_inlet_and_motor_bypass_connected": false
+  },
+  "motor_bypass": {
+    "terminal_group": [
+      "C_VM.pin1",
+      "U_DRV.VBB1",
+      "U_DRV.VBB2",
+      "C_VCP.pin2"
+    ],
+    "power_inlet_connected": false,
+    "PD_VBUS_terminal_groups_before_after": [
+      7,
+      6
+    ],
+    "kicad_unconnected_before_after": [
+      80,
+      79
+    ],
+    "new_via": {
+      "pad_drill_mm": [
+        0.45,
+        0.3
+      ],
+      "at_mm": [
+        -0.11415756698467919,
+        -11.83422266616234
+      ]
+    },
+    "top_length_mm": 0.4858212541059671,
+    "bottom_length_mm": 2.689712578521454,
+    "widths_and_openings_mm": {
+      "motor-decoupling": {
+        "F_Mask": {
+          "drill_edge_to_opening_mm": 0.228717,
+          "pad_edge_to_opening_mm": 0.153718
+        },
+        "F_Paste": {
+          "drill_edge_to_opening_mm": 0.334551,
+          "pad_edge_to_opening_mm": 0.259552
+        },
+        "B_Mask": {
+          "drill_edge_to_opening_mm": 1.749979,
+          "pad_edge_to_opening_mm": 1.674979
+        },
+        "B_Paste": {
+          "drill_edge_to_opening_mm": null,
+          "pad_edge_to_opening_mm": null
+        }
+      },
+      "VBB2": {
+        "F_Mask": {
+          "drill_edge_to_opening_mm": 0.248,
+          "pad_edge_to_opening_mm": 0.173
+        },
+        "F_Paste": {
+          "drill_edge_to_opening_mm": 0.248,
+          "pad_edge_to_opening_mm": 0.173
+        },
+        "B_Mask": {
+          "drill_edge_to_opening_mm": 0.243228,
+          "pad_edge_to_opening_mm": 0.168229
+        },
+        "B_Paste": {
+          "drill_edge_to_opening_mm": null,
+          "pad_edge_to_opening_mm": null
+        }
+      },
+      "VBB1": {
+        "F_Mask": {
+          "drill_edge_to_opening_mm": 0.157,
+          "pad_edge_to_opening_mm": 0.082
+        },
+        "F_Paste": {
+          "drill_edge_to_opening_mm": 0.157,
+          "pad_edge_to_opening_mm": 0.082
+        },
+        "B_Mask": {
+          "drill_edge_to_opening_mm": 2.920245,
+          "pad_edge_to_opening_mm": 2.845246
+        },
+        "B_Paste": {
+          "drill_edge_to_opening_mm": null,
+          "pad_edge_to_opening_mm": null
+        }
+      },
+      "C_VCP.pin2": {
+        "F_Mask": {
+          "drill_edge_to_opening_mm": 0.233,
+          "pad_edge_to_opening_mm": 0.158
+        },
+        "F_Paste": {
+          "drill_edge_to_opening_mm": 0.314,
+          "pad_edge_to_opening_mm": 0.239001
+        },
+        "B_Mask": {
+          "drill_edge_to_opening_mm": 2.125936,
+          "pad_edge_to_opening_mm": 2.050936
+        },
+        "B_Paste": {
+          "drill_edge_to_opening_mm": null,
+          "pad_edge_to_opening_mm": null
+        }
+      },
+      "red-status": {
+        "F_Mask": {
+          "drill_edge_to_opening_mm": 0.461707,
+          "pad_edge_to_opening_mm": 0.386707
+        },
+        "F_Paste": {
+          "drill_edge_to_opening_mm": 0.461707,
+          "pad_edge_to_opening_mm": 0.386707
+        },
+        "B_Mask": {
+          "drill_edge_to_opening_mm": 3.509572,
+          "pad_edge_to_opening_mm": 3.434574
+        },
+        "B_Paste": {
+          "drill_edge_to_opening_mm": null,
+          "pad_edge_to_opening_mm": null
+        }
+      },
+      "bottom_composed_copper_width_between_via_centers_mm": 0.449963,
+      "bottom_VBB1_to_VBB2_width_mm": 0.44996,
+      "inner2_SENSE2_width_mm": 0.44996,
+      "bottom_VBB1_to_C_VM_width_mm": 0.449962
+    },
+    "C_ESD_translation_mm": [
+      0.2,
+      0.3
+    ],
+    "C_ESD_ground_continuity_retained": true,
+    "changed_fitted_envelope_minimum_mm": [
+      0.44998729999992904,
+      "C_BUCK_IN",
+      "C_ESD"
+    ]
   }
 }
