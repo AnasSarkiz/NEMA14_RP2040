@@ -50,3 +50,13 @@ if "V3V3" in islands and not any(rail <= set(group) for group in islands["V3V3"]
 for net in ("LOGIC_IN", "PWR_LED_A"):
     if net in islands:
         raise ValueError(f"{net} lost its verified physical connection")
+
+# Keep both separate phase A sense launches and the relocated indicator electrically intact.
+for net, terminals in {
+    "A_DRV_PLUS": {"R_SHUNT_A.pin1", "U_IA.IN_POS"},
+    "A_PLUS": {"R_SHUNT_A.pin2", "U_IA.IN_NEG"},
+}.items():
+    if net in islands and not any(terminals <= set(group) for group in islands[net]):
+        raise ValueError(f"Lost phase A sense pickup on {net}")
+if "STATUS_B_C" in islands:
+    raise ValueError("Lost the status indicator connection")

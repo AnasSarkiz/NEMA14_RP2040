@@ -1,5 +1,10 @@
 # NEMA14 JST autorouter comparison
 
+## Phase A shunt pickups
+
+The two phase A current-sense inputs now have independent copper from the actual shunt pads. The positive pickup runs 1.996 mm on top. The negative pickup runs 4.507 mm across top copper and an inner1 section with two 0.45 mm pad / 0.30 mm drill vias. The status LED remains connected after moving one via. Its ring is 0.163 mm from the nearest plotted mask opening. Both winding-current terminals remain disconnected. The three-terminal Kelvin topology, final stackup and physical performance still require verification. [Measurements](phase-a-pickups.json) · [Replay inputs and independent readback](phase-a-pickups.zip)
+
+
 ## Regulator input and power indicator
 
 The retained routing closes the diode-to-regulator power net at 0.45 mm on the outer copper. The original power-indicator endpoints remain joined. The lower-risk MCU via position improves mask clearance. Refilled KiCad measures 49 unconnected items and the native and plotted checks agree on 51 complete nets. [Measured check results](logic-feed.json) · [Route candidates, input files and independent plot readback](logic-feed.zip)
