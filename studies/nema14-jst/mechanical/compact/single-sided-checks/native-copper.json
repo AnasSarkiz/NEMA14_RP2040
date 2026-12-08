@@ -1,12 +1,12 @@
 {
   "disconnected_reference_groups": [],
-  "input_sha256": "2691423c36deca4b8768e2526916354b4802b84d7c8a1193d255a9ec8b35321a",
+  "input_sha256": "9c3b4d844d410267a32044b847e546a2f196341601b60fe67d17f1c6e00692fc",
   "scope": "Independent Circuit JSON polygonal copper; not CAM, impedance, thermal or hardware validation",
   "round_curve_quad_segments": 128,
   "numerical_comparison_tolerance_mm": 1e-06,
-  "pcb_traces": 263,
-  "pcb_vias": 135,
-  "copper_primitives": 1071,
+  "pcb_traces": 271,
+  "pcb_vias": 139,
+  "copper_primitives": 1092,
   "layers_checked": [
     "top",
     "inner1",
@@ -152,9 +152,7 @@
           "U_PD.VBUS"
         ],
         [
-          "R_PD.pin1"
-        ],
-        [
+          "R_PD.pin1",
           "R_VM_H.pin1"
         ],
         [
@@ -259,15 +257,18 @@
           "C_ENCODER_BULK.pin1",
           "C_FLASH.pin1",
           "C_IO1.pin1",
+          "C_USB.pin1",
           "C_VREG_IN.pin1",
           "D_BUZZER.cathode",
           "L_BUCK.pin2",
+          "R_PWR_LED.pin1",
           "R_TEMP_SCL.pin2",
           "TP_3V3.pin1",
           "U_ENCODER.VDD3V3",
           "U_ENCODER.VDD5V",
           "U_FLASH.VCC",
           "U_MCU.ADC_AVDD",
+          "U_MCU.IOVDD1",
           "U_MCU.IOVDD42",
           "U_MCU.VREG_IN"
         ],
@@ -282,9 +283,6 @@
           "U_MCU.IOVDD10"
         ],
         [
-          "U_MCU.IOVDD1"
-        ],
-        [
           "C_IO10.pin1",
           "R_FLASH_CS.pin1"
         ],
@@ -296,9 +294,6 @@
         ],
         [
           "C_IO49.pin1"
-        ],
-        [
-          "C_USB.pin1"
         ],
         [
           "C_ENCODER.pin1",
@@ -341,9 +336,6 @@
           "BZ1.pin1",
           "C_TEMP.pin1",
           "U_TEMP.V_POS"
-        ],
-        [
-          "R_PWR_LED.pin1"
         ]
       ]
     },
