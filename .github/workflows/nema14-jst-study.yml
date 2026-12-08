@@ -65,6 +65,15 @@ jobs:
           bun run compact:shunt-return "$board"
           python scripts/inspect-copper.py "$board" "$report" --development-clearance --preserve-joins "$trial/verified-terminal-groups.json"
           python experiments/compact-locality-routing/check-snapshot.py "$board" "$report" "$trial/review.json"
+      - name: Verify both shunt returns and the driver stencil on fresh Gerbers
+        run: |
+          trial=experiments/paired-shunt-returns
+          board="$RUNNER_TEMP/paired-returns.json"
+          report="$RUNNER_TEMP/paired-returns-native.json"
+          bun run compact:paired-returns "$board"
+          python scripts/inspect-copper.py "$board" "$report" --development-clearance --preserve-joins "$trial/verified-terminal-groups.json"
+          python experiments/compact-locality-routing/check-snapshot.py "$board" "$report" "$trial/review.json"
+          python "$trial/check-plots.py" "$board" "$RUNNER_TEMP/paired-returns-plots" --plot
       - name: Check the single-sided placement and motor-sense routing option
         run: |
           trial=experiments/compact-locality-routing

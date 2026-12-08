@@ -9,10 +9,12 @@ import { singleSidedAssemblyLegend } from "../../mechanical/compact/single-sided
 import { singleSidedStencil } from "../../mechanical/compact/single-sided-stencil"
 import { trimUsbFrontSilkscreen } from "../../mechanical/compact/usb-front-silkscreen"
 import placement from "../../src/compact/single-sided-placement.json"
+import { driverStencil } from "../paired-shunt-returns/driver-stencil"
 import positions from "./positions.json"
 import probePositions from "../mcu-probe-routing/positions.json"
 
-const useShuntReturn = process.argv[2] === "--shunt-return"
+const usePairedReturns = process.argv[2] === "--paired-returns"
+const useShuntReturn = usePairedReturns || process.argv[2] === "--shunt-return"
 const useRegulatorFilter = useShuntReturn || process.argv[2] === "--regulator-filter"
 const useOutputFeed = process.argv[2] === "--output-feed"
 const useProbePlacement = useOutputFeed || process.argv[2] === "--probe-access"
@@ -61,7 +63,7 @@ if (JSON.stringify(findings.map(f => f.message).sort()) !== JSON.stringify(expec
   throw Error("Unexpected placement findings: " + findings.map(f => f.message).join(", "))
 }
 
-const routedDirectory = useShuntReturn ? new URL("../shunt-return-routing/", import.meta.url) : regulatorDirectory
+const routedDirectory = usePairedReturns ? new URL("../paired-shunt-returns/", import.meta.url) : useShuntReturn ? new URL("../shunt-return-routing/", import.meta.url) : regulatorDirectory
 const copper: ReviewedCopper = useRegulatorFilter
   ? JSON.parse(gunzipSync(readFileSync(new URL("copper.json.gz", routedDirectory))).toString("utf8"))
   : JSON.parse(readFileSync(new URL("copper.json", trialDirectory), "utf8"))
@@ -80,4 +82,4 @@ if (useOutputFeed) {
   copper.plane = JSON.parse(gunzipSync(readFileSync(new URL("inner1-plane.json.gz", folder))).toString("utf8"))
 }
 addReviewedCopper(board, copper)
-writeFileSync(output, JSON.stringify(board))
+writeFileSync(output, JSON.stringify(usePairedReturns ? driverStencil(board) : board))

@@ -13,7 +13,6 @@ from gerbonara.utils import MM
 from shapely import contains_xy
 from shapely.geometry import GeometryCollection, LineString, Point, Polygon, box
 from shapely.ops import unary_union
-from skimage.graph import MCP_Geometric
 
 
 def primitive(p):
@@ -43,6 +42,8 @@ def artwork(path, drill=False):
 
 def length_in_copper(copper, a, b, step=.035):
     """Length of a demonstrated path. A plane can support many other current distributions."""
+    from skimage.graph import MCP_Geometric
+
     direct = LineString([a,b])
     for region in getattr(copper, "geoms", [copper]):
         if region.covers(Point(a)) and region.covers(Point(b)):

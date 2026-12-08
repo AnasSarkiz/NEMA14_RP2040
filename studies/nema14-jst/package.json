@@ -28,6 +28,7 @@
     "test:compact": "mkdir -p .config/compact && bun experiments/compact/render.ts .config/compact/replay.circuit.json --scope && ${PYTHON:-python3} experiments/compact/verify.py .config/compact/replay.circuit.json",
     "test:anchored": "${PYTHON:-python3} experiments/anchored/test.py",
     "compact:guarded-winding": "bun experiments/guarded-winding-routing/build.ts",
+    "compact:paired-returns": "bun experiments/guarded-winding-routing/build.ts --paired-returns",
     "compact:shunt-return": "bun experiments/guarded-winding-routing/build.ts --shunt-return",
     "compact:regulator-filter": "bun experiments/guarded-winding-routing/build.ts --regulator-filter",
     "compact:mcu-output": "bun experiments/guarded-winding-routing/build.ts --output-feed",
