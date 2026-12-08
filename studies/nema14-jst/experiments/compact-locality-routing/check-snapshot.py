@@ -67,3 +67,8 @@ if "GND" in islands and not any(ground_pins <= set(group) for group in islands["
     raise ValueError("Lost the temperature sensor address strap")
 if "TEMP_SDA" in islands:
     raise ValueError("Lost temperature sensor data continuity")
+
+# Keep the complete motor sleep, enable and power-good joins.
+for control_net in ("SLEEP", "ENABLE_N", "PD_GOOD"):
+    if control_net in islands:
+        raise ValueError(f"Lost reviewed {control_net} copper")

@@ -1,6 +1,6 @@
 {
-  "board_sha256": "eaa820b703072800802e28bad13dfff57f6be885f60a087d4a8932de8d112351",
-  "parent_board_sha256": "a94a70ef721373c63720ab1e5998a53afb40f9bdeff7aa51635791d4c760434e",
+  "board_sha256": "35432f9b2a6f7f24a6f5fba2341d6f8d5c6dfbe066dceae6006982cd02e82d81",
+  "parent_board_sha256": "eaa820b703072800802e28bad13dfff57f6be885f60a087d4a8932de8d112351",
   "previous_complete_nets": 50,
   "complete_nets": 50,
   "newly_connected_nets": [],
@@ -3321,5 +3321,253 @@
       },
       "manufacturing_qualified": false
     }
+  },
+  "motor_sleep": {
+    "parent": "eaa820b703072800802e28bad13dfff57f6be885f60a087d4a8932de8d112351",
+    "board_sha256": "35432f9b2a6f7f24a6f5fba2341d6f8d5c6dfbe066dceae6006982cd02e82d81",
+    "review": {
+      "board_sha256": "35432f9b2a6f7f24a6f5fba2341d6f8d5c6dfbe066dceae6006982cd02e82d81",
+      "placement_targets_passed": 59,
+      "connected_nets": 52,
+      "open_nets": [
+        "A_DRV_PLUS",
+        "A_MINUS",
+        "A_PLUS",
+        "B_DRV_PLUS",
+        "B_MINUS",
+        "B_PLUS",
+        "DATA_VBUS",
+        "DIR",
+        "GND",
+        "PD_VBUS",
+        "PD_VHV",
+        "QSPI_SD0",
+        "STEP",
+        "USB_DM",
+        "USB_DP",
+        "V1V1",
+        "V3V3",
+        "VREF"
+      ],
+      "native_and_plotted_short_groups": 0,
+      "native_and_plotted_copper_clearance_errors": 0,
+      "plotted_vias": {
+        "design_pad_min_mm": 0.45,
+        "circular_plated_drill_mm": 0.3,
+        "via_count": 183,
+        "matched_drills": 183,
+        "complete_nominal_rings_by_layer": {
+          "top": 183,
+          "inner1": 183,
+          "inner2": 183,
+          "bottom": 183
+        },
+        "errors": []
+      },
+      "paste_apertures_top_bottom": [
+        355,
+        0
+      ],
+      "kicad_version": "10.0.8",
+      "kicad_unconnected_items": 45,
+      "kicad_findings": {
+        "lib_footprint_issues": 116
+      },
+      "manufacturing_qualified": false
+    },
+    "connected_sleep_terminals": [
+      "R_SLEEP.pin1",
+      "U_DRV.SLEEP",
+      "U_MCU.GPIO9"
+    ],
+    "motor_sleep_added_planar_length_by_layer_mm": {
+      "top": 1.3469401558602492,
+      "inner2": 3.2230772769259506,
+      "bottom": 7.032583394145431
+    },
+    "reused_target_barrel_xy": [
+      -3.9,
+      1.765
+    ],
+    "new_sleep_barrels": [
+      [
+        2.42326739951182,
+        5.599604661048989
+      ],
+      [
+        -0.19047279013167226,
+        7.485496851519803
+      ]
+    ],
+    "new_or_moved_barrels": [
+      {
+        "net": "ENABLE_N",
+        "at": [
+          3.4930532141298136,
+          6.151423518178893
+        ],
+        "min_mask_or_top_paste_mm": 0.24995238777443649
+      },
+      {
+        "net": "PD_GOOD",
+        "at": [
+          -14.3958,
+          7.5907
+        ],
+        "min_mask_or_top_paste_mm": 0.17416850000000003
+      },
+      {
+        "net": "PD_GOOD",
+        "at": [
+          5.0134,
+          9.2452
+        ],
+        "min_mask_or_top_paste_mm": 0.16183192139642597
+      },
+      {
+        "net": "SLEEP",
+        "at": [
+          2.42326739951182,
+          5.599604661048989
+        ],
+        "min_mask_or_top_paste_mm": 0.175319521278506
+      },
+      {
+        "net": "SLEEP",
+        "at": [
+          -0.19047279013167226,
+          7.485496851519803
+        ],
+        "min_mask_or_top_paste_mm": 0.1704868515198031
+      }
+    ],
+    "plotted_ground_area_mm2_native_polygon": 787.7108780725031,
+    "removed_ground_mm2": 1.575850520573988,
+    "removed_reference_projection_by_net_mm2": {
+      "ENABLE_N": 0.006443538010952258,
+      "PD_GOOD": 0.14991102990864497,
+      "SLEEP": 0.21264642638011524
+    },
+    "supplemental_shunt_reserve_clearance_mm": {
+      "a": 1.634050243888384,
+      "b": 0.16584327856391334
+    },
+    "pin_function_groups": 380,
+    "wago_reference_count": 106,
+    "motor_pinout": {
+      "1": "A_PLUS",
+      "2": "A_MINUS",
+      "3": "B_PLUS",
+      "4": "B_MINUS"
+    },
+    "router": {
+      "version": "Freerouting 2.6.0",
+      "input": {
+        "physical_source": "f6e91bcb3618f54083c9922ca5f3e5eeb342264c",
+        "board_sha256": "ba66618990cecd3426799059967bce19d9bcbe05f6f967c75f076b9535aeb456",
+        "released_items": {
+          "ENABLE_N": 24,
+          "PD_GOOD": 16,
+          "TEMP_SCL": 24
+        },
+        "fixed_items": {
+          "USB_DM": 7,
+          "USB_DP": 5,
+          "CP1": 1,
+          "MCU_DM": 2,
+          "CP2": 1,
+          "XOUT": 2,
+          "XTAL_OUT": 2,
+          "XIN": 5,
+          "PD_CC2": 5,
+          "PD_CC1": 5,
+          "I_B_ADC": 4,
+          "BUZZER_GATE": 10,
+          "I_A_ADC": 6,
+          "STATUS_R_K": 1,
+          "VREG": 1,
+          "RUN": 13,
+          "VREF": 13,
+          "STATUS_G_C": 3,
+          "BUZZER_SINK": 31,
+          "I_B_RAW": 9,
+          "QSPI_SD3": 6,
+          "QSPI_SCLK": 7,
+          "BUZZER_PWM": 5,
+          "QSPI_SS": 28,
+          "QSPI_SD1": 10,
+          "VM_SENSE": 34,
+          "I_A_RAW": 7,
+          "STATUS_G_K": 5,
+          "STATUS_B_K": 8,
+          "LED_R": 17,
+          "TEMP_SDA": 23,
+          "DATA_PRESENT": 21,
+          "LED_B": 21,
+          "SLEEP": 7,
+          "DATA_CC1": 13,
+          "STATUS_R_C": 9,
+          "LED_G": 28,
+          "PWR_LED_A": 17,
+          "DATA_CC2": 13,
+          "PD_CFG": 9,
+          "SENSE1": 10,
+          "GND": 159,
+          "SWCLK": 8,
+          "BOOT_PAD": 14,
+          "LOGIC_IN": 21,
+          "PD_VBUS": 51,
+          "PD_VHV": 5,
+          "DATA_VBUS": 40,
+          "V3V3": 163,
+          "BUCK_BST": 3,
+          "BUCK_SW": 11,
+          "MCU_DP": 3,
+          "SWDIO": 13,
+          "SENSE2": 8,
+          "STATUS_B_C": 13,
+          "QSPI_SD2": 15,
+          "V1V1": 12,
+          "VCP": 2,
+          "A_PLUS": 5,
+          "A_DRV_PLUS": 4
+        },
+        "requested_nets": [
+          "DIR",
+          "ENABLE_N",
+          "PD_GOOD",
+          "SLEEP",
+          "STEP",
+          "TEMP_SCL"
+        ]
+      },
+      "invocation": {
+        "command": [
+          "/home/agent/nema14-route-work/locked-dsn/temurin25/jdk-25.0.5.1+2-jre/bin/java",
+          "-XX:ActiveProcessorCount=2",
+          "-Xmx710m",
+          "-jar",
+          "/home/agent/nema14-route-work/locked-dsn/freerouting-2.6.0.jar",
+          "-de",
+          "trial.dsn+trial.kicad_pro",
+          "-do",
+          "trial.ses",
+          "--gui.enabled=false",
+          "--usage_and_diagnostic_data.disable_analytics=true",
+          "--router.autorouter.ignore_net_classes=hold",
+          "--router.autorouter.max_passes=4",
+          "--router.optimizer.enabled=false"
+        ],
+        "elapsed_s": 32.30404811599874,
+        "peak_kib": 597300,
+        "exit": 0,
+        "via_keepouts": 404
+      },
+      "raw_output_segments": 23,
+      "raw_output_vias": 2,
+      "raw_open_count": 51,
+      "raw_adopted": false
+    },
+    "shipping_hold": "18 electrical nets remain incomplete. I2C clock crossing, USB differential channel, shunt power, protected return paths, process acceptance and physical assembly validation remain open."
   }
 }
