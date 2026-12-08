@@ -1,6 +1,6 @@
 {
-  "board_sha256": "bcc2fe5d56d3be7562cd507b11ecc1b7af83c9d80aba04617bd519986b62ae3a",
-  "parent_board_sha256": "13ae2102111ba4c461a9854f7dfaa84c345e1bdd6aff268931f24164ba97f551",
+  "board_sha256": "594555419ab10c323718f470f2c3e9defbc2388c6067f3bcc93baef0124b8300",
+  "parent_board_sha256": "bcc2fe5d56d3be7562cd507b11ecc1b7af83c9d80aba04617bd519986b62ae3a",
   "previous_complete_nets": 50,
   "complete_nets": 50,
   "newly_connected_nets": [],
@@ -1039,5 +1039,41 @@
       "C_BUCK_IN",
       "C_ESD"
     ]
+  },
+  "driver_bulk_feed": {
+    "joined_group": [
+      "C_BULK.pin1",
+      "C_VM.pin1",
+      "C_VCP.pin2",
+      "D_PD.anode",
+      "R_VM_H.pin1",
+      "U_DRV.VBB1",
+      "U_DRV.VBB2",
+      "U_PD.VBUS"
+    ],
+    "PD_VBUS_terminal_groups_before_after": [
+      6,
+      5
+    ],
+    "kicad_unconnected_before_after": [
+      79,
+      78
+    ],
+    "new_vias": 0,
+    "PD_VBUS_inner2_length_mm": 7.581195230800964,
+    "DATA_VBUS_inner1_length_mm": 5.874292338817136,
+    "new_widths_mm": {
+      "inner1_DATA_VBUS_detour_width_mm": 0.44996,
+      "inner2_PD_bulk_feed_width_mm": 0.44996
+    },
+    "reference": {
+      "inner1_ground_before_mm2": 839.428690809643,
+      "inner1_ground_after_mm2": 835.5280732366182,
+      "removed_mm2": 3.900617573248979,
+      "minimum_gap_to_projected_critical_copper_mm": 3.50352295128709,
+      "nearest_net": "BUCK_SW",
+      "nearest_trace": "compact_routed_trace_289"
+    },
+    "receptacle_VBUS_pads_connected_to_bulk_group": false
   }
 }
