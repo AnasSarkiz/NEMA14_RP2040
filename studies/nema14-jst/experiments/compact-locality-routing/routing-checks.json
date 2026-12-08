@@ -1,6 +1,6 @@
 {
-  "board_sha256": "c212b28405b6cd18064034c53d5ca1e7e0bf1e74d4c32531e871bee56c101c6c",
-  "parent_board_sha256": "18fdd312608aec0f49b9ebcd9979f88048ae03c603acab493c890079b1ec7bb9",
+  "board_sha256": "b63d76791bf8914598b9e375b3b7844bfb74f717f23dc0bbef6fb781495deaf1",
+  "parent_board_sha256": "c212b28405b6cd18064034c53d5ca1e7e0bf1e74d4c32531e871bee56c101c6c",
   "previous_complete_nets": 46,
   "complete_nets": 46,
   "newly_connected_nets": [],
@@ -266,5 +266,150 @@
     ],
     "vias_added": 0,
     "supply_drop_verified": false
+  },
+  "local_supply_and_ground": {
+    "supply_terminal_groups_before_after": [
+      37,
+      30
+    ],
+    "supply_width_mm": 0.3,
+    "supply_branches": [
+      {
+        "layers": [
+          "top",
+          "bottom"
+        ],
+        "planar_length_mm": 1.88,
+        "start": "C_IO33.pin1",
+        "end": "U_ENCODER.VDD5V",
+        "through_vias_xy_mm": [
+          [
+            1.82,
+            -0.34
+          ]
+        ]
+      },
+      {
+        "layers": [
+          "top"
+        ],
+        "planar_length_mm": 7.623239,
+        "start": "existing V3V3 copper",
+        "end": "C_BUCK_OUT2.pin1",
+        "through_vias_xy_mm": []
+      },
+      {
+        "layers": [
+          "top",
+          "bottom",
+          "top"
+        ],
+        "planar_length_mm": 2.674397,
+        "start": "existing V3V3 copper",
+        "end": "BZ1.pin1",
+        "through_vias_xy_mm": [
+          [
+            -8.14,
+            -9.86
+          ],
+          [
+            -8.58,
+            -8.18
+          ]
+        ]
+      },
+      {
+        "layers": [
+          "bottom",
+          "top"
+        ],
+        "planar_length_mm": 4.763974,
+        "start": "existing V3V3 copper",
+        "end": "C_ENCODER.pin1",
+        "through_vias_xy_mm": [
+          [
+            -8.98,
+            -4.98
+          ]
+        ]
+      },
+      {
+        "layers": [
+          "bottom",
+          "top"
+        ],
+        "planar_length_mm": 5.16,
+        "start": "existing V3V3 copper",
+        "end": "C_BUZZER.pin1",
+        "through_vias_xy_mm": [
+          [
+            -10.94,
+            -4.98
+          ]
+        ]
+      },
+      {
+        "layers": [
+          "inner2",
+          "top"
+        ],
+        "planar_length_mm": 7.233038,
+        "start": "existing V3V3 copper",
+        "end": "U_BUCK.FB",
+        "through_vias_xy_mm": [
+          [
+            0.74,
+            -6.34
+          ]
+        ]
+      },
+      {
+        "layers": [
+          "bottom",
+          "top"
+        ],
+        "planar_length_mm": 4.824766,
+        "start": "existing V3V3 copper",
+        "end": "L_BUCK.pin2",
+        "through_vias_xy_mm": [
+          [
+            4.82,
+            -5.78
+          ]
+        ]
+      }
+    ],
+    "ground_terminal_groups_before_after": [
+      20,
+      18
+    ],
+    "ground_branches": [
+      {
+        "target": "C_IO1.pin2",
+        "length_mm": 0.3412,
+        "xy": [
+          10.136546172682042,
+          5.845890378343404
+        ],
+        "outer_mm": 0.45,
+        "width_mm": 0.35
+      },
+      {
+        "target": "C_XOUT.pin2",
+        "length_mm": 1.5103,
+        "xy": [
+          -3.222355,
+          7.30163008
+        ],
+        "outer_mm": 0.6,
+        "width_mm": 0.3
+      }
+    ],
+    "kicad_unconnected_before_after": [
+      96,
+      87
+    ],
+    "driver_to_shunt_returns_verified": false,
+    "rail_voltage_drop_verified": false
   }
 }
