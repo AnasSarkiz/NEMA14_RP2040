@@ -72,3 +72,8 @@ if "TEMP_SDA" in islands:
 for control_net in ("SLEEP", "ENABLE_N", "PD_GOOD"):
     if control_net in islands:
         raise ValueError(f"Lost reviewed {control_net} copper")
+
+# The new inward regulator escape must reach the MCU supply pad and its bypass.
+regulator = {"U_MCU.VREG_OUT", "U_MCU.DVDD50", "C_DV50.pin1"}
+if "V1V1" in islands and not any(regulator <= set(group) for group in islands["V1V1"]):
+    raise ValueError("The regulator output lost its DVDD50 supply or bypass connection")

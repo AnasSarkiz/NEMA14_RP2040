@@ -6,7 +6,9 @@ The compact 31.4 mm board has all 96 fitted components on top. Its underside con
 
 ## Routed development board
 
-The source changes 86 top-side placements relative to the previous layout. Native pad measurements pass all 59 electrical distance targets. Independent native and Gerber geometry agree on **52 of 70 connected nets**, zero electrical shorts and zero copper clearance violations. The 183 plated vias have 0.30 mm drills and pads of at least 0.45 mm. All 732 annular rings were found across four copper layers. KiCad reports 45 unconnected items after refill and 116 library warnings. Nine conflicting top footprint outlines were retained on the assembly drawing. Both plotted legend layers pass.
+The compact board passes all 59 placement targets. Native and plotted copper agree on **52 of 70 connected nets**, zero shorts and zero copper clearance violations. KiCad reports **44 unconnected items** after refill and 116 footprint-library warnings. Excellon and the four copper layers confirm 184 through vias, each with a 0.30 mm drill and at least a 0.45 mm pad. Both plotted legend layers pass.
+
+The regulator output, DVDD50 and its bypass capacitor now share continuous top copper. All 115 previously connected terminal groups survive. Four top-side passives moved to preserve the MCU USB series connections and the 3.3 V supply. The output capacitor still needs a route. [Copper, router and enclosure comparison](../compact-autorouter/mcu-inner-escape/results.json)
 
 Motor SLEEP now connects the RP2040, driver, and pull resistor. The changed PD_GOOD and ENABLE_N connections pass native and plotted readback. The two new SLEEP barrels have 0.45 mm pads and 0.30 mm drills. The combined fanout repair removes one via overall. [Measured copper and router replay](../compact-autorouter/motor-sleep.json) · [Engineering plots and exact routing session](../compact-autorouter/motor-sleep.zip)
 
@@ -78,7 +80,7 @@ On the top layer, the measured copper width from the buck BST pin to its capacit
 
 ## Enclosure and population
 
-The model keeps the 35 mm case, two same-edge USB receptacles, side-entry motor harness, four fasteners and two PCB holes. All 4,560 pairs of fitted supplier model envelopes were screened. Their smallest nominal separation is 0.450 mm between C_BUCK_IN and C_ESD. No fitted envelope intersects the lid, tray or fastening hardware. The temperature sensor clears the lid by 5.239 mm. All 37 connector and tool sweeps clear their modeled obstacles. The 12.7 mm and 13.0 mm USB bodies seat together with 1.95 mm between them. Both crown LED sightlines are clear. The power LED also has a clear side sightline.
+The model keeps the 35 mm case, two same-edge USB receptacles, side-entry motor harness, four fasteners and two PCB holes. All 4,560 pairs of fitted supplier model envelopes were screened. Their smallest nominal envelope separation is 0.522 mm between BZ1 and R_USB_SENSE_H. No fitted envelope intersects the lid, tray or fastening hardware. The temperature sensor clears the lid by 5.239 mm. All 37 connector and tool sweeps clear their modeled obstacles. The 12.7 mm and 13.0 mm USB bodies seat together with 1.95 mm between them. Both crown LED sightlines are clear. The power LED also has a clear side sightline.
 
 The actual kit plugs, removal tooling and rear motor fastening interface still need bench verification. The motor supplier verifies shaft-face threads only. Bare copper, drill, mask and paste exports are for engineering review. Release remains blocked by open connections, the critical power/return geometry and stackup/process qualification.
 
