@@ -1,10 +1,10 @@
 {
-  "board_sha256": "46c737df761cbd5f55dde079b21dbceb1859f75dafbca942524750e222d59ca1",
-  "parent_board_sha256": "799daae81e361029ba49a5e345258230c1806a0acbd0255ec66322f02b7130b3",
-  "previous_complete_nets": 48,
-  "complete_nets": 49,
+  "board_sha256": "8e8552546cd004c94384fce367f52abffc5a125cc6f73d2fb322a2a40ae8636f",
+  "parent_board_sha256": "46c737df761cbd5f55dde079b21dbceb1859f75dafbca942524750e222d59ca1",
+  "previous_complete_nets": 49,
+  "complete_nets": 50,
   "newly_connected_nets": [
-    "BUCK_SW"
+    "VCP"
   ],
   "previous_terminal_groups_split": 0,
   "largest_ground_terminal_group_before_after": [
@@ -663,5 +663,47 @@
     ],
     "new_status_vias": 1,
     "power_loss_and_switching_waveform_verified": false
+  },
+  "charge_pump": {
+    "source_component_port_net_and_trace_records_unchanged": true,
+    "nonpolar_capacitor_mpn": "CL05B104KB5NNNC",
+    "rotated_top_parts": {
+      "C_CP": {
+        "before_deg": 0.0,
+        "after_deg": 180.0
+      },
+      "C_VCP": {
+        "before_deg": -90.0,
+        "after_deg": 90.0
+      }
+    },
+    "additional_vias": 0,
+    "refilled_kicad_unconnected_before_after": [
+      83,
+      82
+    ],
+    "surface_connections": [
+      {
+        "net": "CP1",
+        "layer": "top",
+        "width_mm": 0.24,
+        "centerline_mm": 0.723579,
+        "gerber_connection_neck_mm": 0.24
+      },
+      {
+        "net": "CP2",
+        "layer": "top",
+        "width_mm": 0.24,
+        "centerline_mm": 0.720005,
+        "gerber_connection_neck_mm": 0.24
+      },
+      {
+        "net": "VCP",
+        "layer": "top",
+        "width_mm": 0.3,
+        "centerline_mm": 0.849525,
+        "gerber_connection_neck_mm": 0.28001
+      }
+    ]
   }
 }
