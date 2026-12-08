@@ -6,7 +6,11 @@ The compact 31.4 mm board has all 96 fitted components on top. Its underside con
 
 ## Routed development board
 
-The source changes 86 top-side placements relative to the previous layout. Native pad measurements pass all 59 electrical distance targets. Independent native and Gerber geometry agree on **47 of 70 connected nets**, zero electrical shorts and zero copper clearance violations. The 157 plated vias have 0.30 mm drills and pads of at least 0.45 mm. All 628 annular rings were found across four copper layers. KiCad reports 86 unconnected items after refill and 116 library warnings. Nine conflicting top footprint outlines were retained on the assembly drawing. Both plotted legend layers pass.
+The source changes 86 top-side placements relative to the previous layout. Native pad measurements pass all 59 electrical distance targets. Independent native and Gerber geometry agree on **48 of 70 connected nets**, zero electrical shorts and zero copper clearance violations. The 159 plated vias have 0.30 mm drills and pads of at least 0.45 mm. All 636 annular rings were found across four copper layers. KiCad reports 84 unconnected items after refill and 116 library warnings. Nine conflicting top footprint outlines were retained on the assembly drawing. Both plotted legend layers pass.
+
+The motor-voltage divider, filter capacitor and RP2040 GPIO28 are connected. The new 24.686 mm branch uses two 0.45 mm pad / 0.30 mm drill vias and 16.720 mm of inner1. The contiguous ground polygon measures 841.558 mm² and passes the 700 mm² project minimum. The new clearance opening is 0.903 mm from the nearest projected USB, flash or clock trace. The temperature-sensor clock remains connected. Analog accuracy and noise still need hardware verification.
+
+The DVDD50 pin now reaches its 1.1 V bypass capacitor on top. Gerber readback measures a minimum copper neck of 0.180 mm. Five distinct 1.1 V groups remain, including the regulator output.
 
 The RP2040 GPIO2 output now reaches the green status transistor and its pulldown through 0.16 mm top and inner2 copper. Two 0.45 mm pad / 0.30 mm drill vias make the transitions. The adjacent blue status signal retains every terminal after a local detour.
 

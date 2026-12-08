@@ -1,10 +1,10 @@
 {
-  "board_sha256": "53c1242a89c1dbf02ed018666e0f52b9ddd0805100bc8567bb7419467bc93831",
-  "parent_board_sha256": "b63d76791bf8914598b9e375b3b7844bfb74f717f23dc0bbef6fb781495deaf1",
-  "previous_complete_nets": 46,
-  "complete_nets": 47,
+  "board_sha256": "799daae81e361029ba49a5e345258230c1806a0acbd0255ec66322f02b7130b3",
+  "parent_board_sha256": "53c1242a89c1dbf02ed018666e0f52b9ddd0805100bc8567bb7419467bc93831",
+  "previous_complete_nets": 47,
+  "complete_nets": 48,
   "newly_connected_nets": [
-    "LED_G"
+    "VM_SENSE"
   ],
   "previous_terminal_groups_split": 0,
   "largest_ground_terminal_group_before_after": [
@@ -465,5 +465,102 @@
       87,
       86
     ]
+  },
+  "motor_voltage_sense": {
+    "old_inner1_GND_area_mm2": 849.9821037082327,
+    "new_inner1_GND_area_mm2": 841.5578918961438,
+    "copper_removed_mm2": 8.424211812090318,
+    "new_slot_and_antipads_to_prior_USB_flash_clock_copper_projection_mm": 0.9031288676497103,
+    "existing_bottom_trace_centering_mm": 0.05183688158700254,
+    "new_tracks": [
+      {
+        "layer": "top",
+        "length_mm": 5.0788419539703655,
+        "width_mm": 0.16
+      },
+      {
+        "layer": "bottom",
+        "length_mm": 2.887149627380081,
+        "width_mm": 0.16
+      },
+      {
+        "layer": "inner1",
+        "length_mm": 16.720496828830523,
+        "width_mm": 0.16
+      }
+    ],
+    "new_vias": [
+      {
+        "net": "VM_SENSE",
+        "at": [
+          -7.52553214,
+          5.53294903
+        ],
+        "outer": 0.45,
+        "hole": 0.3
+      },
+      {
+        "net": "VM_SENSE",
+        "at": [
+          5.07,
+          -3.3
+        ],
+        "outer": 0.45,
+        "hole": 0.3
+      }
+    ],
+    "terminals": [
+      "R_VM_H.pin2",
+      "R_VM_L.pin1",
+      "C_VM_SENSE.pin1",
+      "U_MCU.GPIO28"
+    ],
+    "restored_signal": "TEMP_SCL",
+    "layer_policy_pass": true,
+    "analog_accuracy_verified": false
+  },
+  "local_core_bypass": {
+    "new_top_sections": [
+      {
+        "width_mm": 0.24,
+        "length_mm": 0.156
+      },
+      {
+        "width_mm": 0.3,
+        "length_mm": 0.349585
+      },
+      {
+        "width_mm": 0.18,
+        "length_mm": 1.608035
+      },
+      {
+        "width_mm": 0.3,
+        "length_mm": 0.346133
+      }
+    ],
+    "core_rail_groups_before_after": [
+      6,
+      5
+    ],
+    "plotted_connections": [
+      {
+        "net": "V1V1",
+        "pins": [
+          "U_MCU.DVDD50",
+          "U_MCU.VREG_OUT"
+        ],
+        "same_layer_width_mm": null
+      },
+      {
+        "net": "V1V1",
+        "pins": [
+          "U_MCU.DVDD50",
+          "C_DV50.pin1"
+        ],
+        "same_layer_width_mm": 0.179996,
+        "layer": "top"
+      }
+    ],
+    "regulator_output_connected_to_bypass": false
   }
 }
