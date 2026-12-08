@@ -6,7 +6,9 @@ The compact 31.4 mm board has all 96 fitted components on top. Its underside con
 
 ## Routed development board
 
-The source changes 86 top-side placements relative to the previous layout. Native pad measurements pass all 59 electrical distance targets. Independent native and Gerber geometry agree on **46 of 70 connected nets**, zero electrical shorts and zero copper clearance violations. The 155 plated vias have 0.30 mm drills and pads of at least 0.45 mm. All 620 annular rings were found across four copper layers. KiCad reports 87 unconnected items after refill and 116 library warnings. Nine conflicting top footprint outlines were retained on the assembly drawing. Both plotted legend layers pass.
+The source changes 86 top-side placements relative to the previous layout. Native pad measurements pass all 59 electrical distance targets. Independent native and Gerber geometry agree on **47 of 70 connected nets**, zero electrical shorts and zero copper clearance violations. The 157 plated vias have 0.30 mm drills and pads of at least 0.45 mm. All 628 annular rings were found across four copper layers. KiCad reports 86 unconnected items after refill and 116 library warnings. Nine conflicting top footprint outlines were retained on the assembly drawing. Both plotted legend layers pass.
+
+The RP2040 GPIO2 output now reaches the green status transistor and its pulldown through 0.16 mm top and inner2 copper. Two 0.45 mm pad / 0.30 mm drill vias make the transitions. The adjacent blue status signal retains every terminal after a local detour.
 
 Seven further 0.30 mm supply branches reduce the rail from 37 terminal groups to 30. Their planar lengths range from 1.88 to 7.623 mm. Short top connections on C_IO1 and C_XOUT reach the existing ground plane with 0.30 mm drills. Ground now has 18 terminal groups, down from 20. The two shunt-to-driver ground returns remain open. These additions preserve the measured flash and USB reference coverage.
 

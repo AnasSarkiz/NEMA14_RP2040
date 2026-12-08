@@ -1,9 +1,11 @@
 {
-  "board_sha256": "b63d76791bf8914598b9e375b3b7844bfb74f717f23dc0bbef6fb781495deaf1",
-  "parent_board_sha256": "c212b28405b6cd18064034c53d5ca1e7e0bf1e74d4c32531e871bee56c101c6c",
+  "board_sha256": "53c1242a89c1dbf02ed018666e0f52b9ddd0805100bc8567bb7419467bc93831",
+  "parent_board_sha256": "b63d76791bf8914598b9e375b3b7844bfb74f717f23dc0bbef6fb781495deaf1",
   "previous_complete_nets": 46,
-  "complete_nets": 46,
-  "newly_connected_nets": [],
+  "complete_nets": 47,
+  "newly_connected_nets": [
+    "LED_G"
+  ],
   "previous_terminal_groups_split": 0,
   "largest_ground_terminal_group_before_after": [
     69,
@@ -411,5 +413,57 @@
     ],
     "driver_to_shunt_returns_verified": false,
     "rail_voltage_drop_verified": false
+  },
+  "green_status": {
+    "terminals": [
+      "U_MCU.GPIO2",
+      "Q_STATUS_G.pin1",
+      "R_STATUS_PD_G.pin1"
+    ],
+    "tracks": [
+      {
+        "layer": "top",
+        "width_mm": 0.16,
+        "length_mm": 4.078386
+      },
+      {
+        "layer": "inner2",
+        "width_mm": 0.16,
+        "length_mm": 7.040185
+      },
+      {
+        "layer": "top",
+        "width_mm": 0.16,
+        "length_mm": 10.749956
+      }
+    ],
+    "vias": [
+      {
+        "net": "LED_G",
+        "at": [
+          7.14,
+          2.64
+        ],
+        "outer": 0.45,
+        "hole": 0.3
+      },
+      {
+        "net": "LED_G",
+        "at": [
+          12.405,
+          0.255
+        ],
+        "outer": 0.45,
+        "hole": 0.3
+      }
+    ],
+    "restored_LED_B_track_length_before_after_mm": [
+      18.078652,
+      19.017383
+    ],
+    "kicad_unconnected_items_before_after": [
+      87,
+      86
+    ]
   }
 }
