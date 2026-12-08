@@ -1,0 +1,72 @@
+{
+  "board_sha256": "e5739900ac67d0cf6f898bd94fad716f1f0a0ee699ec6f69cd5853ae99eaaa51",
+  "parent_board_sha256": "c12a1af0e20347253213d559744f0f214b6915428d87546a5ab1c4f38b123e12",
+  "previous_complete_nets": 33,
+  "complete_nets": 43,
+  "newly_connected_nets": [
+    "BOOT_PAD",
+    "BUCK_BST",
+    "LED_R",
+    "MCU_DP",
+    "PD_GOOD",
+    "QSPI_SS",
+    "RUN",
+    "SWCLK",
+    "TEMP_SCL",
+    "TEMP_SDA"
+  ],
+  "previous_terminal_groups_split": 0,
+  "largest_ground_terminal_group_before_after": [
+    59,
+    69
+  ],
+  "usb_ground_reference": {
+    "segments": 17,
+    "fully_covered_segments": 17,
+    "unsupported_centerline_mm": 0.0,
+    "differential_impedance_verified": false
+  },
+  "buck_surface_connections": [
+    {
+      "net": "BUCK_BST",
+      "pins": [
+        "U_BUCK.BST",
+        "C_BOOTSTRAP.pin1"
+      ],
+      "same_layer_width_mm": 0.299996,
+      "layer": "top"
+    },
+    {
+      "net": "BUCK_SW",
+      "pins": [
+        "U_BUCK.SW",
+        "C_BOOTSTRAP.pin2"
+      ],
+      "same_layer_width_mm": 0.186185,
+      "layer": "top"
+    },
+    {
+      "net": "BUCK_SW",
+      "pins": [
+        "U_BUCK.SW",
+        "L_BUCK.pin1"
+      ],
+      "same_layer_width_mm": null
+    }
+  ],
+  "sense2_screen": {
+    "top_path_with_fixed_copper": false,
+    "tested_driver_off_pad_via_escape_widths_mm": [
+      0.45,
+      0.32,
+      0.28
+    ],
+    "tested_driver_off_pad_escapes_found": 0,
+    "cap_offset_mm_with_trial_top_corridor": [
+      0.25,
+      0.08
+    ],
+    "available_cap_only_positive_x_travel_mm": 0.07,
+    "placement_changed": false
+  }
+}

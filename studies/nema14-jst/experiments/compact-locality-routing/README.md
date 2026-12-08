@@ -6,11 +6,15 @@ The compact 31.4 mm board has all 96 fitted components on top. Its underside con
 
 ## Routed development board
 
-The source changes 86 top-side placements relative to the previous layout. Native pad measurements pass all 59 electrical distance targets. Independent native and Gerber geometry agree on **33 of 70 connected nets**, zero electrical shorts and zero copper clearance violations. The 99 plated vias have 0.30 mm drills and pads of at least 0.45 mm. All 396 annular rings were found across four copper layers. KiCad reports 147 unconnected items after refill and 116 library warnings. Nine conflicting top footprint outlines were retained on the assembly drawing. Both plotted legend layers pass.
+The source changes 86 top-side placements relative to the previous layout. Native pad measurements pass all 59 electrical distance targets. Independent native and Gerber geometry agree on **43 of 70 connected nets**, zero electrical shorts and zero copper clearance violations. The 134 plated vias have 0.30 mm drills and pads of at least 0.45 mm. All 536 annular rings were found across four copper layers. KiCad reports 108 unconnected items after refill and 116 library warnings. Nine conflicting top footprint outlines were retained on the assembly drawing. Both plotted legend layers pass.
 
 The A4988 SENSE1 pin now connects to its current-sense resistor on top. Moving one ground via made room for the trace. The motor supply capacitor retains a 0.45 mm ground escape, with a new 0.60 mm pad and 0.30 mm drill. A comparison of physical terminal groups found every previous connection intact. SENSE2 and both shunt-to-driver ground returns still require routing.
 
-USB CC1 and CC2 for the power connector are connected. The USB data pair still needs completion and impedance qualification. Motor outputs, driver ground returns, Kelvin paths and supply routing also remain open. The separate phase-B power trial retains 43 connected nets and passes 46 of the 59 placement targets. Its copper belongs to different component positions.
+The latest routing connects BOOT_PAD, BUCK_BST, LED_R, MCU_DP, PD_GOOD, QSPI_SS, RUN, SWCLK, TEMP_SCL and TEMP_SDA. All previous terminal connections are retained. The largest connected ground group grew from 59 to 69 terminals. Both power-port CC nets are connected. Every one of the 17 routed USB segments has full-width adjacent ground in the Gerber readback. The remaining USB data connections, differential impedance and flash timing still need validation.
+
+On the top layer, the measured copper width from the buck BST pin to its capacitor is 0.300 mm. The switch pin reaches the capacitor's other terminal through a measured 0.186 mm minimum copper width. The switch-to-inductor power connection remains open. Power distribution, motor outputs and the dedicated driver ground returns also need work. The A4988 SENSE2 escape conflicts with the buck input capacitor in the tested top-layer path. Neither the tested off-pad through-via escape nor the capacitor-only movement provides a verified route. The separate phase-B power trial has 43 connected nets and passes 46 of the 59 placement targets. It uses different component positions.
+
+[Routing checks and remaining opens](routing-checks.json)
 
 ## Enclosure and population
 
