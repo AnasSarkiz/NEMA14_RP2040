@@ -1,5 +1,7 @@
 # NEMA14 JST compact winding and encoder routing
 
+The [MCU bypass and debug routing checkpoint](../mcu-probe-routing/) preserves the measured terminal groups and includes the updated bottom SWCLK test-point coordinate.
+
 This source builds the 31.4 × 31.4 mm board with 54 of 70 nets physically joined. Native and independent Gerber checks preserve every joined terminal group from the clean 52-net control. Refilled KiCad reports 40 unconnected items. Fabrication remains on hold.
 
 [Top PCB SVG](top.svg) · [Motor and enclosure alongside the exact top copper](motor-routing.png) · [Measured results](review.json) · [Development Gerbers, drills, bottom SVG and full reports](manufacturing-review.zip)

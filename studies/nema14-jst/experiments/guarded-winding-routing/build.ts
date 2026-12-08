@@ -9,14 +9,20 @@ import { singleSidedStencil } from "../../mechanical/compact/single-sided-stenci
 import { trimUsbFrontSilkscreen } from "../../mechanical/compact/usb-front-silkscreen"
 import placement from "../../src/compact/single-sided-placement.json"
 import positions from "./positions.json"
+import probePositions from "../mcu-probe-routing/positions.json"
 
-const output = process.argv[2]
-if (!output || process.argv.length !== 3) {
+const useProbePlacement = process.argv[2] === "--probe-access"
+const output = process.argv[useProbePlacement ? 3 : 2]
+if (!output || process.argv.length !== (useProbePlacement ? 4 : 3)) {
   throw Error("Provide an output Circuit JSON filename")
 }
 
+const trialDirectory = new URL(useProbePlacement ? "../mcu-probe-routing/" : "./", import.meta.url)
+const placementOverrides = useProbePlacement
+  ? { ...positions, ...probePositions }
+  : positions
 const locations = { ...placement }
-for (const [reference, pose] of Object.entries(positions)) {
+for (const [reference, pose] of Object.entries(placementOverrides)) {
   const name = reference as keyof typeof placement
   if (!locations[name]) throw Error("Unknown placement reference " + name)
   Object.assign(locations, { [name]: { ...locations[name], ...pose } })
@@ -47,6 +53,6 @@ if (JSON.stringify(findings.map(f => f.message).sort()) !== JSON.stringify(expec
   throw Error("Unexpected placement findings: " + findings.map(f => f.message).join(", "))
 }
 
-const copper: ReviewedCopper = JSON.parse(readFileSync(new URL("./copper.json", import.meta.url), "utf8"))
+const copper: ReviewedCopper = JSON.parse(readFileSync(new URL("copper.json", trialDirectory), "utf8"))
 addReviewedCopper(board, copper)
 writeFileSync(output, JSON.stringify(board))
