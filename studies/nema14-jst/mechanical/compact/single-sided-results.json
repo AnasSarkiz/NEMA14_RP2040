@@ -49,16 +49,16 @@
     "J_PD"
   ],
   "native_copper": {
-    "pcb_traces": 232,
-    "pcb_vias": 123,
+    "pcb_traces": 235,
+    "pcb_vias": 121,
     "geometric_clearance_pass": true,
     "endpoint_coverage_pass": true,
-    "input_sha256": "acaa8132f127abb4a476b1047db2f2c9b24b130c11b322126f590e858b926ffe"
+    "input_sha256": "48c127dc1e9ac7a642f34029a1e337cbda431498002f43775e148f60c8648add"
   },
   "shorts": 0,
   "clearance_violations": 0,
-  "open_nets": 39,
-  "kicad_unconnected_items": 113,
+  "open_nets": 38,
+  "kicad_unconnected_items": 111,
   "kicad_violations_by_type": {
     "lib_footprint_issues": 116
   },
@@ -69,26 +69,26 @@
   "continuous_connector_sweeps_clear": 37,
   "bulk_capacitor_to_roof_mm": 0.799,
   "via_pad_mm_counts": {
-    "0.6": 84,
+    "0.6": 82,
     "0.45": 39
   },
   "via_drill_mm": 0.3,
   "ground_terminal_islands": 14,
   "gerber": {
-    "open_nets": 39,
+    "open_nets": 38,
     "shorted_groups": [],
     "clearance_errors": [],
     "drill_mismatches": [],
     "through_via_plots": {
       "design_pad_min_mm": 0.45,
       "circular_plated_drill_mm": 0.3,
-      "via_count": 123,
-      "matched_drills": 123,
+      "via_count": 121,
+      "matched_drills": 121,
       "complete_nominal_rings_by_layer": {
-        "top": 123,
-        "inner1": 123,
-        "inner2": 123,
-        "bottom": 123
+        "top": 121,
+        "inner1": 121,
+        "inner2": 121,
+        "bottom": 121
       },
       "errors": []
     },
@@ -257,7 +257,7 @@
       "pass": true
     }
   ],
-  "inner1_ground_mm2": 845.905611,
+  "inner1_ground_mm2": 846.214919,
   "bottom_probe_connectivity": {
     "complete_nets": [
       "BOOT_PAD",
@@ -337,6 +337,35 @@
         "C_DV23.pin2"
       ],
       "branch_width_mm": 0.2
+    },
+    "bootstrap": {
+      "placement_mm": {
+        "C_IO42.pin1 to U_MCU.IOVDD42": {
+          "actual_mm": 3.205109,
+          "limit_mm": 3.5
+        },
+        "C_BOOTSTRAP.pin1 to U_BUCK.BST": {
+          "actual_mm": 2.414935,
+          "limit_mm": 3
+        },
+        "C_BOOTSTRAP.pin2 to U_BUCK.SW": {
+          "actual_mm": 2.305207,
+          "limit_mm": 4
+        }
+      },
+      "net_branches": {
+        "BUCK_BST": {
+          "width_mm": 0.23,
+          "length_mm": 0.9338094023943005,
+          "layer": "top"
+        },
+        "BUCK_SW": {
+          "width_mm": 0.23,
+          "length_mm": 0.8637129152675679,
+          "layer": "top"
+        }
+      },
+      "switch_to_inductor_connected": false
     }
   },
   "assembly_positions": {
@@ -345,7 +374,7 @@
     "usb_shield_paste_helpers_excluded": 8,
     "xy_tolerance_mm": 2e-06,
     "rotation_tolerance_deg": 2e-06,
-    "csv_sha256": "7cbca3490d597a2d5e11cd8c59774ba5aaa13bfead70df3c3f3a582924a6fb7b"
+    "csv_sha256": "4b5ae3de5b6eb044e488905518b8761188cbc57e9350e3ff9e6e8baea1562b38"
   },
   "ground_vias": 37
 }

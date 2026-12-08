@@ -4,7 +4,7 @@ Both resistor ground terminals reach the A4988 exposed pad on separate 0.60 mm p
 
 The trial rotates R_SA and R_SB by 180° and reroutes the affected parts of ENABLE_N, BUZZER_SINK, PD_GOOD, BOOT_PAD and VM_SENSE. The opposite resistor terminals then measure 5.278 mm and 5.412 mm to the driver sense pins against a 4 mm placement target. Electrical placement falls from 46 to 44 of 59 targets. These distances still require a placement change. The default board retains its original resistor orientations. [Active board artwork](../../mechanical/compact/single-sided.md)
 
-The native and plotted board has 31 complete nets and 39 open. All previously verified terminal groups remain connected. Plotted copper has zero shorts and zero violations at the 0.15 mm spacing screen. All 131 drills measure 0.30 mm and all 524 via rings passed readback. Refilled KiCad found 110 unconnected items and 116 supplier-library warnings. All 96 fitted components remain on top, and the bottom stencil is empty. Kelvin pickup continuity, the USB pair, power delivery and fabrication qualification remain open.
+The native and plotted board has 32 complete nets and 38 open. All previously verified terminal groups remain connected. Plotted copper has zero shorts and zero violations at the 0.15 mm spacing screen. All 129 drills measure 0.30 mm and all 516 via rings passed readback. Refilled KiCad found 108 unconnected items and 116 supplier-library warnings. All 96 fitted components remain on top, and the bottom stencil is empty. Kelvin pickup continuity, the USB pair, power delivery and fabrication qualification remain open.
 
 ## Two conditional fill positions
 
