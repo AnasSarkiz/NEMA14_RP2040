@@ -380,11 +380,15 @@ jobs:
           board="$RUNNER_TEMP/routing.circuit.json"
           native="$RUNNER_TEMP/routing-native.json"
           options=()
-          if [[ "$VARIANT" == "conditional-fill" ]]; then options+=(--conditional-fill); fi
+          expected_groups="$trial/control-groups.json"
+          if [[ "$VARIANT" == "conditional-fill" ]]; then
+            options+=(--conditional-fill)
+            expected_groups="$trial/conditional-groups.json"
+          fi
           bun run compact:routing-review "$board" "${options[@]}"
           python mechanical/compact/check-single-sided.py "$board"
-          python scripts/inspect-copper.py "$board" "$native" --development-clearance --preserve-joins "$trial/control-groups.json"
-          python mechanical/compact/check-cam-export.py "$RUNNER_TEMP/routing-cam" --board "$board" --measure-single-sided-power --report-only --preserve-joins "$trial/control-groups.json"
+          python scripts/inspect-copper.py "$board" "$native" --development-clearance --preserve-joins "$expected_groups"
+          python mechanical/compact/check-cam-export.py "$RUNNER_TEMP/routing-cam" --board "$board" --measure-single-sided-power --report-only --preserve-joins "$expected_groups"
           python "$trial/check.py" "$board" "$native" "$RUNNER_TEMP/routing-cam/cam-readback.json" "$trial/$VARIANT.json"
       - name: Save fresh geometry and manufacturing diagnostics
         uses: actions/upload-artifact@v4

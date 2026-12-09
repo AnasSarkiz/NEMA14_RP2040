@@ -1,43 +1,31 @@
 {
- "method": "Measured on plotted copper before subtracting drill bores. Erode copper by width/2 on each layer. Link those planar passages only at common documented GND through-via centres. The independent CAM report checks actual drilled annuli on all four layers. This geometry test does not establish transient performance or thermal qualification.",
- "site_count": 56,
- "stitch_via_indices": [
-  40,
-  13
+ "method": "Actual first-inner and top Gerbers. Native original and revised through-barrel centres gate cross-layer connections. The 55 common physical barrels are compared pairwise. The retired via is included as a transition only on the original board. Width erosion is sampled before drill subtraction. Actual drilled rings are independently checked by CAM.",
+ "site_count": 55,
+ "retired_barrel_mm": [
+  12.6,
+  2.425
  ],
- "top_widths_control_mm": [
-  [
-   0.3499755859375,
-   0.35000000000000003
-  ],
-  [
-   0.4499267578125,
-   0.449951171875
-  ]
- ],
- "top_widths_candidate_mm": [
-  [
-   0.3499755859375,
-   0.35000000000000003
-  ],
-  [
-   0.4499267578125,
-   0.449951171875
-  ]
- ],
+ "retired_location_lost_inner_connections_by_width": {
+  "0": [],
+  "0.2": [],
+  "0.3": [],
+  "0.45": [],
+  "0.6": [],
+  "1.0": []
+ },
  "by_width": {
   "0": [
    {
     "layers": "inner1",
-    "control": 1540,
-    "trial": 1540,
+    "control": 1485,
+    "trial": 1485,
     "lost": [],
     "gained": []
    },
    {
     "layers": "inner1_plus_top",
-    "control": 1540,
-    "trial": 1540,
+    "control": 1485,
+    "trial": 1485,
     "lost": [],
     "gained": []
    }
@@ -45,15 +33,15 @@
   "0.2": [
    {
     "layers": "inner1",
-    "control": 1485,
-    "trial": 1485,
+    "control": 1431,
+    "trial": 1431,
     "lost": [],
     "gained": []
    },
    {
     "layers": "inner1_plus_top",
-    "control": 1540,
-    "trial": 1540,
+    "control": 1485,
+    "trial": 1485,
     "lost": [],
     "gained": []
    }
@@ -61,15 +49,15 @@
   "0.3": [
    {
     "layers": "inner1",
-    "control": 1485,
-    "trial": 1485,
+    "control": 1431,
+    "trial": 1431,
     "lost": [],
     "gained": []
    },
    {
     "layers": "inner1_plus_top",
-    "control": 1540,
-    "trial": 1540,
+    "control": 1485,
+    "trial": 1485,
     "lost": [],
     "gained": []
    }
@@ -77,15 +65,15 @@
   "0.45": [
    {
     "layers": "inner1",
-    "control": 1431,
-    "trial": 1431,
+    "control": 1378,
+    "trial": 1378,
     "lost": [],
     "gained": []
    },
    {
     "layers": "inner1_plus_top",
-    "control": 1431,
-    "trial": 1431,
+    "control": 1378,
+    "trial": 1378,
     "lost": [],
     "gained": []
    }
@@ -93,15 +81,15 @@
   "0.6": [
    {
     "layers": "inner1",
-    "control": 990,
-    "trial": 990,
+    "control": 946,
+    "trial": 946,
     "lost": [],
     "gained": []
    },
    {
     "layers": "inner1_plus_top",
-    "control": 990,
-    "trial": 990,
+    "control": 946,
+    "trial": 946,
     "lost": [],
     "gained": []
    }
@@ -109,18 +97,66 @@
   "1.0": [
    {
     "layers": "inner1",
-    "control": 355,
-    "trial": 355,
+    "control": 329,
+    "trial": 329,
     "lost": [],
     "gained": []
    },
    {
     "layers": "inner1_plus_top",
-    "control": 355,
-    "trial": 355,
+    "control": 329,
+    "trial": 329,
     "lost": [],
     "gained": []
    }
   ]
- }
+ },
+ "pad_to_ground_barrel": [
+  {
+   "terminal": "C_USB.pin2",
+   "control": {
+    "named_return_width_mm": 0.25,
+    "center_to_center_mm": 0.7009800663756416,
+    "copper_centerline_with_pad_and_via_centres_mm": 0.7009828938750364,
+    "trace_only_mm": 0.4209832703764706,
+    "barrel": [
+     12.6,
+     2.425
+    ]
+   },
+   "candidate": {
+    "named_return_width_mm": 0.25,
+    "center_to_center_mm": 1.0520397382038378,
+    "copper_centerline_with_pad_and_via_centres_mm": 1.0786170767720618,
+    "trace_only_mm": 0.9865052096467347,
+    "barrel": [
+     12.408738,
+     3.619374
+    ]
+   }
+  },
+  {
+   "terminal": "U_FLASH.EP",
+   "control": {
+    "named_return_width_mm": 0.25,
+    "center_to_center_mm": 1.2889667429883762,
+    "copper_centerline_with_pad_and_via_centres_mm": 1.2889672083042094,
+    "trace_only_mm": 1.2889669583042083,
+    "barrel": [
+     12.6,
+     2.425
+    ]
+   },
+   "candidate": {
+    "named_return_width_mm": 0.25,
+    "center_to_center_mm": 0.7914403073242874,
+    "copper_centerline_with_pad_and_via_centres_mm": 0.7917449487629236,
+    "trace_only_mm": 0.7503603939861272,
+    "barrel": [
+     13.284587,
+     2.437295
+    ]
+   }
+  }
+ ]
 }

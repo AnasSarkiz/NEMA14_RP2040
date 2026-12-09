@@ -1,16 +1,53 @@
 {
-  "board_sha256": "b282e355040e1b0ca4446af64a75d51e4798f4109c00d850a76c356198f4abcf",
+  "board_sha256": "d800b84d88a3bc9aa59739cb9614e9731bbfd1db6920f8369d20b821bdce6e44",
   "plots_sha256": {
-    "F_Mask.gbr": "872bc8e5defbaa8a37eb1a5787ab1713f7d827a6e19cd084a21bda94785caf49",
-    "B_Mask.gbr": "2d26542e2dd3d647304c564d30a175fa700efa19dfa1d333be49b83e81e83514",
-    "F_Paste.gbr": "a2e1ae517bf8ef5cf1803c43b8cf9c66d2a86983e2785fa68f33ee467446d1ca",
-    "B_Paste.gbr": "11201a035be1092c28ce5ebac7b84ce9cd410dc8d42ba4655d42f8da1eb823b3",
-    "drill-L1-L4.drl": "d5f1de88e8754e80c119a4f781f3a2998ddbe0268ad475b98737d4a9d9a6c898"
+    "F_Mask.gbr": "8738df1468cebf08dd5084712d5477fe7f25b3bf903c89dff27d52d506ff1e67",
+    "B_Mask.gbr": "52fbd64e8f7915d0f63a6bf7bf05dc6dab2b73ef8e54fbf140936f324e169f83",
+    "F_Paste.gbr": "bf0e6573fc3b16ebf15fbb09afe7f32cdb4c123ffa225bb480fcfbc07deace7f",
+    "B_Paste.gbr": "b9b24b9a570333d817c39ab641b3339782ac440319c74ac5aa82f96858210772",
+    "drill-L1-L4.drl": "9c55001d57ea6504988ab01675109a483bd078052790805f13b9c154fe08ab50"
   },
-  "via_count": 265,
+  "via_count": 264,
   "drill_marker_unique_matches": 5,
-  "marker_sha256": "5362138ee4344f3f79d970b22f9b1b063fc18a3cdf68215d7bf7d572ce58897b",
+  "marker_sha256": "7eec05ecae51b46a024bbc323c3c303a54c8d00b74a1fec5142f53f3e790fec9",
   "nominal_exposure": [
+    {
+      "id": "compact_routed_via_54",
+      "net": "DATA_VBUS",
+      "plot_mm": [
+        -7.9199,
+        4.0089
+      ],
+      "native_mm": [
+        -7.919866609837612,
+        4.00890793405281
+      ],
+      "diameter_mm": 0.3,
+      "land_mm": 0.45,
+      "sides": {
+        "top": {
+          "mask_exposed_fraction": 0.7193854023697046,
+          "drill_edge_to_mask_mm": 0.0,
+          "drill_edge_to_paste_mm": 0.0,
+          "drill_paste_fraction": 0.7193854023697045,
+          "nominal_tented": true,
+          "exposed": true,
+          "nearest_native_land": [
+            0.0,
+            "D_STATUS._POS",
+            0.7193829545661976
+          ]
+        },
+        "bottom": {
+          "mask_exposed_fraction": 0.0,
+          "drill_edge_to_mask_mm": 4.382681648755088,
+          "drill_edge_to_paste_mm": null,
+          "drill_paste_fraction": 0,
+          "nominal_tented": true,
+          "exposed": false
+        }
+      }
+    },
     {
       "id": "compact_routed_via_187",
       "net": "GND",
@@ -152,43 +189,6 @@
         "bottom": {
           "mask_exposed_fraction": 0.0,
           "drill_edge_to_mask_mm": 4.025981126985457,
-          "drill_edge_to_paste_mm": null,
-          "drill_paste_fraction": 0,
-          "nominal_tented": true,
-          "exposed": false
-        }
-      }
-    },
-    {
-      "id": "compact_routed_via_264",
-      "net": "DATA_VBUS",
-      "plot_mm": [
-        -7.9199,
-        4.0089
-      ],
-      "native_mm": [
-        -7.919866609837612,
-        4.00890793405281
-      ],
-      "diameter_mm": 0.3,
-      "land_mm": 0.45,
-      "sides": {
-        "top": {
-          "mask_exposed_fraction": 0.7193854023697046,
-          "drill_edge_to_mask_mm": 0.0,
-          "drill_edge_to_paste_mm": 0.0,
-          "drill_paste_fraction": 0.7193854023697045,
-          "nominal_tented": true,
-          "exposed": true,
-          "nearest_native_land": [
-            0.0,
-            "D_STATUS._POS",
-            0.7193829545661976
-          ]
-        },
-        "bottom": {
-          "mask_exposed_fraction": 0.0,
-          "drill_edge_to_mask_mm": 4.382681648755088,
           "drill_edge_to_paste_mm": null,
           "drill_paste_fraction": 0,
           "nominal_tented": true,
