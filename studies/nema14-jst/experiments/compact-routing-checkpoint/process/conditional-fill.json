@@ -1,15 +1,15 @@
 {
-  "board_sha256": "e3173dd3d833f05650827d68963c6b2b66655d08c4d124a138da991a7556c936",
+  "board_sha256": "b282e355040e1b0ca4446af64a75d51e4798f4109c00d850a76c356198f4abcf",
   "plots_sha256": {
-    "F_Mask.gbr": "b7295014b641b4b0e193e302161b2cf53535e805bbbbebb38f2f5a8abecf5a92",
-    "B_Mask.gbr": "c1a18b1983809eb9854027461b0c62231625c1fc116303fc1bf519b5bf0bdd4f",
-    "F_Paste.gbr": "e4a52080a0e87ceae306fb06c8ece55dc18cb5dcd6a3dd97ae04cffdce249ab4",
-    "B_Paste.gbr": "77b15b9eb103cd15b30647a163e50aea431900877fe003e3b1d035adc0b8d123",
-    "drill-L1-L4.drl": "e8e0881473ae6cf6296d085f98890a63a5133bf9e79d5268c602b86bad7cdae3"
+    "F_Mask.gbr": "872bc8e5defbaa8a37eb1a5787ab1713f7d827a6e19cd084a21bda94785caf49",
+    "B_Mask.gbr": "2d26542e2dd3d647304c564d30a175fa700efa19dfa1d333be49b83e81e83514",
+    "F_Paste.gbr": "a2e1ae517bf8ef5cf1803c43b8cf9c66d2a86983e2785fa68f33ee467446d1ca",
+    "B_Paste.gbr": "11201a035be1092c28ce5ebac7b84ce9cd410dc8d42ba4655d42f8da1eb823b3",
+    "drill-L1-L4.drl": "d5f1de88e8754e80c119a4f781f3a2998ddbe0268ad475b98737d4a9d9a6c898"
   },
-  "via_count": 264,
-  "drill_marker_unique_matches": 4,
-  "marker_sha256": "048e75e0b4e8ea77709f6306f0d1c176f4c8409b1ee80d92f671c7c7a9c195fa",
+  "via_count": 265,
+  "drill_marker_unique_matches": 5,
+  "marker_sha256": "5362138ee4344f3f79d970b22f9b1b063fc18a3cdf68215d7bf7d572ce58897b",
   "nominal_exposure": [
     {
       "id": "compact_routed_via_187",
@@ -158,14 +158,51 @@
           "exposed": false
         }
       }
+    },
+    {
+      "id": "compact_routed_via_264",
+      "net": "DATA_VBUS",
+      "plot_mm": [
+        -7.9199,
+        4.0089
+      ],
+      "native_mm": [
+        -7.919866609837612,
+        4.00890793405281
+      ],
+      "diameter_mm": 0.3,
+      "land_mm": 0.45,
+      "sides": {
+        "top": {
+          "mask_exposed_fraction": 0.7193854023697046,
+          "drill_edge_to_mask_mm": 0.0,
+          "drill_edge_to_paste_mm": 0.0,
+          "drill_paste_fraction": 0.7193854023697045,
+          "nominal_tented": true,
+          "exposed": true,
+          "nearest_native_land": [
+            0.0,
+            "D_STATUS._POS",
+            0.7193829545661976
+          ]
+        },
+        "bottom": {
+          "mask_exposed_fraction": 0.0,
+          "drill_edge_to_mask_mm": 4.382681648755088,
+          "drill_edge_to_paste_mm": null,
+          "drill_paste_fraction": 0,
+          "nominal_tented": true,
+          "exposed": false
+        }
+      }
     }
   ],
   "mask_registration_sensitivity": {
     "top": {
-      "0": 4,
-      "0.025": 4,
-      "0.05": 4,
-      "0.075": 5
+      "0": 5,
+      "0.025": 5,
+      "0.05": 5,
+      "0.075": 6
     },
     "bottom": {
       "0": 0,
