@@ -50,6 +50,10 @@ jobs:
       - run: python3 experiments/testpoints-bottom/test-cam.py
       - run: python3 experiments/bottom-brand/test.py
       - run: npm run source:check
+      - name: Compare the unpowered connector coupon with the freshly built compact board
+        run: |
+          bun mechanical/compact/coupon-check.ts
+          git diff --exit-code -- mechanical/compact/coupon-check.json mechanical/compact/motor-coupon.circuit.json
       - run: npm run check:electrical
       - run: npm run check:placement
       # This intentionally remains a blocking gate while the draft layout
