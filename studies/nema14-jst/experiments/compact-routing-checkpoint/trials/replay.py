@@ -49,6 +49,10 @@ def replay(name, output):
         poses[part] = {**poses.get(part, {}), **pose}
     for index, track in trial["replace_tracks"].items():
         copper["tracks"][int(index)] = track
+    for index in sorted(trial.get("remove_tracks", []), reverse=True):
+        del copper["tracks"][index]
+    for index in sorted(trial.get("remove_vias", []), reverse=True):
+        del copper["vias"][index]
     copper["tracks"].extend(trial["add_tracks"])
     copper["vias"].extend(trial["add_vias"])
     copper["inputDigest"] = trial["placement_input_digest"]
@@ -74,7 +78,7 @@ def replay(name, output):
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("trial", choices=("usb-dp", "driver-bypass"))
+    parser.add_argument("trial", choices=("usb-dp", "driver-bypass", "usb-step"))
     parser.add_argument("output", type=Path, help="new Circuit JSON output file")
     args = parser.parse_args()
     replay(args.trial, args.output)
