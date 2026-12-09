@@ -1,0 +1,106 @@
+{
+  "board_sha256": "6052d0ac1f5f713e2c5a2939eb5167d16ea112b4d51e504ed26fe9e3d5d1db2f",
+  "plots_sha256": {
+    "F_Mask.gbr": "2926d4aeedd79a34c06c33dff0fac77ac11abbdebd92533f5334d0e8ddab6fdd",
+    "B_Mask.gbr": "89476e96d341856472ae932e5ee78120bb4ae01db03bdefe9a7084c7be4b9883",
+    "F_Paste.gbr": "cb588ccc12f8d41d7c3ade68c9232d24faa03cd721a6b721a4e2f8e1d143e986",
+    "B_Paste.gbr": "1849018a61dcf04ea6dd626d5caa8eaeda44367beb30c41c2793e0bfbba58273",
+    "drill-L1-L4.drl": "50cb68c821c4c09ffa8e3b91c5ba94f5df68da739adfa631eba94157f443dfe1"
+  },
+  "via_count": 260,
+  "drill_marker_unique_matches": 2,
+  "marker_sha256": "68018cd4dd8d882d0b2837741cdf1d8267752a6d4d2f1e4aaf79be775fd12a28",
+  "nominal_exposure": [
+    {
+      "id": "compact_routed_via_187",
+      "net": "GND",
+      "plot_mm": [
+        -3.567,
+        -12.4339
+      ],
+      "native_mm": [
+        -3.56703618380568,
+        -12.433869800000002
+      ],
+      "diameter_mm": 0.3,
+      "land_mm": 0.6,
+      "sides": {
+        "top": {
+          "mask_exposed_fraction": 0.9999999999999987,
+          "drill_edge_to_mask_mm": 0.0,
+          "drill_edge_to_paste_mm": 0.1290269999999989,
+          "drill_paste_fraction": 0.0,
+          "nominal_tented": true,
+          "exposed": true,
+          "nearest_native_land": [
+            0.0,
+            "U_DRV.EP",
+            0.9999999999999987
+          ]
+        },
+        "bottom": {
+          "mask_exposed_fraction": 0.0,
+          "drill_edge_to_mask_mm": 2.520317278143465,
+          "drill_edge_to_paste_mm": null,
+          "drill_paste_fraction": 0,
+          "nominal_tented": true,
+          "exposed": false
+        }
+      }
+    },
+    {
+      "id": "compact_routed_via_192",
+      "net": "GND",
+      "plot_mm": [
+        -4.392,
+        -10.4839
+      ],
+      "native_mm": [
+        -4.392036183805682,
+        -10.48386980000002
+      ],
+      "diameter_mm": 0.3,
+      "land_mm": 0.6,
+      "sides": {
+        "top": {
+          "mask_exposed_fraction": 0.9999999999999998,
+          "drill_edge_to_mask_mm": 0.0,
+          "drill_edge_to_paste_mm": 0.1099635000000001,
+          "drill_paste_fraction": 0.0,
+          "nominal_tented": true,
+          "exposed": true,
+          "nearest_native_land": [
+            0.0,
+            "U_DRV.EP",
+            0.9999999999999998
+          ]
+        },
+        "bottom": {
+          "mask_exposed_fraction": 0.0,
+          "drill_edge_to_mask_mm": 0.4143758032636865,
+          "drill_edge_to_paste_mm": null,
+          "drill_paste_fraction": 0,
+          "nominal_tented": true,
+          "exposed": false
+        }
+      }
+    }
+  ],
+  "mask_registration_sensitivity": {
+    "top": {
+      "0": 2,
+      "0.025": 2,
+      "0.05": 2,
+      "0.075": 3
+    },
+    "bottom": {
+      "0": 0,
+      "0.025": 0,
+      "0.05": 0,
+      "0.075": 0
+    }
+  },
+  "scope": "Worst-direction geometric translation per drill, including nominally open drills. Offsets are sensitivity cases, not an approved process tolerance.",
+  "illustrative_manufacturing_remark": "Review only. If these coordinates are accepted for production on the final board, selectively nonconductive epoxy-fill and planar copper-cap the 0.30 mm plated through holes marked on the sk layer. Confirm the marked subset, both surfaces, flatness, final drill convention, stack and stencil before release.",
+  "production_approved": false
+}

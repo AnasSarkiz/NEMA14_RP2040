@@ -351,3 +351,52 @@ jobs:
       - run: python3 experiments/probes-complete/test.py
       - run: python3 experiments/probes-round-reserve/test.py
       - run: bun experiments/boot-checker/repro.ts
+  current-compact-routing:
+    name: Compact routing and release / ${{ matrix.variant }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      matrix:
+        variant: [control, conditional-fill]
+    defaults:
+      run:
+        working-directory: studies/nema14-jst
+    steps:
+      - uses: actions/checkout@v4
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: '1.4.2'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: bun install --frozen-lockfile
+      - run: python -m pip install -r requirements-geometry.txt -r requirements-cam.txt
+      - name: Rebuild and check the routing checkpoint
+        env:
+          VARIANT: ${{ matrix.variant }}
+        run: |
+          trial=experiments/compact-routing-checkpoint
+          board="$RUNNER_TEMP/routing.circuit.json"
+          native="$RUNNER_TEMP/routing-native.json"
+          options=()
+          if [[ "$VARIANT" == "conditional-fill" ]]; then options+=(--conditional-fill); fi
+          bun run compact:routing-review "$board" "${options[@]}"
+          python mechanical/compact/check-single-sided.py "$board"
+          python scripts/inspect-copper.py "$board" "$native" --development-clearance --preserve-joins "$trial/control-groups.json"
+          python mechanical/compact/check-cam-export.py "$RUNNER_TEMP/routing-cam" --board "$board" --measure-single-sided-power --report-only --preserve-joins "$trial/control-groups.json"
+          python "$trial/check.py" "$board" "$native" "$RUNNER_TEMP/routing-cam/cam-readback.json" "$trial/$VARIANT.json"
+      - name: Save fresh geometry and manufacturing diagnostics
+        uses: actions/upload-artifact@v4
+        with:
+          name: compact-routing-${{ matrix.variant }}
+          retention-days: 7
+          path: |
+            ${{ runner.temp }}/routing-native.json
+            ${{ runner.temp }}/routing-cam/cam-readback.json
+      - name: Require electrical release closure
+        env:
+          VARIANT: ${{ matrix.variant }}
+        run: |
+          trial=experiments/compact-routing-checkpoint
+          python "$trial/check.py" "$RUNNER_TEMP/routing.circuit.json" "$RUNNER_TEMP/routing-native.json" "$RUNNER_TEMP/routing-cam/cam-readback.json" "$trial/$VARIANT.json" --require-complete
