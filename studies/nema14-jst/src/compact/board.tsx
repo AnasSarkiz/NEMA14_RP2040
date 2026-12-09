@@ -147,8 +147,16 @@ export default function Board({ routingDisabled = true } = {}) {
   {/* ST USBLC6-2 Figure 17: bypass its VBUS steering rail locally. */}
   {cap('C_ESD','100nF','DATA_VBUS','GND')}
   {/* Board-edge legends require new artwork for this outline. */}
-  {probeMarks.flatMap(mark => mark.routes.map((route,i) => <silkscreenpath key={mark.name+i} layer="bottom" strokeWidth={mark.stroke_width_mm} route={route.map(([x,y]) => ({x,y}))}/>))}
-  {logo.routes.map((route,i) => <silkscreenpath key={"logo"+i} layer="bottom" strokeWidth={logo.stroke_width_mm} route={route.map(([x,y]) => ({x,y}))}/>)}
+  {probeMarks.flatMap(mark => mark.routes.map((route, i) => (
+    <React.Fragment key={mark.name+i}>
+      <silkscreenpath layer="bottom" strokeWidth={mark.stroke_width_mm} route={route.map(([x,y]) => ({x,y}))}/>
+    </React.Fragment>
+  )))}
+  {logo.routes.map((route, i) => (
+    <React.Fragment key={"logo"+i}>
+      <silkscreenpath layer="bottom" strokeWidth={logo.stroke_width_mm} route={route.map(([x,y]) => ({x,y}))}/>
+    </React.Fragment>
+  ))}
   <SchematicNotes />
   </schematicsheet>
  </board>
