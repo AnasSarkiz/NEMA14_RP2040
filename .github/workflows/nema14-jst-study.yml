@@ -74,6 +74,21 @@ jobs:
           python scripts/inspect-copper.py "$board" "$report" --development-clearance --preserve-joins "$trial/verified-terminal-groups.json"
           python experiments/compact-locality-routing/check-snapshot.py "$board" "$report" "$trial/review.json"
           python "$trial/check-plots.py" "$board" "$RUNNER_TEMP/paired-returns-plots" --plot
+      - name: Verify single-sided phase-A winding and independent shunt pickups
+        run: |
+          trial=experiments/phase-a-winding
+          control=experiments/paired-shunt-returns
+          board="$RUNNER_TEMP/phase-a-winding.json"
+          native="$RUNNER_TEMP/phase-a-native.json"
+          plots="$RUNNER_TEMP/phase-a-plots"
+          bun experiments/guarded-winding-routing/build.ts --phase-a-winding "$board"
+          python mechanical/compact/check-single-sided.py "$board"
+          python scripts/measure-locality.py "$board" "$RUNNER_TEMP/phase-a-locality.json"
+          python scripts/inspect-copper.py "$board" "$native" --development-clearance --preserve-joins "$control/verified-terminal-groups.json"
+          python experiments/compact-locality-routing/check-snapshot.py "$board" "$native" "$trial/review.json"
+          python "$control/check-plots.py" "$board" "$plots" --plot
+          python "$trial/check-winding.py" "$board" "$plots"
+          python "$trial/check-ground.py" "$RUNNER_TEMP/paired-returns-plots" "$plots"
       - name: Check the single-sided placement and motor-sense routing option
         run: |
           trial=experiments/compact-locality-routing
