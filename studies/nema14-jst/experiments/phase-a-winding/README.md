@@ -4,7 +4,7 @@ This engineering checkpoint connects the motor connector’s A+ terminal to the 
 
 ![NEMA14 JST closed assembly from both ends and current top copper](motor-routing.png)
 
-[Top PCB SVG](top.svg) · [Bottom PCB SVG](bottom.svg) · [Routing replay](router-replay.zip) · [Engineering measurements and fabrication plots](engineering-checks.zip)
+[Top PCB SVG](top.svg) · [Bottom PCB SVG](bottom.svg) · [Routing replay](router-replay.zip) · [Electrical engineering measurements and plots](engineering-checks.zip) · [3D review assembly, native circuit and STL](assembly-review.zip)
 
 | Independent measurement | Paired-return control | Phase-A winding |
 | --- | ---: | ---: |
@@ -27,7 +27,9 @@ To replay the isolated router, extract the archive in an empty directory, run `n
 
 The native assembly retains all 96 fitted parts on top, the bottom DNP encoder and seven bare test points. The closest pair of conservative supplier-body boxes has 0.522 mm nominal clearance. The moved resistor clears D_PD by 0.525 mm. Two diagnostic overlap warnings emitted during rendering correspond to actual separated supplier-body boxes with 11.299 mm and 15.902 mm gaps. The 96 authored footprint courtyards show no positive-area intersections. All 37 modeled closed-lid USB and JST motion checks pass with the four fasteners installed.
 
-**The lid intersects the fitted R_ENABLE housing on both the control and this build.** Boolean intersection against its pinned supplier mesh gives 0.03905 mm³. Moving it 0.35 mm toward −Y clears the nominal lid by 0.010 mm; a 0.55 mm move gives 0.210 mm in this one-part screen. Neither position has been adopted. Copper, pad clearances, connector insertion, the fastened case and fabrication tolerances must all pass on any replacement. Rear motor fastening and anchored lead travel still require first-article measurements.
+The original USB backing rib intersected the R_ENABLE supplier mesh by 0.03905 mm³. A 0.55 mm move toward −Y would clear the lid but puts the resistor courtyard over D_TVS and its copper too close to the TVS ground. Moving left instead intrudes on J_PD. The revised lid relieves only the inside corner beneath the USB backing rib. R_ENABLE now has 0.310 mm nominal clearance, with 1.940 mm of backing at the relief, 2.700 mm above it and 1.000 mm at the front web. All 96 fitted boxes clear the fastened enclosure, and the lid clears all components and the PCB throughout lowering. The closest conservative capacitor-box corner was 0.018 mm from the lid; its actual supplier geometry lies inside a convex hull with 0.670 mm clearance. The DATA USB shell has 0.250 mm nominal lid clearance. These values exclude manufacturing tolerances. [Case and connector measurements](case-fit.json)
+
+Use the study’s normal OpenSCAD entry point with `-D phase_a_winding=true` to select this internal relief. From the study directory, `python experiments/phase-a-winding/build-assembly.py board.json assembly.circuit.json` builds the updated native 3D assembly from the exact routed PCB. The review ZIP includes that assembly, a metre-scaled glTF model with the motor, hardware, fully seated plugs and board, and the matched lid STL. The GLB displays installed geometry and board drills. The native circuit and PCB SVGs carry the individual copper routes. Rear fastening, anchored harness travel, printing accuracy, cable grip and fastening loads still require first-article verification.
 
 ### Remaining electrical work
 

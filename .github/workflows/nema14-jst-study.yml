@@ -181,6 +181,14 @@ jobs:
           python mechanical/compact/review.py --solids-only
           python mechanical/compact/flat-check.py
           python mechanical/compact/reach-check.py
+      - name: Check the routed phase-A assembly against the USB backing
+        run: |
+          trial=experiments/phase-a-winding
+          board="$RUNNER_TEMP/phase-a-mechanical-board.json"
+          assembly="$RUNNER_TEMP/phase-a-assembly.circuit.json"
+          bun experiments/guarded-winding-routing/build.ts --phase-a-winding "$board"
+          python "$trial/build-assembly.py" "$board" "$assembly"
+          python "$trial/check-lid.py" "$assembly"
       - name: Check compact electrical intent, development copper, coupon and native 3D
         run: npm run compact:verify
 

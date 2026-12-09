@@ -1,0 +1,330 @@
+{
+  "board_sha256": "a2b37362f5d70d4ae0f8caca27429d0dc35e99de48cf5ee8061a42b8e670a5c3",
+  "control": {
+    "reference": "R_ENABLE",
+    "identical_control_and_candidate_native_cad": true,
+    "pinned_supplier_obj_sha256": "658e8980a1ff78ad44b1f30b6de0c63023cfd0b883902f3c1333902984d7bfe4",
+    "closed_body_volume_mm3": 0.17153642773483282,
+    "part_bounds_mm": [
+      0.8999999761581421,
+      14.590012550354004,
+      7.900000095367432,
+      1.899999976158142,
+      15.090012550354004,
+      8.260000228881836
+    ],
+    "actual_intersection_mm3": 0.03905037068579981,
+    "intersection_bounds_mm": [
+      1.4500000476837158,
+      14.75,
+      8.0,
+      1.899999976158142,
+      15.090012550354004,
+      8.260000228881836
+    ],
+    "first_10um_inboard_step_without_contact": {
+      "y_mm": -0.35000000000000003,
+      "overlap_mm3": 0.0,
+      "minimum_gap_mm": 0.009987449645995738
+    },
+    "first_10um_inboard_step_with_0p20mm_clearance": {
+      "y_mm": -0.55,
+      "overlap_mm3": 0.0,
+      "minimum_gap_mm": 0.2099874496459968
+    }
+  },
+  "lid_relief_mm": {
+    "x": [
+      0.59,
+      2.21
+    ],
+    "y": [
+      14.28,
+      15.4
+    ],
+    "z": [
+      7.59,
+      8.57
+    ]
+  },
+  "updated_measurements": {
+    "removed_volume_mm3": 0.2857357575324671,
+    "added_volume_mm3": 0.007312940815584745,
+    "removed_outside_pocket_mm3": 0.004156430411132986,
+    "original_lid_volume_mm3": 2793.182228768529,
+    "updated_lid_volume_mm3": 2792.903581248119,
+    "original_lid_bounds": [
+      -17.5,
+      -17.5,
+      6.199999809265137,
+      17.5,
+      17.5,
+      15.800000190734863
+    ],
+    "updated_lid_bounds": [
+      -17.5,
+      -17.5,
+      6.199999809265137,
+      17.5,
+      17.5,
+      15.799999237060547
+    ],
+    "closest_lid_gaps_mm": [
+      [
+        0.01768011263891537,
+        "C_BULK"
+      ],
+      [
+        0.24999969482421847,
+        "J_DATA"
+      ],
+      [
+        0.3099869185302033,
+        "R_ENABLE"
+      ],
+      [
+        0.6699110999998492,
+        "Q_STATUS_R"
+      ],
+      [
+        0.7299872999999302,
+        "R_CC2"
+      ],
+      [
+        0.7300127000000707,
+        "C_VM_SENSE"
+      ],
+      [
+        0.7650000000000006,
+        "R_USB_SENSE_L"
+      ],
+      [
+        0.7697063764849481,
+        "R_BUZZER_PD"
+      ],
+      [
+        0.7900127000000694,
+        "C_REF"
+      ],
+      [
+        0.8113846163130877,
+        "R_PD_CFG"
+      ]
+    ],
+    "enable_new_lid_gap_mm": 0.3099869185302033,
+    "fitted_to_fastened_fixture_intersections_mm3": [],
+    "clearance_during_lid_lowering_hits_mm3": [],
+    "pcb_insertion_hit_mm3": 0,
+    "registration_intersection_mm3": 0,
+    "interior_lower_backing_width_mm": 1.9400005340576172,
+    "above_relief_backing_width_mm": 2.6999998092651367,
+    "front_web_at_usb_axis_mm": 1.0
+  },
+  "plugs_and_tool": {
+    "units": "mm; intersection volumes in mm^3",
+    "intersections": {
+      "motor_housing_harness_tool_vs_fastened_shell": 0,
+      "installed_leads_vs_enclosure_and_screws": 0,
+      "grown_motor_housing_and_open_tips_vs_panel": 0,
+      "36902 J_PD approach/seating/removal vs shell,hardware,fixture": 0,
+      "36902 J_PD vs board/neighbors": 0,
+      "36902 J_PD vs moving JST/tool": 0,
+      "36902 J_DATA approach/seating/removal vs shell,hardware,fixture": 0,
+      "36902 J_DATA vs board/neighbors": 0,
+      "36902 J_DATA vs moving JST/tool": 0,
+      "36903 J_PD approach/seating/removal vs shell,hardware,fixture": 0,
+      "36903 J_PD vs board/neighbors": 0,
+      "36903 J_PD vs moving JST/tool": 0,
+      "36903 J_DATA approach/seating/removal vs shell,hardware,fixture": 0,
+      "36903 J_DATA vs board/neighbors": 0,
+      "36903 J_DATA vs moving JST/tool": 0,
+      "control J_PD approach/seating/removal vs shell,hardware,fixture": 0,
+      "control J_PD vs board/neighbors": 0,
+      "control J_PD vs moving JST/tool": 0,
+      "control J_DATA approach/seating/removal vs shell,hardware,fixture": 0,
+      "control J_DATA vs board/neighbors": 0,
+      "control J_DATA vs moving JST/tool": 0,
+      "control+control PD 0 / DATA 0": 0,
+      "control+control PD 12 / DATA 0": 0,
+      "control+control PD 0 / DATA 12": 0,
+      "control+control PD 12 / DATA 12": 0,
+      "36902+36903 PD 0 / DATA 0": 0,
+      "36902+36903 PD 12 / DATA 0": 0,
+      "36902+36903 PD 0 / DATA 12": 0,
+      "36902+36903 PD 12 / DATA 12": 0,
+      "36903+36902 PD 0 / DATA 0": 0,
+      "36903+36902 PD 12 / DATA 0": 0,
+      "36903+36902 PD 0 / DATA 12": 0,
+      "36903+36902 PD 12 / DATA 12": 0,
+      "36903+36903 PD 0 / DATA 0": 0,
+      "36903+36903 PD 12 / DATA 0": 0,
+      "36903+36903 PD 0 / DATA 12": 0,
+      "36903+36903 PD 12 / DATA 12": 0
+    },
+    "oversize_negative_control_mm3": 36.00535,
+    "measured_shell_sections": {
+      "center_web_nose": 1.0,
+      "center_web_backing": 2.7,
+      "outer_end_ligament_at_shoulder": 0.0,
+      "outer_return_at_Y15.2_X15_to_17.5": 1.919,
+      "upper_rail_X13.8_Y16.5": 1.75,
+      "lower_rail_X13.8_Y16.5": 4.95
+    },
+    "USB_preview_shoulder_y": 16.1656,
+    "USB_native_shell_front_y": 16.5906,
+    "USB_extra_seating_range_screened": 0.425,
+    "former_JST_under_original_budget": 0.0586,
+    "former_JST_under_expanded_budget": -0.295,
+    "next_smaller_6.4x4.2_under_expanded_budget": 0.1293,
+    "current_JST_housing": 0.2,
+    "current_JST_open_tips": 0.15,
+    "USB_dimensions_WHD_cableOD_R": {
+      "36902": [
+        12.7,
+        7.3,
+        30.8,
+        4.8,
+        48
+      ],
+      "36903": [
+        13.0,
+        7.75,
+        41,
+        5.4,
+        27
+      ],
+      "control": [
+        12.7,
+        7.8,
+        41,
+        5.4,
+        48
+      ]
+    },
+    "USB_min_gaps": {
+      "control+control": 2.1,
+      "36902+36903": 1.95,
+      "36903+36903": 1.8
+    },
+    "USB_each_side_clearance": {
+      "36902": 0.2,
+      "36903": 0.05,
+      "control": 0.2
+    },
+    "USB_each_vertical_clearance": {
+      "36902": 0.4,
+      "36903": 0.175,
+      "control": 0.15
+    },
+    "USB_shoulder_axial_reserve": 0.2,
+    "USB_shoulder_bare_PCB_gap": 0.2656,
+    "finger_proxy_lowest_z_over_external_bench_plane": 0.1
+  },
+  "supplier_part_clearances": {
+    "C_BULK": {
+      "pinned_obj_sha256": "410964d6d5209f3e3b6457ba713973858c49730e46819aeeade153b0eec1d162",
+      "convex_supplier_hull_gap_to_lid_mm": 0.6700124740600586,
+      "bounding_box_gap_to_lid_mm": 0.01768011263891537,
+      "convex_hull_volume_mm3": 132.50984273389614
+    },
+    "R_ENABLE": {
+      "pinned_obj_sha256": "658e8980a1ff78ad44b1f30b6de0c63023cfd0b883902f3c1333902984d7bfe4",
+      "convex_supplier_hull_gap_to_lid_mm": 0.30998706817626953,
+      "bounding_box_gap_to_lid_mm": 0.3099869185302033,
+      "convex_hull_volume_mm3": 0.17887803953310294
+    },
+    "J_DATA": {
+      "pinned_obj_sha256": "9d7e957178f20137fdd5d62ae84281fe3b5bb3a44262f348d8e129b0a4182320",
+      "convex_supplier_hull_gap_to_lid_mm": 0.25,
+      "bounding_box_gap_to_lid_mm": 0.24999969482421847,
+      "convex_hull_volume_mm3": 263.25520924509766
+    },
+    "J_PD": {
+      "pinned_obj_sha256": "9d7e957178f20137fdd5d62ae84281fe3b5bb3a44262f348d8e129b0a4182320",
+      "convex_supplier_hull_gap_to_lid_mm": 1.7299998104572296,
+      "bounding_box_gap_to_lid_mm": 1.5625169357212239,
+      "convex_hull_volume_mm3": 263.2552267642807
+    }
+  },
+  "fitted": {
+    "component_count": 96,
+    "pairs": 4560,
+    "min_gaps": [
+      [
+        0.5220744999998956,
+        "BZ1",
+        "R_USB_SENSE_H"
+      ],
+      [
+        0.5250130000000711,
+        "D_PD",
+        "R_PWR_LED"
+      ],
+      [
+        0.5299872999999309,
+        "C_REF",
+        "U_IA"
+      ],
+      [
+        0.5299872999999309,
+        "R_PD_CFG",
+        "U_IA"
+      ],
+      [
+        0.5349870000000001,
+        "C_IO49",
+        "U_ESD"
+      ],
+      [
+        0.5350000000000001,
+        "R_REF_H",
+        "U_IA"
+      ],
+      [
+        0.5422714999999894,
+        "C_BULK",
+        "D_PWR"
+      ],
+      [
+        0.5449999999999997,
+        "R_SLEEP",
+        "U_IB"
+      ],
+      [
+        0.5450000000000002,
+        "C_VREG_OUT",
+        "R_DM"
+      ],
+      [
+        0.5499110999998482,
+        "Q_STATUS_B",
+        "U_IA"
+      ],
+      [
+        0.560025400000141,
+        "C_XOUT",
+        "R_VM_L"
+      ],
+      [
+        0.5620744999998957,
+        "BZ1",
+        "R_STATUS_G"
+      ]
+    ],
+    "fitted_vs_fastened_shell_hits": [],
+    "led_rays": {
+      "D_PWR": {
+        "side_hits_mm": [],
+        "roof_hits_mm": []
+      },
+      "D_STATUS": {
+        "side_hits_mm": [
+          1.0789,
+          5.8501
+        ],
+        "roof_hits_mm": []
+      }
+    }
+  },
+  "registration_and_motion_note": "Nominal body, board lowering, rail and plug checks are CAD screens. Closed-case removal force, cable slack and print tolerances need articles. Rear mounting remains conditional."
+}

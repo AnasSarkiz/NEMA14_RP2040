@@ -1,5 +1,6 @@
 // Adapted from tscircuit/motorcontrol#58 section geometry. Coordinates are in the NEMA14 PCB frame.
 include <flat-interfaces.scad>
+phase_a_winding=false;
 side=35; wall=1.5; pcb=31.4; bottom=6.3; thick=1.6; ceiling=14.2;
 crown=15.8; seat=13.45; boss_bottom=12.70; seam=bottom+thick; split_gap=.2;
 jst_seam=6.10; key_height=1; panel_open=14.1; panel_h=9.1; recess=mouth-.75; pitch=usb[1]-usb[0];
@@ -72,6 +73,9 @@ module lid(){
    block(1.45,14.75,seam+.1,2.70,1.6,ceiling+.05-seam-.1);
    B()translate([0,0,boss_bottom])cylinder(d=7.15,h=ceiling-boss_bottom+.05);}
   connector_openings();
+  // Clear the top-side enable pull-up beneath the central USB backing rib.
+  // Supplier body maximum (X, Y, Z) is (1.900, 15.091, 8.260) mm.
+  if (phase_a_winding) block(.59,14.28,7.59,1.62,1.12,.98);
   B(){translate([0,0,boss_bottom-.02])cylinder(d=3.4,h=4);
    translate([0,0,seat])cylinder(d=5.9,h=4);
    translate([0,0,crown-.24])cylinder(d1=5.9,d2=6.40,h=.25);}
