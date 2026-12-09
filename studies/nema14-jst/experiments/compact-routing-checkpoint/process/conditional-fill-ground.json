@@ -1,18 +1,6 @@
 {
- "method": "Actual first-inner and top Gerbers. Native original and revised through-barrel centres gate cross-layer connections. The 55 common physical barrels are compared pairwise. The retired via is included as a transition only on the original board. Width erosion is sampled before drill subtraction. Actual drilled rings are independently checked by CAM.",
+ "method": "Readback of independently plotted first-inner and top copper, joined only at actual ground barrels, sampled erosion with round ends before drill subtraction. Exact via drill and annular-ring readback is independent.",
  "site_count": 55,
- "retired_barrel_mm": [
-  12.6,
-  2.425
- ],
- "retired_location_lost_inner_connections_by_width": {
-  "0": [],
-  "0.2": [],
-  "0.3": [],
-  "0.45": [],
-  "0.6": [],
-  "1.0": []
- },
  "by_width": {
   "0": [
    {
@@ -110,53 +98,5 @@
     "gained": []
    }
   ]
- },
- "pad_to_ground_barrel": [
-  {
-   "terminal": "C_USB.pin2",
-   "control": {
-    "named_return_width_mm": 0.25,
-    "center_to_center_mm": 0.7009800663756416,
-    "copper_centerline_with_pad_and_via_centres_mm": 0.7009828938750364,
-    "trace_only_mm": 0.4209832703764706,
-    "barrel": [
-     12.6,
-     2.425
-    ]
-   },
-   "candidate": {
-    "named_return_width_mm": 0.25,
-    "center_to_center_mm": 1.0520397382038378,
-    "copper_centerline_with_pad_and_via_centres_mm": 1.0786170767720618,
-    "trace_only_mm": 0.9865052096467347,
-    "barrel": [
-     12.408738,
-     3.619374
-    ]
-   }
-  },
-  {
-   "terminal": "U_FLASH.EP",
-   "control": {
-    "named_return_width_mm": 0.25,
-    "center_to_center_mm": 1.2889667429883762,
-    "copper_centerline_with_pad_and_via_centres_mm": 1.2889672083042094,
-    "trace_only_mm": 1.2889669583042083,
-    "barrel": [
-     12.6,
-     2.425
-    ]
-   },
-   "candidate": {
-    "named_return_width_mm": 0.25,
-    "center_to_center_mm": 0.7914403073242874,
-    "copper_centerline_with_pad_and_via_centres_mm": 0.7917449487629236,
-    "trace_only_mm": 0.7503603939861272,
-    "barrel": [
-     13.284587,
-     2.437295
-    ]
-   }
-  }
- ]
+ }
 }
