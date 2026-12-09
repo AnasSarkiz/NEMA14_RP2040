@@ -1,0 +1,80 @@
+"""Rebuild an isolated routing trial with the checkpoint's native controller entry point."""
+import argparse
+import gzip
+import hashlib
+import json
+import shutil
+import subprocess
+import tempfile
+from pathlib import Path
+
+from shapely.geometry import LineString, Point, Polygon
+from shapely.ops import unary_union
+
+TRIALS = Path(__file__).resolve().parent
+CHECKPOINT = TRIALS.parent
+SOURCE_COPPER_SHA256 = "a0ece2f02c993ce42d340fbf9727f6e680cc7206e45d8224069bdc62457ac4a7"
+
+
+def update_plane(copper, trial):
+    """Cut antipads for the added barrels and the first-inner trace changes."""
+    cuts = [
+        Point(via["at"]).buffer(via["outer"] / 2 + 0.159, quad_segs=56)
+        for via in trial["add_vias"]
+    ]
+    for index in trial["first_inner_changes"]:
+        trace = copper["tracks"][index]
+        assert trace["layer"] == "inner1"
+        cuts.append(LineString(trace["points"]).buffer(trace["width"] / 2 + 0.159, quad_segs=56))
+    original = unary_union([Polygon(p["outer"], p["holes"]) for p in copper["plane"]])
+    clipped = original.difference(unary_union(cuts))
+    barrels = [Point(v["at"]).buffer(v["outer"] / 2 - 0.002, quad_segs=20)
+               for v in copper["vias"] if v["net"] == "GND"]
+    copper["plane"] = [
+        {"layer": "inner1", "outer": list(p.exterior.coords)[:-1],
+         "holes": [list(h.coords)[:-1] for h in p.interiors]}
+        for p in getattr(clipped, "geoms", [clipped])
+        if any(p.intersects(barrel) for barrel in barrels)
+    ]
+
+
+def replay(name, output):
+    trial = json.loads((TRIALS / f"{name}.json").read_bytes())
+    raw = (CHECKPOINT / "conditional-copper.json.gz").read_bytes()
+    if hashlib.sha256(raw).hexdigest() != SOURCE_COPPER_SHA256:
+        raise ValueError("Trial requires the original 264-via control copper")
+    copper = json.loads(gzip.decompress(raw))
+    poses = json.loads((CHECKPOINT / "placement-overrides.json").read_bytes())
+    for part, pose in trial["placements"].items():
+        poses[part] = {**poses.get(part, {}), **pose}
+    for index, track in trial["replace_tracks"].items():
+        copper["tracks"][int(index)] = track
+    copper["tracks"].extend(trial["add_tracks"])
+    copper["vias"].extend(trial["add_vias"])
+    copper["inputDigest"] = trial["placement_input_digest"]
+    if trial.get("first_inner_changes"):
+        update_plane(copper, trial)
+
+    # The checkpoint uses relative imports for the native PCB, schematic and stencil.
+    with tempfile.TemporaryDirectory(dir=CHECKPOINT.parent) as scratch:
+        directory = Path(scratch)
+        shutil.copy2(CHECKPOINT / "build.ts", directory / "build.ts")
+        (directory / "placement-overrides.json").write_text(json.dumps(poses))
+        (directory / "conditional-copper.json.gz").write_bytes(gzip.compress(json.dumps(copper).encode(), mtime=0))
+        board = directory / "trial.circuit.json"
+        subprocess.run(["bun", str(directory / "build.ts"), str(board), "--conditional-fill"], check=True)
+        result = board.read_bytes()
+    digest = hashlib.sha256(result).hexdigest()
+    if digest != trial["source_board_sha256"]:
+        raise ValueError(f"Native board differs from the measured trial: {digest}")
+    with output.open("xb") as stream:
+        stream.write(result)
+    print(f"{name} rebuilt at {digest}")
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("trial", choices=("usb-dp", "driver-bypass"))
+    parser.add_argument("output", type=Path, help="new Circuit JSON output file")
+    args = parser.parse_args()
+    replay(args.trial, args.output)
