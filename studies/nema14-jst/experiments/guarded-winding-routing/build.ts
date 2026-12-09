@@ -13,7 +13,8 @@ import { driverStencil } from "../paired-shunt-returns/driver-stencil"
 import positions from "./positions.json"
 import probePositions from "../mcu-probe-routing/positions.json"
 
-const usePhaseAWinding = process.argv[2] === "--phase-a-winding"
+const usePairedDriverInputs = process.argv[2] === "--paired-driver-inputs"
+const usePhaseAWinding = usePairedDriverInputs || process.argv[2] === "--phase-a-winding"
 const usePairedReturns = usePhaseAWinding || process.argv[2] === "--paired-returns"
 const useShuntReturn = usePairedReturns || process.argv[2] === "--shunt-return"
 const useRegulatorFilter = useShuntReturn || process.argv[2] === "--regulator-filter"
@@ -43,6 +44,10 @@ if (usePhaseAWinding) {
   locations.R_PWR_LED = { ...locations.R_PWR_LED, pcbX: -11.8, pcbY: -1, pcbRotation: 180 }
 }
 
+if (usePairedDriverInputs) {
+  locations.TP_GND = { ...locations.TP_GND, pcbX: -3.4, pcbY: -7.65 }
+}
+
 const circuit = new Circuit({ platform: { partsEngineDisabled: true } })
 circuit.pcbRoutingDisabled = true
 circuit._featureMspSchematicTraceRouting = false
@@ -68,7 +73,7 @@ if (JSON.stringify(findings.map(f => f.message).sort()) !== JSON.stringify(expec
   throw Error("Unexpected placement findings: " + findings.map(f => f.message).join(", "))
 }
 
-const routedDirectory = usePhaseAWinding ? new URL("../phase-a-winding/", import.meta.url) : usePairedReturns ? new URL("../paired-shunt-returns/", import.meta.url) : useShuntReturn ? new URL("../shunt-return-routing/", import.meta.url) : regulatorDirectory
+const routedDirectory = usePairedDriverInputs ? new URL("../paired-driver-inputs/", import.meta.url) : usePhaseAWinding ? new URL("../phase-a-winding/", import.meta.url) : usePairedReturns ? new URL("../paired-shunt-returns/", import.meta.url) : useShuntReturn ? new URL("../shunt-return-routing/", import.meta.url) : regulatorDirectory
 const copper: ReviewedCopper = useRegulatorFilter
   ? JSON.parse(gunzipSync(readFileSync(new URL("copper.json.gz", routedDirectory))).toString("utf8"))
   : JSON.parse(readFileSync(new URL("copper.json", trialDirectory), "utf8"))

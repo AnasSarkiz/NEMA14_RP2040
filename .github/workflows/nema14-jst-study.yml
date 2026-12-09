@@ -89,6 +89,18 @@ jobs:
           python "$control/check-plots.py" "$board" "$plots" --plot
           python "$trial/check-winding.py" "$board" "$plots"
           python "$trial/check-ground.py" "$RUNNER_TEMP/paired-returns-plots" "$plots"
+      - name: Verify phase-B winding, both sense channels and ground return
+        run: |
+          trial=experiments/paired-driver-inputs
+          board="$RUNNER_TEMP/paired-driver-inputs.json"
+          native="$RUNNER_TEMP/paired-driver-native.json"
+          plots="$RUNNER_TEMP/paired-driver-plots"
+          bun experiments/guarded-winding-routing/build.ts --paired-driver-inputs "$board"
+          python mechanical/compact/check-single-sided.py "$board"
+          python scripts/inspect-copper.py "$board" "$native" --development-clearance --preserve-joins "$trial/control-groups.json"
+          python experiments/compact-locality-routing/check-snapshot.py "$board" "$native" "$trial/review.json"
+          python experiments/paired-shunt-returns/check-plots.py "$board" "$plots" --plot
+          python "$trial/check-driver.py" "$RUNNER_TEMP/phase-a-plots" "$plots" "$board"
       - name: Check the single-sided placement and motor-sense routing option
         run: |
           trial=experiments/compact-locality-routing
