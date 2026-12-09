@@ -31,3 +31,5 @@ All 96 fitted components retain their CAD poses and are on top. The native desig
 From the study directory, run `bun experiments/guarded-winding-routing/build.ts --paired-driver-inputs board.json`. The expected SHA-256 is `1773fe53b7bf39430cbafaca04c04fd45faf255c94a5030d919c4b9033566114`. The earlier `--phase-a-winding` entry point rebuilds the control. The draft PR workflow builds and checks the opt-in board from source.
 
 The 14 open nets are A_MINUS, B_MINUS, DATA_VBUS, DIR, GND, PD_VBUS, PD_VHV, QSPI_SD0, STEP, USB_DM, USB_DP, V1V1, V3V3 and VREF. Sixteen existing USB data segments have full-width plotted ground coverage. The data pair is incomplete and the 90 Ω stack is unqualified. The original empty-corridor screen and overall electrical release remain open. The refilled KiCad report also lists 116 footprint-library notices. All 230 via holes are 0.30 mm with lands of at least 0.45 mm. Selective fill/cap, stencil, stackup, routing completion, fixture and physical fit remain release items. The public tscircuit package has not been updated for this checkpoint.
+
+[Subsequent USB pair routing trial and measured bypass obstruction](usb-escape-study.md)
