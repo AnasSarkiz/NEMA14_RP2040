@@ -16,6 +16,18 @@ The route deltas replay from the 264-via conditional-fill control at commit `3f1
 | Direction on first inner layer (rejected) | 66/70 | DIR joined | 7 | 0 / 0 | 0 / 0 | 265 |
 | Driver bypass trial | 64/70 | V3V3 has 4 | 9 | 0 / 0 | 0 / 0 | 265 |
 
+### MCU supply and USB power breakout
+
+The `usb-supply-bank` trial connects every 3.3 V terminal, including RP2040 IOVDD1 and C_IO1. Native TSX and fresh four-layer Gerbers agree on 67 of 70 nets with zero copper shorts or clearance violations. KiCad 10.0.8 reports three open connections after refill. They are USB_DM, DIR and VREF. [Top copper](usb-supply-bank-top.svg) · [Assembled motor and board](usb-supply-bank-assembly.png)
+
+The original capacitor stays in place. A 0.25 mm supply trace reaches its MCU pin and a 0.45/0.30 mm through via at (8.445, 7.290) mm. A first-inner-layer trace joins the live supply. The data connector’s VBUS feed moves to a barrel at (11.775, 14.500) mm, and CC2 uses a new barrel at (8.950, 9.800) mm. The neighboring temperature-clock path moves on bottom. The two replaced 0.45 mm VBUS sections total 15.47 mm, up from 5.20 mm. The changed clock section shortens from 23.81 to 16.57 mm. Current and voltage-drop qualification for the selected stack remains open.
+
+All 267 through vias match the 0.30 mm plotted drills and have at least 0.45 mm lands on all four layers. The six existing top mask exposures still require process acceptance. The 55 ground-via witnesses retain every earlier connection at all six widths through 1.00 mm. All 20 existing USB data segments have filled ground beneath them. The unfinished differential pair still requires stack-specific impedance verification.
+
+The schematic, fitted components, their positions and enclosure are unchanged. All 59 locality checks pass. The assembled case clears all 37 modeled connector and tool motions. The two shunt placement targets, real harness fit and motor rear interface remain open. This is a development routing checkpoint.
+
+Rebuild from the study directory with `python experiments/compact-routing-checkpoint/trials/replay.py usb-supply-bank /tmp/nema14-jst-usb-supply-bank.json`.
+
 **The `mcu-io-supply` trial connects RP2040 IOVDD10 to the live 3.3 V rail.** [Top copper SVG](mcu-io-supply-top.svg) · [Motor and board assembly](mcu-io-supply-assembly.png) · [Native route delta](mcu-io-supply.json)
 
 A 0.25 mm supply track reaches a 0.45 mm land with a 0.30 mm through drill at (4.550, 6.000) mm. A short inner2 connection joins existing 3.3 V copper. DATA_PRESENT now traverses inner1 between its original electrical islands. The first trial reduced KiCad unconnected items from six to five, but lost 282 original ground witness pairs at 0.45 mm and 228 at 0.60 mm. Restoring 0.55034 mm² of available ground in one region between X −7.448 and −6.061 mm, Y 3.848 and 5.908 mm, recovers every pair at all six measured widths. The hosted ground test reads the freshly plotted foils and compares each original pair of plated barrels. The new 265th drill retains the required land on all four foils.
