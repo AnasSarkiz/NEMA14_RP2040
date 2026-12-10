@@ -1,6 +1,9 @@
 import type { AnyCircuitElement } from "circuit-json"
 
-export function driverStencil(records: AnyCircuitElement[]): AnyCircuitElement[] {
+export function driverStencil(
+  records: AnyCircuitElement[],
+  phaseBDrill: [number, number] = [-4.392036183805682, -10.4838698],
+): AnyCircuitElement[] {
   const driver = records.find(e => e.type === "source_component" && e.name === "U_DRV")
   if (driver?.type !== "source_component") throw Error("Missing motor driver")
   const pin = records.find(e => e.type === "source_port" && e.source_component_id === driver.source_component_id && e.name === "EP")
@@ -20,8 +23,10 @@ export function driverStencil(records: AnyCircuitElement[]): AnyCircuitElement[]
 
   const gap = 0.52
   const height = 2.2
-  const secondVia = records.find(e => e.type === "pcb_via" && Math.hypot(e.x + 4.392036183805682, e.y + 10.4838698) < 0.00001)
-  if (secondVia?.type !== "pcb_via" || secondVia.hole_diameter !== 0.3 || secondVia.outer_diameter !== 0.6) {
+  const secondVia = records.find(e => e.type === "pcb_via" && Math.hypot(e.x - phaseBDrill[0], e.y - phaseBDrill[1]) < 0.00001)
+  if (secondVia?.type !== "pcb_via" || secondVia.hole_diameter !== 0.3 || secondVia.outer_diameter !== 0.6 ||
+      Math.abs(secondVia.x - land.x) + 0.30 > land.width / 2 ||
+      Math.abs(secondVia.y - land.y) + 0.30 > land.height / 2) {
     throw Error("Review the stencil against the phase-B drill")
   }
   // Centre the web on the drill. Both windows together retain the original paste area and centroid.

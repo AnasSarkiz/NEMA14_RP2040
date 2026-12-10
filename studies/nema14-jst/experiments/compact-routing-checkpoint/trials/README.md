@@ -197,3 +197,19 @@ At widths through 0.30 mm every original pair remains. At 0.60 mm the remaining 
 Fresh Gerber and Excellon readback, native copper checks and refilled KiCad 10.0.8 independently find all 70 nets connected and zero shorts or clearance errors. KiCad retains 116 footprint-library warnings. All 273 through vias have nominal 0.30 mm drills and at least 0.45 mm lands on all four layers. Each of the 32 USB segments lies over modeled ground. Manufacturing review remains open for the ground widths, phase B geometry, seven mask-exposed top bores, the selected impedance stack and the physical assembly. Native board SHA-256 is `6c89aa54561c016bfe312c016629c43b5d58be84183f95d64dfb773b86bffd45`.
 
 Rebuild with `python experiments/compact-routing-checkpoint/trials/replay.py ground-rail-return /tmp/nema14-ground.circuit.json` from the study directory. The draft CI applies the same source, Gerber, via, USB, fitted-body, ground and electrical release checks used on its 70-net parent. The default board and the public package are unchanged.
+
+### Paired motor shunt returns
+
+[PCB top view from the paired-shunt replay](shunt-pair-top.svg)
+
+The opt-in `ground-shunt-pair` trial preserves the component placement and adjusts three tracks and two ground barrels. A 0.112 mm movement of the 0.45 mm LOGIC_IN bend provides space to route the complete 0.60 mm phase B ground strip from the actual shunt pad center to the driver. Rebuild it with the same replay command, substituting `ground-shunt-pair` as the trial name.
+
+| Fresh artwork measurement | Phase A | Phase B |
+| --- | ---: | ---: |
+| Pad center to driver thermal barrel, maximum 5.000 mm | 4.5030 mm | 4.9846 mm |
+| Return strip width on top and inner1 | 0.600 mm | 0.600 mm |
+| Thermal bore to nominal paste | 0.1390 mm | 0.1100 mm |
+
+Run `experiments/paired-shunt-returns/check-plots.py BOARD PLOT_DIRECTORY --checkpoint experiments/compact-routing-checkpoint/ground-shunt-pair.json` with Python. The check reads the two paths from the exact native board, verifies the full swept copper area and excludes unrelated drills. It reconstructs both 0.30 mm thermal drill hits and reads back two matching flashes from a review-only selective-fill overlay. The 0.520 mm stencil web and 49.0% paste coverage are retained. The phase B centerline is 0.0154 mm below its design-length limit. These are nominal plot dimensions. The process still requires a selected board stack, drill and stencil tolerances, and a filled, planar cap process for the applicable bores.
+
+The six ground-width measurements match the preceding ground-rail trial. At 0.60 mm, 43 reference pairs remain below the comparison width. At 1.00 mm, 26 do. These two remaining bottlenecks are independent of the measured 0.60 mm shunt strips. The physical motor interface, harness and USB impedance are still open. The measured source SHA-256 is `ef484fb6d28294dd942dd5a8c2459b4106facdb1f90466b746c2f42a118b572f`.

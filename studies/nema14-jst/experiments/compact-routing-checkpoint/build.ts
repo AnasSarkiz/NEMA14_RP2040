@@ -60,8 +60,12 @@ if (JSON.stringify(findings.map(f => f.message).sort()) !== JSON.stringify(expec
 }
 
 const file = option === "--conditional-fill" ? "conditional-copper.json.gz" : "copper.json.gz"
-const copper: ReviewedCopper = JSON.parse(
+const copper: ReviewedCopper & { phaseBStencilVia?: number } = JSON.parse(
   gunzipSync(readFileSync(new URL(file, import.meta.url))).toString("utf8"),
 )
 addReviewedCopper(board, copper)
-writeFileSync(output, JSON.stringify(driverStencil(board)))
+const phaseBVia = copper.phaseBStencilVia === undefined ? undefined : copper.vias[copper.phaseBStencilVia]
+if (copper.phaseBStencilVia !== undefined && phaseBVia?.net !== "GND") {
+  throw Error("Phase B stencil requires the reviewed driver ground via")
+}
+writeFileSync(output, JSON.stringify(driverStencil(board, phaseBVia?.at)))

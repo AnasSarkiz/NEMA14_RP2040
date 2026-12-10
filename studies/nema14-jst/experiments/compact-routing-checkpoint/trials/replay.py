@@ -56,6 +56,8 @@ def apply_changes(copper, poses, trial):
     copper["tracks"].extend(trial["add_tracks"])
     copper["vias"].extend(trial["add_vias"])
     copper["inputDigest"] = trial["placement_input_digest"]
+    if "phase_b_stencil_via" in trial:
+        copper["phaseBStencilVia"] = trial["phase_b_stencil_via"]
     if trial.get("first_inner_changes") or trial.get("cut_added_via_antipads"):
         update_plane(copper, trial)
     if trial.get("restore_first_inner"):
@@ -129,7 +131,7 @@ def replay(name, output):
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("trial", choices=("usb-dp", "driver-bypass", "usb-step", "flash-bus", "flash-return", "flash-bottom", "direction-plane", "driver-local-bypass", "usb-flow", "mcu-io-supply", "usb-supply-bank", "usb-esd-feed", "dir-breakout", "usb-flash-initial", "usb-flash-vias", "usb-flash-pd-return", "usb-flash-breakout", "dir-probe-pair", "vref-pd-copper", "ground-rail-return"))
+    parser.add_argument("trial", choices=("usb-dp", "driver-bypass", "usb-step", "flash-bus", "flash-return", "flash-bottom", "direction-plane", "driver-local-bypass", "usb-flow", "mcu-io-supply", "usb-supply-bank", "usb-esd-feed", "dir-breakout", "usb-flash-initial", "usb-flash-vias", "usb-flash-pd-return", "usb-flash-breakout", "dir-probe-pair", "vref-pd-copper", "ground-rail-return", "ground-shunt-pair"))
     parser.add_argument("output", type=Path, help="new Circuit JSON output file")
     args = parser.parse_args()
     replay(args.trial, args.output)

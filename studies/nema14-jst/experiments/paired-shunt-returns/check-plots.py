@@ -1,5 +1,6 @@
 """Check the motor-driver returns and split stencil on freshly plotted NEMA14 JST artwork."""
 import argparse
+import hashlib
 import json
 import math
 import runpy
@@ -27,10 +28,32 @@ def export(board, directory):
     subprocess.run(["bun", "-e", script, str(board.resolve()), str(directory.resolve())], cwd=study, check=True)
 
 
-def verify(board, directory):
-    expected = json.loads((here / "paths.json").read_text())
+def verify(board, directory, checkpoint=None):
     native = json.loads(board.read_text())
     index = {e[e["type"] + "_id"]: e for e in native if e["type"] + "_id" in e}
+    if checkpoint is None:
+        expected = json.loads((here / "paths.json").read_text())
+    else:
+        contract = json.loads(checkpoint.read_bytes())
+        if hashlib.sha256(board.read_bytes()).hexdigest() != contract["board_sha256"]:
+            raise ValueError("The shunt paths require the exact reviewed board")
+        pairs = contract["shunt_return_traces"]
+        if set(pairs) != {"R_SA.pin2", "R_SB.pin2"}:
+            raise ValueError("Both motor shunt returns must be checked")
+        ground, = [row["source_net_id"] for row in native if row["type"] == "source_net" and row["name"] == "GND"]
+        expected = []
+        for pin, (top, inner) in pairs.items():
+            path = {"pin": pin}
+            for key, layer, number in (("top", "top", top), ("inner", "inner1", inner)):
+                trace = index[f"compact_routed_trace_{number}"]
+                route = trace["route"]
+                if trace["source_net_id"] != ground or len(route) < 2 or any(
+                    p["route_type"] != "wire" or p["layer"] != layer or p["width"] != 0.60 for p in route
+                ):
+                    raise ValueError(f"{pin} requires a 0.60 mm ground trace on {layer}")
+                path[key] = [(p["x"], p["y"]) for p in route]
+            expected.append(path)
+
     def pin_name(pad):
         port = index[pad["pcb_port_id"]]
         pin = index[port["source_port_id"]]
@@ -102,8 +125,9 @@ if __name__ == "__main__":
     parser.add_argument("board", type=Path)
     parser.add_argument("directory", type=Path)
     parser.add_argument("--plot", action="store_true")
+    parser.add_argument("--checkpoint", type=Path, help="Read the measured shunt traces from the exact checkpoint board")
     args = parser.parse_args()
     if args.plot:
         export(args.board, args.directory)
-    result = verify(args.board, args.directory)
+    result = verify(args.board, args.directory, args.checkpoint)
     print(json.dumps(result, indent=2))
