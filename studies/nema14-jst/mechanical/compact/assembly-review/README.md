@@ -1,6 +1,8 @@
 # NEMA14 JST assembly review
 
-The compact board has 96 fitted placements across 44 manufacturer and supplier part combinations. There are 49 top-side and 47 bottom-side placements. The seven probe pads, optional encoder and two encoder capacitors are excluded from the fitted BOM. The [verification record](verification.json) identifies the exact compact Circuit JSON by SHA-256.
+This directory records the earlier two-sided placement. For the current 70-net trial use the [checked single-sided placement file](../../../experiments/compact-routing-checkpoint/trials/ground-logic-positions-review.csv).
+
+The earlier compact board has 96 fitted placements across 44 manufacturer and supplier part combinations. There are 49 top-side and 47 bottom-side placements. The seven probe pads, optional encoder and two encoder capacitors are excluded from the fitted BOM. The [verification record](verification.json) identifies the exact compact Circuit JSON by SHA-256.
 
 - [Fitted BOM](fitted-bom.csv) gives quantity, designators, manufacturer part number and LCSC code.
 - [Placement file](placements.csv) uses millimeters from the board center and the native CAD rotation viewed in board coordinates. KiCad POS agrees on both sides for every fitted designator. Machine-specific reel rotations still need assembly review.

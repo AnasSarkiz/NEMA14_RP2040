@@ -52,3 +52,25 @@ The two gauge pieces are sections of the actual cover and tray. They preserve bo
 1. Record actual widths, heights, seated shoulder setback and accessible grip length for both kit cables. Measure the printed windows, web, rails and tool tips. Compare latched depth with a bare-board measurement.
 2. With each neighbor seated, connect and disconnect PD, DATA and then the plain JST. Grip the JST housing. Watch for side loading, whitening, shell flex, jaw slip or wire contact. Verify USB continuity and latch retention.
 3. Repeat on the intended motor fixture and routing. The rear threads, lead exit, encoder and bench clearance still need measurement. The drawing verifies M3 threads only on the shaft face. Under the assumed four-wire path allow about 12.93 mm outside +X while seated, 22.93 mm through withdrawal and approximately 39 mm for the fully retracted tool from the case face.
+
+## Fixed-exit harness release check
+
+The compact PCB uses the side-entry JST SM04B-SRSS-TB(LF)(SN), paired with the plain SHR-04V-S housing. In the native top view, pin 1 is at board Y −5.500 mm and pin 4 at −2.500 mm. Pins 1 through 4 connect to A+, A−, B+ and B−. The housing approaches the +X wall. Identify cavity 1 by its molded mark before checking continuity. Mating-face and wire-entry views are opposite. [JST SH drawing, contact and numbering](https://www.jst.com/wp-content/uploads/2025/06/eSH.pdf)
+
+StepperOnline drawing A7902 Rev 2 for 14HM11-0404S-C14 specifies 50 ± 10 mm from the motor side face to the housing mating face. The 5 mm housing is included. The rendered 40.73 mm exposed-wire curve would require about 45.73 mm on that datum before allowing any withdrawal. The Rev 2 drawing shows the lead centered on the motor side and exiting toward the rear. The exact axial exit, individual core positions and their tolerances still require measurement. Only the shaft-face M3 pattern is dimensioned. The installed rear assembly uses the conditional receiver.
+
+The [fixed-exit check](check-fixed-harness.py) keeps the motor exit at (17.6, 0, −11) mm in the receiver frame. The four cores fan out at 1 mm pitch on both ends. Each core keeps its length as the plug moves. The screen retains the assembly model's 6 mm bend radius, 0.4 mm insulated-wire radius and 7 mm straight behind the housing. These are model assumptions. Two tangent circular arcs permit the loop to change shape. For a 3 mm straight at the motor, this family needs **43.330 mm seated and 49.929 mm at 10 mm withdrawal**, including the housing. Even allowing the bend to start at the motor face requires 41.780 and 49.508 mm respectively.
+
+| Drawing length | Seated | At 10 mm withdrawal | Largest outboard projection beyond the +X case face |
+| --- | --- | --- | --- |
+| 40 mm | 1.780 mm short even with zero motor-end straight | 9.508 mm short under that same assumption | No valid loop in this screen |
+| 50 mm | 9.721 mm motor-end straight | 3.424 mm motor-end straight, only 0.071 mm of total length above the 3 mm-straight screen | 22.933 mm including insulation |
+| 60 mm | 16.073 mm motor-end straight | 19.721 mm motor-end straight | 26.221 mm including insulation |
+
+All lengths are nominal. The projection is the largest of 101 positions at 0.1 mm travel intervals. The four-core straight-line projection onto the YZ plane bounds the separation from all longitudinal jaw positions. The minimum nominal separations are 0.142 mm to the jaw shoulder, 0.466 mm to the tip, 0.274 mm to the handle and 0.181 mm between insulated cores. The 37 existing rigid-solid checks above still apply to their original leads and plug solids. The actual exit grommet, harness twist, clamp/fixture, slack retention, toleranced jaw contact and physical wire stiffness are outside this new model.
+
+- [ ] On an actual minimum-length harness, measure exit center, grommet protrusion, housing length, bend and available straight at both ends. With both USB plugs seated, lid closed and all four screws installed, use the housing tool to seat and withdraw the JST through 10 mm. Check for tension, pinching, rubbing, contact pull-back and adequate space for the long sample's slack. Qualify a revised lead path or installation if the 40 mm unit cannot pass.
+- [ ] Verify the keyed cavity order against the unpowered motor's two winding pairs and the four board pads. Verify winding polarity separately on an identified motor, then perform a current-limited powered direction/phase test.
+- [ ] Identify the actual contact, conductor at the crimp, insulation diameter and any transition. Rev 2 specifies AWG 26 leads. JST lists AWG 32–28 and 0.4–0.8 mm insulation for SSH-003T-P0.2-H. Direct AWG 26 termination is outside that catalog range. Inspect the terminations and strain relief and verify retention on a first article. [JST contact specification](https://www.jst.com/wp-content/uploads/2025/06/eSH.pdf#page=2)
+
+Run `python mechanical/compact/check-fixed-harness.py BOARD.circuit.json` from the study directory on the routed native board.
