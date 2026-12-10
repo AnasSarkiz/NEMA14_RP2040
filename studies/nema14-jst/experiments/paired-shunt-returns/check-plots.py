@@ -28,9 +28,11 @@ def export(board, directory):
     subprocess.run(["bun", "-e", script, str(board.resolve()), str(directory.resolve())], cwd=study, check=True)
 
 
-def verify(board, directory, checkpoint=None):
+def verify(board, directory, checkpoint=None, reservation_output=None):
     native = json.loads(board.read_text())
     index = {e[e["type"] + "_id"]: e for e in native if e["type"] + "_id" in e}
+    if reservation_output is not None and checkpoint is None:
+        raise ValueError("Writing routed reservations requires the exact board checkpoint")
     if checkpoint is None:
         expected = json.loads((here / "paths.json").read_text())
     else:
@@ -76,6 +78,7 @@ def verify(board, directory, checkpoint=None):
     copper = {name: artwork(directory / file) for name, file in (("top","F_Cu.gbr"), ("inner","In1_Cu.gbr"))}
     marks = []
     results = []
+    reservations = []
     for path in expected:
         source = pads[path["pin"]]
         assert math.dist(path["top"][0], (source["x"], source["y"])) < 0.00001
@@ -87,6 +90,8 @@ def verify(board, directory, checkpoint=None):
         for position, land in zip(points, (0.45, 0.60)):
             vias = [e for e in native if e["type"] == "pcb_via" and math.dist((e["x"], e["y"]), position) < 0.00001]
             assert len(vias) == 1 and vias[0]["hole_diameter"] == 0.30 and vias[0]["outer_diameter"] == land
+            if reservation_output is not None:
+                assert vias[0]["source_net_id"] == ground and set(vias[0]["layers"]) == {"top", "inner1", "inner2", "bottom"}
             drills = [p for p in plated.objects if isinstance(p, Flash) and abs(p.tool.diameter - 0.30) < 0.00001 and math.dist((p.x,p.y), position) < 0.000075]
             assert len(drills) == 1
             hit = drills[0]
@@ -102,8 +107,21 @@ def verify(board, directory, checkpoint=None):
             swept = line.buffer(0.30 - 0.0002, quad_segs=96)
             assert copper[layer].buffer(0.00004).covers(swept) and not unrelated.intersects(swept)
             lengths.append(line.length)
-        assert sum(lengths) <= 5
-        results.append({"pin": path["pin"], "plotted_xy_mm": sum(lengths), "barrels": hits})
+        length = sum(lengths)
+        assert length <= 5
+        if reservation_output is not None:
+            reservations.append({
+                "source": path["pin"],
+                "source_pcb_port_id": source["pcb_port_id"],
+                "target": "U_DRV.EP",
+                "source_layer": "top",
+                "top_stub": path["top"],
+                "inner1_path": path["inner"],
+                "via_centers": points,
+                "path_length_mm": length,
+                "locality_pass": length <= 5,
+            })
+        results.append({"pin": path["pin"], "plotted_xy_mm": length, "barrels": hits})
     marker = directory / "review-only-sk.gbr"
     flashes = "".join(f"X{round(x*1e6)}Y{round(y*1e6)}D03*\n" for x,y in marks)
     marker.write_text("G04 Review only - motor driver vias for selective epoxy fill and planar cap*\n"
@@ -115,6 +133,9 @@ def verify(board, directory, checkpoint=None):
         assert isinstance(flash, Flash) and math.dist((flash.x, flash.y), position) < 0.000002
         disk = Point(flash.x, flash.y).buffer(0.15)
         assert sum(h.intersects(disk) for h in holes.geoms) == 1 and not nonplated.intersects(disk)
+    if reservation_output is not None:
+        report = {"board_sha256": contract["board_sha256"], "return_corridors": reservations}
+        reservation_output.write_text(json.dumps(report, indent=2) + "\n")
     return {"returns": results, "stencil_web_mm": web, "plotted_paste_area_mm2": ink.area,
             "plotted_paste_coverage": ink.area / ep_land.area, "centroid_error_mm": ink.centroid.distance(ep_land.centroid),
             "minimum_land_edge_margin_mm": ink.distance(ep_land.boundary), "manufacturing_qualified": False}
@@ -126,8 +147,9 @@ if __name__ == "__main__":
     parser.add_argument("directory", type=Path)
     parser.add_argument("--plot", action="store_true")
     parser.add_argument("--checkpoint", type=Path, help="Read the measured shunt traces from the exact checkpoint board")
+    parser.add_argument("--write-reservations", type=Path, help="Save the CAM-verified return paths for the routed critical-path check")
     args = parser.parse_args()
     if args.plot:
         export(args.board, args.directory)
-    result = verify(args.board, args.directory, args.checkpoint)
+    result = verify(args.board, args.directory, args.checkpoint, args.write_reservations)
     print(json.dumps(result, indent=2))
