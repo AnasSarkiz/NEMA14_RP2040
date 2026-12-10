@@ -56,7 +56,7 @@ def replay(name, output):
     copper["tracks"].extend(trial["add_tracks"])
     copper["vias"].extend(trial["add_vias"])
     copper["inputDigest"] = trial["placement_input_digest"]
-    if trial.get("first_inner_changes"):
+    if trial.get("first_inner_changes") or trial.get("cut_added_via_antipads"):
         update_plane(copper, trial)
 
     # The checkpoint uses relative imports for the native PCB, schematic and stencil.
@@ -78,7 +78,7 @@ def replay(name, output):
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("trial", choices=("usb-dp", "driver-bypass", "usb-step", "flash-bus", "flash-return"))
+    parser.add_argument("trial", choices=("usb-dp", "driver-bypass", "usb-step", "flash-bus", "flash-return", "flash-bottom"))
     parser.add_argument("output", type=Path, help="new Circuit JSON output file")
     args = parser.parse_args()
     replay(args.trial, args.output)

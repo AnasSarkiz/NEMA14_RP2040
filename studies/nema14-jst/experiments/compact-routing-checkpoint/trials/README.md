@@ -1,6 +1,6 @@
 # NEMA14 JST routing trials
 
-These five route deltas replay independently against the 264-via conditional-fill control at commit `3f1fd520`. They are opt-in. Native and Gerber terminal-group checks retain the control’s named joins. KiCad refill and measured ground widths also gate adoption.
+These six route deltas replay independently against the 264-via conditional-fill control at commit `3f1fd520`. They are opt-in. Native and Gerber terminal-group checks retain the control’s named joins. KiCad refill and measured ground widths also gate adoption.
 
 | Generation | Connected nets | Changed terminal groups | KiCad unconnected items after refill | Native shorts / clearance findings | Plotted shorts / clearance findings | Through vias |
 | --- | ---: | --- | ---: | --- | --- | ---: |
@@ -9,7 +9,14 @@ These five route deltas replay independently against the 264-via conditional-fil
 | USB D+ with STEP rerouted | 64/70 | USB_DP has 2 | 9 | 0 / 0 | 0 / 0 | 262 |
 | Flash-bus trial | 65/70 | QSPI_SD0 joined, USB_DP has 2 | 9, including a new GND finding | 0 / 0 | 0 / 0 | 265 |
 | Flash return trial | 65/70 | QSPI_SD0 joined, USB_DP has 2 | 8 | 0 / 0 | 0 / 0 | 264 |
+| Flash and buzzer on bottom | 65/70 | QSPI_SD0 joined, USB_DP has 2 | 8 | 0 / 0 | 0 / 0 | 264 |
 | Driver bypass trial | 64/70 | V3V3 has 4 | 9 | 0 / 0 | 0 / 0 | 265 |
+
+**Use `flash-bottom` as the 65-net development checkpoint for the next routing pass.** The native source rebuilds byte-for-byte at SHA-256 `6db62c5faa86a19f23cc66552a5b5e0de9c9e2dce5416d0d5c82e9ff2483be2e`. The original 64-net control remains replayable. Flash QSPI_SD0 and BUZZER_SINK now run past each other on bottom copper. The buzzer retains its endpoints and uses no new via. The first inner foil needs only the two flash via antipads. Every original pair of ground barrels survives on that foil at each tested width, including 946/946 at 0.60 mm and 329/329 at 1.00 mm. Fresh KiCad 10.0.8 refill leaves eight unconnected items, one dangling DIR via and 116 footprint library warnings.
+
+The independent Gerber/drill readback finds all 264 through vias have 0.30 mm drills and minimum 0.45 mm nominal lands on every layer. It finds 65 connected nets, no lost named joins, no shorts or clearance findings and no missing pins. Five nets still have multiple terminal groups: DIR, VREF, USB_DM and USB_DP each have two; V3V3 has five. All 17 presently routed USB segments have full-width ground coverage. USB pair completion and stack-specific impedance remain open. All 59 locality targets pass. Both shunt paths and Kelvin pickups retain continuity; both shunt placement corridor screens still fail.
+
+Only trace and pour records differ from the flash return trial. The 96 fitted bodies, bottom DNP encoder and seven test points, enclosure, harness and four fasteners keep the same measured geometry. All 37 closed-lid CAD motion tests had zero intersection volume in that geometry. The separate fitted-body test measured all 4,560 pairs with a 0.522 mm minimum bounding-box gap; the native footprint outlines still issue two overlap warnings. Motor rear attachment, lead handling, stencil and fill process need qualification.
 
 The 1.27 mm D+ trace joins U_ESD.DP2 to R_DP.pin2 on top. The corresponding D− escape and the complete pair still need routing and a stack-specific impedance check.
 
@@ -38,9 +45,10 @@ python "$study/trials/replay.py" usb-dp /tmp/n14-dp.circuit.json
 python "$study/trials/replay.py" usb-step /tmp/n14-step.circuit.json
 python "$study/trials/replay.py" flash-bus /tmp/n14-flash.circuit.json
 python "$study/trials/replay.py" flash-return /tmp/n14-return.circuit.json
+python "$study/trials/replay.py" flash-bottom /tmp/n14-bottom.circuit.json
 python "$study/trials/replay.py" driver-bypass /tmp/n14-bypass.circuit.json
 
-for design in control dp step flash return bypass; do
+for design in control dp step flash return bottom bypass; do
   board="/tmp/n14-$design.circuit.json"
   python scripts/inspect-copper.py "$board" "/tmp/n14-$design-native.json" \
     --development-clearance --preserve-joins "$study/conditional-groups.json"
@@ -58,7 +66,9 @@ python "$study/trials/compare-ground.py" /tmp/n14-control.circuit.json /tmp/n14-
 python "$study/trials/compare-ground.py" /tmp/n14-control.circuit.json /tmp/n14-control-cam \
   /tmp/n14-return.circuit.json /tmp/n14-return-cam
 python "$study/trials/compare-ground.py" /tmp/n14-control.circuit.json /tmp/n14-control-cam \
+  /tmp/n14-bottom.circuit.json /tmp/n14-bottom-cam
+python "$study/trials/compare-ground.py" /tmp/n14-control.circuit.json /tmp/n14-control-cam \
   /tmp/n14-bypass.circuit.json /tmp/n14-bypass-cam
 ```
 
-The two USB comparisons exit successfully. Both flash comparisons and the driver bypass comparison exit with a failure and print the lost return pairs. CAM report mode writes the measurements even when electrical release is blocked. The control’s six open nets are DIR, QSPI_SD0, USB_DM, USB_DP, V3V3 and VREF. No production files are issued by this trial.
+The two USB comparisons and the bottom-layer flash comparison exit successfully. The earlier two flash comparisons and the driver bypass comparison exit with a failure and print the lost return pairs. CAM report mode writes the measurements even when electrical release is blocked. The control’s six open nets are DIR, QSPI_SD0, USB_DM, USB_DP, V3V3 and VREF. No production files are issued by this trial.
