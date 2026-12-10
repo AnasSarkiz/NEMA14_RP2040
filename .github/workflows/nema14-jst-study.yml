@@ -358,7 +358,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        variant: [control, conditional-fill]
+        variant: [control, conditional-fill, flash-bottom]
     defaults:
       run:
         working-directory: studies/nema14-jst
@@ -379,13 +379,23 @@ jobs:
           trial=experiments/compact-routing-checkpoint
           board="$RUNNER_TEMP/routing.circuit.json"
           native="$RUNNER_TEMP/routing-native.json"
-          options=()
           expected_groups="$trial/control-groups.json"
-          if [[ "$VARIANT" == "conditional-fill" ]]; then
-            options+=(--conditional-fill)
-            expected_groups="$trial/conditional-groups.json"
-          fi
-          bun run compact:routing-review "$board" "${options[@]}"
+          case "$VARIANT" in
+            control)
+              bun run compact:routing-review "$board"
+              ;;
+            conditional-fill)
+              expected_groups="$trial/conditional-groups.json"
+              bun run compact:routing-review "$board" --conditional-fill
+              ;;
+            flash-bottom)
+              expected_groups="$trial/conditional-groups.json"
+              python "$trial/trials/replay.py" flash-bottom "$board"
+              ;;
+            *)
+              exit 2
+              ;;
+          esac
           python mechanical/compact/check-single-sided.py "$board"
           python scripts/inspect-copper.py "$board" "$native" --development-clearance --preserve-joins "$expected_groups"
           python mechanical/compact/check-cam-export.py "$RUNNER_TEMP/routing-cam" --board "$board" --measure-single-sided-power --report-only --preserve-joins "$expected_groups"
