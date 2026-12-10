@@ -358,7 +358,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        variant: [control, conditional-fill, flash-bottom, driver-local-bypass, usb-flow, mcu-io-supply, usb-supply-bank, usb-esd-feed, dir-breakout]
+        variant: [control, conditional-fill, flash-bottom, driver-local-bypass, usb-flow, mcu-io-supply, usb-supply-bank, usb-esd-feed, dir-breakout, usb-flash-breakout]
     defaults:
       run:
         working-directory: studies/nema14-jst
@@ -388,7 +388,7 @@ jobs:
               expected_groups="$trial/conditional-groups.json"
               bun run compact:routing-review "$board" --conditional-fill
               ;;
-            flash-bottom|driver-local-bypass|usb-flow|mcu-io-supply|usb-supply-bank|usb-esd-feed|dir-breakout)
+            flash-bottom|driver-local-bypass|usb-flow|mcu-io-supply|usb-supply-bank|usb-esd-feed|dir-breakout|usb-flash-breakout)
               expected_groups="$trial/conditional-groups.json"
               python "$trial/trials/replay.py" "$VARIANT" "$board"
               ;;
@@ -406,7 +406,12 @@ jobs:
           if [ "$VARIANT" = mcu-io-supply ] || [ "$VARIANT" = usb-supply-bank ] || [ "$VARIANT" = usb-esd-feed ] || [ "$VARIANT" = dir-breakout ]; then
             python "$trial/trials/check-power-ground.py" "$board" "$RUNNER_TEMP/routing-cam" "$trial/mcu-io-supply.json"
           fi
-          if [ "$VARIANT" = dir-breakout ]; then
+          if [ "$VARIANT" = usb-flash-breakout ]; then
+            for polarity in DP DM; do
+              python "$trial/trials/check-usb-flow.py" "$board" "$RUNNER_TEMP/routing-cam" --polarity "$polarity"
+            done
+          fi
+          if [ "$VARIANT" = dir-breakout ] || [ "$VARIANT" = usb-flash-breakout ]; then
             python "$trial/trials/check-native-bodies.py" "$board"
           fi
           if [ "$VARIANT" = usb-esd-feed ] || [ "$VARIANT" = dir-breakout ]; then
@@ -420,7 +425,13 @@ jobs:
           path: |
             ${{ runner.temp }}/routing-native.json
             ${{ runner.temp }}/routing-cam/cam-readback.json
+      - name: Preserve reviewed ground widths on the USB and flash breakout
+        if: matrix.variant == 'usb-flash-breakout'
+        run: |
+          trial=experiments/compact-routing-checkpoint
+          python "$trial/trials/check-power-ground.py" "$RUNNER_TEMP/routing.circuit.json" "$RUNNER_TEMP/routing-cam" "$trial/mcu-io-supply.json"
       - name: Require electrical release closure
+        if: ${{ !cancelled() }}
         env:
           VARIANT: ${{ matrix.variant }}
         run: |
