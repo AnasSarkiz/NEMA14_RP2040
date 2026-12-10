@@ -159,6 +159,25 @@ The two USB comparisons and the bottom-layer flash comparison exit successfully.
 
 Replay the `dir-probe-pair` trial to build the compact board with 69 of 70 nets connected. The A4988 REF pad on VREF remains open to its resistor divider and filter capacitor. Fresh Circuit JSON, Gerber/Excellon and KiCad 10.0.8 zone-refill checks agree. They found zero shorts and zero copper clearance violations. KiCad recorded one unconnected item and 116 footprint-library warnings.
 
-The BOOT and BOOT ground probes move together to (9.100, −13.960) and (9.100, −15.005) mm. The revised BOOT connection frees the bottom-layer path for DIR. All seven bottom probe labels are closest to their respective probe, with measured ink-to-pad gaps of 0.362–0.707 mm. Pass `--probe-labels experiments/compact-routing-checkpoint/trials/dir-probe-labels.json` to the CAM checker for this trial. The 96 fitted parts are all on top. The optional encoder and its capacitors are DNP on the bottom. The bottom stencil has zero apertures.
+The BOOT and BOOT ground probes move together to (9.100, −13.960) and (9.100, −15.005) mm. The revised BOOT connection frees the bottom-layer path for DIR. All seven bottom probe labels are closest to their respective probe, with measured ink-to-pad gaps of 0.362–0.707 mm. Pass `--probe-labels experiments/compact-routing-checkpoint/trials/dir-probe-labels.json` to the CAM checker for this trial. The 96 fitted parts are all on top. The underside carries the DNP encoder and seven bare probes. Both encoder capacitors are top-side DNP. The bottom stencil has zero apertures.
 
 The revised bottom QSPI_SD0 trace permits the V3V3 via at (12.5625, 3.2250) mm. The original 55 ground barrels retain all 329 required pairs at 1.00 mm. A direct comparison to the immediate 68-net parent also retains 355/355 pairs at 1.00 mm and all pairs at each smaller screening width. All 270 through vias match 0.30 mm drills and at least 0.45 mm lands on all four copper layers. Both data signals pass through the USB protector and all 32 plotted segments retain their modeled ground reference. The stack impedance, six top-side mask-exposed bores, assembly process and motor first article remain open.
+
+### Fully connected VREF and PD_CFG routing trial
+
+The optional `vref-pd-copper` trial rebuilds all 70 terminal nets on the 31.4 mm board. Native copper and freshly plotted Gerbers agree on every terminal. Refilled KiCad 10.0.8 reports zero unconnected items, shorts, clearance errors and dangling tracks. Its 116 footprint-library warnings remain. Native board SHA-256 is `cc2b19547ab823a374cfca11cb0f35ac155237ff658827f9c27ea79cb7e32f87`. [PCB top SVG](vref-pd-top.svg) · [PCB and motor assembly](vref-pd-assembly.jpg)
+
+VREF reaches the divider through the bottom layer while STEP and DIR keep their local driver connections. The PD_CFG detour uses inner1. KiCad and CAM verify 273 through vias, each with a 0.30 mm drill and at least 0.45 mm of copper land diameter on all four layers. The STEP via at (−5.8125, −13.1625) mm adds a seventh top mask-exposed bore. It intersects the nominal paste opening. The nearby VREF drill has only about 0.016 mm of nominal clearance to its mask opening. Both require a fabrication and stencil tolerance assessment. The bottom stencil has zero apertures. All 96 fitted bodies are top-side. The native build prints overlap warnings for R_SHUNT_A/C_IADC_B and C_TEMP/D_PWR. The final exported supplier body bounds are separated by 11.299 mm and 15.902 mm for those pairs respectively, and their final top courtyards have zero overlap area. The closest of the 4,560 fitted body pairs is BZ1/R_USB_SENSE_H at 0.522 mm nominal.
+
+The draft retains the 69-net `dir-probe-pair` control. Compare its 55 ground-barrel witnesses directly with this trial using `trials/compare-ground.py`. Counts below show pairs that still connect at the specified copper width on the plotted inner1 ground.
+
+| Passage width | Retained pairs |
+| --- | --- |
+| 0.30 mm | 1431 / 1431 |
+| 0.45 mm | 1096 / 1378 |
+| 0.60 mm | 713 / 946 |
+| 1.00 mm | 329 / 355 |
+
+At 0.45 mm, top copper recovers all 1378 pairs when the comparison permits transitions through actual ground barrels. At 0.60 and 1.00 mm the combined counts equal the inner1 counts. The ground-width check remains a required failing gate. The separate flash-ground connection from via 101 to via 48 measures 1.03486–1.03492 mm on this trial's nominal artwork. Finished copper tolerance remains open. All 32 plotted USB data segments retain a ground reference. Differential impedance, fill and cap process, enclosure fit on an actual rear motor, and connector allocation remain open.
+
+To reproduce the candidate, run `python experiments/compact-routing-checkpoint/trials/replay.py vref-pd-copper /tmp/nema14-jst-vref-pd.circuit.json` from the study directory with the pinned project dependencies. The draft workflow runs native copper, Gerber readback, through-via, bottom legend, USB, fitted-body and ground checks on this exact source. This trial is for engineering review only.
