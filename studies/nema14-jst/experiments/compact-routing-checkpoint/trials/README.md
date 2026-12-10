@@ -1,6 +1,6 @@
 # NEMA14 JST routing trials
 
-The seven route deltas replay from the 264-via conditional-fill control at commit `3f1fd520`. They are opt-in. Native and Gerber terminal-group checks retain the control’s named joins. KiCad refill and measured ground widths also gate adoption.
+The route deltas replay from the 264-via conditional-fill control at commit `3f1fd520`. They are opt-in. Native and Gerber terminal-group checks retain the control’s named joins. KiCad refill and measured ground widths also gate adoption.
 
 | Generation | Connected nets | Changed terminal groups | KiCad unconnected items after refill | Native shorts / clearance findings | Plotted shorts / clearance findings | Through vias |
 | --- | ---: | --- | ---: | --- | --- | ---: |
@@ -9,11 +9,18 @@ The seven route deltas replay from the 264-via conditional-fill control at commi
 | USB D+ with STEP rerouted | 64/70 | USB_DP has 2 | 9 | 0 / 0 | 0 / 0 | 262 |
 | Flash-bus trial | 65/70 | QSPI_SD0 joined, USB_DP has 2 | 9, including a new GND finding | 0 / 0 | 0 / 0 | 265 |
 | Flash return trial | 65/70 | QSPI_SD0 joined, USB_DP has 2 | 8 | 0 / 0 | 0 / 0 | 264 |
+| MCU I/O supply at pin 10 | 66/70 | V3V3 has 3 islands | 5 | 0 / 0 | 0 / 0 | 265 |
 | USB D+ through the protector | 66/70 | USB_DP joined, V3V3 has 4 islands | 6 | 0 / 0 | 0 / 0 | 264 |
 | Local driver bypass | 65/70 | V3V3 has 4 islands | 7 | 0 / 0 | 0 / 0 | 264 |
 | Flash and buzzer on bottom | 65/70 | QSPI_SD0 joined, USB_DP has 2 | 8 | 0 / 0 | 0 / 0 | 264 |
 | Direction on first inner layer (rejected) | 66/70 | DIR joined | 7 | 0 / 0 | 0 / 0 | 265 |
 | Driver bypass trial | 64/70 | V3V3 has 4 | 9 | 0 / 0 | 0 / 0 | 265 |
+
+**The `mcu-io-supply` trial connects RP2040 IOVDD10 to the live 3.3 V rail.** [Top copper SVG](mcu-io-supply-top.svg) · [Motor and board assembly](mcu-io-supply-assembly.png) · [Native route delta](mcu-io-supply.json)
+
+A 0.25 mm supply track reaches a 0.45 mm land with a 0.30 mm through drill at (4.550, 6.000) mm. A short inner2 connection joins existing 3.3 V copper. DATA_PRESENT now traverses inner1 between its original electrical islands. The first trial reduced KiCad unconnected items from six to five, but lost 282 original ground witness pairs at 0.45 mm and 228 at 0.60 mm. Restoring 0.55034 mm² of available ground in one region between X −7.448 and −6.061 mm, Y 3.848 and 5.908 mm, recovers every pair at all six measured widths. The hosted ground test reads the freshly plotted foils and compares each original pair of plated barrels. The new 265th drill retains the required land on all four foils.
+
+Native copper and Gerber readback agree on 66 of 70 connected nets, zero shorts and zero clearance violations. The three 3.3 V islands consist of the live rail, MCU IOVDD1, and C_IO1.pin1. USB_DM, DIR and VREF also remain open. The existing copper still passes the D+ protector flow-through test and all 20 USB segments retain full-width ground coverage. The 96 fitted parts keep their top-side positions. The supply via is 0.294 mm from the earlier rejected DIR via location, which is too close to combine the two routes. DIR needs a different escape. USB impedance, two shunt placement corridors, fabrication-process acceptance and physical motor fit remain open. Replay from the study directory with `python experiments/compact-routing-checkpoint/trials/replay.py mcu-io-supply /tmp/nema14-jst-mcu-io-supply.json`.
 
 **The `usb-flow` development checkpoint connects both receptacle D+ pads to the series resistor through opposite pads of the USB protector.** [Top copper SVG](usb-flow-top.svg) · [3D motor and PCB](usb-flow-assembly.png) · [Routing delta](usb-flow.json)
 
