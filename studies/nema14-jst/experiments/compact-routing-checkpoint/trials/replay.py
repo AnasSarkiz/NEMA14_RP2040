@@ -122,7 +122,7 @@ def replay(name, output):
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("trial", choices=("usb-dp", "driver-bypass", "usb-step", "flash-bus", "flash-return", "flash-bottom", "direction-plane", "driver-local-bypass", "usb-flow", "mcu-io-supply", "usb-supply-bank", "usb-esd-feed"))
+    parser.add_argument("trial", choices=("usb-dp", "driver-bypass", "usb-step", "flash-bus", "flash-return", "flash-bottom", "direction-plane", "driver-local-bypass", "usb-flow", "mcu-io-supply", "usb-supply-bank", "usb-esd-feed", "dir-breakout"))
     parser.add_argument("output", type=Path, help="new Circuit JSON output file")
     args = parser.parse_args()
     replay(args.trial, args.output)

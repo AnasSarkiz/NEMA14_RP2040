@@ -1,5 +1,17 @@
 # NEMA14 JST routing trials
 
+## DIR breakout on the NEMA14 JST compact board
+
+The opt-in `dir-breakout` trial moves the 3.3 V and ENABLE_N barrels beside the RP2040 to give GPIO7 a 0.45 mm land and 0.30 mm through drill. I_B_RAW remains on bottom copper through the revised area. All fitted components retain their original positions. Rebuild from the study directory with the following command.
+
+```sh
+python experiments/compact-routing-checkpoint/trials/replay.py dir-breakout /tmp/nema14-jst-dir-breakout.json
+```
+
+The two first-inner DIR tracks extend 12.4 mm from the MCU end and 1.8 mm from the motor-driver end. KiCad 10.0.8 reports both tips as dangling. Native and plotted copper still separate the two DIR terminal groups. USB_DM and VREF also remain open. The 67 connected nets retain all previous ground witness pairs at tested widths from 0 to 1.00 mm. The Gerber readback checks all 269 through vias on four layers.
+
+Two isolated, complete DIR routes passed native copper clearance and reduced KiCad's unconnected items to two. The more direct route retained only 1,131 of 1,378 first-inner witness pairs at 0.45 mm, 706 of 946 at 0.60 mm and 130 of 329 at 1.00 mm. The alternate retained 1,275, 861 and 172 respectively and also lost 53 pairs at 0.30 mm. Neither complete route is included here. The ground-width and electrical release checks remain active.
+
 The route deltas replay from the 264-via conditional-fill control at commit `3f1fd520`. They are opt-in. Native and Gerber terminal-group checks retain the control’s named joins. KiCad refill and measured ground widths also gate adoption.
 
 | Generation | Connected nets | Changed terminal groups | KiCad unconnected items after refill | Native shorts / clearance findings | Plotted shorts / clearance findings | Through vias |
