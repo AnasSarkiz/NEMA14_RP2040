@@ -9,10 +9,19 @@ The seven route deltas replay from the 264-via conditional-fill control at commi
 | USB D+ with STEP rerouted | 64/70 | USB_DP has 2 | 9 | 0 / 0 | 0 / 0 | 262 |
 | Flash-bus trial | 65/70 | QSPI_SD0 joined, USB_DP has 2 | 9, including a new GND finding | 0 / 0 | 0 / 0 | 265 |
 | Flash return trial | 65/70 | QSPI_SD0 joined, USB_DP has 2 | 8 | 0 / 0 | 0 / 0 | 264 |
+| USB D+ through the protector | 66/70 | USB_DP joined, V3V3 has 4 islands | 6 | 0 / 0 | 0 / 0 | 264 |
 | Local driver bypass | 65/70 | V3V3 has 4 islands | 7 | 0 / 0 | 0 / 0 | 264 |
 | Flash and buzzer on bottom | 65/70 | QSPI_SD0 joined, USB_DP has 2 | 8 | 0 / 0 | 0 / 0 | 264 |
 | Direction on first inner layer (rejected) | 66/70 | DIR joined | 7 | 0 / 0 | 0 / 0 | 265 |
 | Driver bypass trial | 64/70 | V3V3 has 4 | 9 | 0 / 0 | 0 / 0 | 265 |
+
+**The `usb-flow` development checkpoint connects both receptacle D+ pads to the series resistor through opposite pads of the USB protector.** [Top copper SVG](usb-flow-top.svg) · [3D motor and PCB](usb-flow-assembly.png) · [Routing delta](usb-flow.json)
+
+The connector’s D+ and D− jumpers pass on opposite sides of the contact row. The DATA_CC1 via moves from (11.115, 9.795) to (9.022, 10.594) mm with its original 0.60 mm land and 0.30 mm drill. Two MCU bypass grounds retain their top traces to a shared barrel now at (9.562, 5.815) mm. D+ enters U_ESD.DP2, crosses the original 0.20 mm bridge and exits U_ESD.DP1 to R_DP.pin2. The review test cuts the centre of that bridge in a copy of the plotted top copper. This separates the two connector contacts and DP2 from DP1 and the resistor. An earlier 66-net geometry failed this test because the incoming trace contacted both protector pads.
+
+The native board rebuilds at SHA-256 `f3fc70581e5ff4fdb3de2c976f1e658b2ad2c1ff4d91d5b09fdf43be0a84442a`. Native and Gerber readback agree on 66 of 70 nets with zero shorts or measured clearance errors. KiCad 10.0.8 refill reports six unconnected items, 116 footprint-library warnings and one dangling DIR via. All 264 barrels have 0.30 mm holes and at least 0.45 mm lands on every layer. Each of the six original ground-width tests retains every witness pair. All 20 routed USB segments have full-width ground underneath. The D− path from U_ESD to R_DM is still open. The 1.700 mm copper-edge gap between the protector bridges and the unfinished pair require a stack-specific signal-integrity review. DIR, V3V3 and VREF also remain open. Both shunt placement-corridor checks still fail.
+
+The native placement keeps all 96 fitted parts on top, with the DNP encoder and seven test points on the bottom. All 59 locality screens pass. On the rebuilt assembly all 37 connector and tool sweeps are clear. Actual rear mounting, harness handling, and fabrication process acceptance remain open. Rebuild with `python experiments/compact-routing-checkpoint/trials/replay.py usb-flow /tmp/nema14-jst-usb-flow.json` from the study directory. The prior 65-net boards remain replayable.
 
 **The `driver-local-bypass` candidate connects the A4988 logic bypass while preserving the ground return.** Native and plotted copper now join C_DRV_LOGIC to driver VDD and ground on top. The 3.3 V rail has four terminal islands, down from five in `flash-bottom`. Pad-centre distance to VDD decreased from 2.805 to 1.616 mm. The 0.25 mm supply and 0.30 mm ground traces run on top without a new barrel. The voltage-monitor resistor keeps both its original electrical connections. The driver, charge-pump capacitor and phase-B sense resistor moved together by 0.055 mm. C_VCP’s supplier outline is on the assembly drawing. All 59 placement targets pass. [PCB top SVG](driver-local-bypass-top.svg) · [Motor and board assembly](driver-local-bypass-assembly.png)
 

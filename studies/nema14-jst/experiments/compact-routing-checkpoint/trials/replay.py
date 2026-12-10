@@ -58,6 +58,14 @@ def apply_changes(copper, poses, trial):
     copper["inputDigest"] = trial["placement_input_digest"]
     if trial.get("first_inner_changes") or trial.get("cut_added_via_antipads"):
         update_plane(copper, trial)
+    if trial.get("restore_first_inner"):
+        original = unary_union([Polygon(p["outer"], p["holes"]) for p in copper["plane"]])
+        restored = original.union(unary_union([Polygon(p["outer"], p["holes"]) for p in trial["restore_first_inner"]]))
+        copper["plane"] = [
+            {"layer": "inner1", "outer": list(p.exterior.coords)[:-1],
+             "holes": [list(h.coords)[:-1] for h in p.interiors]}
+            for p in getattr(restored, "geoms", [restored])
+        ]
     # Apply local antipads in their original order to reproduce the measured polygon.
     for group in trial.get("local_plane_cuts", []):
         cuts = []
@@ -81,10 +89,17 @@ def replay(name, output):
         raise ValueError("Trial requires the original 264-via control copper")
     copper = json.loads(gzip.decompress(raw))
     poses = json.loads((CHECKPOINT / "placement-overrides.json").read_bytes())
-    if parent := trial.get("base_trial"):
-        base = json.loads((TRIALS / f"{parent}.json").read_bytes())
-        apply_changes(copper, poses, base)
-    apply_changes(copper, poses, trial)
+    chain = [trial]
+    seen = {name}
+    while parent := chain[-1].get("base_trial"):
+        if parent in seen:
+            raise ValueError(f"Cyclic trial dependency: {parent}")
+        seen.add(parent)
+        chain.append(json.loads((TRIALS / f"{parent}.json").read_bytes()))
+    outlines = set()
+    for changes in reversed(chain):
+        apply_changes(copper, poses, changes)
+        outlines.update(changes.get("assembly_outlines", []))
 
     # The checkpoint uses relative imports for the native PCB, schematic and stencil.
     with tempfile.TemporaryDirectory(dir=CHECKPOINT.parent) as scratch:
@@ -92,8 +107,8 @@ def replay(name, output):
         shutil.copy2(CHECKPOINT / "build.ts", directory / "build.ts")
         (directory / "placement-overrides.json").write_text(json.dumps(poses))
         (directory / "conditional-copper.json.gz").write_bytes(gzip.compress(json.dumps(copper).encode(), mtime=0))
-        if trial.get("assembly_outlines"):
-            (directory / "assembly-outlines.json").write_text(json.dumps(trial["assembly_outlines"]))
+        if outlines:
+            (directory / "assembly-outlines.json").write_text(json.dumps(sorted(outlines)))
         board = directory / "trial.circuit.json"
         subprocess.run(["bun", str(directory / "build.ts"), str(board), "--conditional-fill"], check=True)
         result = board.read_bytes()
@@ -107,7 +122,7 @@ def replay(name, output):
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("trial", choices=("usb-dp", "driver-bypass", "usb-step", "flash-bus", "flash-return", "flash-bottom", "direction-plane", "driver-local-bypass"))
+    parser.add_argument("trial", choices=("usb-dp", "driver-bypass", "usb-step", "flash-bus", "flash-return", "flash-bottom", "direction-plane", "driver-local-bypass", "usb-flow"))
     parser.add_argument("output", type=Path, help="new Circuit JSON output file")
     args = parser.parse_args()
     replay(args.trial, args.output)
