@@ -358,7 +358,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        variant: [control, conditional-fill, flash-bottom, driver-local-bypass, usb-flow, mcu-io-supply, usb-supply-bank, usb-esd-feed, dir-breakout, usb-flash-breakout, dir-probe-pair, vref-pd-copper, ground-rail-return, ground-shunt-pair, perimeter-ground, usb-shell-slots]
+        variant: [control, conditional-fill, flash-bottom, driver-local-bypass, usb-flow, mcu-io-supply, usb-supply-bank, usb-esd-feed, dir-breakout, usb-flash-breakout, dir-probe-pair, vref-pd-copper, ground-rail-return, ground-shunt-pair, perimeter-ground, usb-shell-slots, signal-via-escapes]
     defaults:
       run:
         working-directory: studies/nema14-jst
@@ -388,7 +388,7 @@ jobs:
               expected_groups="$trial/conditional-groups.json"
               bun run compact:routing-review "$board" --conditional-fill
               ;;
-            flash-bottom|driver-local-bypass|usb-flow|mcu-io-supply|usb-supply-bank|usb-esd-feed|dir-breakout|usb-flash-breakout|dir-probe-pair|vref-pd-copper|ground-rail-return|ground-shunt-pair|perimeter-ground|usb-shell-slots)
+            flash-bottom|driver-local-bypass|usb-flow|mcu-io-supply|usb-supply-bank|usb-esd-feed|dir-breakout|usb-flash-breakout|dir-probe-pair|vref-pd-copper|ground-rail-return|ground-shunt-pair|perimeter-ground|usb-shell-slots|signal-via-escapes)
               expected_groups="$trial/conditional-groups.json"
               python "$trial/trials/replay.py" "$VARIANT" "$board"
               ;;
@@ -399,7 +399,7 @@ jobs:
           python mechanical/compact/check-single-sided.py "$board"
           python scripts/inspect-copper.py "$board" "$native" --development-clearance --preserve-joins "$expected_groups"
           probe_options=()
-          if [ "$VARIANT" = dir-probe-pair ] || [ "$VARIANT" = vref-pd-copper ] || [ "$VARIANT" = ground-rail-return ] || [ "$VARIANT" = ground-shunt-pair ] || [ "$VARIANT" = perimeter-ground ] || [ "$VARIANT" = usb-shell-slots ]; then
+          if [ "$VARIANT" = dir-probe-pair ] || [ "$VARIANT" = vref-pd-copper ] || [ "$VARIANT" = ground-rail-return ] || [ "$VARIANT" = ground-shunt-pair ] || [ "$VARIANT" = perimeter-ground ] || [ "$VARIANT" = usb-shell-slots ] || [ "$VARIANT" = signal-via-escapes ]; then
             probe_options+=(--probe-labels "$trial/trials/dir-probe-labels.json" --require-clean-silkscreen)
           fi
           python mechanical/compact/check-cam-export.py "$RUNNER_TEMP/routing-cam" "${probe_options[@]}" --board "$board" --measure-single-sided-power --report-only --preserve-joins "$expected_groups"
@@ -410,34 +410,39 @@ jobs:
           if [ "$VARIANT" = mcu-io-supply ] || [ "$VARIANT" = usb-supply-bank ] || [ "$VARIANT" = usb-esd-feed ] || [ "$VARIANT" = dir-breakout ]; then
             python "$trial/trials/check-power-ground.py" "$board" "$RUNNER_TEMP/routing-cam" "$trial/mcu-io-supply.json"
           fi
-          if [ "$VARIANT" = usb-flash-breakout ] || [ "$VARIANT" = dir-probe-pair ] || [ "$VARIANT" = vref-pd-copper ] || [ "$VARIANT" = ground-rail-return ] || [ "$VARIANT" = ground-shunt-pair ] || [ "$VARIANT" = perimeter-ground ] || [ "$VARIANT" = usb-shell-slots ]; then
+          if [ "$VARIANT" = usb-flash-breakout ] || [ "$VARIANT" = dir-probe-pair ] || [ "$VARIANT" = vref-pd-copper ] || [ "$VARIANT" = ground-rail-return ] || [ "$VARIANT" = ground-shunt-pair ] || [ "$VARIANT" = perimeter-ground ] || [ "$VARIANT" = usb-shell-slots ] || [ "$VARIANT" = signal-via-escapes ]; then
             for polarity in DP DM; do
               python "$trial/trials/check-usb-flow.py" "$board" "$RUNNER_TEMP/routing-cam" --polarity "$polarity"
             done
           fi
-          if [ "$VARIANT" = dir-breakout ] || [ "$VARIANT" = usb-flash-breakout ] || [ "$VARIANT" = dir-probe-pair ] || [ "$VARIANT" = vref-pd-copper ] || [ "$VARIANT" = ground-rail-return ] || [ "$VARIANT" = ground-shunt-pair ] || [ "$VARIANT" = perimeter-ground ] || [ "$VARIANT" = usb-shell-slots ]; then
+          if [ "$VARIANT" = dir-breakout ] || [ "$VARIANT" = usb-flash-breakout ] || [ "$VARIANT" = dir-probe-pair ] || [ "$VARIANT" = vref-pd-copper ] || [ "$VARIANT" = ground-rail-return ] || [ "$VARIANT" = ground-shunt-pair ] || [ "$VARIANT" = perimeter-ground ] || [ "$VARIANT" = usb-shell-slots ] || [ "$VARIANT" = signal-via-escapes ]; then
             python "$trial/trials/check-native-bodies.py" "$board"
           fi
           if [ "$VARIANT" = usb-esd-feed ] || [ "$VARIANT" = dir-breakout ]; then
             python "$trial/trials/measure-usb-corridor.py" "$board" "$RUNNER_TEMP/routing-cam" "$trial/trials/usb-esd-corridor.json" --require-coverage
           fi
-          if [ "$VARIANT" = ground-shunt-pair ] || [ "$VARIANT" = perimeter-ground ] || [ "$VARIANT" = usb-shell-slots ]; then
+          if [ "$VARIANT" = ground-shunt-pair ] || [ "$VARIANT" = perimeter-ground ] || [ "$VARIANT" = usb-shell-slots ] || [ "$VARIANT" = signal-via-escapes ]; then
             reservation_options=()
-            if [ "$VARIANT" = perimeter-ground ] || [ "$VARIANT" = usb-shell-slots ]; then
+            if [ "$VARIANT" = perimeter-ground ] || [ "$VARIANT" = usb-shell-slots ] || [ "$VARIANT" = signal-via-escapes ]; then
               reservation_options+=(--write-reservations "$RUNNER_TEMP/shunt-reservations.json")
             fi
             python experiments/paired-shunt-returns/check-plots.py "$board" "$RUNNER_TEMP/routing-cam" --checkpoint "$trial/$VARIANT.json" "${reservation_options[@]}"
           fi
       - name: Check both USB-C shell drills against the HRO drawing
-        if: matrix.variant == 'usb-shell-slots'
+        if: matrix.variant == 'usb-shell-slots' || matrix.variant == 'signal-via-escapes'
         run: |
           python experiments/compact-routing-checkpoint/trials/check-usb-shell-slots.py "$RUNNER_TEMP/routing.circuit.json" "$RUNNER_TEMP/routing-cam/drill-L1-L4.drl"
       - name: Check placement and critical paths on the fully connected candidate
-        if: matrix.variant == 'perimeter-ground' || matrix.variant == 'usb-shell-slots'
+        if: matrix.variant == 'perimeter-ground' || matrix.variant == 'usb-shell-slots' || matrix.variant == 'signal-via-escapes'
         run: |
           board="$RUNNER_TEMP/routing.circuit.json"
           python scripts/measure-locality.py "$board" "$RUNNER_TEMP/routed-locality.json"
           python scripts/check-critical-paths.py "$board" "$RUNNER_TEMP/routed-critical.json" "$RUNNER_TEMP/shunt-reservations.json" --routed
+      - name: Read back the signal via drills against mask and paste
+        if: matrix.variant == 'signal-via-escapes'
+        run: |
+          trial=experiments/compact-routing-checkpoint
+          python "$trial/trials/check-via-surfaces.py" "$RUNNER_TEMP/routing.circuit.json" "$RUNNER_TEMP/routing-cam" "$trial/signal-via-escapes.json"
       - name: Save fresh geometry and manufacturing diagnostics
         uses: actions/upload-artifact@v4
         with:
@@ -450,7 +455,7 @@ jobs:
             ${{ runner.temp }}/routed-locality.json
             ${{ runner.temp }}/routed-critical.json
       - name: Preserve reviewed ground widths on the USB and flash breakout
-        if: matrix.variant == 'usb-flash-breakout' || matrix.variant == 'dir-probe-pair' || matrix.variant == 'vref-pd-copper' || matrix.variant == 'ground-rail-return' || matrix.variant == 'ground-shunt-pair' || matrix.variant == 'perimeter-ground' || matrix.variant == 'usb-shell-slots'
+        if: matrix.variant == 'usb-flash-breakout' || matrix.variant == 'dir-probe-pair' || matrix.variant == 'vref-pd-copper' || matrix.variant == 'ground-rail-return' || matrix.variant == 'ground-shunt-pair' || matrix.variant == 'perimeter-ground' || matrix.variant == 'usb-shell-slots' || matrix.variant == 'signal-via-escapes'
         run: |
           trial=experiments/compact-routing-checkpoint
           python "$trial/trials/check-power-ground.py" "$RUNNER_TEMP/routing.circuit.json" "$RUNNER_TEMP/routing-cam" "$trial/mcu-io-supply.json"

@@ -247,3 +247,26 @@ python experiments/compact-routing-checkpoint/trials/replay.py usb-shell-slots /
 python mechanical/compact/check-cam-export.py /tmp/usb-slots-plots --report-only --board /tmp/usb-slots.circuit.json --probe-labels experiments/compact-routing-checkpoint/trials/dir-probe-labels.json
 python experiments/compact-routing-checkpoint/trials/check-usb-shell-slots.py /tmp/usb-slots.circuit.json /tmp/usb-slots-plots/drill-L1-L4.drl
 ```
+
+### NEMA14 JST signal vias clear of solder paste
+
+The opt-in `signal-via-escapes` trial builds from `usb-shell-slots` at native SHA-256 `a3a2d698644d2cd493e06d3d5be1a5776d725100d5787339a94dd50d8be5ddd8`. The copper now connects the status LED supply and flash pull-up pads to their through vias outside the solder openings. Fresh Gerber and drill readback gives these nominal distances from the finished drill drawing to the nearest opening on top.
+
+| Via | Net | New center (mm) | Move (mm) | Mask gap (mm) | Paste gap (mm) |
+| --- | --- | --- | ---: | ---: | ---: |
+| 54 | DATA_VBUS | −7.84487, 5.48391 | 1.47691 | 0.23717 | 0.23717 |
+| 260 | V3V3 | −7.04113, 6.73645 | 0.55057 | 0.07801 | 0.19286 |
+
+The mask exposes five plated bores on top. Three intersect paste, at VM_SENSE via 128, V3V3 via 261 and STEP via 270. The two motor-driver ground bores 187 and 192 lie inside exposed copper and clear the paste apertures. Nine bores enter a 0.075 mm mask/paste registration sensitivity screen across both faces. Via 260 clears that example mask shift by 0.00301 mm. The production registration and fill/cap process still need acceptance. On a 0.025 mm search grid within ±4.5 mm of each remaining signal via, the fixed top copper provided zero reachable through-via centers meeting the same mask, paste, drill and copper guards. Other placements or reopened traces could change that result.
+
+The first two-via layout lost 228 of the immediate parent's 946 ground connections at 0.60 mm. Restoring local first-inner copper inside the vacated via clearances retained all 946 and all 355 of the 1.00 mm ground connections. The comparison retained the full parent set on inner1 and on inner1 plus top at each of six widths. The limiting flash ground measures 1.03485 mm nominal. The four-layer process and etch tolerance remain open.
+
+All 70 nets connect in native copper and fresh Gerbers with zero shorts and spacing violations. Refilled KiCad 10.0.8 reports zero errors, zero unconnected items and 116 library-footprint warnings. All 272 through vias have a 0.30 mm drill and at least a 0.45 mm land. Both USB data signals pass through the ESD protector and all 32 plotted segments retain their modeled ground reference. The 59 placement targets and the routed motor-shunt checks pass. Only trace, via and copper-pour records differ from the parent. The PCB footprint, placement, mechanical CAD and assembly inputs match the parent exactly. A fabrication release still requires stack impedance, the selective-fill and stencil process, accepted parts allocation and first-article checks.
+
+To reproduce the board and surface measurements in a fresh output directory, run:
+
+```sh
+python experiments/compact-routing-checkpoint/trials/replay.py signal-via-escapes /tmp/signal-vias.circuit.json
+python mechanical/compact/check-cam-export.py /tmp/signal-via-plots --report-only --board /tmp/signal-vias.circuit.json --probe-labels experiments/compact-routing-checkpoint/trials/dir-probe-labels.json
+python experiments/compact-routing-checkpoint/trials/check-via-surfaces.py /tmp/signal-vias.circuit.json /tmp/signal-via-plots experiments/compact-routing-checkpoint/signal-via-escapes.json
+```
