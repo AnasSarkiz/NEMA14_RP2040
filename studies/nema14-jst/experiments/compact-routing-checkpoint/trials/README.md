@@ -16,6 +16,27 @@ The route deltas replay from the 264-via conditional-fill control at commit `3f1
 | Direction on first inner layer (rejected) | 66/70 | DIR joined | 7 | 0 / 0 | 0 / 0 | 265 |
 | Driver bypass trial | 64/70 | V3V3 has 4 | 9 | 0 / 0 | 0 / 0 | 265 |
 
+### USB protector power feed
+
+The opt-in `usb-esd-feed` trial moves the protector's DATA_VBUS via from (12.255, 6.030) to (11.925, 6.150) mm. A 0.45 mm top trace feeds the same VBUS pad. A 0.45 mm bottom branch joins the original junction. The drill is 0.30 mm and the land is 0.45 mm. The trial restores first-inner ground at the old barrel and clears the new barrel. The prior `usb-supply-bank` board remains available as the control.
+
+The measured D− centreline from U_ESD.DM1 to R_DM.pin2 is 6.526 mm long and 0.20 mm wide. On identical Gerber settings, its area outside connected first-inner ground falls from 0.13605 mm² on the control to zero on the trial. The proposed centreline occupies 0.26497 mm² of existing D+ copper and is excluded from the PCB copper. D+ still passes its protector flow-through test. Simultaneous pair routing and stack-specific impedance remain open.
+
+Native and plotted copper preserve all 67 previously joined nets, all 267 via drills and their lands, and all six ground-return width checks. Existing D+ and D− segments retain 20/20 ground coverage. KiCad 10.0.8 independently refills the control and trial with three open connections, zero copper errors, one dangling-via warning and 116 footprint-library warnings. The three remaining opens are D−, DIR and VREF. Both boards retain the original placement and single-sided assembly.
+
+Run the following from the study directory. The native board rebuilds at SHA-256 `85fb12fdd5599b5b4548c51a05faf7fa8bee81ac3d210cdff840e0d4dfc79e22`.
+
+```sh
+trial=experiments/compact-routing-checkpoint
+python "$trial/trials/replay.py" usb-esd-feed /tmp/nema14-jst-esd-feed.json
+python mechanical/compact/check-cam-export.py /tmp/nema14-jst-esd-plots \
+  --board /tmp/nema14-jst-esd-feed.json --measure-single-sided-power \
+  --preserve-joins "$trial/conditional-groups.json" --report-only
+python "$trial/trials/measure-usb-corridor.py" /tmp/nema14-jst-esd-feed.json \
+  /tmp/nema14-jst-esd-plots "$trial/trials/usb-esd-corridor.json" --require-coverage
+```
+
+
 ### MCU supply and USB power breakout
 
 The `usb-supply-bank` trial connects every 3.3 V terminal, including RP2040 IOVDD1 and C_IO1. Native TSX and fresh four-layer Gerbers agree on 67 of 70 nets with zero copper shorts or clearance violations. KiCad 10.0.8 reports three open connections after refill. They are USB_DM, DIR and VREF. [Top copper](usb-supply-bank-top.svg) · [Assembled motor and board](usb-supply-bank-assembly.png)

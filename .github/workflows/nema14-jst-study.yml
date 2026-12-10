@@ -358,7 +358,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        variant: [control, conditional-fill, flash-bottom, driver-local-bypass, usb-flow, mcu-io-supply, usb-supply-bank]
+        variant: [control, conditional-fill, flash-bottom, driver-local-bypass, usb-flow, mcu-io-supply, usb-supply-bank, usb-esd-feed]
     defaults:
       run:
         working-directory: studies/nema14-jst
@@ -388,7 +388,7 @@ jobs:
               expected_groups="$trial/conditional-groups.json"
               bun run compact:routing-review "$board" --conditional-fill
               ;;
-            flash-bottom|driver-local-bypass|usb-flow|mcu-io-supply|usb-supply-bank)
+            flash-bottom|driver-local-bypass|usb-flow|mcu-io-supply|usb-supply-bank|usb-esd-feed)
               expected_groups="$trial/conditional-groups.json"
               python "$trial/trials/replay.py" "$VARIANT" "$board"
               ;;
@@ -400,11 +400,14 @@ jobs:
           python scripts/inspect-copper.py "$board" "$native" --development-clearance --preserve-joins "$expected_groups"
           python mechanical/compact/check-cam-export.py "$RUNNER_TEMP/routing-cam" --board "$board" --measure-single-sided-power --report-only --preserve-joins "$expected_groups"
           python "$trial/check.py" "$board" "$native" "$RUNNER_TEMP/routing-cam/cam-readback.json" "$trial/$VARIANT.json"
-          if [ "$VARIANT" = usb-flow ] || [ "$VARIANT" = mcu-io-supply ] || [ "$VARIANT" = usb-supply-bank ]; then
+          if [ "$VARIANT" = usb-flow ] || [ "$VARIANT" = mcu-io-supply ] || [ "$VARIANT" = usb-supply-bank ] || [ "$VARIANT" = usb-esd-feed ]; then
             python "$trial/trials/check-usb-flow.py" "$board" "$RUNNER_TEMP/routing-cam"
           fi
-          if [ "$VARIANT" = mcu-io-supply ] || [ "$VARIANT" = usb-supply-bank ]; then
+          if [ "$VARIANT" = mcu-io-supply ] || [ "$VARIANT" = usb-supply-bank ] || [ "$VARIANT" = usb-esd-feed ]; then
             python "$trial/trials/check-power-ground.py" "$board" "$RUNNER_TEMP/routing-cam" "$trial/mcu-io-supply.json"
+          fi
+          if [ "$VARIANT" = usb-esd-feed ]; then
+            python "$trial/trials/measure-usb-corridor.py" "$board" "$RUNNER_TEMP/routing-cam" "$trial/trials/usb-esd-corridor.json" --require-coverage
           fi
       - name: Save fresh geometry and manufacturing diagnostics
         uses: actions/upload-artifact@v4
