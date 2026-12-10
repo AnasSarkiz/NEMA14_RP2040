@@ -38,13 +38,7 @@ def update_plane(copper, trial):
     ]
 
 
-def replay(name, output):
-    trial = json.loads((TRIALS / f"{name}.json").read_bytes())
-    raw = (CHECKPOINT / "conditional-copper.json.gz").read_bytes()
-    if hashlib.sha256(raw).hexdigest() != SOURCE_COPPER_SHA256:
-        raise ValueError("Trial requires the original 264-via control copper")
-    copper = json.loads(gzip.decompress(raw))
-    poses = json.loads((CHECKPOINT / "placement-overrides.json").read_bytes())
+def apply_changes(copper, poses, trial):
     for part, pose in trial["placements"].items():
         poses[part] = {**poses.get(part, {}), **pose}
     for index, track in trial["replace_tracks"].items():
@@ -58,6 +52,19 @@ def replay(name, output):
     copper["inputDigest"] = trial["placement_input_digest"]
     if trial.get("first_inner_changes") or trial.get("cut_added_via_antipads"):
         update_plane(copper, trial)
+
+
+def replay(name, output):
+    trial = json.loads((TRIALS / f"{name}.json").read_bytes())
+    raw = (CHECKPOINT / "conditional-copper.json.gz").read_bytes()
+    if hashlib.sha256(raw).hexdigest() != SOURCE_COPPER_SHA256:
+        raise ValueError("Trial requires the original 264-via control copper")
+    copper = json.loads(gzip.decompress(raw))
+    poses = json.loads((CHECKPOINT / "placement-overrides.json").read_bytes())
+    if parent := trial.get("base_trial"):
+        base = json.loads((TRIALS / f"{parent}.json").read_bytes())
+        apply_changes(copper, poses, base)
+    apply_changes(copper, poses, trial)
 
     # The checkpoint uses relative imports for the native PCB, schematic and stencil.
     with tempfile.TemporaryDirectory(dir=CHECKPOINT.parent) as scratch:
@@ -78,7 +85,7 @@ def replay(name, output):
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("trial", choices=("usb-dp", "driver-bypass", "usb-step", "flash-bus", "flash-return", "flash-bottom"))
+    parser.add_argument("trial", choices=("usb-dp", "driver-bypass", "usb-step", "flash-bus", "flash-return", "flash-bottom", "direction-plane"))
     parser.add_argument("output", type=Path, help="new Circuit JSON output file")
     args = parser.parse_args()
     replay(args.trial, args.output)
