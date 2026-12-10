@@ -1,6 +1,6 @@
 # NEMA14 JST routing trials
 
-These four route deltas replay independently against the 264-via conditional-fill control at commit `3f1fd520`. They are opt-in. Native and Gerber terminal-group checks retain the control’s named joins. KiCad refill and measured ground widths also gate adoption.
+These five route deltas replay independently against the 264-via conditional-fill control at commit `3f1fd520`. They are opt-in. Native and Gerber terminal-group checks retain the control’s named joins. KiCad refill and measured ground widths also gate adoption.
 
 | Generation | Connected nets | Changed terminal groups | KiCad unconnected items after refill | Native shorts / clearance findings | Plotted shorts / clearance findings | Through vias |
 | --- | ---: | --- | ---: | --- | --- | ---: |
@@ -8,6 +8,7 @@ These four route deltas replay independently against the 264-via conditional-fil
 | USB D+ trial | 64/70 | USB_DP has 2 | 9 | 0 / 0 | 0 / 0 | 264 |
 | USB D+ with STEP rerouted | 64/70 | USB_DP has 2 | 9 | 0 / 0 | 0 / 0 | 262 |
 | Flash-bus trial | 65/70 | QSPI_SD0 joined, USB_DP has 2 | 9, including a new GND finding | 0 / 0 | 0 / 0 | 265 |
+| Flash return trial | 65/70 | QSPI_SD0 joined, USB_DP has 2 | 8 | 0 / 0 | 0 / 0 | 264 |
 | Driver bypass trial | 64/70 | V3V3 has 4 | 9 | 0 / 0 | 0 / 0 | 265 |
 
 The 1.27 mm D+ trace joins U_ESD.DP2 to R_DP.pin2 on top. The corresponding D− escape and the complete pair still need routing and a stack-specific impedance check.
@@ -17,6 +18,10 @@ The combined USB and STEP trial removes two through vias at (11.880, 7.560) and 
 **The flash-bus trial closes QSPI_SD0 but fails the ground-return check.** The capacitor C_DV50 moves 0.10 mm in +X and keeps both prior pad contacts. Two 0.45/0.30 mm through vias connect the flash and MCU data pads. QSPI_SCLK retains both existing ends. QSPI_SD1 uses a third via to join a bottom trace to an 8.706 mm segment on the first inner layer. All 59 placement targets pass. Native copper and Gerber readback show five incomplete nets, zero shorts, zero clearance findings and no lost named joins. All 265 drills match, six top bores meet mask openings, and zero bottom bores meet mask openings.
 
 KiCad 10.0.8 with fresh refill replaces the former flash open with a GND disconnect at native (12.408738, 3.619374) mm. All 1,485 zero-width first-inner ground pairs remain connected in the Gerbers. At 0.20 mm the first-inner foil retains 1,378 of 1,431 prior pairs. At 0.60 mm it retains 903 of 946, and at 1.00 mm it retains 204 of 329. A separate geometry check attributes 25 lost 1.00 mm pairs to the flash-side data via alone. The long QSPI_SD1 segment also narrows the plane. Both defects need a different breakout before adoption.
+
+**The flash return trial restores the KiCad ground connection and still fails the 1.00 mm return-width check.** It keeps QSPI_SD1 on its original path. Its two new QSPI_SD0 vias are at (9.120, 5.024) and (14.496, 2.362) mm. QSPI_SD2 changes locally on the second inner layer. The affected A_MINUS trace stays 0.45 mm wide on the bottom, with its centreline growing from 12.9085 to 13.6015 mm. The 0.10 mm C_DV50 shift and the USB/STEP improvements are included. Fresh native and Gerber checks find 65/70 joined nets, zero shorts, zero copper-clearance violations and zero lost named joins. All 264 plotted drills measure 0.30 mm and have at least 0.45 mm nominal copper lands on all four layers. Six top bores and zero bottom bores intersect the mask openings.
+
+KiCad 10.0.8 refill reports eight unconnected items with zero copper-rule errors. Of the 55 original ground barrels, every previously joined pair survives at widths of 0, 0.20, 0.30, 0.45 and 0.60 mm. At 1.00 mm only 201 of 329 pairs survive on the first inner foil, including when top copper is counted. The two new bores alone retain the original 26-barrel group at 1.00 mm. The new first-inner signal separates that group into groups of 20, four and two. The control remains the reference for further trials. The shunt-return placement corridor check also remains open on both channels.
 
 The supply trial moves C_DRV_LOGIC by 0.62 mm and R_VM_H by 0.85 mm. One 0.45/0.30 mm through via at (−3.65, −14.75) mm powers C_DRV_LOGIC. Three loads still lack 3.3 V at U_MCU.IOVDD1, U_MCU.IOVDD10 and C_IO1.pin1. All 59 electrical placement targets pass. The plotted drills measure 0.30 mm and have lands of at least 0.45 mm on all four layers. Six top bores intersect mask openings. The native builder repeats the control’s two bounding-box warnings at R_SHUNT_A/C_IADC_B and C_TEMP/D_PWR. The supply trial still needs a new fitted-body and case sweep before any adoption.
 
@@ -32,9 +37,10 @@ bun "$study/build.ts" /tmp/n14-control.circuit.json --conditional-fill
 python "$study/trials/replay.py" usb-dp /tmp/n14-dp.circuit.json
 python "$study/trials/replay.py" usb-step /tmp/n14-step.circuit.json
 python "$study/trials/replay.py" flash-bus /tmp/n14-flash.circuit.json
+python "$study/trials/replay.py" flash-return /tmp/n14-return.circuit.json
 python "$study/trials/replay.py" driver-bypass /tmp/n14-bypass.circuit.json
 
-for design in control dp step flash bypass; do
+for design in control dp step flash return bypass; do
   board="/tmp/n14-$design.circuit.json"
   python scripts/inspect-copper.py "$board" "/tmp/n14-$design-native.json" \
     --development-clearance --preserve-joins "$study/conditional-groups.json"
@@ -50,7 +56,9 @@ python "$study/trials/compare-ground.py" /tmp/n14-control.circuit.json /tmp/n14-
 python "$study/trials/compare-ground.py" /tmp/n14-control.circuit.json /tmp/n14-control-cam \
   /tmp/n14-flash.circuit.json /tmp/n14-flash-cam
 python "$study/trials/compare-ground.py" /tmp/n14-control.circuit.json /tmp/n14-control-cam \
+  /tmp/n14-return.circuit.json /tmp/n14-return-cam
+python "$study/trials/compare-ground.py" /tmp/n14-control.circuit.json /tmp/n14-control-cam \
   /tmp/n14-bypass.circuit.json /tmp/n14-bypass-cam
 ```
 
-The two USB comparisons exit successfully. The flash and driver bypass comparisons exit with a failure and print the lost return pairs. CAM report mode writes the measurements even when electrical release is blocked. The control’s six open nets are DIR, QSPI_SD0, USB_DM, USB_DP, V3V3 and VREF. No production files are issued by this trial.
+The two USB comparisons exit successfully. Both flash comparisons and the driver bypass comparison exit with a failure and print the lost return pairs. CAM report mode writes the measurements even when electrical release is blocked. The control’s six open nets are DIR, QSPI_SD0, USB_DM, USB_DP, V3V3 and VREF. No production files are issued by this trial.
