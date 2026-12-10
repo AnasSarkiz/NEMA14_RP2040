@@ -358,7 +358,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        variant: [control, conditional-fill, flash-bottom]
+        variant: [control, conditional-fill, flash-bottom, driver-local-bypass]
     defaults:
       run:
         working-directory: studies/nema14-jst
@@ -388,9 +388,9 @@ jobs:
               expected_groups="$trial/conditional-groups.json"
               bun run compact:routing-review "$board" --conditional-fill
               ;;
-            flash-bottom)
+            flash-bottom|driver-local-bypass)
               expected_groups="$trial/conditional-groups.json"
-              python "$trial/trials/replay.py" flash-bottom "$board"
+              python "$trial/trials/replay.py" "$VARIANT" "$board"
               ;;
             *)
               exit 2

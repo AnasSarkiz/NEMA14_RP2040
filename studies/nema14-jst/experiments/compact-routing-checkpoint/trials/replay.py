@@ -26,6 +26,10 @@ def update_plane(copper, trial):
         trace = copper["tracks"][index]
         assert trace["layer"] == "inner1"
         cuts.append(LineString(trace["points"]).buffer(trace["width"] / 2 + 0.159, quad_segs=56))
+    clip_plane(copper, cuts)
+
+
+def clip_plane(copper, cuts):
     original = unary_union([Polygon(p["outer"], p["holes"]) for p in copper["plane"]])
     clipped = original.difference(unary_union(cuts))
     barrels = [Point(v["at"]).buffer(v["outer"] / 2 - 0.002, quad_segs=20)
@@ -47,11 +51,27 @@ def apply_changes(copper, poses, trial):
         del copper["tracks"][index]
     for index in sorted(trial.get("remove_vias", []), reverse=True):
         del copper["vias"][index]
+    for index, via in trial.get("replace_vias", {}).items():
+        copper["vias"][int(index)] = via
     copper["tracks"].extend(trial["add_tracks"])
     copper["vias"].extend(trial["add_vias"])
     copper["inputDigest"] = trial["placement_input_digest"]
     if trial.get("first_inner_changes") or trial.get("cut_added_via_antipads"):
         update_plane(copper, trial)
+    # Apply local antipads in their original order to reproduce the measured polygon.
+    for group in trial.get("local_plane_cuts", []):
+        cuts = []
+        for index in group.get("vias", []):
+            via = copper["vias"][index]
+            cuts.append(Point(via["at"]).buffer(via["outer"] / 2 + group["clearance_mm"],
+                                                quad_segs=group["quad_segments"]))
+        for span in group.get("tracks", []):
+            track = copper["tracks"][span["index"]]
+            assert track["layer"] == "inner1"
+            segment = LineString(track["points"][span["first_point"]:])
+            cuts.append(segment.buffer(track["width"] / 2 + group["clearance_mm"],
+                                       quad_segs=group["quad_segments"]))
+        clip_plane(copper, cuts)
 
 
 def replay(name, output):
@@ -72,6 +92,8 @@ def replay(name, output):
         shutil.copy2(CHECKPOINT / "build.ts", directory / "build.ts")
         (directory / "placement-overrides.json").write_text(json.dumps(poses))
         (directory / "conditional-copper.json.gz").write_bytes(gzip.compress(json.dumps(copper).encode(), mtime=0))
+        if trial.get("assembly_outlines"):
+            (directory / "assembly-outlines.json").write_text(json.dumps(trial["assembly_outlines"]))
         board = directory / "trial.circuit.json"
         subprocess.run(["bun", str(directory / "build.ts"), str(board), "--conditional-fill"], check=True)
         result = board.read_bytes()
@@ -85,7 +107,7 @@ def replay(name, output):
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("trial", choices=("usb-dp", "driver-bypass", "usb-step", "flash-bus", "flash-return", "flash-bottom", "direction-plane"))
+    parser.add_argument("trial", choices=("usb-dp", "driver-bypass", "usb-step", "flash-bus", "flash-return", "flash-bottom", "direction-plane", "driver-local-bypass"))
     parser.add_argument("output", type=Path, help="new Circuit JSON output file")
     args = parser.parse_args()
     replay(args.trial, args.output)

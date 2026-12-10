@@ -1,4 +1,4 @@
-import { readFileSync, writeFileSync } from "node:fs"
+import { existsSync, readFileSync, writeFileSync } from "node:fs"
 import { gunzipSync } from "node:zlib"
 import { runAllPlacementChecks } from "@tscircuit/checks"
 import { Circuit } from "@tscircuit/core"
@@ -34,7 +34,10 @@ circuit.add(Board({ singleSidedPlacement: locations }))
 await circuit.renderUntilSettled()
 
 // Keep these supplier outlines on the assembly drawing to preserve silkscreen clearance.
+const trialLegend = new URL("./assembly-outlines.json", import.meta.url)
+const extraAssemblyOutlines: string[] = existsSync(trialLegend) ? JSON.parse(readFileSync(trialLegend, "utf8")) : []
 const assemblyOutlines = new Set([
+  ...extraAssemblyOutlines,
   "C_VREG", "L_BUCK", "R_BOOT", "R_DM", "R_IA", "R_REF_L",
   "R_SA", "R_SB", "R_SHUNT_B", "R_TEMP_SCL",
 ])
