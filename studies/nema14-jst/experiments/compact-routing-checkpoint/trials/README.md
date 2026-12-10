@@ -181,3 +181,19 @@ The draft retains the 69-net `dir-probe-pair` control. Compare its 55 ground-bar
 At 0.45 mm, top copper recovers all 1378 pairs when the comparison permits transitions through actual ground barrels. At 0.60 and 1.00 mm the combined counts equal the inner1 counts. The ground-width check remains a required failing gate. The separate flash-ground connection from via 101 to via 48 measures 1.03486–1.03492 mm on this trial's nominal artwork. Finished copper tolerance remains open. All 32 plotted USB data segments retain a ground reference. Differential impedance, fill and cap process, enclosure fit on an actual rear motor, and connector allocation remain open.
 
 To reproduce the candidate, run `python experiments/compact-routing-checkpoint/trials/replay.py vref-pd-copper /tmp/nema14-jst-vref-pd.circuit.json` from the study directory with the pinned project dependencies. The draft workflow runs native copper, Gerber readback, through-via, bottom legend, USB, fitted-body and ground checks on this exact source. This trial is for engineering review only.
+
+### Ground rail and driver return
+
+The optional `ground-rail-return` trial keeps the 70-net parent and its placement. It moves the 0.25 mm inner1 branch of V3V3 between the original two barrels and restores ground beside its former path. The phase A thermal via moves 0.045 mm toward the center of the driver exposed pad. The full 0.60 mm land now sits inside that pad with 0.041 mm nominal edge margin. The 0.60 mm shunt return measures 4.503 mm from the center of R_SA.pin2 to that barrel. Top and inner1 Gerber copper cover its full swept width with no unrelated hole in the strip. Its bore clears the paste by 0.139 mm nominally.
+
+| Ground width | 69-net reference pairs on inner1 | 70-net parent retained | This trial retained |
+| --- | ---: | ---: | ---: |
+| 0.45 mm | 1,378 | 1,096 | 1,378 |
+| 0.60 mm | 946 | 713 | 903 |
+| 1.00 mm | 355 | 329 | 329 |
+
+At widths through 0.30 mm every original pair remains. At 0.60 mm the remaining 43 missing pairs involve the ground barrel at (0.665, −10.555) mm. At 1.00 mm the 26 missing pairs involve the phase A thermal barrel. Including the top copper does not recover these particular pairs. The independent phase B test from the actual center of R_SB.pin2 to the (−3.3670, −6.4027) mm transfer barrel and then the driver measures 5.033 mm against 5.000 mm maximum. Its top centerline also lacks full 0.60 mm coverage up to the barrel. Moving the first barrel alone is limited by the adjacent SENSE2 pad and the inner1 LOGIC_IN feed. Both motor shunts remain electrically connected.
+
+Fresh Gerber and Excellon readback, native copper checks and refilled KiCad 10.0.8 independently find all 70 nets connected and zero shorts or clearance errors. KiCad retains 116 footprint-library warnings. All 273 through vias have nominal 0.30 mm drills and at least 0.45 mm lands on all four layers. Each of the 32 USB segments lies over modeled ground. Manufacturing review remains open for the ground widths, phase B geometry, seven mask-exposed top bores, the selected impedance stack and the physical assembly. Native board SHA-256 is `6c89aa54561c016bfe312c016629c43b5d58be84183f95d64dfb773b86bffd45`.
+
+Rebuild with `python experiments/compact-routing-checkpoint/trials/replay.py ground-rail-return /tmp/nema14-ground.circuit.json` from the study directory. The draft CI applies the same source, Gerber, via, USB, fitted-body, ground and electrical release checks used on its 70-net parent. The default board and the public package are unchanged.
