@@ -119,7 +119,10 @@ def replay(name, output):
         if outlines:
             (directory / "assembly-outlines.json").write_text(json.dumps(sorted(outlines)))
         board = directory / "trial.circuit.json"
-        subprocess.run(["bun", str(directory / "build.ts"), str(board), "--conditional-fill"], check=True)
+        options = ["--conditional-fill"]
+        if any(changes.get("drawing_usb_shell_slots") for changes in chain):
+            options.append("--drawing-usb-shell-slots")
+        subprocess.run(["bun", str(directory / "build.ts"), str(board), *options], check=True)
         result = board.read_bytes()
     digest = hashlib.sha256(result).hexdigest()
     if digest != trial["source_board_sha256"]:
@@ -131,7 +134,7 @@ def replay(name, output):
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("trial", choices=("usb-dp", "driver-bypass", "usb-step", "flash-bus", "flash-return", "flash-bottom", "direction-plane", "driver-local-bypass", "usb-flow", "mcu-io-supply", "usb-supply-bank", "usb-esd-feed", "dir-breakout", "usb-flash-initial", "usb-flash-vias", "usb-flash-pd-return", "usb-flash-breakout", "dir-probe-pair", "vref-pd-copper", "ground-rail-return", "shunt-pair-pad-escape", "ground-shunt-pair", "perimeter-ground"))
+    parser.add_argument("trial", choices=("usb-dp", "driver-bypass", "usb-step", "flash-bus", "flash-return", "flash-bottom", "direction-plane", "driver-local-bypass", "usb-flow", "mcu-io-supply", "usb-supply-bank", "usb-esd-feed", "dir-breakout", "usb-flash-initial", "usb-flash-vias", "usb-flash-pd-return", "usb-flash-breakout", "dir-probe-pair", "vref-pd-copper", "ground-rail-return", "shunt-pair-pad-escape", "ground-shunt-pair", "perimeter-ground", "usb-shell-slots"))
     parser.add_argument("output", type=Path, help="new Circuit JSON output file")
     args = parser.parse_args()
     replay(args.trial, args.output)

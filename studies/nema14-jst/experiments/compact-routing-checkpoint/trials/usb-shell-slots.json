@@ -1,0 +1,79 @@
+{
+  "base_trial": "perimeter-ground",
+  "drawing_usb_shell_slots": true,
+  "placements": {},
+  "placement_input_digest": "d25061c1e1446f2cd7e51762f804f78fa5a33fd32fc3f444918af4805eea6457",
+  "source_board_sha256": "f5db9cbc55f06014ec7b89957b1b69baa734f37b52b8ce669ec45c10baa42365",
+  "replace_tracks": {
+    "385": {
+      "net": "TEMP_SDA",
+      "layer": "bottom",
+      "width": 0.16,
+      "points": [
+        [
+          -0.635,
+          2.7051
+        ],
+        [
+          0.6204386634346047,
+          8.23078542704916
+        ],
+        [
+          -0.679685,
+          7.987289
+        ]
+      ],
+      "start": "pcb_port_363"
+    },
+    "386": {
+      "net": "TEMP_SDA",
+      "layer": "inner2",
+      "width": 0.16,
+      "points": [
+        [
+          -0.679685,
+          7.987289
+        ],
+        [
+          -2.6194065271942244,
+          9.742401530387987
+        ],
+        [
+          -2.694067493025514,
+          10.329274374832158
+        ],
+        [
+          -5.365578633467478,
+          9.59147953983615
+        ],
+        [
+          -8.52,
+          7.54
+        ]
+      ]
+    }
+  },
+  "replace_vias": {
+    "210": {
+      "at": [
+        -0.679685,
+        7.987289
+      ],
+      "hole": 0.3,
+      "outer": 0.45,
+      "net": "TEMP_SDA"
+    }
+  },
+  "add_tracks": [],
+  "add_vias": [],
+  "local_plane_cuts": [
+    {
+      "vias": [
+        210
+      ],
+      "tracks": [],
+      "clearance_mm": 0.159,
+      "quad_segments": 56
+    }
+  ]
+}

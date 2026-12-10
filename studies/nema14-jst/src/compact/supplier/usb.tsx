@@ -33,7 +33,7 @@ const pinAttributes = {
   pin12: {isPassive: true}
 } satisfies NonNullable<ChipProps["pinAttributes"]>
 
-export const TYPE_C_31_M_12 = (props: ChipProps<typeof pinLabels>) => {
+export const TYPE_C_31_M_12 = ({ drawingShellSlots = false, ...props }: ChipProps<typeof pinLabels> & { drawingShellSlots?: boolean }) => {
   return (
     <chip
       pinLabels={pinLabels}
@@ -47,10 +47,10 @@ export const TYPE_C_31_M_12 = (props: ChipProps<typeof pinLabels>) => {
       footprint={<footprint>
         <hole pcbX="-2.899918mm" pcbY="0.9055672mm" diameter="0.5999988mm" />
 <hole pcbX="2.899918mm" pcbY="0.9055672mm" diameter="0.5999988mm" />
-<platedhole  portHints={["pin2"]} pcbX="4.325112mm" pcbY="-2.7741308mm" holeWidth="0.7999984mm" holeHeight="1.1999976mm" outerWidth="1.1999976mm" outerHeight="1.7999964mm" shape="pill" />
-<platedhole  portHints={["pin1"]} pcbX="4.325112mm" pcbY="1.4056932mm" holeWidth="0.7999984mm" holeHeight="1.499997mm" outerWidth="1.1999976mm" outerHeight="1.999996mm" shape="pill" />
-<platedhole  portHints={["pin4"]} pcbX="-4.325112mm" pcbY="1.4056932mm" holeWidth="0.7999984mm" holeHeight="1.499997mm" outerWidth="1.1999976mm" outerHeight="1.999996mm" shape="pill" />
-<platedhole  portHints={["pin3"]} pcbX="-4.325112mm" pcbY="-2.7741308mm" holeWidth="0.7999984mm" holeHeight="1.1999976mm" outerWidth="1.1999976mm" outerHeight="1.7999964mm" shape="pill" />
+<platedhole  portHints={["pin2"]} pcbX="4.325112mm" pcbY="-2.7741308mm" holeWidth={drawingShellSlots ? "0.60mm" : "0.7999984mm"} holeHeight={drawingShellSlots ? "1.40mm" : "1.1999976mm"} outerWidth="1.1999976mm" outerHeight="1.7999964mm" shape="pill" />
+<platedhole  portHints={["pin1"]} pcbX="4.325112mm" pcbY="1.4056932mm" holeWidth={drawingShellSlots ? "0.60mm" : "0.7999984mm"} holeHeight={drawingShellSlots ? "1.70mm" : "1.499997mm"} outerWidth="1.1999976mm" outerHeight="1.999996mm" shape="pill" />
+<platedhole  portHints={["pin4"]} pcbX="-4.325112mm" pcbY="1.4056932mm" holeWidth={drawingShellSlots ? "0.60mm" : "0.7999984mm"} holeHeight={drawingShellSlots ? "1.70mm" : "1.499997mm"} outerWidth="1.1999976mm" outerHeight="1.999996mm" shape="pill" />
+<platedhole  portHints={["pin3"]} pcbX="-4.325112mm" pcbY="-2.7741308mm" holeWidth={drawingShellSlots ? "0.60mm" : "0.7999984mm"} holeHeight={drawingShellSlots ? "1.40mm" : "1.1999976mm"} outerWidth="1.1999976mm" outerHeight="1.7999964mm" shape="pill" />
 <smtpad portHints={["pin5"]} pcbX="-1.75006mm" pcbY="2.1740432mm" width="0.2999994mm" height="1.2999974mm" shape="rect" />
 <smtpad portHints={["pin6"]} pcbX="-1.249934mm" pcbY="2.1740432mm" width="0.2999994mm" height="1.2999974mm" shape="rect" />
 <smtpad portHints={["pin7"]} pcbX="-0.750062mm" pcbY="2.1740432mm" width="0.2999994mm" height="1.2999974mm" shape="rect" />

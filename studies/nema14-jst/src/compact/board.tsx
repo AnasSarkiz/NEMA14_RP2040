@@ -16,7 +16,7 @@ const mcuPins = {"pin1": "IOVDD1", "pin2": "GPIO0", "pin3": "GPIO1", "pin4": "GP
 const driverPins = {pin1:"OUT2B",pin2:"ENABLE_N",pin3:"GND",pin4:"CP1",pin5:"CP2",pin6:"VCP",pin7:"NC7",pin8:"VREG",pin9:"MS1",pin10:"MS2",pin11:"MS3",pin12:"RESET_N",pin13:"ROSC",pin14:"SLEEP",pin15:"VDD",pin16:"STEP",pin17:"REF",pin18:"GND18",pin19:"DIR",pin20:"NC20",pin21:"OUT1B",pin22:"VBB1",pin23:"SENSE1",pin24:"OUT1A",pin25:"NC25",pin26:"OUT2A",pin27:"SENSE2",pin28:"VBB2",pin29:"EP"} as const
 const pdPins = {pin1:"VHV",pin2:"CFG2",pin3:"CFG3",pin4:"DP",pin5:"DM",pin6:"CC2",pin7:"CC1",pin8:"VBUS",pin9:"CFG1",pin10:"PG",pin11:"GND"} as const
 const baseUsb = {GND1:n("GND"),GND2:n("GND"),EH1:n("GND"),EH2:n("GND"),EH3:n("GND"),EH4:n("GND")}
-export default function Board({ routingDisabled = true, routedCheckpoint = false, singleSidedPlacement = singleSidedPlacements, bottomProbeMarks = probeMarks } = {}) {
+export default function Board({ routingDisabled = true, routedCheckpoint = false, drawingUsbShellSlots = false, singleSidedPlacement = singleSidedPlacements, bottomProbeMarks = probeMarks } = {}) {
  const placements = routedCheckpoint ? routedPlacements : singleSidedPlacement
  const place=(name:string)=>(placements as Record<string,{pcbX:number,pcbY:number,pcbRotation:number,layer?:"top"|"bottom"}>)[name]
  const resistor = (name:string,value:string,a:string,b:string) => <SupplierPart key={name} name={name}  resistance={value} tolerance="1%" {...place(name)} connections={{pin1:n(a),pin2:n(b)}} />
@@ -31,8 +31,8 @@ export default function Board({ routingDisabled = true, routedCheckpoint = false
       Internal copper remains insulated by FR-4 and clears each mounting drill by 0.25 mm.
       Check the USB shell, connector courtyard and screw tool separately. */}
   {[-1,1].map(sign => <React.Fragment key={sign}><hole name={sign > 0 ? "B_FRONT" : "B_BACK"} pcbX={-13*sign} pcbY={13*sign} diameter={4.4}/><keepout shape="circle" radius={mechanical.headEnvelopeRadius} pcbX={-13*sign} pcbY={13*sign} layers={["top","bottom"]} allowPlacements={true}/></React.Fragment>)}
-  <SideUsb name="J_PD" {...pinProps("J_PD")}    noConnect={['DP1','DP2','DM1','DM2','SBU1','SBU2']} {...place("J_PD")} connections={{...baseUsb,VBUS1:n('PD_VBUS'),VBUS2:n('PD_VBUS'),CC1:n('PD_CC1'),CC2:n('PD_CC2')}} />
-  <SideUsb name="J_DATA" {...pinProps("J_DATA")}    noConnect={['SBU1','SBU2']} {...place("J_DATA")} connections={{...baseUsb,VBUS1:n('DATA_VBUS'),VBUS2:n('DATA_VBUS'),CC1:n('DATA_CC1'),CC2:n('DATA_CC2'),DP1:n('USB_DP'),DP2:n('USB_DP'),DM1:n('USB_DM'),DM2:n('USB_DM')}} />
+  <SideUsb drawingShellSlots={drawingUsbShellSlots} name="J_PD" {...pinProps("J_PD")}    noConnect={['DP1','DP2','DM1','DM2','SBU1','SBU2']} {...place("J_PD")} connections={{...baseUsb,VBUS1:n('PD_VBUS'),VBUS2:n('PD_VBUS'),CC1:n('PD_CC1'),CC2:n('PD_CC2')}} />
+  <SideUsb drawingShellSlots={drawingUsbShellSlots} name="J_DATA" {...pinProps("J_DATA")}    noConnect={['SBU1','SBU2']} {...place("J_DATA")} connections={{...baseUsb,VBUS1:n('DATA_VBUS'),VBUS2:n('DATA_VBUS'),CC1:n('DATA_CC1'),CC2:n('DATA_CC2'),DP1:n('USB_DP'),DP2:n('USB_DP'),DM1:n('USB_DM'),DM2:n('USB_DM')}} />
   <SupplierPart name="U_PD" {...pinProps("U_PD")}  pinLabels={pdPins} noConnect={['DP','DM','CFG2','CFG3']} {...place("U_PD")} connections={{VHV:n('PD_VHV'),CFG1:n('PD_CFG'),VBUS:n('PD_VBUS'),CC1:n('PD_CC1'),CC2:n('PD_CC2'),PG:n('PD_GOOD'),GND:n('GND')}} />
   {resistor('R_PD','0','PD_VBUS','PD_VHV')}
   <SupplierPart name="C_PD" capacitance="1uF" maxVoltageRating={50} {...place("C_PD")} connections={{pin1:n("PD_VHV"),pin2:n("GND")}} />
