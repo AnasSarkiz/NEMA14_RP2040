@@ -154,3 +154,11 @@ python "$study/trials/compare-ground.py" /tmp/n14-control.circuit.json /tmp/n14-
 ```
 
 The two USB comparisons and the bottom-layer flash comparison exit successfully. The direction trial, the earlier two flash comparisons and the driver bypass comparison exit with a failure and print the lost return pairs. CAM report mode writes the measurements even when electrical release is blocked. The control’s six open nets are DIR, QSPI_SD0, USB_DM, USB_DP, V3V3 and VREF. No production files are issued by this trial.
+
+### Direction route and bottom probe pair
+
+Replay the `dir-probe-pair` trial to build the compact board with 69 of 70 nets connected. The A4988 REF pad on VREF remains open to its resistor divider and filter capacitor. Fresh Circuit JSON, Gerber/Excellon and KiCad 10.0.8 zone-refill checks agree. They found zero shorts and zero copper clearance violations. KiCad recorded one unconnected item and 116 footprint-library warnings.
+
+The BOOT and BOOT ground probes move together to (9.100, −13.960) and (9.100, −15.005) mm. The revised BOOT connection frees the bottom-layer path for DIR. All seven bottom probe labels are closest to their respective probe, with measured ink-to-pad gaps of 0.362–0.707 mm. Pass `--probe-labels experiments/compact-routing-checkpoint/trials/dir-probe-labels.json` to the CAM checker for this trial. The 96 fitted parts are all on top. The optional encoder and its capacitors are DNP on the bottom. The bottom stencil has zero apertures.
+
+The revised bottom QSPI_SD0 trace permits the V3V3 via at (12.5625, 3.2250) mm. The original 55 ground barrels retain all 329 required pairs at 1.00 mm. A direct comparison to the immediate 68-net parent also retains 355/355 pairs at 1.00 mm and all pairs at each smaller screening width. All 270 through vias match 0.30 mm drills and at least 0.45 mm lands on all four copper layers. Both data signals pass through the USB protector and all 32 plotted segments retain their modeled ground reference. The stack impedance, six top-side mask-exposed bores, assembly process and motor first article remain open.

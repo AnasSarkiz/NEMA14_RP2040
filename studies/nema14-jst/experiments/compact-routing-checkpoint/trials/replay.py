@@ -96,10 +96,15 @@ def replay(name, output):
             raise ValueError(f"Cyclic trial dependency: {parent}")
         seen.add(parent)
         chain.append(json.loads((TRIALS / f"{parent}.json").read_bytes()))
+    probe_labels = None
     outlines = set()
     for changes in reversed(chain):
         apply_changes(copper, poses, changes)
         outlines.update(changes.get("assembly_outlines", []))
+        if filename := changes.get("probe_labels_file"):
+            if Path(filename).name != filename:
+                raise ValueError("Probe labels must be a trial-local file")
+            probe_labels = TRIALS / filename
 
     # The checkpoint uses relative imports for the native PCB, schematic and stencil.
     with tempfile.TemporaryDirectory(dir=CHECKPOINT.parent) as scratch:
@@ -107,6 +112,8 @@ def replay(name, output):
         shutil.copy2(CHECKPOINT / "build.ts", directory / "build.ts")
         (directory / "placement-overrides.json").write_text(json.dumps(poses))
         (directory / "conditional-copper.json.gz").write_bytes(gzip.compress(json.dumps(copper).encode(), mtime=0))
+        if probe_labels:
+            shutil.copy2(probe_labels, directory / "bottom-probe-labels.json")
         if outlines:
             (directory / "assembly-outlines.json").write_text(json.dumps(sorted(outlines)))
         board = directory / "trial.circuit.json"
@@ -122,7 +129,7 @@ def replay(name, output):
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("trial", choices=("usb-dp", "driver-bypass", "usb-step", "flash-bus", "flash-return", "flash-bottom", "direction-plane", "driver-local-bypass", "usb-flow", "mcu-io-supply", "usb-supply-bank", "usb-esd-feed", "dir-breakout", "usb-flash-initial", "usb-flash-vias", "usb-flash-pd-return", "usb-flash-breakout"))
+    parser.add_argument("trial", choices=("usb-dp", "driver-bypass", "usb-step", "flash-bus", "flash-return", "flash-bottom", "direction-plane", "driver-local-bypass", "usb-flow", "mcu-io-supply", "usb-supply-bank", "usb-esd-feed", "dir-breakout", "usb-flash-initial", "usb-flash-vias", "usb-flash-pd-return", "usb-flash-breakout", "dir-probe-pair"))
     parser.add_argument("output", type=Path, help="new Circuit JSON output file")
     args = parser.parse_args()
     replay(args.trial, args.output)

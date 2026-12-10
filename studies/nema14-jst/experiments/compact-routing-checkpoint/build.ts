@@ -30,7 +30,11 @@ for (const changes of [filterPlacement, overrides]) {
 const circuit = new Circuit({ platform: { partsEngineDisabled: true } })
 circuit.pcbRoutingDisabled = true
 circuit._featureMspSchematicTraceRouting = false
-circuit.add(Board({ singleSidedPlacement: locations }))
+const probeFile = new URL("./bottom-probe-labels.json", import.meta.url)
+const probeOverrides = existsSync(probeFile)
+  ? { bottomProbeMarks: JSON.parse(readFileSync(probeFile, "utf8")) }
+  : {}
+circuit.add(Board({ singleSidedPlacement: locations, ...probeOverrides }))
 await circuit.renderUntilSettled()
 
 // Keep these supplier outlines on the assembly drawing to preserve silkscreen clearance.

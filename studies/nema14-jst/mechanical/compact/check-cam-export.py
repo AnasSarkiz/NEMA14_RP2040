@@ -39,6 +39,7 @@ parser.add_argument(
     "--measure-single-sided-power", action="store_true",
     help="Measure plotted widths on the compact board's RP2040 core supply and buck surface connections",
 )
+parser.add_argument("--probe-labels", type=Path, help="Check a routing trial's relocated bottom probe legend against the probe pads")
 args = parser.parse_args()
 plot_dir = args.output_directory.resolve()
 plot_dir.mkdir(parents=True, exist_ok=False)
@@ -290,9 +291,26 @@ def surface_pad_neck(net, first_pin, second_pin):
     return result
 
 
-def protected_bottom_marks(ink, mask, outline):
+def protected_bottom_marks(ink, mask, outline, footprints):
     compact_source = Path("src/compact")
     labels = json.loads((compact_source / "bottom-probe-labels.json").read_text())
+    probe_pads = {}
+    if args.probe_labels:
+        trial_labels = json.loads(args.probe_labels.read_bytes())
+        def identities(marks):
+            return sorted((m["name"], m["net"], m["label"], m["layer"]) for m in marks)
+        if identities(trial_labels) != identities(labels):
+            raise ValueError("Relocated probe marks must retain every original name, net, label and layer")
+        labels = trial_labels
+        names = {m["name"] for m in labels}
+        for pad in rows("pcb_smtpad"):
+            name = footprints.get(pad["pcb_component_id"])
+            if name in names and pad["layer"] == "bottom":
+                if name in probe_pads:
+                    raise ValueError(f"Multiple bottom pads for {name}")
+                probe_pads[name] = pad_shape(pad)
+        if probe_pads.keys() != names:
+            raise ValueError("Missing bottom test pad for relocated probe legend")
     logo = json.loads((compact_source / "bottom-logo.json").read_text())
     measurements = {}
     for mark in [*labels, {**logo, "name": "square ts"}]:
@@ -309,6 +327,12 @@ def protected_bottom_marks(ink, mask, outline):
             "edge_overhang_mm2": round(outside, 6),
             "pass": coverage >= 0.9999 and on_mask < 0.000001 and outside < 0.000001,
         }
+        if mark["name"] in probe_pads:
+            own = expected.distance(probe_pads[mark["name"]])
+            other = min(expected.distance(pad) for name, pad in probe_pads.items() if name != mark["name"])
+            item = measurements[mark["name"]]
+            item.update(own_pad_gap_mm=round(own, 6), next_probe_gap_mm=round(other, 6))
+            item["pass"] = item["pass"] and 0.18 <= own <= 1.18 and other - own >= 0.179
     return measurements
 
 
@@ -330,7 +354,7 @@ def silkscreen_coverage(layer, letter, mask, outline, footprints):
                 "ink_over_exposed_copper_mm2": round(overlap, 6),
             })
     outside = ink.difference(outline).area
-    protected = protected_bottom_marks(ink, mask, outline) if layer == "bottom" else {}
+    protected = protected_bottom_marks(ink, mask, outline, footprints) if layer == "bottom" else {}
     return {
         "protected_marks": protected,
         "ink_over_exposed_copper_mm2": round(exposed.area, 6),
