@@ -54,6 +54,9 @@ def main():
                       help='Reopen traces only on this named net in the retained-tracks screen.')
     args.add_argument('--sheet-um', type=float, default=35.,
                       help='Effective outer copper thickness in the plane-spreading screen.')
+    args.add_argument('--individual-board', type=Path, help='Fresh native individual-placement trial JSON.')
+    args.add_argument('--save-branches', type=Path, help='Write review-only branch centerlines and barrel candidates.')
+    args.add_argument('--trial-cam', type=Path, help='Fresh native trial mask/paste Gerbers, same origin as control.')
     a=args.parse_args()
     if not math.isfinite(a.sheet_um) or a.sheet_um <= 0:
         args.error('sheet thickness must be finite and positive')
@@ -66,6 +69,45 @@ def main():
     pad=runpy.run_path('scripts/inspect-copper.py')['pad_shape']
     artwork=runpy.run_path('experiments/compact-locality-routing/check-usb-bypass.py')['artwork']
     openings=unary_union([artwork(a.cam/f'{side}_{kind}.gbr') for side in ('F','B') for kind in ('Mask','Paste')])
+    if a.individual_board:
+        # Replace only moved physical lands. Retain control identities so net
+        # ownership on the old traces can still be assessed. Superseded trace
+        # endpoints remain obstacles until their nets are explicitly reopened.
+        trial = json.loads(a.individual_board.read_bytes())
+        moved = json.loads(Path(__file__).with_name('individual-poses.json').read_bytes())
+        def owned(elements):
+            sources = {e['source_component_id']:e['name'] for e in elements if e['type']=='source_component'}
+            return {e['pcb_component_id']:sources[e['source_component_id']] for e in elements if e['type']=='pcb_component'}
+        old_names, new_names = owned(board), owned(trial)
+        parts = {new_names[e['pcb_component_id']]: e for e in trial if e['type']=='pcb_component'}
+        for name, pose in moved.items():
+            actual = parts[name]
+            assert abs(actual['center']['x'] - pose['pcbX']) < .001 and abs(actual['center']['y'] - pose['pcbY']) < .001
+            assert actual['rotation'] % 360 == pose['pcbRotation'] % 360
+        def key(e,names):
+            return names[e['pcb_component_id']],tuple(e['port_hints'])
+        lands = {key(e,new_names):e for e in trial if e['type']=='pcb_smtpad' and new_names[e['pcb_component_id']] in moved}
+        extra = []
+        for i,e in enumerate(board):
+            if e['type']!='pcb_smtpad' or old_names[e['pcb_component_id']] not in moved: continue
+            geom = lands.pop(key(e,old_names))
+            board[i] = {**geom, 'pcb_port_id': e.get('pcb_port_id'), 'pcb_smtpad_id': e['pcb_smtpad_id']}
+            extra.append(pad(geom).buffer(.08))
+        assert not lands
+        openings = unary_union([openings,*extra])
+        if a.trial_cam:
+            fresh = [artwork(a.trial_cam/f'{side}_{kind}.gbr') for side in ('F','B') for kind in ('Mask','Paste')]
+            openings = unary_union([openings,*fresh])
+            # Include every additional trial part as a physical obstruction, and
+            # deliberately retain any removed control land as a conservative limit.
+            control_names = set(old_names.values())
+            additions = [dict(e) for e in trial if e['type']=='pcb_smtpad'
+                         and new_names[e['pcb_component_id']] not in control_names]
+            for e in additions:
+                e.pop('pcb_port_id',None)
+            board.extend(additions)
+    elif a.trial_cam:
+        args.error('--trial-cam requires the matching individual-board')
     ports={e['source_port_id']:e for e in board if e['type']=='source_port'}
     pp={e['pcb_port_id']:ports[e['source_port_id']] for e in board if e['type']=='pcb_port' and e.get('source_port_id') in ports}
     gnd=next(e['subcircuit_connectivity_map_key'] for e in board if e.get('name')=='GND' and e['type']=='source_net')
@@ -121,6 +163,7 @@ def main():
     goal=intersects_xy(available,X,Y); start=intersects_xy(ep.buffer(-.06),X,Y)
     ends=[]
     paths=[]
+    geometry=[]
     for k in range(4):
         idx=shortest(intersects_xy(free,X,Y),start,goal,step)
         if not idx: break
@@ -130,12 +173,17 @@ def main():
         conflicts = sorted({net for net, layer, copper in tracks
                             if (layer=='top' and line.distance(copper) < width/2+.15)
                             or at.distance(copper) < .30+.15})
+        geometry.append({'width_mm':width, 'layer':'top', 'centerline_mm':list(line.coords),
+                         'via_xy_mm':list(at.coords[0]), 'land_mm':.60, 'drill_mm':.30,
+                         'interfering_nets':conflicts})
         print('  affected trace nets:', ', '.join(conflicts) or 'none')
         assert line.distance(top_obstacles) >= .15+width/2
         ends.append(at)
         paths.append(outside.length)
         free=free.difference(outside.buffer(width+.10))
         goal &= ~intersects_xy(at.buffer(.80),X,Y)
+    if a.save_branches:
+        a.save_branches.write_text(json.dumps({'released':False, 'branches':geometry},indent=2)+'\n')
     # Copper-only model. Common isothermal EP and inner plane; barrel wall and external
     # traces are in series. No solder, FR4, spreading resistance, or parallel body paths.
     for copper,plating in ([(.035,.025),(.030,.020)] if paths else []):
