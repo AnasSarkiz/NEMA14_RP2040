@@ -42,4 +42,15 @@ The fitted CH224A has CFG1 connected to ground through 56 kΩ. CFG2 and CFG3 are
 
 For a candidate redesign, keep the PD controller, required local bypass and connector-side protection on raw VBUS. Use a rated high-side stage with controlled slew/current limit and reverse-current behavior appropriate for motor regeneration. Keep the 47 µF motor bulk, local bypass, charge-pump supply reference and both VBB pins together on the switched motor side. Treat the diode-fed logic input as a separate attach-load budget on both USB ports. Verify default-off behavior, accepted voltage and current, PG behavior on fallback and detach, ramp/inrush, simultaneous ports, regeneration and clamp ratings, and bench startup before release. This is a topology proposal only.
 
-A supplementary local scan allowed 0.30, 0.35 or 0.40 mm individual escape legs to screen a possible parallel topology. On the original copper each width could reach the same set of 4,601 candidate external-barrel centers on the 0.025 mm grid within 5 mm of the EP center. With the first shunt transfers fixed, even an ideal straight inner connection to those centers gives a 10.282 mm minimum for phase B, before adding the path back into the exposed pad. Its limit is 5.000 mm. Phase A's corresponding lower bound is 2.180 mm. This screen does not establish equal current sharing or temperature for parallel paths. Phase B needs its shunt/return region replanned with the driver or a different driver footprint.
+## Coordinated phase-B shunt and barrel moves
+
+The earlier count of 4,601 external barrel sites and the associated 10.282 mm Phase B length estimate are withdrawn. Every one of those sites fell below the south board edge at Y = −15.70 mm. The independent continuous driver-land measurement above is unaffected.
+
+Both new candidates lie on the board and leave at least 0.25 mm from the edge to the 0.60 mm land. The opening clearance below uses the frozen front and back mask and paste union. Return length is the optimistic straight distance from shunt ground-pad center to the candidate barrel plus the distance from the barrel center to the nearest EP edge. It excludes detours through the driver pins and the sense-side reconnect.
+
+| Shunt center and orientation | External via center | Lower bound | Land to original openings | Physical conflict |
+| --- | --- | ---: | ---: | --- |
+| (−11.00, −7.50), 0° | (−7.014873, −9.029873) | 4.357 mm | 0.159 mm | BZ1 |
+| (−10.50, −12.25), 270° | (−9.239873, −13.629873) | 4.372 mm | 0.100 mm | C_BULK |
+
+Reproduce with `python experiments/compact-routing-checkpoint/no-via-in-pad/check-group.py BOARD CAM_DIR` from the study root. Neither placement clears the fitted neighboring part. Even after relocating that part, the pad ring of the unchanged driver cannot pass one 0.60 mm top trace. Routing outside that ring requires multiple narrower conductors or a different driver footprint. Equivalence to the existing shunt/thermal return remains open. These results leave all five original vias in the control.
