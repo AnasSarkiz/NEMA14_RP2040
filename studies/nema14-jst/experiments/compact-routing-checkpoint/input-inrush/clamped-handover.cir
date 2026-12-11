@@ -1,0 +1,28 @@
+NEMA14 JST temporary clamped boot feed and negotiated takeover, research
+* TPS259472A OVCSEL open. Simulate clamp engagement delay and clamp tolerance.
+* The qualified motor stage ramps into its own cap before its OR diode supplies LOGIC_IN.
+.param rise=50u sr=.15 cap=12u load=.15 clamp=6.2 delay=5u data=0 pg=1
+Vpd src 0 PWL(0 4.45 1m 4.45 {1m+rise} 15.75 230m 15.75)
+Rsrc src raw {sr}
+Craw raw 0 1.2u
+Vdata ds 0 {data}
+Bdata ds logic I=max(0,(v(ds)-.03-v(logic))/.10)
+* The delay starts when the rising raw supply reaches the clamp threshold.
+Btarget target 0 V=ternary_fcn(time<1m+rise*(clamp-4.45)/(15.75-4.45)+delay,v(raw),min(v(raw),clamp))
+Bboot raw logic I=max(0,(v(target)-.030-v(logic))/.045)
+Blogic logic 0 I={load}*min(1,max(0,v(logic)-2))
+Clogic logic 0 {cap}
+Bmotor raw motor I=ternary_fcn(time>10m,min(1,max(0,(min(v(raw),90.91*(time-10m))-v(motor))/.045))*pg,0)
+Dmotor motor logic sch
+.model sch D(Is=1u N=1.13 Rs=.06)
+Cmotor motor 0 56.52u
+Rmotor motor 0 1k
+* Instantaneous dissipated power in the clamping boot regulator, including series drop.
+Bpwr power 0 V=max(0,(v(raw)-v(logic))*i(Bboot))
+.tran 1u 230m
+.meas tran peak MIN i(Vpd) FROM=.99m TO=3m
+.meas tran energy INTEG v(power) FROM=1m TO=229m
+.meas tran plateau FIND v(power) AT=225m
+.meas tran minimum MIN v(logic) FROM=.9m TO=229m
+.meas tran endrail FIND v(logic) AT=225m
+.end
