@@ -1,0 +1,33 @@
+NEMA14 JST DATA-only gate with fixed RP2040 attach pull-up even in ROM boot
+* External VBUS is disconnected rather than driven to zero on removal.
+Vhost host 0 4.75
+Vconn ctl 0 PWL(0 0 4.99m 0 5m 1 11.99m 1 12m 0 30m 0)
+Scontact host raw ctl 0 contact
+.model contact SW(Ron=.2 Roff=1e12 Vt=.5 Vh=.1)
+* Deliberately inject 100 uA aggregate unwanted current on an absent DATA rail.
+Ileak 0 raw 100u
+Rbleed raw 0 4.7k
+Rdv1 raw adc 100k
+Rdv2 adc 0 100k
+Craw raw 0 .24u
+Rb raw base 33k
+Rbe base 0 10k
+Qoe oe base 0 test
+.model test NPN(BF=40 IS=1e-14)
+Vlogic vcc 0 3.3
+Roe vcc oe 10k
+* Worst-case static attach stimulus is always on, independent of firmware.
+Rpull vcc internal 1.5k
+Bctrl s 0 V=ternary_fcn(v(oe)<.25*v(vcc),1,0)
+Susb internal host_dp s 0 path
+.model path SW(Ron=16 Roff=3.3Meg Vt=.5 Vh=.1)
+Rhost host_dp 0 15k
+.tran 2u 30m
+.meas tran absent_raw FIND v(raw) AT=4.9m
+.meas tran absent_oe FIND v(oe) AT=4.9m
+.meas tran absent_dp FIND v(host_dp) AT=4.9m
+.meas tran present_oe FIND v(oe) AT=10m
+.meas tran present_dp FIND v(host_dp) AT=10m
+.meas tran detach_dp FIND v(host_dp) AT=28m
+.meas tran detach WHEN v(oe)=1.518 RISE=1 FROM=12m
+.end

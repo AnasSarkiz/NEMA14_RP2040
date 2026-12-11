@@ -1,4 +1,5 @@
 import React from "react"
+import { DataIsolation } from "./data-isolation"
 import { TPS259470ARPWR } from "./TPS259470ARPWR"
 import { MMBT3906LT1G } from "./MMBT3906LT1G"
 import { SMF16A } from "./SMF16A"
@@ -6,7 +7,7 @@ import { MMBT3904 } from "./MMBT3904"
 
 const n = (net: string) => "net." + net
 const stages = [
-  { id: "LOGIC", input: "LOGIC_RAW", output: "LOGIC_IN", enableFrom: "LOGIC_RAW", upper: "390k", lower: "200k", limit: "6.65k" },
+  { id: "LOGIC", input: "DATA_VBUS", output: "DATA_LIMITED", enableFrom: "DATA_VBUS", upper: "390k", lower: "200k", limit: "6.65k" },
   { id: "VM", input: "PD_VBUS", output: "MOTOR_VM", enableFrom: "PD_ACCEPTED", upper: "100k", lower: "10k", limit: "3.32k" },
 ] as const
 
@@ -36,10 +37,11 @@ function capacitor(name: string, capacitance: string, from: string) {
 }
 export function InputPowerPath() {
   return <>
-    {["MOTOR_VM","LOGIC_RAW","CH224_PG_N","PG_BASE","PD_ACCEPTED","STATUS_BASE",
-      "UV_LOGIC","OV_LOGIC","ILIM_LOGIC","RAMP_LOGIC","UV_VM","OV_VM","ILIM_VM","RAMP_VM"].map(name =>
-      <React.Fragment key={name}><net name={name} isPowerNet={["MOTOR_VM","LOGIC_RAW"].includes(name)}
-        nominalTraceWidth={name==="MOTOR_VM" ? 0.45 : name==="LOGIC_RAW" ? 0.25 : 0.16} /></React.Fragment>)}
+    {["MOTOR_VM","DATA_LIMITED","CH224_PG_N","PG_BASE","PD_ACCEPTED","STATUS_BASE",
+      "UV_LOGIC","OV_LOGIC","ILIM_LOGIC","RAMP_LOGIC","UV_VM","OV_VM","ILIM_VM","RAMP_VM","GATED_DP","GATED_DM","DATA_OE_N","DATA_OE_BASE"].map(name =>
+      <React.Fragment key={name}><net name={name} isPowerNet={["MOTOR_VM","DATA_LIMITED"].includes(name)}
+        nominalTraceWidth={name==="MOTOR_VM" ? 0.45 : name==="DATA_LIMITED" ? 0.25 : 0.16} /></React.Fragment>)}
+    <DataIsolation />
     <SMF16A {...pose("D_VM_CLAMP")} connections={{K:n("MOTOR_VM"), A:n("GND")}} />
     <MMBT3906LT1G {...pose("Q_PD_ACCEPT")} connections={{pin1:n("PG_BASE"),pin2:n("PD_VBUS"),pin3:n("PD_ACCEPTED")}} />
     {resistor("R_PG_BASE","150k","CH224_PG_N","PG_BASE")}
@@ -47,7 +49,7 @@ export function InputPowerPath() {
     <MMBT3904 {...pose("Q_PD_STATUS")} connections={{pin1:n("STATUS_BASE"),pin2:n("GND"),pin3:n("PD_GOOD")}} />
     {resistor("R_STATUS_BASE","100k","PD_ACCEPTED","STATUS_BASE")}
     {resistor("R_STATUS_OFF","100k","STATUS_BASE","GND")}
-    {capacitor("C_LIMIT_IN_LOGIC","100nF","LOGIC_RAW")}
+    {capacitor("C_LIMIT_IN_LOGIC","100nF","DATA_VBUS")}
     {stages.map(({id,input,output,enableFrom,upper,lower,limit}) =>
       <React.Fragment key={id}>
         <TPS259470ARPWR {...pose("U_LIMIT_"+id)} noConnect={["pin3","pin4","pin10"]} connections={{

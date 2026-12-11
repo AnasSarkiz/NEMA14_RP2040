@@ -5,8 +5,9 @@ import { SMF16A } from "./SMF16A"
 
 // Apply only these net changes to the released native footprints before rendering.
 const changes: Record<string, Record<string, string>> = {
+  R_DP: {pin2:"GATED_DP"}, R_DM: {pin2:"GATED_DM"},
   U_PD: { PG: "CH224_PG_N" },
-  D_PD: { cathode: "LOGIC_RAW" }, D_DATA: { cathode: "LOGIC_RAW" },
+  D_PD: { anode: "MOTOR_VM" }, D_DATA: { anode: "DATA_LIMITED" },
   U_DRV: { VBB1: "MOTOR_VM", VBB2: "MOTOR_VM" },
   C_BULK: { pin1: "MOTOR_VM" }, C_VM: { pin1: "MOTOR_VM" },
   C_VCP: { pin2: "MOTOR_VM" }, R_VM_H: { pin1: "MOTOR_VM" },
