@@ -1,0 +1,32 @@
+NEMA14 JST physical PG interface and eFuse enable divider test
+* One 5V fallback with PowerGood low, 15V with PowerGood released,
+* valid 15V, then loss of PG before the source detaches.
+Vraw pd 0 PWL(0 0 1m 0 1.02m 5 3m 5 3.02m 15 9m 15 9.02m 0 11m 0)
+Vassert on 0 PWL(0 0 1.3m 0 1.31m 3.3 2.8m 3.3 2.81m 0 5m 0 5.01m 3.3 8m 3.3 8.01m 0)
+Spg pg 0 on 0 sink
+.model sink SW(Ron=15 Roff=1e11 Vt=1.65 Vh=.1)
+* Emitter, base and collector match the native schematic.
+Qqual accepted base pd PNP3906
+Rdrive pg base 150k
+Roff base pd 47k
+Ruvh accepted uv 100k
+Ruvl uv 0 10k
+Rovh pd ov 140k
+Rovl ov 0 10k
+Rbuf accepted nbase 100k
+Rpull nbase 0 100k
+Qbuf status nbase 0 NPN3904
+Vlogic vcc 0 3.3
+Rstatus vcc status 10k
+* Conservative illustrative low gain. Transistor models do not qualify leakage at temperature.
+.model PNP3906 PNP(IS=1e-14 BF=40)
+.model NPN3904 NPN(IS=1e-14 BF=40)
+.tran 2u 11m
+.meas tran fallback_uv FIND v(uv) AT=2m
+.meas tran pg_open_uv FIND v(uv) AT=4m
+.meas tran negotiated_uv FIND v(uv) AT=7m
+.meas tran negotiated_ov FIND v(ov) AT=7m
+.meas tran negotiated_status FIND v(status) AT=7m
+.meas tran fault_uv FIND v(uv) AT=8.5m
+.meas tran unplugged_status FIND v(status) AT=10m
+.end
