@@ -1,0 +1,98 @@
+{
+  "board_sha256": "eaa820b703072800802e28bad13dfff57f6be885f60a087d4a8932de8d112351",
+  "baseline_board_sha256": "a94a70ef721373c63720ab1e5998a53afb40f9bdeff7aa51635791d4c760434e",
+  "source_tracks": {
+    "replacement": 72,
+    "new_ground_strap": 380
+  },
+  "address_strap_mm": 1.0838064286556954,
+  "address_strap_width_mm": 0.25,
+  "inner1_replacement_mm": 1.87,
+  "reused_through_via_indices": [
+    33,
+    30
+  ],
+  "remaining_ground_islands_by_terminal_count": [
+    83,
+    1,
+    1,
+    1,
+    1,
+    1
+  ],
+  "ground_plane_area_mm2": 789.2867285929038,
+  "ground_area_removed_mm2": 0.4776738144079708,
+  "ground_plane_components": 1,
+  "changed_reference_by_trace": {
+    "85": {
+      "net": "TEMP_SCL",
+      "lost_ground_projection_mm2": 0.09499269461880819
+    },
+    "380": {
+      "net": "GND",
+      "lost_ground_projection_mm2": 0.1342229122397967
+    }
+  },
+  "alternative_bottom_length_mm": 4.187049417986136,
+  "alternative_bottom_adjacent_ground_centerline_mm": 0,
+  "alternative_clock_preserving_inner1_length_mm": 12.013301883416188,
+  "alternative_clock_preserving_single_ground_region_mm2": [
+    785.1460964204357
+  ],
+  "limits": [
+    "The compact I2C crossing reduces the reference beneath TEMP_SCL locally. I2C timing, return-current and emissions performance remain unqualified.",
+    "The earlier protected USB, QSPI and shunt reference projections, critical-path measurements, and modeled connector access pass their prior checks.",
+    "Motor rear threads, physical harness clearance and fabrication qualification remain open."
+  ],
+  "review": {
+    "board_sha256": "eaa820b703072800802e28bad13dfff57f6be885f60a087d4a8932de8d112351",
+    "placement_targets_passed": 59,
+    "connected_nets": 51,
+    "open_nets": [
+      "A_DRV_PLUS",
+      "A_MINUS",
+      "A_PLUS",
+      "B_DRV_PLUS",
+      "B_MINUS",
+      "B_PLUS",
+      "DATA_VBUS",
+      "DIR",
+      "GND",
+      "PD_VBUS",
+      "PD_VHV",
+      "QSPI_SD0",
+      "SLEEP",
+      "STEP",
+      "USB_DM",
+      "USB_DP",
+      "V1V1",
+      "V3V3",
+      "VREF"
+    ],
+    "native_and_plotted_short_groups": 0,
+    "native_and_plotted_copper_clearance_errors": 0,
+    "plotted_vias": {
+      "design_pad_min_mm": 0.45,
+      "circular_plated_drill_mm": 0.3,
+      "via_count": 184,
+      "matched_drills": 184,
+      "complete_nominal_rings_by_layer": {
+        "top": 184,
+        "inner1": 184,
+        "inner2": 184,
+        "bottom": 184
+      },
+      "errors": []
+    },
+    "paste_apertures_top_bottom": [
+      355,
+      0
+    ],
+    "kicad_version": "10.0.8",
+    "kicad_unconnected_items": 46,
+    "kicad_findings": {
+      "lib_footprint_issues": 116
+    },
+    "manufacturing_qualified": false
+  }
+}

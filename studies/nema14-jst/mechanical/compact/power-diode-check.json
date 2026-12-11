@@ -1,0 +1,253 @@
+{
+  "parent": "5b8c9776004ef302872b850a306b7f52536dbfb1",
+  "board_sha256": "85c0e8d9b656bbf54bb496cf229fa5689b7eaf89f1f8a8a13222e75112026092",
+  "component": "D_PD",
+  "pose": {
+    "x_mm": -5.62,
+    "y_mm": 11.74,
+    "rotation_degrees": 180,
+    "layer": "bottom"
+  },
+  "anode": "PD_VBUS",
+  "cathode": "LOGIC_IN",
+  "retained_refs": 106,
+  "assigned": 336,
+  "source_and_gerbers_shorts": 0,
+  "remaining_open_nets": 15,
+  "remaining_joins": 21,
+  "fully_connected_of_70": 55,
+  "remaining_PD_VBUS_islands": [
+    [
+      "C_BULK.pin1",
+      "C_VCP.pin2",
+      "C_VM.pin1",
+      "D_PD.anode",
+      "D_TVS.pin2",
+      "J_PD.VBUS1",
+      "J_PD.VBUS2",
+      "R_PD.pin1",
+      "R_VM_H.pin1",
+      "U_DRV.VBB1",
+      "U_DRV.VBB2"
+    ],
+    [
+      "U_PD.VBUS"
+    ]
+  ],
+  "traces": [
+    {
+      "id": "compact_routed_trace_33",
+      "net": "LOGIC_IN",
+      "layer": "top",
+      "width": 0.3,
+      "mm": 1.229699,
+      "foreign_gap_mm": 0.317098,
+      "nearest": "pcb_trace_3"
+    },
+    {
+      "id": "compact_routed_trace_425",
+      "net": "PD_VBUS",
+      "layer": "bottom",
+      "width": 0.45,
+      "mm": 1.30087,
+      "foreign_gap_mm": 0.350361,
+      "nearest": "compact_routed_via_193"
+    },
+    {
+      "id": "compact_routed_trace_426",
+      "net": "LOGIC_IN",
+      "layer": "bottom",
+      "width": 0.3,
+      "mm": 2.140616,
+      "foreign_gap_mm": 0.420007,
+      "nearest": "compact_routed_trace_98"
+    },
+    {
+      "id": "compact_routed_trace_427",
+      "net": "LOGIC_IN",
+      "layer": "inner1",
+      "width": 0.3,
+      "mm": 4.89796,
+      "foreign_gap_mm": 0.16,
+      "nearest": "compact_routed_via_61"
+    }
+  ],
+  "vias": [
+    {
+      "id": "compact_routed_via_192",
+      "net": "PD_VBUS",
+      "at": [
+        -5.0013947,
+        11.0391623
+      ],
+      "outer": 0.6,
+      "hole": 0.3,
+      "foreign_gap_mm": 0.214364,
+      "nearest": "compact_routed_trace_93"
+    },
+    {
+      "id": "compact_routed_via_193",
+      "net": "LOGIC_IN",
+      "at": [
+        -5.63,
+        10.43
+      ],
+      "outer": 0.6,
+      "hole": 0.3,
+      "foreign_gap_mm": 0.193308,
+      "nearest": "compact_routed_trace_250"
+    },
+    {
+      "id": "compact_routed_via_194",
+      "net": "LOGIC_IN",
+      "at": [
+        -8.16,
+        6.58
+      ],
+      "outer": 0.6,
+      "hole": 0.3,
+      "foreign_gap_mm": 0.155,
+      "nearest": "compact_routed_trace_361"
+    }
+  ],
+  "isolated_cut_tests": {
+    "PD_VBUS": {
+      "via": 192,
+      "opens": 22,
+      "isolated": "D_PD.anode"
+    },
+    "LOGIC_IN": {
+      "via": 193,
+      "opens": 22,
+      "isolated": "D_PD.cathode"
+    }
+  },
+  "deliberate_gerber_short": [
+    [
+      "LOGIC_IN",
+      "PD_VBUS"
+    ]
+  ],
+  "fault_fixture_sha256": "8af396b88c56bbb7d94ebf7d53ae025d745fea051b9f91ffd2966679526facf6",
+  "kicad_refill": {
+    "kicad_version": "10.0.8",
+    "reported_shorting_items": 0,
+    "unconnected_items": 21,
+    "findings": {
+      "error": {},
+      "warning": {
+        "lib_footprint_issues": 124,
+        "silk_edge_clearance": 23,
+        "silk_over_copper": 199,
+        "silk_overlap": 199,
+        "via_dangling": 4
+      }
+    },
+    "keepout_examples": [],
+    "edge_rule_example": null
+  },
+  "drills": {
+    "plated": 203,
+    "nonplated": 6
+  },
+  "ground_removed_mm2": 4.665694329551013,
+  "ground_widths_preserved_mm": [
+    0.15,
+    0.25,
+    0.4,
+    0.6
+  ],
+  "ground_projection_loss_mm2": {
+    "PD_CC2": 0.36450817285157233,
+    "LOGIC_IN": 0.17695818876529548,
+    "PD_VHV": 0.37551414929432847,
+    "PD_VBUS": 0.41560669896260377
+  },
+  "assembly": {
+    "supplier_bounds": [
+      [
+        -7.545,
+        -3.6950000000000003
+      ],
+      [
+        10.8900127,
+        12.590012699999999
+      ],
+      [
+        4.85,
+        6.3
+      ]
+    ],
+    "nearest_fitted_neighbor": [
+      0.7499890000000002,
+      "J_PD"
+    ],
+    "all_motor_case_solid_gaps": {
+      "base": {
+        "gap_mm": 2.85,
+        "intersection_mm3": 0
+      },
+      "lid": {
+        "gap_mm": 5.711658,
+        "intersection_mm3": 0
+      },
+      "receiver": {
+        "gap_mm": 4.85,
+        "intersection_mm3": 0
+      },
+      "sleeves": {
+        "gap_mm": 3.474408,
+        "intersection_mm3": 0
+      },
+      "short": {
+        "gap_mm": 13.955415,
+        "intersection_mm3": 0
+      },
+      "long": {
+        "gap_mm": 3.973321,
+        "intersection_mm3": 0
+      },
+      "housing": {
+        "gap_mm": 20.288385,
+        "intersection_mm3": 0
+      },
+      "usb-pd": {
+        "gap_mm": 2.0,
+        "intersection_mm3": 0
+      },
+      "usb-data": {
+        "gap_mm": 8.349362,
+        "intersection_mm3": 0
+      },
+      "motor-frame": {
+        "gap_mm": 10.85,
+        "intersection_mm3": 0
+      },
+      "motor-shaft": {
+        "gap_mm": 40.074872,
+        "intersection_mm3": 0
+      },
+      "lead-a-plus": {
+        "gap_mm": 26.220001,
+        "intersection_mm3": 0
+      },
+      "lead-a-minus": {
+        "gap_mm": 25.614347,
+        "intersection_mm3": 0
+      },
+      "lead-b-plus": {
+        "gap_mm": 25.034,
+        "intersection_mm3": 0
+      },
+      "lead-b-minus": {
+        "gap_mm": 24.480758,
+        "intersection_mm3": 0
+      }
+    },
+    "max_preserved_solid_delta_mm3": 4.163336342344337e-16,
+    "hashed_supplier_models": 96
+  },
+  "motion_checks": 37,
+  "exact_glb_sha256": "4c7a33c5781bb629eac206b33851d7d86dd71029854cc30bee6eeedebcf2ec9e",
+  "fabrication_release": false
+}

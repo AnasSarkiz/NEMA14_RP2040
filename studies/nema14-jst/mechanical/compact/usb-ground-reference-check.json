@@ -1,0 +1,218 @@
+{
+  "parent_commit": "8067e97051fbeed17d7a61153969c3d1ddb8d37b",
+  "board_sha256": "31e2f8bbead423b51e49f594153fa33f20f890efc42147e0d82bbc68047fba68",
+  "changed_manufacturing_plots": [
+    "In2_Cu.gbr"
+  ],
+  "unchanged_manufacturing_plots": 14,
+  "source_changes": [
+    "compact_routed_trace_192",
+    "compact_ground_2"
+  ],
+  "supply_trace_net": "DATA_VBUS",
+  "supply_trace_width_mm": 0.3,
+  "supply_trace_length_before_mm": 35.980613254815964,
+  "supply_trace_length_after_mm": 36.3906637611548,
+  "supply_trace_downstream_unchanged_from_parent_vertex": 9,
+  "new_drills": 0,
+  "ground_region_closest_foreign_copper_mm": 0.20301117766547572,
+  "ground_region_closest_nonplated_hole_mm": 0.2293589772796502,
+  "native_ground_area_mm2": 25.619066617719483,
+  "refilled_KiCad_ground_area_mm2": 25.520811122849558,
+  "measurements": {
+    "native": {
+      "whole_segments": [
+        {
+          "trace": "compact_routed_trace_169",
+          "segment": 0,
+          "length_mm": 0.424096
+        },
+        {
+          "trace": "compact_routed_trace_169",
+          "segment": 1,
+          "length_mm": 0.353497
+        },
+        {
+          "trace": "compact_routed_trace_169",
+          "segment": 2,
+          "length_mm": 0.95008
+        },
+        {
+          "trace": "compact_routed_trace_169",
+          "segment": 3,
+          "length_mm": 0.353497
+        },
+        {
+          "trace": "compact_routed_trace_169",
+          "segment": 4,
+          "length_mm": 0.424096
+        },
+        {
+          "trace": "compact_routed_trace_173",
+          "segment": 0,
+          "length_mm": 0.424096
+        },
+        {
+          "trace": "compact_routed_trace_173",
+          "segment": 1,
+          "length_mm": 0.35361
+        }
+      ],
+      "fully_covered_mm": 3.282972,
+      "contact_overlap_mm2": {
+        "pcb_plated_hole_4": 0.886488,
+        "pcb_plated_hole_6": 0.216014,
+        "pcb_plated_hole_7": 0.652571,
+        "compact_routed_via_106": 0.212052
+      }
+    },
+    "plotted_drilled_ground_island": {
+      "whole_segments": [
+        {
+          "trace": "compact_routed_trace_169",
+          "segment": 0,
+          "length_mm": 0.424096
+        },
+        {
+          "trace": "compact_routed_trace_169",
+          "segment": 1,
+          "length_mm": 0.353497
+        },
+        {
+          "trace": "compact_routed_trace_169",
+          "segment": 2,
+          "length_mm": 0.95008
+        },
+        {
+          "trace": "compact_routed_trace_169",
+          "segment": 3,
+          "length_mm": 0.353497
+        },
+        {
+          "trace": "compact_routed_trace_169",
+          "segment": 4,
+          "length_mm": 0.424096
+        },
+        {
+          "trace": "compact_routed_trace_173",
+          "segment": 0,
+          "length_mm": 0.424096
+        },
+        {
+          "trace": "compact_routed_trace_173",
+          "segment": 1,
+          "length_mm": 0.35361
+        }
+      ],
+      "fully_covered_mm": 3.282972,
+      "contact_overlap_mm2": {
+        "pcb_plated_hole_4": 1.02826,
+        "pcb_plated_hole_6": 1.028216,
+        "pcb_plated_hole_7": 1.02826,
+        "compact_routed_via_106": 0.212052
+      }
+    },
+    "refilled_KiCad_ground_zone": {
+      "whole_segments": [
+        {
+          "trace": "compact_routed_trace_169",
+          "segment": 0,
+          "length_mm": 0.424096
+        },
+        {
+          "trace": "compact_routed_trace_169",
+          "segment": 1,
+          "length_mm": 0.353497
+        },
+        {
+          "trace": "compact_routed_trace_169",
+          "segment": 2,
+          "length_mm": 0.95008
+        },
+        {
+          "trace": "compact_routed_trace_169",
+          "segment": 3,
+          "length_mm": 0.353497
+        },
+        {
+          "trace": "compact_routed_trace_169",
+          "segment": 4,
+          "length_mm": 0.424096
+        },
+        {
+          "trace": "compact_routed_trace_173",
+          "segment": 0,
+          "length_mm": 0.424096
+        },
+        {
+          "trace": "compact_routed_trace_173",
+          "segment": 1,
+          "length_mm": 0.35361
+        }
+      ],
+      "fully_covered_mm": 3.282972,
+      "contact_overlap_mm2": {
+        "pcb_plated_hole_4": 0.886473,
+        "pcb_plated_hole_6": 0.216014,
+        "pcb_plated_hole_7": 0.652571,
+        "compact_routed_via_106": 0.212052
+      }
+    }
+  },
+  "full_width_reference_segments_before": 14,
+  "full_width_reference_segments_after": 21,
+  "total_usb_segments": 55,
+  "supply_cut_negative_control": [
+    {
+      "net": "DATA_VBUS",
+      "previously_joined": [
+        "C_ESD.pin1",
+        "D_DATA.anode",
+        "D_STATUS._POS",
+        "J_DATA.VBUS1",
+        "J_DATA.VBUS2",
+        "R_USB_SENSE_H.pin1",
+        "U_ESD.VBUS"
+      ],
+      "measured_groups": [
+        [
+          "C_ESD.pin1",
+          "D_DATA.anode",
+          "D_STATUS._POS",
+          "R_USB_SENSE_H.pin1"
+        ],
+        [
+          "J_DATA.VBUS1",
+          "J_DATA.VBUS2",
+          "U_ESD.VBUS"
+        ]
+      ],
+      "missing": []
+    }
+  ],
+  "ground_region_removed_negative_control": 14,
+  "corrected_refilled_kicad": {
+    "kicad_version": "10.0.8",
+    "reported_shorting_items": 0,
+    "unconnected_items": 15,
+    "findings": {
+      "error": {},
+      "warning": {
+        "lib_footprint_issues": 124,
+        "silk_edge_clearance": 21,
+        "silk_over_copper": 199,
+        "silk_overlap": 199,
+        "via_dangling": 2
+      }
+    },
+    "keepout_examples": [],
+    "edge_rule_example": null
+  },
+  "native_shorts": 0,
+  "plotted_short_groups": 0,
+  "native_and_plotted_clearance_errors": 0,
+  "complete_nets": 58,
+  "missing_joins": 15,
+  "remaining": "Reference coverage is partial on both paths across the whole board. The stackup, differential impedance, transitions and hardware are unqualified.",
+  "production_qualified": false
+}

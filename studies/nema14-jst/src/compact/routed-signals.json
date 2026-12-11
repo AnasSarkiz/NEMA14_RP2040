@@ -1,0 +1,180 @@
+[
+  {
+    "net": "PD_CC2",
+    "from": ".J_PD > .CC2",
+    "to": ".U_PD > .CC2",
+    "width": 0.2,
+    "bends": [
+      [
+        1.85,
+        3.115567
+      ],
+      [
+        4.15,
+        3.115567
+      ],
+      [
+        5.35,
+        2.515567
+      ]
+    ]
+  },
+  {
+    "net": "I_B_RAW",
+    "from": ".U_IB > .OUT",
+    "to": ".R_IB > .pin1",
+    "width": 0.2,
+    "bends": [
+      [
+        -1.6748965,
+        2.727809
+      ]
+    ]
+  },
+  {
+    "net": "PD_CC1",
+    "from": ".U_PD > .CC1",
+    "to": ".J_PD > .CC1",
+    "width": 0.2,
+    "bends": [
+      [
+        1.462432,
+        1.942619
+      ],
+      [
+        3.562432,
+        0.042619
+      ],
+      [
+        5.062432,
+        0.042619
+      ],
+      [
+        7.362432,
+        1.942619
+      ],
+      [
+        9.062432,
+        1.942619
+      ]
+    ]
+  },
+  {
+    "net": "I_B_ADC",
+    "from": ".R_IB > .pin2",
+    "to": ".U_MCU > .GPIO27",
+    "width": 0.2,
+    "bends": [],
+    "branch": "B_ADC",
+    "reviewedCopper": true
+  },
+  {
+    "net": "I_B_ADC",
+    "from": ".R_IB > .pin2",
+    "to": ".C_IADC_B > .pin1",
+    "width": 0.2,
+    "bends": [
+      [
+        0.6,
+        -0.3
+      ],
+      [
+        -0.2,
+        -0.8
+      ]
+    ],
+    "branch": "B_FILTER"
+  },
+  {
+    "net": "CP1",
+    "from": ".U_DRV > .CP1",
+    "to": ".C_CP > .pin1",
+    "width": 0.2,
+    "bends": [
+      [
+        -0.088875,
+        -3.238751
+      ]
+    ]
+  },
+  {
+    "net": "CP2",
+    "from": ".U_DRV > .CP2",
+    "to": ".C_CP > .pin2",
+    "width": 0.2,
+    "bends": [
+      [
+        0.581431,
+        -3.238751
+      ]
+    ]
+  },
+  {
+    "net": "BUCK_BST",
+    "from": ".U_BUCK > .BST",
+    "to": ".C_BOOTSTRAP > .pin1",
+    "width": 0.2,
+    "bends": [
+      [
+        -0.902792,
+        1.901145
+      ]
+    ]
+  },
+  {
+    "net": "I_A_RAW",
+    "from": ".U_IA > .OUT",
+    "to": ".R_IA > .pin1",
+    "width": 0.2,
+    "bends": [
+      [
+        -0.532553,
+        4.18214
+      ]
+    ]
+  },
+  {
+    "net": "DATA_CC1",
+    "from": ".J_DATA > .CC1",
+    "to": ".R_CC1 > .pin1",
+    "width": 0.16,
+    "bends": [
+      [
+        -1.25,
+        2.915567
+      ],
+      [
+        -1.05,
+        3.115567
+      ],
+      [
+        -1.05,
+        8.115567
+      ],
+      [
+        1.25,
+        10.415567
+      ],
+      [
+        1.25,
+        10.915567
+      ]
+    ]
+  },
+  {
+    "net": "QSPI_SD3",
+    "from": ".U_MCU > .QSPI_SD3",
+    "to": ".U_FLASH > .IO3",
+    "width": 0.16,
+    "bends": [],
+    "reviewedCopper": true
+  },
+  {
+    "net": "QSPI_SCLK",
+    "from": ".U_MCU > .QSPI_SCLK",
+    "to": ".U_FLASH > .CLK",
+    "width": 0.16,
+    "bends": [],
+    "reviewedCopper": true
+  }
+]

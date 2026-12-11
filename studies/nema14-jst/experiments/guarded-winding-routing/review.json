@@ -1,0 +1,281 @@
+{
+  "board_sha256": "4f3f382384a7c8639d1c182e049dac3a5426304293eb8e3d20737b6e7e4fb576",
+  "connected_nets": 54,
+  "total_nets": 70,
+  "open_nets": [
+    "A_MINUS",
+    "A_PLUS",
+    "B_DRV_PLUS",
+    "B_MINUS",
+    "DATA_VBUS",
+    "DIR",
+    "GND",
+    "PD_VBUS",
+    "PD_VHV",
+    "QSPI_SD0",
+    "STEP",
+    "USB_DM",
+    "USB_DP",
+    "V1V1",
+    "V3V3",
+    "VREF"
+  ],
+  "native_geometry_pass": true,
+  "native_shorts": 0,
+  "cam_shorts": [],
+  "cam_clearance_errors": [],
+  "disconnected_previous_groups": [],
+  "kicad_unconnected_items": 40,
+  "kicad_findings": {
+    "lib_footprint_issues": 116
+  },
+  "via_readback": {
+    "design_pad_min_mm": 0.45,
+    "circular_plated_drill_mm": 0.3,
+    "via_count": 210,
+    "matched_drills": 210,
+    "complete_nominal_rings_by_layer": {
+      "top": 210,
+      "inner1": 210,
+      "inner2": 210,
+      "bottom": 210
+    },
+    "errors": []
+  },
+  "paste_apertures": {
+    "top": 355,
+    "bottom": 0
+  },
+  "motor_power": {
+    "length_mm": 40.4451309299386,
+    "widths_mm": [
+      0.45
+    ],
+    "layer_changes": 4,
+    "layers": [
+      "top",
+      "inner2",
+      "bottom",
+      "inner2",
+      "top"
+    ]
+  },
+  "negative_pickup": {
+    "length_mm": 9.747126537743087,
+    "widths_mm": [
+      0.2
+    ],
+    "layer_changes": 2,
+    "layers": [
+      "top",
+      "bottom",
+      "top"
+    ]
+  },
+  "current_sense_output": {
+    "scope": "Trace geometry screen only. No physical noise or current-accuracy measurement. Length near power uses a 0.50 mm edge-to-edge screening distance and includes bends as well as parallels.",
+    "control": {
+      "runs": [
+        {
+          "layer": "top",
+          "length": 17.990235104419625,
+          "nearest_switch_copper_mm": 1.4842176241472882,
+          "near_switch_length_mm": 0.0,
+          "inner1_gnd_projected_centerline_mm": 17.990235104419625
+        }
+      ],
+      "length_mm": 17.990235104419625,
+      "through_vias": 0,
+      "coplanar_within_0_5mm_switch_copper_mm": 0.0,
+      "minimum_coplanar_edge_gap_mm": 1.4842176241472882,
+      "layer_lengths_mm": {
+        "top": 17.990235104419625,
+        "inner2": 0,
+        "bottom": 0
+      }
+    },
+    "trial": {
+      "runs": [
+        {
+          "layer": "top",
+          "length": 1.6571813419176424,
+          "nearest_switch_copper_mm": 3.0871241158708,
+          "near_switch_length_mm": 0.0,
+          "inner1_gnd_projected_centerline_mm": 1.2613910601734302
+        },
+        {
+          "layer": "inner2",
+          "length": 1.5216109883935396,
+          "nearest_switch_copper_mm": 2.3797012619912024,
+          "near_switch_length_mm": 0.0,
+          "inner1_gnd_projected_centerline_mm": null
+        },
+        {
+          "layer": "bottom",
+          "length": 8.443971965077035,
+          "nearest_switch_copper_mm": 2.212564127058519,
+          "near_switch_length_mm": 0.0,
+          "inner1_gnd_projected_centerline_mm": null
+        },
+        {
+          "layer": "inner2",
+          "length": 2.241322154443651,
+          "nearest_switch_copper_mm": 9.438591307119138,
+          "near_switch_length_mm": 0.0,
+          "inner1_gnd_projected_centerline_mm": null
+        },
+        {
+          "layer": "top",
+          "length": 4.972558614895116,
+          "nearest_switch_copper_mm": 8.91585976440166,
+          "near_switch_length_mm": 0.0,
+          "inner1_gnd_projected_centerline_mm": 3.596742220079749
+        },
+        {
+          "layer": "bottom",
+          "length": 16.835782192442196,
+          "nearest_switch_copper_mm": 0.8974263849137883,
+          "near_switch_length_mm": 0.0,
+          "inner1_gnd_projected_centerline_mm": null
+        },
+        {
+          "layer": "top",
+          "length": 1.1115444028620298,
+          "nearest_switch_copper_mm": 1.755011932113288,
+          "near_switch_length_mm": 0.0,
+          "inner1_gnd_projected_centerline_mm": 0.7285534095966082
+        }
+      ],
+      "length_mm": 36.78397166003121,
+      "through_vias": 6,
+      "coplanar_within_0_5mm_switch_copper_mm": 0.0,
+      "minimum_coplanar_edge_gap_mm": 0.8974263849137883,
+      "layer_lengths_mm": {
+        "top": 7.741284359674789,
+        "inner2": 3.7629331428371904,
+        "bottom": 25.27975415751923
+      }
+    }
+  },
+  "sleep_reference_bridge": {
+    "net": "SLEEP",
+    "old_layer": "inner2",
+    "barrel_centres": [
+      [
+        2.42326739951182,
+        5.599604661048989
+      ],
+      [
+        -0.19047279013167226,
+        7.485496851519803
+      ]
+    ],
+    "barrel_span": "all four copper layers",
+    "same_endpoints": true,
+    "signal_width_mm": 0.16,
+    "nominal_slot_radial_clearance_mm": 0.158,
+    "guard_projected_features": 90,
+    "reserved_future_usb_window_mm2": 28.07230683104841,
+    "protected_existing_and_future_copper_mm2": 115.59923318808113,
+    "found": true,
+    "length_mm": 13.424890796343092,
+    "plane_removed_mm2": 5.956837209519046,
+    "previous_plane_islands": 4,
+    "after_plane_islands": 4,
+    "protected_ground_removed_mm2": 0.0,
+    "lost_ground_via_centres": [],
+    "points": [
+      [
+        2.42326739951182,
+        5.599604661048989
+      ],
+      [
+        2.0572978852103105,
+        4.667670196730617
+      ],
+      [
+        2.2820975353176105,
+        2.729126621969378
+      ],
+      [
+        0.8586299767361509,
+        1.7566885150148375
+      ],
+      [
+        -2.610894503120609,
+        5.3042410544896015
+      ],
+      [
+        -1.7205392412491758,
+        7.372614848672674
+      ],
+      [
+        -0.19047279013167226,
+        7.485496851519803
+      ]
+    ]
+  },
+  "screened_inner1_ground_webs": {
+    "method": "Plotted inner1 copper polygons intersecting actual GND barrel centres. Erode copper by half the screening width and count GND barrel-centre pairs sharing a residual polygon. This diagnostic excludes drill modelling, impedance, current capacity and EMI.",
+    "ground_barrels": 50,
+    "by_width_mm": {
+      "0": {
+        "before": 1225,
+        "after": 1225,
+        "lost_count": 0,
+        "gained_count": 0,
+        "example_lost": []
+      },
+      "0.2": {
+        "before": 1225,
+        "after": 1225,
+        "lost_count": 0,
+        "gained_count": 0,
+        "example_lost": []
+      },
+      "0.3": {
+        "before": 1225,
+        "after": 1225,
+        "lost_count": 0,
+        "gained_count": 0,
+        "example_lost": []
+      },
+      "0.45": {
+        "before": 1176,
+        "after": 1176,
+        "lost_count": 0,
+        "gained_count": 0,
+        "example_lost": []
+      },
+      "0.6": {
+        "before": 820,
+        "after": 820,
+        "lost_count": 0,
+        "gained_count": 0,
+        "example_lost": []
+      },
+      "1.0": {
+        "before": 194,
+        "after": 194,
+        "lost_count": 0,
+        "gained_count": 0,
+        "example_lost": []
+      }
+    }
+  },
+  "usb_reference": {
+    "segments": 15,
+    "fully_covered_segments": 15,
+    "differential_impedance_verified": false
+  },
+  "fitted_top": 96,
+  "minimum_modeled_gap_mm": [
+    0.5220744999998956,
+    "BZ1",
+    "R_USB_SENSE_H"
+  ],
+  "closed_case_sweeps": 37,
+  "placement_targets_satisfied": 59,
+  "placement_targets_total": 59,
+  "qualified": false
+}

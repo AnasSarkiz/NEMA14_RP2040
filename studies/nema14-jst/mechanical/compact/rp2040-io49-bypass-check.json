@@ -1,0 +1,152 @@
+{
+  "parent_commit": "9357e6b2003948efbdaf93ef126cf8ab3e5f7c42",
+  "board_sha256": "aa0c2a634a4932297727d53b934fa83e0e0a1119dd8ffcce438f18e78e6c0707",
+  "placement_before": {
+    "pcbX": 4.25,
+    "pcbY": -14.75,
+    "pcbRotation": 0
+  },
+  "placement_after": {
+    "pcbX": 5.3,
+    "pcbY": 4.4,
+    "pcbRotation": 180,
+    "layer": "top"
+  },
+  "criterion_before": {
+    "a": "C_IO49",
+    "pa": "pin1",
+    "b": "U_MCU",
+    "pb": "IOVDD49",
+    "limit": 3.5,
+    "weight": 8,
+    "distance_l1_mm": 18.535051,
+    "straight_distance_mm": 18.132238,
+    "pass": false
+  },
+  "criterion_after": {
+    "a": "C_IO49",
+    "pa": "pin1",
+    "b": "U_MCU",
+    "pb": "IOVDD49",
+    "limit": 3.5,
+    "weight": 8,
+    "distance_l1_mm": 3.319961,
+    "straight_distance_mm": 2.514805,
+    "pass": true
+  },
+  "locality_targets_passed": 47,
+  "locality_targets_total": 59,
+  "connections": {
+    "power": {
+      "from": "C_IO49.pin1",
+      "to": "existing V3V3 barrel feeding U_MCU.IOVDD49",
+      "barrel_xy_mm": [
+        4.64,
+        3.36
+      ],
+      "trace_length_mm": 3.3036395986188993,
+      "width_mm": 0.25
+    },
+    "ground": {
+      "from": "C_IO49.pin2",
+      "to": {
+        "net": "GND",
+        "at": [
+          4.841615104594283,
+          4.929354099557969
+        ],
+        "outer": 0.45,
+        "hole": 0.3
+      },
+      "trace_length_mm": 0.5307355943164198,
+      "width_mm": 0.25
+    },
+    "removed_old_V3V3_feed": {
+      "via": {
+        "net": "V3V3",
+        "at": [
+          3.625,
+          -13.93
+        ],
+        "outer": 0.6,
+        "hole": 0.3
+      },
+      "bottom_trace_length_mm": 4.205021603659078
+    },
+    "QSPI_SD3": {
+      "before_mm": 16.300574963678176,
+      "after_mm": 16.039727024301314,
+      "width_mm": 0.16,
+      "vias": 2
+    }
+  },
+  "independent_open_tests": {
+    "ground_via": {
+      "removed": "compact_routed_via_105",
+      "opens": [
+        {
+          "net": "GND",
+          "group_sizes": [
+            87,
+            1
+          ],
+          "isolated_components": [
+            [
+              "C_IO49.pin2"
+            ]
+          ]
+        }
+      ],
+      "shorts": [],
+      "clearance": []
+    },
+    "capacitor_supply": {
+      "removed": "compact_routed_trace_439",
+      "opens": [
+        {
+          "net": "V3V3",
+          "group_sizes": [
+            53,
+            1
+          ],
+          "isolated_components": [
+            [
+              "C_IO49.pin1"
+            ]
+          ]
+        }
+      ],
+      "shorts": [],
+      "clearance": []
+    }
+  },
+  "via_pad_counts_mm": {
+    "0.6": 199,
+    "0.45": 29
+  },
+  "drilled_gerbers": {
+    "design_pad_min_mm": 0.45,
+    "circular_plated_drill_mm": 0.3,
+    "via_count": 228,
+    "matched_drills": 228,
+    "complete_nominal_rings_by_layer": {
+      "top": 228,
+      "inner1": 228,
+      "inner2": 228,
+      "bottom": 228
+    },
+    "errors": []
+  },
+  "usb_reference": {
+    "segments": 46,
+    "fully_covered_segments": 39,
+    "total_centerline_mm": 39.14170601767829,
+    "unsupported_centerline_mm": 3.714450291393443
+  },
+  "kicad": {
+    "errors": 0,
+    "unconnected_items": 0,
+    "warnings": 414
+  },
+  "fabrication_ready": false
+}

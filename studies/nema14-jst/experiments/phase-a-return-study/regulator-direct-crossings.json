@@ -1,0 +1,72 @@
+{
+  "method": "Straight top-layer center-to-center check of the supply capacitor connection identified by the coordinated router. Sweep half the 0.25 mm conductor width plus 0.15 mm copper clearance. A different path can bypass these obstructions.",
+  "from_pin": "U_MCU.VREG_OUT",
+  "to_pin": "C_VREG_OUT.pin1",
+  "centerline_length_mm": 2.8880021598968724,
+  "hits": [
+    {
+      "item": "U_MCU.VREG_IN",
+      "net": "V3V3",
+      "kind": "pcb_smtpad",
+      "centerline_to_item_mm": 0.0,
+      "along_centerline_mm": 0.30783,
+      "eligible_for_reroute": false
+    },
+    {
+      "item": "U_MCU.ADC_AVDD",
+      "net": "V3V3",
+      "kind": "pcb_smtpad",
+      "centerline_to_item_mm": 0.0,
+      "along_centerline_mm": 0.71825,
+      "eligible_for_reroute": false
+    },
+    {
+      "item": "compact_routed_trace_183",
+      "net": "V3V3",
+      "kind": "pcb_trace",
+      "centerline_to_item_mm": 0.00041,
+      "along_centerline_mm": 0.79951,
+      "eligible_for_reroute": false
+    },
+    {
+      "item": "compact_routed_trace_187",
+      "net": "V3V3",
+      "kind": "pcb_trace",
+      "centerline_to_item_mm": 0.05678,
+      "along_centerline_mm": 0.89049,
+      "eligible_for_reroute": false
+    },
+    {
+      "item": "compact_routed_via_119",
+      "net": "GND",
+      "kind": "pcb_via",
+      "centerline_to_item_mm": 0.22901,
+      "along_centerline_mm": 1.43591,
+      "eligible_for_reroute": false
+    },
+    {
+      "item": "U_MCU.IOVDD42",
+      "net": "V3V3",
+      "kind": "pcb_smtpad",
+      "centerline_to_item_mm": 0.24877,
+      "along_centerline_mm": 2.16024,
+      "eligible_for_reroute": false
+    },
+    {
+      "item": "compact_routed_trace_162",
+      "net": "VM_SENSE",
+      "kind": "pcb_trace",
+      "centerline_to_item_mm": 0.0,
+      "along_centerline_mm": 2.26911,
+      "eligible_for_reroute": false
+    },
+    {
+      "item": "compact_routed_via_100",
+      "net": "VM_SENSE",
+      "kind": "pcb_via",
+      "centerline_to_item_mm": 0.0,
+      "along_centerline_mm": 2.33775,
+      "eligible_for_reroute": false
+    }
+  ]
+}

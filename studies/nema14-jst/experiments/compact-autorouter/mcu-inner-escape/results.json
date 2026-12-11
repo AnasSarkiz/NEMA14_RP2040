@@ -1,0 +1,149 @@
+{
+  "board_sha256": "679f211bf05b19cc15255a44bc7897102bb76c96ad4b21d11318dca30d5f4e73",
+  "control_board_sha256": "35432f9b2a6f7f24a6f5fba2341d6f8d5c6dfbe066dceae6006982cd02e82d81",
+  "control_commit": "021893100a3cf25fa9afc4c203b847a6f2f05c96",
+  "promoted_as": "Development routing checkpoint",
+  "native_and_plotted_retained_terminal_groups": 115,
+  "native_and_plotted_v1v1_islands": [
+    5,
+    4
+  ],
+  "positive_top_gerber_pin_centres_on_one_polygon": [
+    "U_MCU.VREG_OUT",
+    "U_MCU.DVDD50",
+    "C_DV50.pin1"
+  ],
+  "fully_connected_nets": [
+    52,
+    52
+  ],
+  "kicad_unconnected_items": [
+    45,
+    44
+  ],
+  "native_and_plotted_short_groups": 0,
+  "native_and_plotted_clearance_errors": 0,
+  "via": {
+    "x_mm": 9.167,
+    "y_mm": 3.12,
+    "pad_mm": 0.45,
+    "drill_mm": 0.3,
+    "min_distance_from_nominal_ring_to_plotted_mask_opening_mm": 0.061931
+  },
+  "plated_vias": {
+    "design_pad_min_mm": 0.45,
+    "circular_plated_drill_mm": 0.3,
+    "via_count": 184,
+    "matched_drills": 184,
+    "complete_nominal_rings_by_layer": {
+      "top": 184,
+      "inner1": 184,
+      "inner2": 184,
+      "bottom": 184
+    },
+    "errors": []
+  },
+  "closed_case_zero_intersection_motion_checks": 37,
+  "fitted_pairs": 4560,
+  "closest_fitted_pair_mm": [
+    0.5220744999998956,
+    "BZ1",
+    "R_USB_SENSE_H"
+  ],
+  "usb_segments_over_reference": [
+    15,
+    15
+  ],
+  "usb_bypass": {
+    "board_sha256": "679f211bf05b19cc15255a44bc7897102bb76c96ad4b21d11318dca30d5f4e73",
+    "power_pad_center_distance_mm": 3.627897137992891,
+    "ground_pad_center_distance_mm": 1.193621798487696,
+    "supply_plotted_segments_mm": [
+      0.6401964803527112,
+      2.8420635109018924,
+      1.1691066364472504
+    ],
+    "ground_plotted_segments_mm": [
+      1.193621798487696
+    ],
+    "supply_planar_length_mm": 4.651366627701854,
+    "ground_planar_length_mm": 1.193621798487696,
+    "supply_full_stack_transitions": 2,
+    "ground_top_to_inner1_transitions": 0,
+    "bypass_loop_connected": true,
+    "method": "Pad and barrel centerline witnesses on drilled Gerber polygons. Vertical travel excluded from planar sums. Plane path is one demonstrated path, not a current or inductance measurement."
+  },
+  "router": {
+    "command": [
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+      "/workspace/scratch/07b71d1575ce/nema14-compact-resume/routing-lab/offline.py",
+      "/workspace/scratch/07b71d1575ce/nema14-jst-revision/v1/node_modules/.bin/bun",
+      "/tmp/n14-dec8/capacity1169/route.ts",
+      "/workspace/scratch/07b71d1575ce/nema14-compact-resume/routing-lab/coordinated-passives/input.srj.json",
+      "/workspace/scratch/07b71d1575ce/nema14-compact-resume/routing-lab/coordinated-passives/router",
+      "100",
+      "2"
+    ],
+    "elapsed_s": 3.2720029850001993,
+    "peak_kib": 447152,
+    "returncode": 0,
+    "resource_stop": null,
+    "has_output": false,
+    "sha256_input": "c042daa0f94a0de9141c40bde61e21cc9086652ff01a1134f6ca85bdc11f7a1e",
+    "status": {
+      "input_sha256": "c042daa0f94a0de9141c40bde61e21cc9086652ff01a1134f6ca85bdc11f7a1e",
+      "router": "0.0.1169",
+      "effort": 2,
+      "seconds_budget": 100,
+      "elapsed_ms": 2951,
+      "solved": false,
+      "failed": true,
+      "error": "Static reachability precheck failed: 1 route(s) have no legal path under the current reservation and start-region rules dvdd23_supply__dvdd23_bypass__vreg_out_cap_mst1 (pcb_port_128->pcb_port_93)",
+      "phase": "portPointPathingSolver",
+      "phases": [
+        {
+          "phase": "preprocessSimpleRouteJsonSolver",
+          "elapsed_ms": 0
+        },
+        {
+          "phase": "topologyPlanningSolver",
+          "elapsed_ms": 500
+        },
+        {
+          "phase": "nodeDimensionSubdivisionSolver",
+          "elapsed_ms": 1668
+        },
+        {
+          "phase": "preloadedTraceGraphSolver",
+          "elapsed_ms": 2228
+        },
+        {
+          "phase": "portPointPathingSolver",
+          "elapsed_ms": 2944
+        }
+      ]
+    }
+  },
+  "router_input_connections": 21,
+  "open_nets": [
+    "A_DRV_PLUS",
+    "A_MINUS",
+    "A_PLUS",
+    "B_DRV_PLUS",
+    "B_MINUS",
+    "B_PLUS",
+    "DATA_VBUS",
+    "DIR",
+    "GND",
+    "PD_VBUS",
+    "PD_VHV",
+    "QSPI_SD0",
+    "STEP",
+    "USB_DM",
+    "USB_DP",
+    "V1V1",
+    "V3V3",
+    "VREF"
+  ],
+  "fabrication_qualified": false
+}

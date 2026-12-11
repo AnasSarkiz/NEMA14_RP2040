@@ -1,0 +1,522 @@
+{
+  "accepted_control": {
+    "board_sha256": "a2b37362f5d70d4ae0f8caca27429d0dc35e99de48cf5ee8061a42b8e670a5c3",
+    "changed_component_records": [],
+    "connected_nets": 55,
+    "open_nets": [
+      "A_MINUS",
+      "B_DRV_PLUS",
+      "B_MINUS",
+      "DATA_VBUS",
+      "DIR",
+      "GND",
+      "PD_VBUS",
+      "PD_VHV",
+      "QSPI_SD0",
+      "STEP",
+      "USB_DM",
+      "USB_DP",
+      "V1V1",
+      "V3V3",
+      "VREF"
+    ],
+    "native_shorts": 0,
+    "native_clearance": 0,
+    "native_drill_spacing": 0,
+    "native_edge": 0,
+    "native_keepouts": 0,
+    "gerber_shorts": 0,
+    "gerber_named_clearance": 0,
+    "kicad_unconnected_items": 33,
+    "kicad_other_findings": {
+      "lib_footprint_issues": 116
+    },
+    "lost_reference_groups": [],
+    "vias": {
+      "design_pad_min_mm": 0.45,
+      "circular_plated_drill_mm": 0.3,
+      "via_count": 224,
+      "matched_drills": 224,
+      "complete_nominal_rings_by_layer": {
+        "top": 224,
+        "inner1": 224,
+        "inner2": 224,
+        "bottom": 224
+      },
+      "errors": []
+    }
+  },
+  "trials": {
+    "first": {
+      "board_sha256": "41883b43a13276c1250417531e6476157972163ae11aed8f84f94e69111761e5",
+      "changed_component_records": [],
+      "connected_nets": 53,
+      "open_nets": [
+        "A_MINUS",
+        "B_DRV_PLUS",
+        "B_MINUS",
+        "DATA_VBUS",
+        "DIR",
+        "GND",
+        "LED_G",
+        "PD_VBUS",
+        "PD_VHV",
+        "QSPI_SD0",
+        "STEP",
+        "USB_DM",
+        "USB_DP",
+        "V1V1",
+        "V3V3",
+        "VM_SENSE",
+        "VREF"
+      ],
+      "native_shorts": 0,
+      "native_clearance": 0,
+      "native_drill_spacing": 0,
+      "native_edge": 0,
+      "native_keepouts": 0,
+      "gerber_shorts": 0,
+      "gerber_named_clearance": 0,
+      "kicad_unconnected_items": 35,
+      "kicad_other_findings": {
+        "via_dangling": 5,
+        "lib_footprint_issues": 116
+      },
+      "lost_reference_groups": [
+        "VM_SENSE",
+        "LED_G"
+      ],
+      "vias": {
+        "design_pad_min_mm": 0.45,
+        "circular_plated_drill_mm": 0.3,
+        "via_count": 226,
+        "matched_drills": 226,
+        "complete_nominal_rings_by_layer": {
+          "top": 226,
+          "inner1": 226,
+          "inner2": 226,
+          "bottom": 226
+        },
+        "errors": []
+      },
+      "autorouter": {
+        "input_sha256": "ff0e4baf0043844f59884796a53db850b94ed90b9bbfb422bdaa50f56ca11572",
+        "board_sha256": "41883b43a13276c1250417531e6476157972163ae11aed8f84f94e69111761e5",
+        "elapsed_s": 3.0329801269981544,
+        "peak_kib": 482108,
+        "limit": null,
+        "returncode": 0,
+        "requests": 10,
+        "fixed_paths": 422,
+        "status": {
+          "input_sha256": "ff0e4baf0043844f59884796a53db850b94ed90b9bbfb422bdaa50f56ca11572",
+          "router": "0.0.1169",
+          "effort": 2,
+          "seconds_budget": 90,
+          "elapsed_ms": 2703,
+          "solved": false,
+          "failed": true,
+          "error": "No path for 0 (b_driver__b_positive_pickup_mst0) after allowing movable routes to be rerouted",
+          "phase": "portPointPathingSolver",
+          "phases": [
+            {
+              "phase": "preprocessSimpleRouteJsonSolver",
+              "elapsed_ms": 0
+            },
+            {
+              "phase": "topologyPlanningSolver",
+              "elapsed_ms": 500
+            },
+            {
+              "phase": "topologyMergingSolver",
+              "elapsed_ms": 1000
+            },
+            {
+              "phase": "edgeSolver",
+              "elapsed_ms": 1500
+            },
+            {
+              "phase": "preloadedTraceGraphSolver",
+              "elapsed_ms": 2014
+            },
+            {
+              "phase": "portPointPathingSolver",
+              "elapsed_ms": 2617
+            }
+          ]
+        }
+      }
+    },
+    "separated-pickups": {
+      "board_sha256": "96cde7084b68c64bb4c475417506abd61516c45d51c1ca668045f2c4c4f3c473",
+      "changed_component_records": [],
+      "connected_nets": 52,
+      "open_nets": [
+        "A_MINUS",
+        "B_DRV_PLUS",
+        "B_MINUS",
+        "DATA_VBUS",
+        "DIR",
+        "GND",
+        "LED_G",
+        "PD_VBUS",
+        "PD_VHV",
+        "QSPI_SD0",
+        "STEP",
+        "TEMP_SDA",
+        "USB_DM",
+        "USB_DP",
+        "V1V1",
+        "V3V3",
+        "VM_SENSE",
+        "VREF"
+      ],
+      "native_shorts": 0,
+      "native_clearance": 11,
+      "native_drill_spacing": 0,
+      "native_edge": 0,
+      "native_keepouts": 0,
+      "gerber_shorts": 0,
+      "gerber_named_clearance": 3,
+      "kicad_unconnected_items": 37,
+      "kicad_other_findings": {
+        "clearance": 4,
+        "via_dangling": 9,
+        "lib_footprint_issues": 116
+      },
+      "lost_reference_groups": [
+        "VM_SENSE",
+        "TEMP_SDA",
+        "LED_G"
+      ],
+      "vias": {
+        "design_pad_min_mm": 0.45,
+        "circular_plated_drill_mm": 0.3,
+        "via_count": 226,
+        "matched_drills": 226,
+        "complete_nominal_rings_by_layer": {
+          "top": 226,
+          "inner1": 226,
+          "inner2": 226,
+          "bottom": 226
+        },
+        "errors": []
+      },
+      "autorouter": {
+        "input_sha256": "856017a3ee91ab0398a800730098167f6ba7bb78339c27c686bf46f83756e9f0",
+        "board_sha256": "96cde7084b68c64bb4c475417506abd61516c45d51c1ca668045f2c4c4f3c473",
+        "elapsed_s": 3.2563842570016277,
+        "peak_kib": 489704,
+        "limit": null,
+        "returncode": 0,
+        "requests": 12,
+        "fixed_paths": 421,
+        "status": {
+          "input_sha256": "856017a3ee91ab0398a800730098167f6ba7bb78339c27c686bf46f83756e9f0",
+          "router": "0.0.1169",
+          "effort": 2,
+          "seconds_budget": 90,
+          "elapsed_ms": 2917,
+          "solved": false,
+          "failed": true,
+          "error": "No path for 1 (restore_temp_R_TEMP_SDA__restore_temp_U_ENCODER_mst1) after allowing movable routes to be rerouted",
+          "phase": "portPointPathingSolver",
+          "phases": [
+            {
+              "phase": "preprocessSimpleRouteJsonSolver",
+              "elapsed_ms": 0
+            },
+            {
+              "phase": "topologyPlanningSolver",
+              "elapsed_ms": 500
+            },
+            {
+              "phase": "topologyMergingSolver",
+              "elapsed_ms": 1000
+            },
+            {
+              "phase": "edgeSolver",
+              "elapsed_ms": 1500
+            },
+            {
+              "phase": "necessaryCrampedPortPointSolver",
+              "elapsed_ms": 2019
+            },
+            {
+              "phase": "portPointPathingSolver",
+              "elapsed_ms": 2655
+            }
+          ]
+        }
+      }
+    },
+    "probe-move": {
+      "board_sha256": "9f244d948203d3564d8586971dd45cf60685d242c77372a0508ddc3dfa832e3f",
+      "changed_component_records": [
+        "pcb_component_95"
+      ],
+      "connected_nets": 52,
+      "open_nets": [
+        "A_MINUS",
+        "B_DRV_PLUS",
+        "B_MINUS",
+        "DATA_VBUS",
+        "DIR",
+        "GND",
+        "LED_G",
+        "PD_VBUS",
+        "PD_VHV",
+        "QSPI_SD0",
+        "STEP",
+        "TEMP_SDA",
+        "USB_DM",
+        "USB_DP",
+        "V1V1",
+        "V3V3",
+        "VM_SENSE",
+        "VREF"
+      ],
+      "native_shorts": 0,
+      "native_clearance": 0,
+      "native_drill_spacing": 0,
+      "native_edge": 0,
+      "native_keepouts": 0,
+      "gerber_shorts": 0,
+      "gerber_named_clearance": 0,
+      "kicad_unconnected_items": 37,
+      "kicad_other_findings": {
+        "via_dangling": 9,
+        "lib_footprint_issues": 116
+      },
+      "lost_reference_groups": [
+        "VM_SENSE",
+        "TEMP_SDA",
+        "LED_G"
+      ],
+      "vias": {
+        "design_pad_min_mm": 0.45,
+        "circular_plated_drill_mm": 0.3,
+        "via_count": 226,
+        "matched_drills": 226,
+        "complete_nominal_rings_by_layer": {
+          "top": 226,
+          "inner1": 226,
+          "inner2": 226,
+          "bottom": 226
+        },
+        "errors": []
+      }
+    },
+    "phase-b-cutset": {
+      "board_sha256": "670600eb40986b667e65d54cffe89266c2e9f7f5d46368ba7f493c1f5a79a287",
+      "changed_component_records": [
+        "pcb_component_95"
+      ],
+      "connected_nets": 51,
+      "open_nets": [
+        "A_MINUS",
+        "B_MINUS",
+        "B_PLUS",
+        "DATA_VBUS",
+        "DIR",
+        "GND",
+        "LED_G",
+        "LOGIC_IN",
+        "PD_VBUS",
+        "PD_VHV",
+        "QSPI_SD0",
+        "STEP",
+        "TEMP_SDA",
+        "USB_DM",
+        "USB_DP",
+        "V1V1",
+        "V3V3",
+        "VM_SENSE",
+        "VREF"
+      ],
+      "native_shorts": 0,
+      "native_clearance": 0,
+      "native_drill_spacing": 0,
+      "native_edge": 0,
+      "native_keepouts": 0,
+      "gerber_shorts": 0,
+      "gerber_named_clearance": 0,
+      "kicad_unconnected_items": 38,
+      "kicad_other_findings": {
+        "via_dangling": 9,
+        "lib_footprint_issues": 116
+      },
+      "lost_reference_groups": [
+        "PD_VBUS",
+        "VM_SENSE",
+        "TEMP_SDA",
+        "LED_G",
+        "LOGIC_IN",
+        "B_PLUS"
+      ],
+      "vias": {
+        "design_pad_min_mm": 0.45,
+        "circular_plated_drill_mm": 0.3,
+        "via_count": 227,
+        "matched_drills": 227,
+        "complete_nominal_rings_by_layer": {
+          "top": 227,
+          "inner1": 227,
+          "inner2": 227,
+          "bottom": 227
+        },
+        "errors": []
+      },
+      "pad_cut": {
+        "KELVIN_A_POS": {
+          "full_branch_continuity_verified": true,
+          "pickup_geometry_pass": true,
+          "pad_cut_topology": {
+            "all_three_terminals_connected_before_cut": true,
+            "amplifier_connected_to_winding_without_shunt_pad": false,
+            "actual_shunt_pad_is_required_pickup": true,
+            "cut_layer": "top",
+            "method": "Remove actual SMT pad copper on its own layer; preserve physical barrels and split disconnected wire/pour pieces. Trace names are not used."
+          }
+        },
+        "KELVIN_A_NEG": {
+          "full_branch_continuity_verified": true,
+          "pickup_geometry_pass": true,
+          "pad_cut_topology": {
+            "all_three_terminals_connected_before_cut": true,
+            "amplifier_connected_to_winding_without_shunt_pad": false,
+            "actual_shunt_pad_is_required_pickup": true,
+            "cut_layer": "top",
+            "method": "Remove actual SMT pad copper on its own layer; preserve physical barrels and split disconnected wire/pour pieces. Trace names are not used."
+          }
+        },
+        "KELVIN_B_POS": {
+          "full_branch_continuity_verified": true,
+          "pickup_geometry_pass": true,
+          "pad_cut_topology": {
+            "all_three_terminals_connected_before_cut": true,
+            "amplifier_connected_to_winding_without_shunt_pad": false,
+            "actual_shunt_pad_is_required_pickup": true,
+            "cut_layer": "top",
+            "method": "Remove actual SMT pad copper on its own layer; preserve physical barrels and split disconnected wire/pour pieces. Trace names are not used."
+          }
+        },
+        "KELVIN_B_NEG": {
+          "full_branch_continuity_verified": false,
+          "pickup_geometry_pass": false,
+          "pad_cut_topology": {
+            "all_three_terminals_connected_before_cut": false,
+            "amplifier_connected_to_winding_without_shunt_pad": false,
+            "actual_shunt_pad_is_required_pickup": false,
+            "cut_layer": "top",
+            "method": "Remove actual SMT pad copper on its own layer; preserve physical barrels and split disconnected wire/pour pieces. Trace names are not used."
+          }
+        }
+      }
+    },
+    "both-power-feeds-restored": {
+      "board_sha256": "958c399d8e45b7b4c3f52354c8f8e5c1249f4cc2345269b7ca6b6f557eff4cc1",
+      "changed_component_records": [
+        "pcb_component_95"
+      ],
+      "connected_nets": 52,
+      "open_nets": [
+        "A_MINUS",
+        "B_MINUS",
+        "B_PLUS",
+        "DATA_VBUS",
+        "DIR",
+        "GND",
+        "LED_G",
+        "PD_VBUS",
+        "PD_VHV",
+        "QSPI_SD0",
+        "STEP",
+        "TEMP_SDA",
+        "USB_DM",
+        "USB_DP",
+        "V1V1",
+        "V3V3",
+        "VM_SENSE",
+        "VREF"
+      ],
+      "native_shorts": 0,
+      "native_clearance": 0,
+      "native_drill_spacing": 0,
+      "native_edge": 0,
+      "native_keepouts": 0,
+      "gerber_shorts": 0,
+      "gerber_named_clearance": 0,
+      "kicad_unconnected_items": 36,
+      "kicad_other_findings": {
+        "via_dangling": 7,
+        "lib_footprint_issues": 116
+      },
+      "lost_reference_groups": [
+        "VM_SENSE",
+        "TEMP_SDA",
+        "LED_G",
+        "B_PLUS"
+      ],
+      "vias": {
+        "design_pad_min_mm": 0.45,
+        "circular_plated_drill_mm": 0.3,
+        "via_count": 227,
+        "matched_drills": 227,
+        "complete_nominal_rings_by_layer": {
+          "top": 227,
+          "inner1": 227,
+          "inner2": 227,
+          "bottom": 227
+        },
+        "errors": []
+      },
+      "pad_cut": {
+        "KELVIN_A_POS": {
+          "full_branch_continuity_verified": true,
+          "pickup_geometry_pass": true,
+          "pad_cut_topology": {
+            "all_three_terminals_connected_before_cut": true,
+            "amplifier_connected_to_winding_without_shunt_pad": false,
+            "actual_shunt_pad_is_required_pickup": true,
+            "cut_layer": "top",
+            "method": "Remove actual SMT pad copper on its own layer; preserve physical barrels and split disconnected wire/pour pieces. Trace names are not used."
+          }
+        },
+        "KELVIN_A_NEG": {
+          "full_branch_continuity_verified": true,
+          "pickup_geometry_pass": true,
+          "pad_cut_topology": {
+            "all_three_terminals_connected_before_cut": true,
+            "amplifier_connected_to_winding_without_shunt_pad": false,
+            "actual_shunt_pad_is_required_pickup": true,
+            "cut_layer": "top",
+            "method": "Remove actual SMT pad copper on its own layer; preserve physical barrels and split disconnected wire/pour pieces. Trace names are not used."
+          }
+        },
+        "KELVIN_B_POS": {
+          "full_branch_continuity_verified": true,
+          "pickup_geometry_pass": true,
+          "pad_cut_topology": {
+            "all_three_terminals_connected_before_cut": true,
+            "amplifier_connected_to_winding_without_shunt_pad": false,
+            "actual_shunt_pad_is_required_pickup": true,
+            "cut_layer": "top",
+            "method": "Remove actual SMT pad copper on its own layer; preserve physical barrels and split disconnected wire/pour pieces. Trace names are not used."
+          }
+        },
+        "KELVIN_B_NEG": {
+          "full_branch_continuity_verified": false,
+          "pickup_geometry_pass": false,
+          "pad_cut_topology": {
+            "all_three_terminals_connected_before_cut": false,
+            "amplifier_connected_to_winding_without_shunt_pad": false,
+            "actual_shunt_pad_is_required_pickup": false,
+            "cut_layer": "top",
+            "method": "Remove actual SMT pad copper on its own layer; preserve physical barrels and split disconnected wire/pour pieces. Trace names are not used."
+          }
+        }
+      }
+    }
+  }
+}

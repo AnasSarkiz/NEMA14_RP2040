@@ -1,0 +1,294 @@
+{
+  "parent_commit": "56b762130c7b67f1bbdf0ceb3a6b7b986c79368d",
+  "board_sha256": "fa8f229700c8ebde87f9c8a68afe5a3aac18f54ee5259fa20c859674241c67d1",
+  "assembly_glb_sha256": "9cb0782eb2370b94c7e1f1ad0beb4f4bb65b13c69da20f61fced574b0e843213",
+  "supplier_placements": {
+    "D_TVS": {
+      "pcbX": -5.465,
+      "pcbY": 14.07,
+      "pcbRotation": 0,
+      "layer": "bottom"
+    },
+    "R_IA": {
+      "pcbX": 0.07,
+      "pcbY": -2.31,
+      "pcbRotation": 0
+    },
+    "C_IADC_A": {
+      "pcbX": 0.07,
+      "pcbY": -1.19,
+      "pcbRotation": 180
+    }
+  },
+  "analog_trace_width_mm": 0.2,
+  "analog_trace_lengths_mm": {
+    "I_A_RAW": 2.6615699124727294,
+    "I_A_ADC": 1.1200720021498662,
+    "GND": 0.809457456236001
+  },
+  "input_tvs_trace_width_mm": 0.55,
+  "tvs_target_power": "D_PD anode on PD_VBUS",
+  "tvs_target_ground": "J_PD grounded shell mounting land, plated hole 1",
+  "plotted_drills": {
+    "plated": 201,
+    "nonplated": 6
+  },
+  "plated_vias": 193,
+  "new_barrels": 0,
+  "removed_obsolete_PD_VBUS_barrels": 3,
+  "restored_inner1_ground_area_mm2": 2.223067,
+  "native_shorts": 0,
+  "native_clearance": 0,
+  "cam_shorted_groups": 0,
+  "cam_named_region_clearance_errors": 0,
+  "native_and_cam_lost_retained_groups": 0,
+  "corrected_refilled_kicad": {
+    "kicad_version": "10.0.8",
+    "reported_shorting_items": 0,
+    "unconnected_items": 15,
+    "findings": {
+      "error": {},
+      "warning": {
+        "lib_footprint_issues": 124,
+        "silk_edge_clearance": 23,
+        "silk_over_copper": 199,
+        "silk_overlap": 199,
+        "via_dangling": 2
+      }
+    },
+    "keepout_examples": [],
+    "edge_rule_example": null
+  },
+  "pinned_refilled_shorts": 0,
+  "fully_connected_nets": 58,
+  "total_nets": 70,
+  "open_nets_by_island_count": {
+    "V3V3": 2,
+    "QSPI_SD0": 2,
+    "V1V1": 3,
+    "MCU_DP": 2,
+    "MCU_DM": 2,
+    "I_A_ADC": 2,
+    "BUZZER_PWM": 2,
+    "ENABLE_N": 2,
+    "TEMP_SCL": 3,
+    "LED_B": 2,
+    "BUCK_SW": 2,
+    "B_DRV_PLUS": 3
+  },
+  "missing_joins": 15,
+  "phase_A_terminal_groups": [
+    [
+      "U_MCU.GPIO26"
+    ],
+    [
+      "C_IADC_A.pin1",
+      "R_IA.pin2"
+    ]
+  ],
+  "cut_only_filter_trace": {
+    "missing_joins": 16,
+    "lost": [
+      {
+        "net": "I_A_ADC",
+        "previously_joined": [
+          "C_IADC_A.pin1",
+          "R_IA.pin2"
+        ],
+        "measured_groups": [
+          [
+            "C_IADC_A.pin1"
+          ],
+          [
+            "R_IA.pin2"
+          ]
+        ],
+        "missing": []
+      }
+    ]
+  },
+  "ADC_locality": [
+    {
+      "a": "R_IA",
+      "pa": "pin2",
+      "b": "C_IADC_A",
+      "pb": "pin1",
+      "limit": 2,
+      "weight": 5,
+      "distance_l1_mm": 1.1327,
+      "straight_distance_mm": 1.120072,
+      "pass": true
+    },
+    {
+      "a": "C_IADC_A",
+      "pa": "pin1",
+      "b": "U_MCU",
+      "pb": "GPIO26",
+      "limit": 3.5,
+      "weight": 6,
+      "distance_l1_mm": 1.850063,
+      "straight_distance_mm": 1.435316,
+      "pass": true
+    }
+  ],
+  "locality_passed": 41,
+  "locality_total": 59,
+  "enclosure_sweep_count": 37,
+  "changed_body_clearances_mm": {
+    "R_IA": {
+      "bounds": [
+        [
+          -0.43000000000000005,
+          0.57
+        ],
+        [
+          -2.55998729999993,
+          -2.05998729999993
+        ],
+        [
+          7.8999999999999995,
+          8.26
+        ]
+      ],
+      "solid_gaps_mm": {
+        "base": 6.454255788563592,
+        "lid": 5.939999809265137,
+        "receiver": 8.586864608101305,
+        "sleeves": 14.13502131814181,
+        "short": 14.011352855958036,
+        "long": 14.450085909956442,
+        "housing": 11.46361689852071,
+        "usb-pd": 11.577298954801488,
+        "usb-data": 12.883122680865924,
+        "motor-frame": 13.899999999999997,
+        "motor-shaft": 42.10000076293945,
+        "lead-a-plus": 16.37879890115532,
+        "lead-a-minus": 16.22914132184715,
+        "lead-b-plus": 16.14016736730095,
+        "lead-b-minus": 16.112770673236962
+      },
+      "nearest_fitted_neighbor": "C_IADC_A",
+      "nearest_fitted_gap_mm": 0.6199745999998596
+    },
+    "C_IADC_A": {
+      "bounds": [
+        [
+          -0.43,
+          0.5700000000000001
+        ],
+        [
+          -1.4400127000000702,
+          -0.9400127000000702
+        ],
+        [
+          7.8999999999999995,
+          8.4
+        ]
+      ],
+      "solid_gaps_mm": {
+        "base": 6.959920024130467,
+        "lid": 5.799999809265136,
+        "receiver": 9.062374148845597,
+        "sleeves": 14.876242071250061,
+        "short": 14.7281651098116,
+        "long": 15.096549458962627,
+        "housing": 11.466708529514845,
+        "usb-pd": 10.457431147661193,
+        "usb-data": 11.886919917685525,
+        "motor-frame": 13.899999999999997,
+        "motor-shaft": 42.10000076293945,
+        "lead-a-plus": 16.607837429308,
+        "lead-a-minus": 16.392080083940655,
+        "lead-b-plus": 16.23515675558213,
+        "lead-b-minus": 16.138783729833055
+      },
+      "nearest_fitted_neighbor": "R_IA",
+      "nearest_fitted_gap_mm": 0.6199745999998596
+    },
+    "D_TVS": {
+      "bounds": [
+        [
+          -7.264898399999892,
+          -3.6648983999998928
+        ],
+        [
+          13.17,
+          14.97
+        ],
+        [
+          5.289999999999999,
+          6.3
+        ]
+      ],
+      "solid_gaps_mm": {
+        "base": 1.0846659069500348,
+        "lid": 4.951570281469055,
+        "receiver": 5.289999999999998,
+        "sleeves": 3.7389683018612767,
+        "short": 13.938342709315176,
+        "long": 4.23851218735106,
+        "housing": 21.76026482456316,
+        "usb-pd": 1.1955998229980462,
+        "usb-data": 7.609412294370754,
+        "motor-frame": 11.29,
+        "motor-shaft": 41.03951366989459,
+        "lead-a-plus": 27.664364677493268,
+        "lead-a-minus": 27.00672977620495,
+        "lead-b-plus": 26.37062444085412,
+        "lead-b-minus": 25.757643789682902
+      },
+      "nearest_fitted_neighbor": "D_PD",
+      "nearest_fitted_gap_mm": 0.5799873000000009
+    }
+  },
+  "remaining_phase_A_GPIO26": {
+    "actual_pin_center_distance_mm": 1.435315949095877,
+    "straight_obstacles": [
+      [
+        "LED_R",
+        "pcb_smtpad_61",
+        "pcb_smtpad",
+        0.130417
+      ],
+      [
+        "I_B_ADC",
+        "pcb_trace_4",
+        "pcb_trace",
+        0.0
+      ]
+    ],
+    "separating_free_regions_mm": 0.7250873788200074,
+    "nearest_obstacles": [
+      [
+        "LED_R",
+        "pcb_smtpad_61",
+        "pcb_smtpad",
+        0.240554
+      ],
+      [
+        "I_B_ADC",
+        "pcb_trace_4",
+        "pcb_trace",
+        0.0
+      ]
+    ],
+    "one_copper_removal_opens_projection": [
+      [
+        "pcb_trace_4",
+        "I_B_ADC",
+        "pcb_trace"
+      ]
+    ],
+    "existing_filter_terminal_center": [
+      0.4901160000000001,
+      -1.19
+    ],
+    "actual_gpio_center": [
+      0.9975559999999991,
+      0.15262299999999973
+    ],
+    "min_gpio_pocket_to_legal_barrel_mm": 2.4816788854469833,
+    "min_filter_pocket_to_legal_barrel_mm": 1.992516055340733
+  },
+  "manufacturing_qualified": false
+}

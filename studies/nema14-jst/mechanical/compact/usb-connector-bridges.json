@@ -1,0 +1,208 @@
+{
+  "design": "NEMA14 JST",
+  "control_commit": "29b04598d51b9b1de97f6753eeb7dbc6bf53567b",
+  "board_sha256": "b23a453b7d401230e402ac27de1f2e9b16f5f68f94bbbf161e626811feda4a6d",
+  "scope": "Top-layer bridges between the duplicate mating contacts at J_DATA. Lengths are local copper centerlines. End-to-end data-pair length, impedance and return-path integrity remain unverified.",
+  "trace_ids": {
+    "D+": "compact_routed_trace_3",
+    "D-": "compact_routed_trace_108"
+  },
+  "width_mm": 0.16,
+  "gerber_readback": {
+    "previous": {
+      "D+": {
+        "plotted_0p16_mm_strokes": 7,
+        "length_mm": 1.3325483399593916,
+        "unreferenced_centerline_mm": 0.9344767801599226,
+        "unsupported_area_mm2": 0.13490496918076825
+      },
+      "D-": {
+        "plotted_0p16_mm_strokes": 7,
+        "length_mm": 1.379411254969542,
+        "unreferenced_centerline_mm": 0.0,
+        "unsupported_area_mm2": 0.0
+      }
+    },
+    "candidate": {
+      "D+": {
+        "plotted_0p16_mm_strokes": 5,
+        "length_mm": 1.2466904755831223,
+        "unreferenced_centerline_mm": 0.883234922030276,
+        "unsupported_area_mm2": 0.12700647811112278
+      },
+      "D-": {
+        "plotted_0p16_mm_strokes": 5,
+        "length_mm": 1.2466904755831227,
+        "unreferenced_centerline_mm": 0.0,
+        "unsupported_area_mm2": 0.0
+      }
+    }
+  },
+  "plotted_geometry_method": "Matched each consecutive pair of Circuit JSON vertices to a positive 0.16 mm circular-aperture stroke in F_Cu. Measured against the drilled main inner1 copper region surrounding J_DATA. Unreferenced length measures the centerline outside inner1 copper eroded by half the stroke width.",
+  "native_geometry": {
+    "D+": {
+      "previous": {
+        "nearest_foreign_top_copper_mm": 0.19006429999999952,
+        "contact_overlap_areas_mm2": [
+          0.011408039202984853,
+          0.011058901794603646
+        ],
+        "unreferenced_centerline_mm": 0.9344761472761718,
+        "unsupported_area_mm2": 0.13490452938929404
+      },
+      "candidate": {
+        "nearest_foreign_top_copper_mm": 0.19006429999999952,
+        "contact_overlap_areas_mm2": [
+          0.011408039202984853,
+          0.011058901794603646
+        ],
+        "unreferenced_centerline_mm": 0.883234922030276,
+        "unsupported_area_mm2": 0.12700603831964863
+      }
+    },
+    "D-": {
+      "previous": {
+        "nearest_foreign_top_copper_mm": 0.17724036341249333,
+        "contact_overlap_areas_mm2": [
+          0.011895719202984949,
+          0.011895719202984949
+        ],
+        "unreferenced_centerline_mm": 0.0,
+        "unsupported_area_mm2": 0.0
+      },
+      "candidate": {
+        "nearest_foreign_top_copper_mm": 0.18847730000000062,
+        "contact_overlap_areas_mm2": [
+          0.011895719202984949,
+          0.011895719202984949
+        ],
+        "unreferenced_centerline_mm": 0.0,
+        "unsupported_area_mm2": 0.0
+      }
+    }
+  },
+  "changed_manufacturing_plots": [
+    "F_Cu.gbr"
+  ],
+  "timestamp_normalized_plot_sha256": {
+    "B_Cu.gbr": {
+      "before": "facd6d641154cf044142d39eec1a86b8e280c49dc7ba382bb4f85d31584256a2",
+      "after": "facd6d641154cf044142d39eec1a86b8e280c49dc7ba382bb4f85d31584256a2"
+    },
+    "B_Fab.gbr": {
+      "before": "2f2090fa1afd872643aa552c67fdcc7c50ea537d92adaf630d952168d49246c2",
+      "after": "2f2090fa1afd872643aa552c67fdcc7c50ea537d92adaf630d952168d49246c2"
+    },
+    "B_Mask.gbr": {
+      "before": "e2d7c3604038e31828b302da25a19f8dbd648668c2166c8b9801befa24dc8b80",
+      "after": "e2d7c3604038e31828b302da25a19f8dbd648668c2166c8b9801befa24dc8b80"
+    },
+    "B_Paste.gbr": {
+      "before": "85b6883f01cd14cfe27a43a5c4986e3eae21631937ec5b0b8afbd8b8b998a38d",
+      "after": "85b6883f01cd14cfe27a43a5c4986e3eae21631937ec5b0b8afbd8b8b998a38d"
+    },
+    "B_SilkScreen.gbr": {
+      "before": "886c405fd35c592a2157ab4d42165037152eb0bb3fe6b719600090f9f5919135",
+      "after": "886c405fd35c592a2157ab4d42165037152eb0bb3fe6b719600090f9f5919135"
+    },
+    "Edge_Cuts.gbr": {
+      "before": "e9876282a9241378d956beb87f678677ced9b99afb51af61b3116749817241d8",
+      "after": "e9876282a9241378d956beb87f678677ced9b99afb51af61b3116749817241d8"
+    },
+    "F_Cu.gbr": {
+      "before": "987090614aab9ab594d76540218c67cd751814d25053464fd2b08df5b6c5242b",
+      "after": "76f7655e437325bdef7f25465df3b2f6e42cfde66071224b152428b9a4c89cab"
+    },
+    "F_Fab.gbr": {
+      "before": "3352b92df7f5b11b657b6bb3302382ea86336373faf739d5fa0bb93cae2cfa18",
+      "after": "3352b92df7f5b11b657b6bb3302382ea86336373faf739d5fa0bb93cae2cfa18"
+    },
+    "F_Mask.gbr": {
+      "before": "8e4a98882c7b5f41c5431f84fd0bfc6239706354c7ff8886dc41cf8657ccbdb6",
+      "after": "8e4a98882c7b5f41c5431f84fd0bfc6239706354c7ff8886dc41cf8657ccbdb6"
+    },
+    "F_Paste.gbr": {
+      "before": "4a53501dee1ffc0153f3cc63abe7cfb2bf3813ab7fbcbb649c699448a6926426",
+      "after": "4a53501dee1ffc0153f3cc63abe7cfb2bf3813ab7fbcbb649c699448a6926426"
+    },
+    "F_SilkScreen.gbr": {
+      "before": "05ec9d71e19d1e5890c31c0d19c1fcfe2ea826ef95397dd725679777f53f4419",
+      "after": "05ec9d71e19d1e5890c31c0d19c1fcfe2ea826ef95397dd725679777f53f4419"
+    },
+    "In1_Cu.gbr": {
+      "before": "c493b548767b3f83ae2841eb3735ffa3d039bfc9753dc255aea3fe962ed3eb27",
+      "after": "c493b548767b3f83ae2841eb3735ffa3d039bfc9753dc255aea3fe962ed3eb27"
+    },
+    "In2_Cu.gbr": {
+      "before": "5176ed80494f028e4369038d463e3434dc775d9e64513c39c385d96512e96002",
+      "after": "5176ed80494f028e4369038d463e3434dc775d9e64513c39c385d96512e96002"
+    },
+    "drill-L1-L4.drl": {
+      "before": "a98e966a70d5c812ff4afd3fc420d54f868f95d90b35449dc8a249447b65bdf7",
+      "after": "a98e966a70d5c812ff4afd3fc420d54f868f95d90b35449dc8a249447b65bdf7"
+    },
+    "drill_npth.drl": {
+      "before": "071067da38e666de4061d662e0418b8dc4507cbbd6e402ea7acfc875c53a3bb0",
+      "after": "071067da38e666de4061d662e0418b8dc4507cbbd6e402ea7acfc875c53a3bb0"
+    }
+  },
+  "existing_open_nets": 12,
+  "missing_joins": 13,
+  "plotted_assigned_contacts": 336,
+  "native_shorts": 0,
+  "plotted_shorted_groups": 0,
+  "native_clearance_violations": 0,
+  "whole_usb_segments_with_full_ground_reference": 18,
+  "whole_usb_segments": 51,
+  "kicad_0_0_284": {
+    "board_sha256": "b23a453b7d401230e402ac27de1f2e9b16f5f68f94bbbf161e626811feda4a6d",
+    "converter": "0.0.284",
+    "source_edge_clearance_mm": 0.25,
+    "exported_rules": {
+      "min_via_annular_width": 0.07500000000000001,
+      "min_hole_clearance": 0.2,
+      "min_via_diameter": 0.45,
+      "min_track_width": 0.16,
+      "min_through_hole_diameter": 0.3,
+      "min_copper_edge_clearance": 0.25
+    },
+    "as_exported": {
+      "kicad_version": "10.0.8",
+      "reported_shorting_items": 0,
+      "unconnected_items": 34,
+      "findings": {
+        "error": {},
+        "warning": {
+          "isolated_copper": 199,
+          "lib_footprint_issues": 124,
+          "silk_edge_clearance": 16,
+          "silk_over_copper": 183,
+          "silk_overlap": 199,
+          "via_dangling": 2
+        }
+      },
+      "keepout_examples": [],
+      "edge_rule_example": null
+    },
+    "refilled": {
+      "kicad_version": "10.0.8",
+      "reported_shorting_items": 0,
+      "unconnected_items": 13,
+      "findings": {
+        "error": {},
+        "warning": {
+          "lib_footprint_issues": 124,
+          "silk_edge_clearance": 16,
+          "silk_over_copper": 183,
+          "silk_overlap": 199,
+          "via_dangling": 2
+        }
+      },
+      "keepout_examples": [],
+      "edge_rule_example": null
+    },
+    "scope": "Review of the emitted KiCad PCB and project with their own rules. Counts reflect KiCad reporting limits."
+  },
+  "assembly_glb_sha256": "3b97cd56f4a9fc3df722a703bb887a43d040c0b8c480ae60867e62665bde75a2",
+  "fabrication_release": false
+}

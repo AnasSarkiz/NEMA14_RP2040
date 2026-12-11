@@ -2,17 +2,38 @@
 from shapely.geometry import LineString
 from shapely.ops import unary_union
 
+def branch_vias(traces, board):
+    """Resolve inline transitions and real barrels shared by separate branch segments."""
+    inline = set()
+    endpoints = {}
+    def key(node, net):
+        return (round(node["x"], 6), round(node["y"], 6), net)
+
+    for trace in traces:
+        net = trace.get("subcircuit_connectivity_map_key")
+        route = trace["route"]
+        for node in route:
+            if node["route_type"] == "via":
+                inline.add(key(node, net))
+        if route and net is not None:
+            for endpoint in (route[0], route[-1]):
+                if endpoint["route_type"] == "wire":
+                    endpoints.setdefault(key(endpoint, net), set()).add(endpoint["layer"])
+
+    for via in board:
+        if via["type"] != "pcb_via":
+            continue
+        position = key(via, via.get("subcircuit_connectivity_map_key"))
+        layers = endpoints.get(position, set()).intersection(via["layers"])
+        if position in inline or len(layers) >= 2:
+            yield via
+
 def layer_copper(traces,board,pad_shape):
- layers={};points={}
+ layers={}
  for trace in traces:
   for a,z in zip(trace['route'],trace['route'][1:]):
    if a['route_type']==z['route_type']=='wire' and a['layer']==z['layer']:layers.setdefault(a['layer'],[]).append(LineString([(a['x'],a['y']),(z['x'],z['y'])]).buffer(max(a['width'],z['width'])/2,quad_segs=128))
-  for node in trace['route']:
-   if node['route_type']=='via':points[(round(node['x'],6),round(node['y'],6))]=trace.get('subcircuit_connectivity_map_key')
- for via in board:
-  if via['type']!='pcb_via':continue
-  key=(round(via['x'],6),round(via['y'],6))
-  if key not in points or points[key]!=via.get('subcircuit_connectivity_map_key'):continue
+ for via in branch_vias(traces,board):
   copper=pad_shape(via).difference(pad_shape(via,True))
   for layer in via['layers']:layers.setdefault(layer,[]).append(copper)
  return {layer:unary_union(shapes) for layer,shapes in layers.items()}
@@ -91,3 +112,18 @@ def resolve_copper_nets(board):
    if actual and expected and actual!=expected:raise ValueError('Via/trace identity conflict')
    if not actual and expected:e['subcircuit_connectivity_map_key']=expected
  return out
+
+
+def disconnected_reference_groups(reference, measured):
+    """Allow islands to merge while retaining every previously joined terminal."""
+    splits = []
+    for net, groups in reference.items():
+        islands = [set(pins) for pins in measured.get(net, ())]
+        for group in groups:
+            expected = set(group)
+            if not any(expected <= island for island in islands):
+                pieces = [sorted(expected & island) for island in islands if expected & island]
+                missing = expected.difference(*islands)
+                splits.append({"net": net, "previously_joined": group,
+                               "measured_groups": sorted(pieces), "missing": sorted(missing)})
+    return splits

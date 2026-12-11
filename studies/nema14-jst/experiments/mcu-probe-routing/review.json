@@ -1,0 +1,152 @@
+{
+  "board_sha256": "65923c3ce9da77655bbb6c9693a0ef83fa2bf0c280304d813a1445a335320dcc",
+  "connected_nets": 54,
+  "total_nets": 70,
+  "open_nets": [
+    "A_MINUS",
+    "A_PLUS",
+    "B_DRV_PLUS",
+    "B_MINUS",
+    "DATA_VBUS",
+    "DIR",
+    "GND",
+    "PD_VBUS",
+    "PD_VHV",
+    "QSPI_SD0",
+    "STEP",
+    "USB_DM",
+    "USB_DP",
+    "V1V1",
+    "V3V3",
+    "VREF"
+  ],
+  "kicad_unconnected_items": 38,
+  "kicad_findings": {
+    "lib_footprint_issues": 116
+  },
+  "native_and_gerber_shorts": 0,
+  "native_and_measured_gerber_clearance_violations": 0,
+  "assigned_plotted_ports": 336,
+  "terminal_groups_checked": 108,
+  "plotted_groups_lost": [],
+  "through_vias": {
+    "design_pad_min_mm": 0.45,
+    "circular_plated_drill_mm": 0.3,
+    "via_count": 210,
+    "matched_drills": 210,
+    "complete_nominal_rings_by_layer": {
+      "top": 210,
+      "inner1": 210,
+      "inner2": 210,
+      "bottom": 210
+    },
+    "errors": []
+  },
+  "paste_openings": {
+    "top": 355,
+    "bottom": 0
+  },
+  "plotted_bypass_and_debug_necks_mm": {
+    "U_MCU.DVDD23 to C_DV23.pin1": 0.2,
+    "U_MCU.IOVDD22 to C_IO22.pin1": 0.2,
+    "U_MCU.SWCLK to SWCLK barrel": 0.159993,
+    "SWCLK barrel to TP_SWCLK.pin1": 0.159999
+  },
+  "placement_targets": 59,
+  "all_placement_targets_pass": true,
+  "real_fitted_parts": 96,
+  "bottom_probe": {
+    "old_probe": [
+      0.999999999999999,
+      -9.549999999999999
+    ],
+    "new_probe": [
+      4.55,
+      2.75
+    ],
+    "move_mm": 12.802050616991012,
+    "width_mm": 1.1,
+    "conservative_probe_diameter_mm": 1.8,
+    "probe_approach_clearance_to_encoder_courtyard_mm": 0.9499921999999058,
+    "minimum_other_bottom_copper_mm": 0.5229564722931486,
+    "bottom_silk_to_land_mm": 1.4773431199375542,
+    "regular_swclk_via": [
+      2.897657744061411,
+      3.1601370250202976
+    ],
+    "clock_top_length_mm": 1.4828002630989818,
+    "clock_bottom_length_mm": 1.702482690089014,
+    "temp_length_mm": 18.566751956624422,
+    "web_lost": {
+      "0": 0,
+      "0.2": 0,
+      "0.3": 0,
+      "0.45": 0,
+      "0.6": 0,
+      "1.0": 0
+    },
+    "plane_area_removed_mm2": 0.46081652170708237
+  },
+  "fitted_pairs": 4560,
+  "minimum_fitted_body_separation_mm": [
+    0.5220744999998956,
+    "BZ1",
+    "R_USB_SENSE_H"
+  ],
+  "closed_case_motion_tests": 37,
+  "ground_width_comparison": {
+    "method": "Plotted inner1 copper polygons intersecting actual GND barrel centres. Erode copper by half the screening width and count GND barrel-centre pairs sharing a residual polygon. This diagnostic excludes drill modelling, impedance, current capacity and EMI.",
+    "ground_barrels": 50,
+    "by_width_mm": {
+      "0": {
+        "before": 1225,
+        "after": 1225,
+        "lost_count": 0,
+        "gained_count": 0,
+        "example_lost": []
+      },
+      "0.2": {
+        "before": 1225,
+        "after": 1225,
+        "lost_count": 0,
+        "gained_count": 0,
+        "example_lost": []
+      },
+      "0.3": {
+        "before": 1225,
+        "after": 1225,
+        "lost_count": 0,
+        "gained_count": 0,
+        "example_lost": []
+      },
+      "0.45": {
+        "before": 1176,
+        "after": 1176,
+        "lost_count": 0,
+        "gained_count": 0,
+        "example_lost": []
+      },
+      "0.6": {
+        "before": 820,
+        "after": 820,
+        "lost_count": 0,
+        "gained_count": 0,
+        "example_lost": []
+      },
+      "1.0": {
+        "before": 194,
+        "after": 194,
+        "lost_count": 0,
+        "gained_count": 0,
+        "example_lost": []
+      }
+    }
+  },
+  "usb_reference": {
+    "segments": 15,
+    "fully_covered_segments": 15,
+    "differential_impedance_verified": false
+  },
+  "rear_mount_verified": false,
+  "manufacturing_qualified": false
+}

@@ -1,0 +1,45 @@
+{
+  "net": "SLEEP",
+  "source": "U_MCU.GPIO9",
+  "target": "U_DRV.SLEEP",
+  "existing_branch": "R_SLEEP.pin1",
+  "width_mm": 0.2,
+  "top_escapes": [
+    {
+      "pin": "U_MCU.GPIO9",
+      "length_mm": 3.630549617344501,
+      "via_xy_mm": [
+        -4.832988773666228,
+        6.663371847441849
+      ]
+    },
+    {
+      "pin": "U_DRV.SLEEP",
+      "length_mm": 0.44269930427200554,
+      "via_xy_mm": [
+        7.07,
+        -14.125080044286918
+      ]
+    }
+  ],
+  "inner1_length_mm": 17.28404426210532,
+  "bottom_length_mm": 8.122153464846287,
+  "internal_transition_xy_mm": [
+    4.788866723084733,
+    -6.562922856075198
+  ],
+  "via_outer_mm": 0.45,
+  "via_drill_mm": 0.3,
+  "local_detours": [
+    {
+      "net": "PD_GOOD",
+      "layer": "inner2",
+      "length_mm": 11.562192951813131
+    },
+    {
+      "net": "DATA_CC2",
+      "layer": "inner2",
+      "length_mm": 54.263955230676586
+    }
+  ]
+}

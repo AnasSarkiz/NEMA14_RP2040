@@ -1,0 +1,118 @@
+{
+  "parent_commit": "47e2fcb538483e6ad8e93a2f722825d06fe2014d",
+  "board_sha256": "e0fda704c7c6c7fb09bb6f95628fbc2b61a3a0b593e078261584059eeef6b992",
+  "part": "C_IO42",
+  "purpose": "RP2040 IOVDD42 bypass",
+  "old_pose_mm_deg": [
+    1.75,
+    8.25,
+    180
+  ],
+  "new_pose_mm_deg": [
+    2.597502,
+    -2.447377,
+    0
+  ],
+  "before": {
+    "a": "C_IO42",
+    "pa": "pin1",
+    "b": "U_MCU",
+    "pb": "IOVDD42",
+    "limit": 3.5,
+    "weight": 8,
+    "distance_l1_mm": 8.524763,
+    "straight_distance_mm": 8.108648,
+    "pass": false
+  },
+  "after": {
+    "a": "C_IO42",
+    "pa": "pin1",
+    "b": "U_MCU",
+    "pb": "IOVDD42",
+    "limit": 3.5,
+    "weight": 8,
+    "distance_l1_mm": 3.020116,
+    "straight_distance_mm": 2.633723,
+    "pass": true
+  },
+  "distance_measurement": "Manhattan and straight pad-center distances; these are placement measurements. The board has no measured supply-impedance result.",
+  "new_top_track_width_mm": 0.3,
+  "pad_to_ground_trace_length_mm": 0.727742,
+  "pad_to_supply_trace_length_mm": 0.247206,
+  "added_drills": 0,
+  "supply_link_control": "Removing the via-to-IOVDD1 link disconnected R_ENABLE.pin1 in both native and Gerber terminal-group checks and produced a ninth KiCad unconnected item. Restoring the link retained all parent groups.",
+  "placement_targets_passed": 43,
+  "placement_targets_total": 59,
+  "assigned_plotted_ports": 336,
+  "native_short_count": 0,
+  "native_clearance_violations": 0,
+  "gerber_shorted_groups": [],
+  "previous_terminal_groups_lost": [],
+  "open_nets_by_terminal_island_count": {
+    "QSPI_SD0": 2,
+    "BUZZER_PWM": 2,
+    "ENABLE_N": 2,
+    "TEMP_SCL": 2,
+    "LED_B": 2,
+    "BUCK_SW": 2,
+    "B_DRV_PLUS": 3
+  },
+  "refilled_kicad": {
+    "exporter": "0.0.284",
+    "kicad": "10.0.8",
+    "error_level_violations": 0,
+    "unconnected_items": 8,
+    "warnings": {
+      "track_dangling": 1,
+      "via_dangling": 2,
+      "silk_edge_clearance": 6,
+      "lib_footprint_issues": 124,
+      "silk_overlap": 199,
+      "silk_over_copper": 48,
+      "nonmirrored_text_on_back_layer": 12
+    }
+  },
+  "changed_plot_files": [
+    "F_Cu.gbr",
+    "F_Fab.gbr",
+    "F_Mask.gbr",
+    "F_Paste.gbr",
+    "F_SilkScreen.gbr"
+  ],
+  "unchanged_plot_files": [
+    "B_Cu.gbr",
+    "B_Fab.gbr",
+    "B_Mask.gbr",
+    "B_Paste.gbr",
+    "B_SilkScreen.gbr",
+    "Edge_Cuts.gbr",
+    "In1_Cu.gbr",
+    "In2_Cu.gbr",
+    "drill-L1-L4.drl",
+    "drill_npth.drl"
+  ],
+  "ink_over_exposed_copper_mm2": {
+    "top": 0.0,
+    "bottom": 0.0
+  },
+  "assembly_locator": 31,
+  "usb_full_width_ground_segments": {
+    "native": [
+      29,
+      55
+    ],
+    "refilled_kicad": [
+      29,
+      55
+    ],
+    "plotted_gerber_ground_with_plated_via": [
+      29,
+      55
+    ]
+  },
+  "fitted_components": 96,
+  "assembly_3d_nodes": 112,
+  "assembly_glb_sha256": "d8386a181bba0814ab74fb356850da665a28baff689dcd7c900b4ed9b9effc56",
+  "closed_case_empty_motion_sweeps": 37,
+  "manufacturing_qualified": false
+}

@@ -1,0 +1,80 @@
+{
+  "board_sha256": "f64f335ac3d61ea82e2c4b6ea25c5b89ebfd5c65100267d3ccad7525c17c9921",
+  "converter": "0.0.230",
+  "source_edge_clearance_mm": 0.25,
+  "exported_rules": {
+    "min_via_annular_width": 0.07500000000000001,
+    "min_hole_clearance": 0.15,
+    "min_via_diameter": 0.45,
+    "min_track_width": 0.16,
+    "min_through_hole_diameter": 0.3
+  },
+  "as_exported": {
+    "kicad_version": "10.0.8",
+    "reported_shorting_items": 0,
+    "unconnected_items": 12,
+    "findings": {
+      "error": {
+        "copper_edge_clearance": 57,
+        "items_not_allowed": 3
+      },
+      "warning": {
+        "copper_sliver": 13,
+        "isolated_copper": 199,
+        "lib_footprint_issues": 108,
+        "nonmirrored_text_on_back_layer": 16,
+        "silk_edge_clearance": 6,
+        "silk_over_copper": 50,
+        "silk_overlap": 199,
+        "track_dangling": 12,
+        "via_dangling": 2
+      }
+    },
+    "keepout_examples": [
+      [
+        "Footprint J_PD"
+      ],
+      [
+        "NPTH pad of "
+      ],
+      [
+        "NPTH pad of "
+      ]
+    ],
+    "edge_rule_example": "Board edge clearance violation (board setup constraints edge clearance 0.5000 mm; actual 0.4200 mm)"
+  },
+  "refilled": {
+    "kicad_version": "10.0.8",
+    "reported_shorting_items": 0,
+    "unconnected_items": 4,
+    "findings": {
+      "error": {
+        "copper_edge_clearance": 54,
+        "items_not_allowed": 3
+      },
+      "warning": {
+        "isolated_copper": 16,
+        "lib_footprint_issues": 108,
+        "nonmirrored_text_on_back_layer": 16,
+        "silk_edge_clearance": 6,
+        "silk_over_copper": 50,
+        "silk_overlap": 199,
+        "track_dangling": 12,
+        "via_dangling": 2
+      }
+    },
+    "keepout_examples": [
+      [
+        "Footprint J_PD"
+      ],
+      [
+        "NPTH pad of "
+      ],
+      [
+        "NPTH pad of "
+      ]
+    ],
+    "edge_rule_example": "Board edge clearance violation (board setup constraints edge clearance 0.5000 mm; actual 0.4200 mm)"
+  },
+  "scope": "Review of the emitted KiCad PCB and project with their own rules. Counts reflect KiCad reporting limits."
+}

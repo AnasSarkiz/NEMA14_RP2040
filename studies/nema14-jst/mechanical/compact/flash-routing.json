@@ -1,0 +1,171 @@
+{
+  "board_sha256": "d95a72a47aadb8f88e19b713a0cd7d902113f6d7912f06c5c2194169035536ab",
+  "parent_commit": "87ae6b023e9825671aa4e42b9bc2bd0752efe7fe",
+  "assigned_terminals": 336,
+  "closed_nets": 70,
+  "routed_flash": {
+    "QSPI_SD0": {
+      "trace_length_mm_excluding_barrels": 14.07042,
+      "barrel_count": 3,
+      "width_mm": 0.16,
+      "source_layers": [
+        "top",
+        "inner2",
+        "inner1",
+        "top"
+      ]
+    },
+    "QSPI_SD2": {
+      "trace_length_mm_excluding_barrels": 20.21637,
+      "barrel_count": 4,
+      "width_mm": 0.16,
+      "source_layers": [
+        "top",
+        "inner1",
+        "bottom",
+        "inner1",
+        "top"
+      ]
+    },
+    "QSPI_SCLK": {
+      "trace_length_mm_excluding_barrels": 22.09904,
+      "barrel_count": 3,
+      "width_mm": 0.16,
+      "source_layers": [
+        "top",
+        "inner1",
+        "inner2",
+        "top"
+      ]
+    },
+    "QSPI_SD3": {
+      "trace_length_mm_excluding_barrels": 16.03973,
+      "barrel_count": 2,
+      "width_mm": 0.16,
+      "source_layers": [
+        "top",
+        "inner1",
+        "top"
+      ]
+    }
+  },
+  "ground_bridge_mm": {
+    "net": "GND",
+    "width": 0.45,
+    "layer": "inner1",
+    "points": [
+      [
+        -1.6101062227400658,
+        -4.752892005340662
+      ],
+      [
+        -1.7125000000000001,
+        -4.6055923834921
+      ]
+    ]
+  },
+  "native": {
+    "pcb_traces": 540,
+    "pcb_vias": 228,
+    "shorts": [],
+    "disconnected_nets": [],
+    "clearance_violations": [],
+    "drill_spacing_violations": [],
+    "screw_keepout_violations": [],
+    "full_board_connectivity_pass": true,
+    "geometric_clearance_pass": true
+  },
+  "kicad": {
+    "converter": "0.0.284",
+    "version": "10.0.8",
+    "zones_refilled": true,
+    "unconnected": 0,
+    "drc": {
+      "warning": 417
+    }
+  },
+  "cam_checks_pass": true,
+  "plotted_unassigned": {
+    "top": 36,
+    "inner1": 0,
+    "inner2": 0,
+    "bottom": 2
+  },
+  "via_plots": {
+    "design_pad_min_mm": 0.45,
+    "circular_plated_drill_mm": 0.3,
+    "via_count": 228,
+    "matched_drills": 228,
+    "complete_nominal_rings_by_layer": {
+      "top": 228,
+      "inner1": 228,
+      "inner2": 228,
+      "bottom": 228
+    },
+    "errors": []
+  },
+  "fitted_bodies": {
+    "assembly_sha256": "db7033a0060cedc23de812e7484e70ffb724ecd7d57dee91601dc3c94e0930ef",
+    "method": "Pairwise distance between translated per-material 3D bounding boxes from the exact delivered GLB. Each value is a lower bound for nominal model separation. This does not include manufacturing tolerances.",
+    "fitted_components": 96,
+    "pairs_screened": 4560,
+    "unresolved_pairs": [],
+    "smallest_gaps_mm": [
+      [
+        "C_REF",
+        "L_BUCK",
+        0.448151
+      ],
+      [
+        "C_ESD",
+        "D_DATA",
+        0.537724
+      ],
+      [
+        "U_FLASH",
+        "U_IA",
+        0.541357
+      ],
+      [
+        "C_FLASH",
+        "U_FLASH",
+        0.564978
+      ],
+      [
+        "BZ1",
+        "R_PD",
+        0.569082
+      ],
+      [
+        "BZ1",
+        "R_PG",
+        0.569082
+      ],
+      [
+        "R_SHUNT_A",
+        "U_IA",
+        0.574015
+      ],
+      [
+        "D_PD",
+        "D_TVS",
+        0.579987
+      ]
+    ],
+    "builder_warning_pairs_mm": [
+      [
+        "R_SHUNT_A",
+        "C_IADC_B",
+        7.626186
+      ],
+      [
+        "C_TEMP",
+        "D_PWR",
+        2.512272
+      ]
+    ]
+  },
+  "critical_routing": "critical-routing.json",
+  "fabrication_ready": false,
+  "usb_reference_evidence": "plotted-usb-reference.json"
+}

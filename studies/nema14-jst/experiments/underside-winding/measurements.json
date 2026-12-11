@@ -1,0 +1,175 @@
+{
+  "control_commit": "bce6a2ac1dad2ae109b568681a92699c61eb5ff1",
+  "control_board_sha256": "b23a453b7d401230e402ac27de1f2e9b16f5f68f94bbbf161e626811feda4a6d",
+  "kicad": "10.0.8",
+  "exporter": "0.0.284",
+  "drc": {
+    "draft": {
+      "open_joins": 13,
+      "open_by_net": {
+        "V3V3": 1,
+        "V1V1": 1,
+        "ENABLE_N": 1,
+        "MCU_DM": 1,
+        "MCU_DP": 1,
+        "QSPI_SD0": 1,
+        "TEMP_SCL": 1,
+        "I_A_ADC": 1,
+        "BUZZER_PWM": 1,
+        "LED_B": 1,
+        "BUCK_SW": 1,
+        "B_DRV_PLUS": 2
+      },
+      "other_error_counts": {},
+      "warnings": 524
+    },
+    "trial": {
+      "open_joins": 14,
+      "open_by_net": {
+        "V3V3": 1,
+        "BUCK_SW": 1,
+        "ENABLE_N": 1,
+        "B_DRV_PLUS": 1,
+        "QSPI_SD0": 1,
+        "B_PLUS": 2,
+        "V1V1": 1,
+        "TEMP_SCL": 1,
+        "I_A_ADC": 1,
+        "LED_B": 1,
+        "BUZZER_PWM": 1,
+        "MCU_DM": 1,
+        "MCU_DP": 1
+      },
+      "other_error_counts": {},
+      "warnings": 527
+    },
+    "winding_cut": {
+      "open_joins": 15,
+      "open_by_net": {
+        "V3V3": 1,
+        "BUCK_SW": 1,
+        "ENABLE_N": 1,
+        "B_DRV_PLUS": 2,
+        "QSPI_SD0": 1,
+        "B_PLUS": 2,
+        "V1V1": 1,
+        "TEMP_SCL": 1,
+        "I_A_ADC": 1,
+        "LED_B": 1,
+        "BUZZER_PWM": 1,
+        "MCU_DM": 1,
+        "MCU_DP": 1
+      },
+      "other_error_counts": {},
+      "warnings": 528
+    },
+    "supply_cut": {
+      "open_joins": 15,
+      "open_by_net": {
+        "V3V3": 2,
+        "BUCK_SW": 1,
+        "ENABLE_N": 1,
+        "B_DRV_PLUS": 1,
+        "QSPI_SD0": 1,
+        "B_PLUS": 2,
+        "V1V1": 1,
+        "TEMP_SCL": 1,
+        "I_A_ADC": 1,
+        "LED_B": 1,
+        "BUZZER_PWM": 1,
+        "MCU_DM": 1,
+        "MCU_DP": 1
+      },
+      "other_error_counts": {},
+      "warnings": 527
+    }
+  },
+  "added_length_mm": {
+    "winding": 0.674494,
+    "ground": 2.10265,
+    "gate": 0.78874,
+    "rail": 10.357357
+  },
+  "ground_via_count_change": 0,
+  "inner1_ground": {
+    "before_mm2": 685.539103,
+    "after_mm2": 676.814206,
+    "net_reduction_mm2": 8.724897,
+    "connected_polygons_before": 1,
+    "connected_polygons_after": 1,
+    "top_kicad_usb_segments": 19,
+    "fully_supported_segments_before": 11,
+    "fully_supported_segments_after": 11,
+    "existing_top_usb_ground_coverage_lost_mm2": 0.0
+  },
+  "supplier_footprint": {
+    "native": "pair-270.json",
+    "max_mm": 9.999999999177334e-07,
+    "pad_center_delta_mm": {
+      "R_SHUNT_B.2": 2.7755575615628914e-17,
+      "R_SHUNT_B.1": 0.0,
+      "R_BUZZER_GATE.2": 9.999999999177334e-07,
+      "R_BUZZER_GATE.1": 9.999999999177334e-07
+    }
+  },
+  "case": {
+    "components": {
+      "R_SHUNT_B": {
+        "fixture_gap_mm": 2.5249870711183213,
+        "nearest_component": "R_BUZZER_GATE",
+        "nearest_bound_gap_mm": 1.20001070000007,
+        "fixture_overlap_mm3": 0
+      },
+      "R_BUZZER_GATE": {
+        "fixture_gap_mm": 2.8006447711181632,
+        "nearest_component": "R_BUZZER_PD",
+        "nearest_bound_gap_mm": 0.7693677000000712,
+        "fixture_overlap_mm3": 0
+      }
+    },
+    "closed_case_motion_rows": 37,
+    "mode": "Conservative full supplier bounding boxes for both relocated parts; identical-source cached JST housing and tool sweeps."
+  },
+  "alternative_pair": {
+    "shunt_center_mm": [
+      4.005000000000011,
+      -7.975000000000012
+    ],
+    "amplifier_center_mm": [
+      7.699094999999932,
+      -3.2550030000000376
+    ],
+    "positive_L1_mm": 6.162128,
+    "negative_L1_mm": 4.812118,
+    "driver_lead_mm": 2.725811,
+    "drc": {
+      "open_joins": 21,
+      "open_by_net": {
+        "V3V3": 3,
+        "GND": 3,
+        "BUCK_SW": 1,
+        "ENABLE_N": 1,
+        "B_DRV_PLUS": 1,
+        "QSPI_SD0": 1,
+        "I_B_RAW": 1,
+        "V1V1": 1,
+        "B_PLUS": 3,
+        "TEMP_SCL": 1,
+        "I_A_ADC": 1,
+        "LED_B": 1,
+        "BUZZER_PWM": 1,
+        "MCU_DM": 1,
+        "MCU_DP": 1
+      },
+      "other_error_counts": {
+        "clearance": 4,
+        "tracks_crossing": 1,
+        "shorting_items": 11,
+        "hole_clearance": 1,
+        "solder_mask_bridge": 20
+      },
+      "warnings": 522
+    }
+  },
+  "scope": "The replay uses the KiCad export. Native supplier footprints, case motion and refilled copper were checked separately. The default board, registry preview and fabrication artwork retain the control geometry."
+}

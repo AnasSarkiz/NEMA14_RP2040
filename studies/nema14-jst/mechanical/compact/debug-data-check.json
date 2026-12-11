@@ -1,0 +1,160 @@
+{
+  "parent_commit": "932601ff2b735b63a483e408ac912805f3bb5c1c",
+  "board_sha256": "b79e609fef98c3bcba2692a395ae6a75e2a203987829a7639a45fd7e592733df",
+  "assembly_glb_sha256": "0d961f5d0de23df026f14a9439c15c0548cbcc0825eb17438bcf587a50051fcd",
+  "measured_copper_and_plotted_probe": {
+    "probe_xy": [
+      -7.420000000000039,
+      -2.1400000000000663
+    ],
+    "land_diameter_mm": 1.1,
+    "land_area_mm2": 0.9503079248461508,
+    "exposed_copper_fraction": 1.000000000000001,
+    "paste_on_land_mm2": 0.0,
+    "nearest_plotted_ink_to_contact_mm": 0.5021856359725801,
+    "plotted_legend_coverage": 0.9999999539368645,
+    "plotted_legend_to_mask_opening_mm": 0.5021905968913543,
+    "legend_center": [
+      -8.66,
+      -0.92
+    ],
+    "nearest_separate_copper_mm_net_id": {
+      "compact_routed_via_194": [
+        0.15721295000000035,
+        "None",
+        "pcb_smtpad_357"
+      ],
+      "compact_routed_via_195": [
+        0.17998393228020249,
+        "GND",
+        "compact_ground_0"
+      ],
+      "compact_routed_trace_74": [
+        0.1538827686044865,
+        "V1V1",
+        "pcb_smtpad_75"
+      ],
+      "compact_routed_trace_255": [
+        0.16586518414772944,
+        "QSPI_SD1",
+        "compact_routed_via_3"
+      ],
+      "compact_routed_trace_432": [
+        0.20727804779331693,
+        "SWCLK",
+        "pcb_smtpad_74"
+      ],
+      "compact_routed_trace_433": [
+        0.17526777753755698,
+        "V3V3",
+        "compact_routed_via_117"
+      ],
+      "compact_routed_trace_434": [
+        0.5348674826380704,
+        "LED_G",
+        "compact_routed_via_158"
+      ]
+    },
+    "ground_area_loss_mm2": 3.966646786574674,
+    "ground_region_single": true,
+    "existing_usb_flash_crystal_projection_lost_mm2": 0.0,
+    "old_clock_copper_without_reference_mm2": 0.09546987276288774,
+    "new_clock_copper_without_reference_mm2": 0.09154790978552521,
+    "clock_copper_over_new_cut_mm2": 0.0018209636820554639
+  },
+  "source_placement": {
+    "probe": [
+      -7.420000000000039,
+      -2.1400000000000663
+    ],
+    "label": {
+      "center": [
+        -8.66,
+        -0.92
+      ],
+      "nearest_plot_mm": 0.5021908811235898,
+      "mark_to_probe_mm": 0.5021908811235898
+    },
+    "bottom_ink_gap": 1.1521790000000394,
+    "other_mask_gap": 2.7003221282022705,
+    "nearest_fitted_body_xy_mm": [
+      2.916773286320659,
+      "R_RUN"
+    ]
+  },
+  "through_vias": [
+    [
+      -2.64641355,
+      2.1776380000000004
+    ],
+    [
+      -6.399870236469231,
+      -2.195138101220565
+    ]
+  ],
+  "via_land_and_drill_mm": [
+    0.6,
+    0.3
+  ],
+  "data_track_lengths_mm": {
+    "top": 0.7859966,
+    "inner1": 6.197388847600265,
+    "bottom": 1.0640130283728164
+  },
+  "clock_mm": 3.0188473562333913,
+  "clock_width_mm": 0.16,
+  "rail_mm": 10.818913590072725,
+  "rail_width_mm": 0.3,
+  "complete_nets": 58,
+  "total_nets": 70,
+  "open_nets": 12,
+  "missing_joins": 16,
+  "native_shorts": 0,
+  "minimum_spacing_mm": 0.15,
+  "native_and_plotted_clearance_violations": 0,
+  "trace_records": 450,
+  "via_count": 196,
+  "plated_drill_positions": 204,
+  "nonplated_drills": 6,
+  "matched_kicad_lands": 374,
+  "assigned_contacts": 336,
+  "wago_references": 106,
+  "fitted": 96,
+  "closed_case_motion_tests": 37,
+  "locality_passes": 39,
+  "locality_total": 59,
+  "changed_plots": [
+    "B_Cu.gbr",
+    "B_Mask.gbr",
+    "B_SilkScreen.gbr",
+    "F_Cu.gbr",
+    "In1_Cu.gbr",
+    "In2_Cu.gbr",
+    "drill-L1-L4.drl"
+  ],
+  "refilled_kicad_10_0_8": {
+    "kicad_version": "10.0.8",
+    "reported_shorting_items": 0,
+    "unconnected_items": 16,
+    "findings": {
+      "error": {},
+      "warning": {
+        "lib_footprint_issues": 124,
+        "silk_edge_clearance": 23,
+        "silk_over_copper": 199,
+        "silk_overlap": 199,
+        "via_dangling": 2
+      }
+    },
+    "keepout_examples": [],
+    "edge_rule_example": null
+  },
+  "diagnostics": {
+    "remove_each_barrel": "Removing either barrel independently returns precisely the parent\u2019s 17 missing joins; no previously joined net changes.",
+    "copper_bridge_shorted_nets": [
+      "SWCLK",
+      "SWDIO"
+    ]
+  },
+  "fabrication_ready": false
+}

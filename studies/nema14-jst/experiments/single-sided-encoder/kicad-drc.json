@@ -1,0 +1,4055 @@
+{
+    "$schema": "https://schemas.kicad.org/drc.v1.json",
+    "coordinate_units": "mm",
+    "date": "2026-12-08T02:28:50",
+    "ignored_checks": [
+        {
+            "description": "Footprint has no courtyard defined",
+            "key": "missing_courtyard"
+        },
+        {
+            "description": "Track endpoint not centered on via",
+            "key": "track_not_centered_on_via"
+        },
+        {
+            "description": "Tuning profile track geometries",
+            "key": "tuning_profile_track_geometries"
+        },
+        {
+            "description": "Footprint doesn't match symbol's footprint filters",
+            "key": "footprint_filters_mismatch"
+        },
+        {
+            "description": "Footprint component type doesn't match footprint pads",
+            "key": "footprint_type_mismatch"
+        }
+    ],
+    "included_severities": [
+        "error",
+        "warning"
+    ],
+    "kicad_version": "10.0.8",
+    "schematic_parity": [],
+    "source": "compact.kicad_pcb",
+    "unconnected_items": [
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Pad 2 [GND] of R_CC2 on F.Cu",
+                    "pos": {
+                        "x": 84.98,
+                        "y": 107.012184
+                    },
+                    "uuid": "37411214-23d6-1f54-106b-2c9402ffc62c"
+                },
+                {
+                    "description": "Track [GND] on F.Cu, length 1.1518 mm",
+                    "pos": {
+                        "x": 85.192499,
+                        "y": 109.091094
+                    },
+                    "uuid": "68804aa8-5515-57e8-41aa-65282e3f7268"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Via [GND] on F.Cu - B.Cu",
+                    "pos": {
+                        "x": 92.415,
+                        "y": 107.255
+                    },
+                    "uuid": "095ef880-4420-415f-6e60-84c220e14ae3"
+                },
+                {
+                    "description": "Pad 2 [GND] of R_STATUS_PD_G on F.Cu",
+                    "pos": {
+                        "x": 93.65,
+                        "y": 109.697184
+                    },
+                    "uuid": "0ec3d63c-04a7-1c84-1812-0f442b7d0204"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Pad 3 [GND] of Q_BUZZER on F.Cu",
+                    "pos": {
+                        "x": 94.660012,
+                        "y": 93.725185
+                    },
+                    "uuid": "7f52152e-15f5-6af2-54c3-14ee40846b32"
+                },
+                {
+                    "description": "Pad 2 [GND] of C_XIN on F.Cu",
+                    "pos": {
+                        "x": 93.769884,
+                        "y": 92.8
+                    },
+                    "uuid": "05020762-0e68-eb5e-21d3-de1e353ed0de"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Pad 3 [GND] of Q_BUZZER on F.Cu",
+                    "pos": {
+                        "x": 94.660012,
+                        "y": 93.725185
+                    },
+                    "uuid": "7f52152e-15f5-6af2-54c3-14ee40846b32"
+                },
+                {
+                    "description": "Pad 2 [GND] of C_DV23 on F.Cu",
+                    "pos": {
+                        "x": 93.769884,
+                        "y": 95.09
+                    },
+                    "uuid": "20bb6560-3426-5820-4791-4ae05afc3da0"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Track [GND] on F.Cu, length 1.1526 mm",
+                    "pos": {
+                        "x": 95.900012,
+                        "y": 112.595185
+                    },
+                    "uuid": "4c87040c-2969-3b14-60a6-85cc1549b954"
+                },
+                {
+                    "description": "Pad 2 [GND] of R_PD_CFG on F.Cu",
+                    "pos": {
+                        "x": 96.147816,
+                        "y": 113.96
+                    },
+                    "uuid": "5b153460-0121-cf3f-58d1-95e24d3b04fd"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Track [GND] on F.Cu, length 0.7734 mm",
+                    "pos": {
+                        "x": 97.650116,
+                        "y": 112.59
+                    },
+                    "uuid": "4f7ed2a0-06ba-bac1-5cf4-48224cd22a7d"
+                },
+                {
+                    "description": "Pad 3 [GND] of Q_STATUS_R on F.Cu",
+                    "pos": {
+                        "x": 99.170012,
+                        "y": 112.595185
+                    },
+                    "uuid": "39e90d40-67ce-ee9f-0986-ea7e54c119a3"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Via [GND] on F.Cu - B.Cu",
+                    "pos": {
+                        "x": 98.96,
+                        "y": 108.52
+                    },
+                    "uuid": "6a693be0-7214-1a61-4e91-70a22b0ec6e3"
+                },
+                {
+                    "description": "Pad 2 [GND] of R_SB on F.Cu",
+                    "pos": {
+                        "x": 100.066636,
+                        "y": 109.28
+                    },
+                    "uuid": "26ee22e0-7ea1-9f3f-2431-615e363edc83"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Pad 29 [GND] of U_DRV on F.Cu",
+                    "pos": {
+                        "x": 105.484873,
+                        "y": 110.784873
+                    },
+                    "uuid": "3d3558a0-54d1-bb01-1927-315e78dfe243"
+                },
+                {
+                    "description": "Pad 18 [GND] of U_DRV on F.Cu",
+                    "pos": {
+                        "x": 107.984995,
+                        "y": 110.784873
+                    },
+                    "uuid": "32d92900-0971-2a9f-45bb-7e3e7dfa2e23"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Pad 29 [GND] of U_DRV on F.Cu",
+                    "pos": {
+                        "x": 105.484873,
+                        "y": 110.784873
+                    },
+                    "uuid": "3d3558a0-54d1-bb01-1927-315e78dfe243"
+                },
+                {
+                    "description": "Pad 3 [GND] of U_DRV on F.Cu",
+                    "pos": {
+                        "x": 102.985005,
+                        "y": 110.284493
+                    },
+                    "uuid": "66e50b40-1ecd-667f-294a-3e427161e303"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Pad 13 [GND] of U_DRV on F.Cu",
+                    "pos": {
+                        "x": 106.485633,
+                        "y": 113.284995
+                    },
+                    "uuid": "0788cb3c-4cab-d7fc-6e31-1b44290e0e84"
+                },
+                {
+                    "description": "Pad 29 [GND] of U_DRV on F.Cu",
+                    "pos": {
+                        "x": 105.484873,
+                        "y": 110.784873
+                    },
+                    "uuid": "3d3558a0-54d1-bb01-1927-315e78dfe243"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Via [GND] on F.Cu - B.Cu",
+                    "pos": {
+                        "x": 107.485,
+                        "y": 105.55
+                    },
+                    "uuid": "6f5b0c40-21db-d261-2ba3-677e7922a15d"
+                },
+                {
+                    "description": "Pad 2 [GND] of R_SA on F.Cu",
+                    "pos": {
+                        "x": 108.89,
+                        "y": 105.411636
+                    },
+                    "uuid": "792a40c0-2735-f601-2abe-54be7cb29f7d"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Via [GND] on F.Cu - B.Cu",
+                    "pos": {
+                        "x": 108.42,
+                        "y": 114.02
+                    },
+                    "uuid": "5a5be860-7dde-921f-5e9e-c4223b1c1a63"
+                },
+                {
+                    "description": "Pad 13 [GND] of U_DRV on F.Cu",
+                    "pos": {
+                        "x": 106.485633,
+                        "y": 113.284995
+                    },
+                    "uuid": "0788cb3c-4cab-d7fc-6e31-1b44290e0e84"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Pad 8 [PD_VBUS] of U_PD on F.Cu",
+                    "pos": {
+                        "x": 87.355063,
+                        "y": 91.259879
+                    },
+                    "uuid": "7d43e120-22d3-a33f-379c-9aa26df3277d"
+                },
+                {
+                    "description": "Pad 2 [PD_VBUS] of D_PD on F.Cu",
+                    "pos": {
+                        "x": 88.710022,
+                        "y": 99.374987
+                    },
+                    "uuid": "524c2dc0-5bbf-8781-09cb-3cc248290dfd"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Pad 15 [PD_VBUS] of J_PD on F.Cu",
+                    "pos": {
+                        "x": 92.84984,
+                        "y": 91.358577
+                    },
+                    "uuid": "3757ef80-1bab-fc3f-6eaf-e7fe3e4c2c43"
+                },
+                {
+                    "description": "Pad 8 [PD_VBUS] of U_PD on F.Cu",
+                    "pos": {
+                        "x": 87.355063,
+                        "y": 91.259879
+                    },
+                    "uuid": "7d43e120-22d3-a33f-379c-9aa26df3277d"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Pad 1 [PD_VBUS] of R_PD on F.Cu",
+                    "pos": {
+                        "x": 94.05,
+                        "y": 113.828364
+                    },
+                    "uuid": "1ea2e820-3351-629f-7aba-52a228c607e3"
+                },
+                {
+                    "description": "Pad 1 [PD_VBUS] of R_VM_H on F.Cu",
+                    "pos": {
+                        "x": 93.807184,
+                        "y": 115.02
+                    },
+                    "uuid": "4bc83c60-5a44-5e7f-0050-f95e59a26bc3"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Pad 1 [PD_VBUS] of R_PD on F.Cu",
+                    "pos": {
+                        "x": 94.05,
+                        "y": 113.828364
+                    },
+                    "uuid": "1ea2e820-3351-629f-7aba-52a228c607e3"
+                },
+                {
+                    "description": "Pad 2 [PD_VBUS] of C_VCP on F.Cu",
+                    "pos": {
+                        "x": 103.730116,
+                        "y": 115.015
+                    },
+                    "uuid": "657927e2-520e-3522-3ea3-42622b384fa2"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Pad 1 [PD_VBUS] of R_PD on F.Cu",
+                    "pos": {
+                        "x": 94.05,
+                        "y": 113.828364
+                    },
+                    "uuid": "1ea2e820-3351-629f-7aba-52a228c607e3"
+                },
+                {
+                    "description": "Pad 2 [PD_VBUS] of D_PD on F.Cu",
+                    "pos": {
+                        "x": 88.710022,
+                        "y": 99.374987
+                    },
+                    "uuid": "524c2dc0-5bbf-8781-09cb-3cc248290dfd"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Pad 16 [PD_VBUS] of J_PD on F.Cu",
+                    "pos": {
+                        "x": 97.649957,
+                        "y": 91.358412
+                    },
+                    "uuid": "35b01b60-6b11-5941-0bd2-cde2536bbd7d"
+                },
+                {
+                    "description": "Pad 15 [PD_VBUS] of J_PD on F.Cu",
+                    "pos": {
+                        "x": 92.84984,
+                        "y": 91.358577
+                    },
+                    "uuid": "3757ef80-1bab-fc3f-6eaf-e7fe3e4c2c43"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Pad 28 [PD_VBUS] of U_DRV on F.Cu",
+                    "pos": {
+                        "x": 103.983733,
+                        "y": 108.285005
+                    },
+                    "uuid": "369b18ea-7bbe-25aa-3f1e-cd9606043f2a"
+                },
+                {
+                    "description": "Pad 2 [PD_VBUS] of C_VCP on F.Cu",
+                    "pos": {
+                        "x": 103.730116,
+                        "y": 115.015
+                    },
+                    "uuid": "657927e2-520e-3522-3ea3-42622b384fa2"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Pad 22 [PD_VBUS] of U_DRV on F.Cu",
+                    "pos": {
+                        "x": 106.986013,
+                        "y": 108.285005
+                    },
+                    "uuid": "62528740-0313-fbe1-5c2a-8f7e4496e523"
+                },
+                {
+                    "description": "Pad 1 [PD_VBUS] of C_VM on F.Cu",
+                    "pos": {
+                        "x": 107.67,
+                        "y": 107.070116
+                    },
+                    "uuid": "268ef0a0-3364-7481-72a8-265e18b4c13d"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Pad 22 [PD_VBUS] of U_DRV on F.Cu",
+                    "pos": {
+                        "x": 106.986013,
+                        "y": 108.285005
+                    },
+                    "uuid": "62528740-0313-fbe1-5c2a-8f7e4496e523"
+                },
+                {
+                    "description": "Pad 28 [PD_VBUS] of U_DRV on F.Cu",
+                    "pos": {
+                        "x": 103.983733,
+                        "y": 108.285005
+                    },
+                    "uuid": "369b18ea-7bbe-25aa-3f1e-cd9606043f2a"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Pad 2 [PD_VBUS] of D_TVS on F.Cu",
+                    "pos": {
+                        "x": 108.425,
+                        "y": 103.844984
+                    },
+                    "uuid": "175f51ce-0af6-cfee-0171-b1f20dda33d2"
+                },
+                {
+                    "description": "Pad 1 [PD_VBUS] of C_VM on F.Cu",
+                    "pos": {
+                        "x": 107.67,
+                        "y": 107.070116
+                    },
+                    "uuid": "268ef0a0-3364-7481-72a8-265e18b4c13d"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Pad 2 [PD_VBUS] of D_TVS on F.Cu",
+                    "pos": {
+                        "x": 108.425,
+                        "y": 103.844984
+                    },
+                    "uuid": "175f51ce-0af6-cfee-0171-b1f20dda33d2"
+                },
+                {
+                    "description": "Pad 1 [PD_VBUS] of C_BULK on F.Cu",
+                    "pos": {
+                        "x": 112.645012,
+                        "y": 98.680072
+                    },
+                    "uuid": "56aa88ce-4a42-06ee-3dd9-850e3171032e"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Pad 5 [V3V3] of U_TEMP on F.Cu",
+                    "pos": {
+                        "x": 86.504986,
+                        "y": 112.699952
+                    },
+                    "uuid": "71833140-5a14-52df-25ab-d6fe0ebca4e3"
+                },
+                {
+                    "description": "Pad 1 [V3V3] of R_REF_H on F.Cu",
+                    "pos": {
+                        "x": 85.181636,
+                        "y": 110.44
+                    },
+                    "uuid": "708eddf4-5d23-eb34-49b8-f874364e05b4"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Pad 1 [V3V3] of C_IB on F.Cu",
+                    "pos": {
+                        "x": 89.58,
+                        "y": 103.154884
+                    },
+                    "uuid": "38d04360-6d3c-577f-1348-f25e46aa72c3"
+                },
+                {
+                    "description": "Track [V3V3] on F.Cu, length 0.4508 mm",
+                    "pos": {
+                        "x": 87.87,
+                        "y": 102.575
+                    },
+                    "uuid": "08418a80-3e43-189f-7b38-444234b3a123"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Pad 1 [V3V3] of R_ENABLE on F.Cu",
+                    "pos": {
+                        "x": 89.592184,
+                        "y": 105.04
+                    },
+                    "uuid": "174f50a0-7142-b5c1-34c9-e51e25298003"
+                },
+                {
+                    "description": "Pad 1 [V3V3] of C_IB on F.Cu",
+                    "pos": {
+                        "x": 89.58,
+                        "y": 103.154884
+                    },
+                    "uuid": "38d04360-6d3c-577f-1348-f25e46aa72c3"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Track [V3V3] on F.Cu, length 1.3393 mm",
+                    "pos": {
+                        "x": 90.4,
+                        "y": 113.225
+                    },
+                    "uuid": "4d8915c0-5d25-8741-07d4-24424d7d3ebd"
+                },
+                {
+                    "description": "Track [V3V3] on B.Cu, length 4.2893 mm",
+                    "pos": {
+                        "x": 95.0,
+                        "y": 109.55
+                    },
+                    "uuid": "57bffd60-6d81-0fdf-7cbd-dda266fccb23"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Pad 7 [V3V3] of U_IA on F.Cu",
+                    "pos": {
+                        "x": 92.950134,
+                        "y": 98.252904
+                    },
+                    "uuid": "18006812-2d22-a4ae-7245-b16e489741d2"
+                },
+                {
+                    "description": "Pad 5 [V3V3] of U_IA on F.Cu",
+                    "pos": {
+                        "x": 94.250106,
+                        "y": 98.252904
+                    },
+                    "uuid": "04a03120-4377-73a1-7470-e79e2c5942dd"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Pad 5 [V3V3] of U_IA on F.Cu",
+                    "pos": {
+                        "x": 94.250106,
+                        "y": 98.252904
+                    },
+                    "uuid": "04a03120-4377-73a1-7470-e79e2c5942dd"
+                },
+                {
+                    "description": "Track [V3V3] on F.Cu, length 0.8652 mm",
+                    "pos": {
+                        "x": 94.610116,
+                        "y": 96.15
+                    },
+                    "uuid": "505c8b82-63c7-7e42-7732-710275629c3e"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Pad 1 [V3V3] of C_IO22 on F.Cu",
+                    "pos": {
+                        "x": 94.610116,
+                        "y": 96.15
+                    },
+                    "uuid": "00673efa-6100-bd06-3d97-46fa23d0b506"
+                },
+                {
+                    "description": "Pad 1 [V3V3] of C_IO10 on F.Cu",
+                    "pos": {
+                        "x": 92.470116,
+                        "y": 93.86
+                    },
+                    "uuid": "05fec050-1969-b310-2cd4-a5d0403f9890"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Pad 1 [V3V3] of C_IA on F.Cu",
+                    "pos": {
+                        "x": 95.56,
+                        "y": 100.989884
+                    },
+                    "uuid": "118dbd40-4865-a7e1-5da6-f2fe03b38ddd"
+                },
+                {
+                    "description": "Pad 33 [V3V3] of U_MCU on F.Cu",
+                    "pos": {
+                        "x": 98.230129,
+                        "y": 99.799936
+                    },
+                    "uuid": "4e950848-411b-7c08-33a1-efc826286388"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Pad 1 [V3V3] of C_IA on F.Cu",
+                    "pos": {
+                        "x": 95.56,
+                        "y": 100.989884
+                    },
+                    "uuid": "118dbd40-4865-a7e1-5da6-f2fe03b38ddd"
+                },
+                {
+                    "description": "Pad 5 [V3V3] of U_IA on F.Cu",
+                    "pos": {
+                        "x": 94.250106,
+                        "y": 98.252904
+                    },
+                    "uuid": "04a03120-4377-73a1-7470-e79e2c5942dd"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Pad 33 [V3V3] of U_MCU on F.Cu",
+                    "pos": {
+                        "x": 98.230129,
+                        "y": 99.799936
+                    },
+                    "uuid": "4e950848-411b-7c08-33a1-efc826286388"
+                },
+                {
+                    "description": "Pad 1 [V3V3] of C_IO33 on F.Cu",
+                    "pos": {
+                        "x": 99.63,
+                        "y": 100.989884
+                    },
+                    "uuid": "7e3b6b6e-205c-9892-410b-636e5d8ca092"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Pad 1 [V3V3] of U_BUCK on F.Cu",
+                    "pos": {
+                        "x": 99.625053,
+                        "y": 107.784896
+                    },
+                    "uuid": "2e136dac-47dc-d174-4232-ef6c33bd4fb4"
+                },
+                {
+                    "description": "Track [V3V3] on B.Cu, length 1.6517 mm",
+                    "pos": {
+                        "x": 98.35,
+                        "y": 106.325
+                    },
+                    "uuid": "2d0c3f66-7554-fe1a-17b6-3b9a45e886e6"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Pad 1 [V3V3] of C_IO33 on F.Cu",
+                    "pos": {
+                        "x": 99.63,
+                        "y": 100.989884
+                    },
+                    "uuid": "7e3b6b6e-205c-9892-410b-636e5d8ca092"
+                },
+                {
+                    "description": "Track [V3V3] on B.Cu, length 1.2700 mm",
+                    "pos": {
+                        "x": 101.905,
+                        "y": 102.7051
+                    },
+                    "uuid": "333ac4f2-77ea-3e0e-230f-410e31cbbbf2"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Pad 1 [V3V3] of U_MCU on F.Cu",
+                    "pos": {
+                        "x": 101.830071,
+                        "y": 92.950064
+                    },
+                    "uuid": "286bf560-7083-9a21-4764-c11e00b2e3a3"
+                },
+                {
+                    "description": "Pad 1 [V3V3] of C_IO49 on F.Cu",
+                    "pos": {
+                        "x": 103.87,
+                        "y": 94.780116
+                    },
+                    "uuid": "0229e6e0-57c9-7e41-4e43-1c9e0bb04883"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Pad 1 [V3V3] of U_MCU on F.Cu",
+                    "pos": {
+                        "x": 101.830071,
+                        "y": 92.950064
+                    },
+                    "uuid": "286bf560-7083-9a21-4764-c11e00b2e3a3"
+                },
+                {
+                    "description": "Pad 10 [V3V3] of U_MCU on F.Cu",
+                    "pos": {
+                        "x": 98.230129,
+                        "y": 92.950064
+                    },
+                    "uuid": "1c154440-4232-bfe1-5f85-3bfe013d37dd"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Pad 1 [V3V3] of U_ENCODER on B.Cu",
+                    "pos": {
+                        "x": 101.905,
+                        "y": 102.7051
+                    },
+                    "uuid": "57bc6ccc-13f4-0574-7fa4-77b414ab160c"
+                },
+                {
+                    "description": "Pad 1 [V3V3] of C_IO42 on F.Cu",
+                    "pos": {
+                        "x": 101.860116,
+                        "y": 102.975
+                    },
+                    "uuid": "555abee0-763c-c53f-41d4-495e0d6bcd7d"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Track [V3V3] on F.Cu, length 0.9554 mm",
+                    "pos": {
+                        "x": 103.396,
+                        "y": 99.178
+                    },
+                    "uuid": "6e5e8800-0791-b720-7d81-f6400c8dcaa0"
+                },
+                {
+                    "description": "Pad 48 [V3V3] of U_MCU on F.Cu",
+                    "pos": {
+                        "x": 102.655063,
+                        "y": 96.974948
+                    },
+                    "uuid": "3401da20-6db6-21bf-0f6e-1d9e4ed9e683"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Pad 1 [V3V3] of C_IO49 on F.Cu",
+                    "pos": {
+                        "x": 103.87,
+                        "y": 94.780116
+                    },
+                    "uuid": "0229e6e0-57c9-7e41-4e43-1c9e0bb04883"
+                },
+                {
+                    "description": "Track [V3V3] on F.Cu, length 0.2801 mm",
+                    "pos": {
+                        "x": 102.847566,
+                        "y": 96.634898
+                    },
+                    "uuid": "22fb5c8a-739e-200a-3bbf-1c7614e3a70a"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Pad 1 [V3V3] of R_PWR_LED on F.Cu",
+                    "pos": {
+                        "x": 104.57,
+                        "y": 88.307816
+                    },
+                    "uuid": "5bb38b00-4a59-0fdf-0f9a-5542698dba63"
+                },
+                {
+                    "description": "Pad 1 [V3V3] of U_MCU on F.Cu",
+                    "pos": {
+                        "x": 101.830071,
+                        "y": 92.950064
+                    },
+                    "uuid": "286bf560-7083-9a21-4764-c11e00b2e3a3"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Pad 1 [V3V3] of R_PG on F.Cu",
+                    "pos": {
+                        "x": 104.901636,
+                        "y": 114.86
+                    },
+                    "uuid": "7f042d00-2d0f-e241-24e4-687e76d8b33d"
+                },
+                {
+                    "description": "Track [V3V3] on F.Cu, length 0.3004 mm",
+                    "pos": {
+                        "x": 105.885248,
+                        "y": 113.489995
+                    },
+                    "uuid": "7a78b876-3887-272a-1478-f93661791996"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Pad 1 [V3V3] of C_USB on F.Cu",
+                    "pos": {
+                        "x": 104.93,
+                        "y": 95.979884
+                    },
+                    "uuid": "0e16936c-2181-862c-34ec-78ec48576bac"
+                },
+                {
+                    "description": "Pad 1 [V3V3] of C_IO49 on F.Cu",
+                    "pos": {
+                        "x": 103.87,
+                        "y": 94.780116
+                    },
+                    "uuid": "0229e6e0-57c9-7e41-4e43-1c9e0bb04883"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Pad 12 [V3V3] of U_DRV on F.Cu",
+                    "pos": {
+                        "x": 105.985253,
+                        "y": 113.284995
+                    },
+                    "uuid": "79b78e92-3494-81d2-108e-8aee55b197ae"
+                },
+                {
+                    "description": "Track [V3V3] on F.Cu, length 1.3415 mm",
+                    "pos": {
+                        "x": 109.22,
+                        "y": 112.809884
+                    },
+                    "uuid": "1798816a-5fd4-9df6-28be-42aa4eaedcb6"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Track [V3V3] on In2.Cu, length 2.8636 mm",
+                    "pos": {
+                        "x": 105.0,
+                        "y": 107.35
+                    },
+                    "uuid": "20c2ba7c-7e61-7cfc-23ff-c084399f01fc"
+                },
+                {
+                    "description": "Track [V3V3] on F.Cu, length 1.3415 mm",
+                    "pos": {
+                        "x": 109.22,
+                        "y": 112.809884
+                    },
+                    "uuid": "1798816a-5fd4-9df6-28be-42aa4eaedcb6"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Pad 1 [V1V1] of C_DV23 on F.Cu",
+                    "pos": {
+                        "x": 94.610116,
+                        "y": 95.09
+                    },
+                    "uuid": "18d112c0-72c4-77e1-3348-22fe26ab4223"
+                },
+                {
+                    "description": "Pad 23 [V1V1] of U_MCU on F.Cu",
+                    "pos": {
+                        "x": 95.804937,
+                        "y": 96.974948
+                    },
+                    "uuid": "6a75736e-0b7a-cbb2-7e94-f52e08a4b60e"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Pad 23 [V1V1] of U_MCU on F.Cu",
+                    "pos": {
+                        "x": 95.804937,
+                        "y": 96.974948
+                    },
+                    "uuid": "6a75736e-0b7a-cbb2-7e94-f52e08a4b60e"
+                },
+                {
+                    "description": "Pad 50 [V1V1] of U_MCU on F.Cu",
+                    "pos": {
+                        "x": 102.655063,
+                        "y": 96.174848
+                    },
+                    "uuid": "3d3e6e60-6383-0641-0444-7ae25afa107d"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Pad 50 [V1V1] of U_MCU on F.Cu",
+                    "pos": {
+                        "x": 102.655063,
+                        "y": 96.174848
+                    },
+                    "uuid": "3d3e6e60-6383-0641-0444-7ae25afa107d"
+                },
+                {
+                    "description": "Pad 45 [V1V1] of U_MCU on F.Cu",
+                    "pos": {
+                        "x": 102.655063,
+                        "y": 98.174844
+                    },
+                    "uuid": "4143e940-06d3-bb81-4eeb-604268fcfafd"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Pad 1 [V1V1] of C_VREG_OUT on F.Cu",
+                    "pos": {
+                        "x": 102.81,
+                        "y": 100.989884
+                    },
+                    "uuid": "7d345440-48cb-d85f-1463-5c7e20051f63"
+                },
+                {
+                    "description": "Pad 45 [V1V1] of U_MCU on F.Cu",
+                    "pos": {
+                        "x": 102.655063,
+                        "y": 98.174844
+                    },
+                    "uuid": "4143e940-06d3-bb81-4eeb-604268fcfafd"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Pad 1 [V1V1] of C_DV50 on F.Cu",
+                    "pos": {
+                        "x": 104.93,
+                        "y": 94.960116
+                    },
+                    "uuid": "33cc0c60-7240-8e7f-184d-295e41a63bc3"
+                },
+                {
+                    "description": "Pad 50 [V1V1] of U_MCU on F.Cu",
+                    "pos": {
+                        "x": 102.655063,
+                        "y": 96.174848
+                    },
+                    "uuid": "3d3e6e60-6383-0641-0444-7ae25afa107d"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Pad 8 [STEP] of U_MCU on F.Cu",
+                    "pos": {
+                        "x": 99.029975,
+                        "y": 92.950064
+                    },
+                    "uuid": "4ea275d8-4128-e998-33af-5d582635d118"
+                },
+                {
+                    "description": "Pad 16 [STEP] of U_DRV on F.Cu",
+                    "pos": {
+                        "x": 107.984995,
+                        "y": 111.785633
+                    },
+                    "uuid": "282433f6-6d47-40b6-4d95-b28a0872a5ca"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Pad 9 [DIR] of U_MCU on F.Cu",
+                    "pos": {
+                        "x": 98.629925,
+                        "y": 92.950064
+                    },
+                    "uuid": "43f033ea-3676-a7aa-28fd-1b6a1b838f2a"
+                },
+                {
+                    "description": "Pad 19 [DIR] of U_DRV on F.Cu",
+                    "pos": {
+                        "x": 107.984995,
+                        "y": 110.284493
+                    },
+                    "uuid": "43b90d40-1b85-7e1f-7ac4-097e25fd6b23"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Pad 12 [SLEEP] of U_MCU on F.Cu",
+                    "pos": {
+                        "x": 97.430029,
+                        "y": 92.950064
+                    },
+                    "uuid": "52959720-4f22-64bf-0f25-9f626d6da383"
+                },
+                {
+                    "description": "Track [SLEEP] on F.Cu, length 1.7426 mm",
+                    "pos": {
+                        "x": 106.986013,
+                        "y": 113.284995
+                    },
+                    "uuid": "7eb5e4c0-087f-183f-6db7-b4421c117f3d"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Track [VM_SENSE] on B.Cu, length 2.8504 mm",
+                    "pos": {
+                        "x": 107.95,
+                        "y": 101.7
+                    },
+                    "uuid": "7601ea9a-2c5f-52e6-313f-6f9a7121cde6"
+                },
+                {
+                    "description": "Pad 40 [VM_SENSE] of U_MCU on F.Cu",
+                    "pos": {
+                        "x": 101.029971,
+                        "y": 99.799936
+                    },
+                    "uuid": "627d7a80-0435-765f-5a12-8dc247a56e1d"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Pad 46 [MCU_DM] of U_MCU on F.Cu",
+                    "pos": {
+                        "x": 102.655063,
+                        "y": 97.775048
+                    },
+                    "uuid": "227e02c0-6a95-a781-4d52-b3be053b0efd"
+                },
+                {
+                    "description": "Pad 1 [MCU_DM] of R_DM on F.Cu",
+                    "pos": {
+                        "x": 103.87,
+                        "y": 98.647816
+                    },
+                    "uuid": "1cd715d4-3042-0894-43ac-fb545717ee14"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Pad 47 [MCU_DP] of U_MCU on F.Cu",
+                    "pos": {
+                        "x": 102.655063,
+                        "y": 97.374998
+                    },
+                    "uuid": "5a63e9a0-03e4-1a81-622c-1ea23f8bdd3d"
+                },
+                {
+                    "description": "Pad 1 [MCU_DP] of R_DP on F.Cu",
+                    "pos": {
+                        "x": 103.87,
+                        "y": 96.697816
+                    },
+                    "uuid": "381cf420-03b4-783f-30b4-03a2651c7f83"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Pad 1 [XIN] of C_XIN on F.Cu",
+                    "pos": {
+                        "x": 94.610116,
+                        "y": 92.8
+                    },
+                    "uuid": "6cd4bfa0-12e1-5a7f-4712-0aa25efa903d"
+                },
+                {
+                    "description": "Pad 20 [XIN] of U_MCU on F.Cu",
+                    "pos": {
+                        "x": 95.804937,
+                        "y": 95.775052
+                    },
+                    "uuid": "21998ac0-69b1-2f81-4e37-2bbe061f86fd"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Pad 1 [XIN] of Y_MCU on F.Cu",
+                    "pos": {
+                        "x": 101.399926,
+                        "y": 91.410011
+                    },
+                    "uuid": "0c14d2e0-3c02-d1e1-7be5-895e33cde49d"
+                },
+                {
+                    "description": "Pad 1 [XIN] of C_XIN on F.Cu",
+                    "pos": {
+                        "x": 94.610116,
+                        "y": 92.8
+                    },
+                    "uuid": "6cd4bfa0-12e1-5a7f-4712-0aa25efa903d"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Pad 21 [XOUT] of U_MCU on F.Cu",
+                    "pos": {
+                        "x": 95.804937,
+                        "y": 96.174848
+                    },
+                    "uuid": "6afb0968-25d7-fca8-1f4b-1018646e1cd8"
+                },
+                {
+                    "description": "Pad 1 [XOUT] of R_XOUT on F.Cu",
+                    "pos": {
+                        "x": 101.122184,
+                        "y": 88.32
+                    },
+                    "uuid": "0d217824-0649-7a9c-19b4-6d5c2d1f601c"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Pad 1 [QSPI_SS] of U_FLASH on F.Cu",
+                    "pos": {
+                        "x": 96.860078,
+                        "y": 108.1032
+                    },
+                    "uuid": "36de2e60-69e3-4641-0aa4-bae25499d07d"
+                },
+                {
+                    "description": "Track [QSPI_SS] on B.Cu, length 13.1854 mm",
+                    "pos": {
+                        "x": 103.14,
+                        "y": 93.175
+                    },
+                    "uuid": "642795a0-1233-4ae1-3fc0-ffde6e4ab563"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Pad 6 [QSPI_SCLK] of U_FLASH on F.Cu",
+                    "pos": {
+                        "x": 97.86033,
+                        "y": 105.1568
+                    },
+                    "uuid": "60cd405e-09eb-3f82-74a3-bf6220a3c0be"
+                },
+                {
+                    "description": "Pad 52 [QSPI_SCLK] of U_MCU on F.Cu",
+                    "pos": {
+                        "x": 102.655063,
+                        "y": 95.375002
+                    },
+                    "uuid": "6e1ee33c-28fb-d67c-1c27-3644614a4304"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Pad 2 [QSPI_SD1] of U_FLASH on F.Cu",
+                    "pos": {
+                        "x": 97.360458,
+                        "y": 108.1032
+                    },
+                    "uuid": "40008304-5546-fd1c-1571-82c47fd5fd5c"
+                },
+                {
+                    "description": "Pad 55 [QSPI_SD1] of U_MCU on F.Cu",
+                    "pos": {
+                        "x": 102.655063,
+                        "y": 94.174852
+                    },
+                    "uuid": "7387a456-08cf-2476-61e9-5b6a335e24b6"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Pad 3 [QSPI_SD2] of U_FLASH on F.Cu",
+                    "pos": {
+                        "x": 97.86033,
+                        "y": 108.1032
+                    },
+                    "uuid": "6a5bda80-375c-215f-26eb-e2c27acc191d"
+                },
+                {
+                    "description": "Pad 54 [QSPI_SD2] of U_MCU on F.Cu",
+                    "pos": {
+                        "x": 102.655063,
+                        "y": 94.574902
+                    },
+                    "uuid": "685c9146-2cea-eeda-3dcd-91065779ef1a"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Pad 1 [DATA_VBUS] of R_USB_SENSE_H on F.Cu",
+                    "pos": {
+                        "x": 90.64,
+                        "y": 106.977816
+                    },
+                    "uuid": "15d24920-6fc5-ae41-3646-ec9e23ac7883"
+                },
+                {
+                    "description": "Pad 1 [DATA_VBUS] of C_ESD on F.Cu",
+                    "pos": {
+                        "x": 96.809884,
+                        "y": 112.59
+                    },
+                    "uuid": "418cffe0-2606-3ec0-0a7f-7da011074380"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Pad 1 [DATA_VBUS] of R_USB_SENSE_H on F.Cu",
+                    "pos": {
+                        "x": 90.64,
+                        "y": 106.977816
+                    },
+                    "uuid": "15d24920-6fc5-ae41-3646-ec9e23ac7883"
+                },
+                {
+                    "description": "Pad 2 [DATA_VBUS] of D_DATA on F.Cu",
+                    "pos": {
+                        "x": 99.295022,
+                        "y": 103.444987
+                    },
+                    "uuid": "01295fa0-5b99-9d81-49f6-249e107a1943"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Pad 2 [DATA_VBUS] of D_DATA on F.Cu",
+                    "pos": {
+                        "x": 99.295022,
+                        "y": 103.444987
+                    },
+                    "uuid": "01295fa0-5b99-9d81-49f6-249e107a1943"
+                },
+                {
+                    "description": "Pad 4 [DATA_VBUS] of D_STATUS on F.Cu",
+                    "pos": {
+                        "x": 92.457997,
+                        "y": 96.067583
+                    },
+                    "uuid": "3ecde5c0-791a-757f-3102-d0be1714d403"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Pad 2 [DATA_VBUS] of D_DATA on F.Cu",
+                    "pos": {
+                        "x": 99.295022,
+                        "y": 103.444987
+                    },
+                    "uuid": "01295fa0-5b99-9d81-49f6-249e107a1943"
+                },
+                {
+                    "description": "Pad 5 [DATA_VBUS] of U_ESD on F.Cu",
+                    "pos": {
+                        "x": 106.485904,
+                        "y": 95.365013
+                    },
+                    "uuid": "50a3ef00-1c3b-731f-182d-08c24c9584a3"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Pad 15 [DATA_VBUS] of J_DATA on F.Cu",
+                    "pos": {
+                        "x": 107.94984,
+                        "y": 91.358577
+                    },
+                    "uuid": "6a1d8bd8-7797-1818-7aef-5ba86d75cf68"
+                },
+                {
+                    "description": "Pad 5 [DATA_VBUS] of U_ESD on F.Cu",
+                    "pos": {
+                        "x": 106.485904,
+                        "y": 95.365013
+                    },
+                    "uuid": "50a3ef00-1c3b-731f-182d-08c24c9584a3"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Pad 16 [DATA_VBUS] of J_DATA on F.Cu",
+                    "pos": {
+                        "x": 112.749957,
+                        "y": 91.358412
+                    },
+                    "uuid": "0acd7c7e-6c9f-a2e2-1bf3-3dbe5b79e1a2"
+                },
+                {
+                    "description": "Pad 15 [DATA_VBUS] of J_DATA on F.Cu",
+                    "pos": {
+                        "x": 107.94984,
+                        "y": 91.358577
+                    },
+                    "uuid": "6a1d8bd8-7797-1818-7aef-5ba86d75cf68"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Pad 2 [XTAL_OUT] of R_XOUT on F.Cu",
+                    "pos": {
+                        "x": 101.987816,
+                        "y": 88.32
+                    },
+                    "uuid": "387b2480-1979-263f-6b6d-70fe429e4443"
+                },
+                {
+                    "description": "Pad 3 [XTAL_OUT] of Y_MCU on F.Cu",
+                    "pos": {
+                        "x": 103.600074,
+                        "y": 89.709989
+                    },
+                    "uuid": "526783a0-0be0-8081-6a28-84a2378f773d"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Pad 1 [XTAL_OUT] of C_XOUT on F.Cu",
+                    "pos": {
+                        "x": 103.51,
+                        "y": 87.280116
+                    },
+                    "uuid": "51d9c600-0819-9f21-620d-044243ff969d"
+                },
+                {
+                    "description": "Pad 2 [XTAL_OUT] of R_XOUT on F.Cu",
+                    "pos": {
+                        "x": 101.987816,
+                        "y": 88.32
+                    },
+                    "uuid": "387b2480-1979-263f-6b6d-70fe429e4443"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Pad 1 [LOGIC_IN] of D_DATA on F.Cu",
+                    "pos": {
+                        "x": 95.894978,
+                        "y": 103.444987
+                    },
+                    "uuid": "339c3444-4707-2704-5a72-19c46ddd0c84"
+                },
+                {
+                    "description": "Pad 1 [LOGIC_IN] of D_PD on F.Cu",
+                    "pos": {
+                        "x": 85.309978,
+                        "y": 99.374987
+                    },
+                    "uuid": "5dbb3ebc-7126-317c-7b6e-dbc46803e904"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Pad 2 [LOGIC_IN] of U_BUCK on F.Cu",
+                    "pos": {
+                        "x": 100.575013,
+                        "y": 107.784896
+                    },
+                    "uuid": "28b6e560-7aab-301f-3360-85221e93c59d"
+                },
+                {
+                    "description": "Pad 1 [LOGIC_IN] of D_DATA on F.Cu",
+                    "pos": {
+                        "x": 95.894978,
+                        "y": 103.444987
+                    },
+                    "uuid": "339c3444-4707-2704-5a72-19c46ddd0c84"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Pad 1 [LOGIC_IN] of C_BUCK_IN on F.Cu",
+                    "pos": {
+                        "x": 100.87758,
+                        "y": 111.09
+                    },
+                    "uuid": "6718a320-0ca8-653f-4dc7-d8a257c7e97d"
+                },
+                {
+                    "description": "Track [LOGIC_IN] on F.Cu, length 0.4799 mm",
+                    "pos": {
+                        "x": 101.289967,
+                        "y": 108.294895
+                    },
+                    "uuid": "70970bc0-3c65-0881-169e-e33e69a2cefd"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Pad 2 [A_DRV_PLUS] of U_IA on F.Cu",
+                    "pos": {
+                        "x": 92.950134,
+                        "y": 104.107096
+                    },
+                    "uuid": "129b50a0-70e3-54c1-30d4-a71e2d735d03"
+                },
+                {
+                    "description": "Pad 1 [A_DRV_PLUS] of R_SHUNT_A on F.Cu",
+                    "pos": {
+                        "x": 95.405,
+                        "y": 108.285002
+                    },
+                    "uuid": "7771c280-7523-4ac0-61b8-58004e4d6540"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Pad 1 [A_DRV_PLUS] of R_SHUNT_A on F.Cu",
+                    "pos": {
+                        "x": 95.405,
+                        "y": 108.285002
+                    },
+                    "uuid": "7771c280-7523-4ac0-61b8-58004e4d6540"
+                },
+                {
+                    "description": "Pad 24 [A_DRV_PLUS] of U_DRV on F.Cu",
+                    "pos": {
+                        "x": 105.985253,
+                        "y": 108.285005
+                    },
+                    "uuid": "479cf9e0-5924-7ac1-061a-109e65589bfd"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Pad 21 [A_MINUS] of U_DRV on F.Cu",
+                    "pos": {
+                        "x": 107.984995,
+                        "y": 109.283733
+                    },
+                    "uuid": "270a8814-43ad-f7cc-5199-8854191ef78c"
+                },
+                {
+                    "description": "Pad 2 [A_MINUS] of J_MOTOR on F.Cu",
+                    "pos": {
+                        "x": 110.619483,
+                        "y": 104.499872
+                    },
+                    "uuid": "54549b20-40ac-1721-2d03-9322195b0f23"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Pad 2 [B_DRV_PLUS] of U_IB on F.Cu",
+                    "pos": {
+                        "x": 86.970134,
+                        "y": 107.437096
+                    },
+                    "uuid": "722d9f80-2f8a-5c5f-2ebd-a7c272fa541d"
+                },
+                {
+                    "description": "Pad 1 [B_DRV_PLUS] of R_SHUNT_B on F.Cu",
+                    "pos": {
+                        "x": 93.515,
+                        "y": 107.914998
+                    },
+                    "uuid": "69232f72-3574-d48e-2bf3-277272a4dc8e"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Pad 1 [B_DRV_PLUS] of R_SHUNT_B on F.Cu",
+                    "pos": {
+                        "x": 93.515,
+                        "y": 107.914998
+                    },
+                    "uuid": "69232f72-3574-d48e-2bf3-277272a4dc8e"
+                },
+                {
+                    "description": "Pad 26 [B_DRV_PLUS] of U_DRV on F.Cu",
+                    "pos": {
+                        "x": 104.984493,
+                        "y": 108.285005
+                    },
+                    "uuid": "0cb85e0a-386a-aeb6-7d8d-bb763d4f37ca"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Pad 1 [B_MINUS] of U_DRV on F.Cu",
+                    "pos": {
+                        "x": 102.985005,
+                        "y": 109.283733
+                    },
+                    "uuid": "061597e0-5832-6c41-4985-8f9e14c27483"
+                },
+                {
+                    "description": "Pad 4 [B_MINUS] of J_MOTOR on F.Cu",
+                    "pos": {
+                        "x": 110.619991,
+                        "y": 102.499622
+                    },
+                    "uuid": "6ccd14c0-24b5-6fff-2362-34c26b79d983"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Pad 2 [CP2] of C_CP on F.Cu",
+                    "pos": {
+                        "x": 100.694884,
+                        "y": 112.995
+                    },
+                    "uuid": "5d3f931e-49d4-a05e-3669-ad9e22febade"
+                },
+                {
+                    "description": "Pad 5 [CP2] of U_DRV on F.Cu",
+                    "pos": {
+                        "x": 102.985005,
+                        "y": 111.285253
+                    },
+                    "uuid": "3ef834fe-317e-a8be-2405-1c7e168b903e"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Pad 1 [VCP] of C_VCP on F.Cu",
+                    "pos": {
+                        "x": 102.889884,
+                        "y": 115.015
+                    },
+                    "uuid": "51e9a860-5422-f27f-05d0-72a25fc3d7c3"
+                },
+                {
+                    "description": "Pad 6 [VCP] of U_DRV on F.Cu",
+                    "pos": {
+                        "x": 102.985005,
+                        "y": 111.785633
+                    },
+                    "uuid": "4b8b427c-5904-cebc-667e-5afc73f7e73c"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Track [VREF] on In2.Cu, length 12.1651 mm",
+                    "pos": {
+                        "x": 109.465,
+                        "y": 112.095
+                    },
+                    "uuid": "26a0abc0-7f6b-ef1f-2578-89fe347adb23"
+                },
+                {
+                    "description": "Pad 1 [VREF] of C_REF on F.Cu",
+                    "pos": {
+                        "x": 97.204884,
+                        "y": 113.96
+                    },
+                    "uuid": "4048dc80-19aa-88a1-739d-edc2326ead1d"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Pad 23 [SENSE1] of U_DRV on F.Cu",
+                    "pos": {
+                        "x": 106.485633,
+                        "y": 108.285005
+                    },
+                    "uuid": "084db7c0-56f0-d39f-49d0-a102156dea5d"
+                },
+                {
+                    "description": "Pad 1 [SENSE1] of R_SA on F.Cu",
+                    "pos": {
+                        "x": 108.89,
+                        "y": 106.918364
+                    },
+                    "uuid": "27f12584-1486-32c4-011b-4004124fb2bc"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Pad 1 [SENSE2] of R_SB on F.Cu",
+                    "pos": {
+                        "x": 101.573364,
+                        "y": 109.28
+                    },
+                    "uuid": "7c9c3c3e-76fb-41e2-6a92-c0025e2a3e22"
+                },
+                {
+                    "description": "Pad 27 [SENSE2] of U_DRV on F.Cu",
+                    "pos": {
+                        "x": 104.484113,
+                        "y": 108.285005
+                    },
+                    "uuid": "0019a178-6a9e-de68-2aa8-a1b8400fde28"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Pad 3 [A_PLUS] of U_IA on F.Cu",
+                    "pos": {
+                        "x": 93.60012,
+                        "y": 104.107096
+                    },
+                    "uuid": "34b64bba-422f-d7fa-4fa9-643a5d22f07a"
+                },
+                {
+                    "description": "Pad 2 [A_PLUS] of R_SHUNT_A on F.Cu",
+                    "pos": {
+                        "x": 95.405,
+                        "y": 110.284998
+                    },
+                    "uuid": "70b5a100-1ec1-5641-3332-f47e7ad8c0c3"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Pad 2 [A_PLUS] of R_SHUNT_A on F.Cu",
+                    "pos": {
+                        "x": 95.405,
+                        "y": 110.284998
+                    },
+                    "uuid": "70b5a100-1ec1-5641-3332-f47e7ad8c0c3"
+                },
+                {
+                    "description": "Pad 1 [A_PLUS] of J_MOTOR on F.Cu",
+                    "pos": {
+                        "x": 110.619483,
+                        "y": 105.49987
+                    },
+                    "uuid": "3babcaaa-599b-b576-111c-ca6a7bd54a4a"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Pad 8 [I_A_RAW] of U_IA on F.Cu",
+                    "pos": {
+                        "x": 92.299894,
+                        "y": 98.252904
+                    },
+                    "uuid": "09675852-3bbb-b46e-7f21-3ed239fe3212"
+                },
+                {
+                    "description": "Pad 1 [I_A_RAW] of R_IA on F.Cu",
+                    "pos": {
+                        "x": 100.69,
+                        "y": 101.022184
+                    },
+                    "uuid": "386aae80-0b5c-4dbf-4f23-49fe6d15b9c3"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Pad 2 [B_PLUS] of R_SHUNT_B on F.Cu",
+                    "pos": {
+                        "x": 93.515,
+                        "y": 105.915002
+                    },
+                    "uuid": "247bbc80-7670-073f-379b-ae021a589cbd"
+                },
+                {
+                    "description": "Pad 3 [B_PLUS] of U_IB on F.Cu",
+                    "pos": {
+                        "x": 87.62012,
+                        "y": 107.437096
+                    },
+                    "uuid": "7121d9e4-63a8-4da4-562e-c16448b53524"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Pad 3 [B_PLUS] of J_MOTOR on F.Cu",
+                    "pos": {
+                        "x": 110.619991,
+                        "y": 103.49962
+                    },
+                    "uuid": "7e918a80-2049-865f-3dfe-7dc263b97e1d"
+                },
+                {
+                    "description": "Pad 2 [B_PLUS] of R_SHUNT_B on F.Cu",
+                    "pos": {
+                        "x": 93.515,
+                        "y": 105.915002
+                    },
+                    "uuid": "247bbc80-7670-073f-379b-ae021a589cbd"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Pad 3 [STATUS_B_K] of D_STATUS on F.Cu",
+                    "pos": {
+                        "x": 92.457997,
+                        "y": 95.167407
+                    },
+                    "uuid": "447375c0-03a4-2f01-4bbb-d3c26c2c877d"
+                },
+                {
+                    "description": "Pad 1 [STATUS_B_K] of R_STATUS_B on F.Cu",
+                    "pos": {
+                        "x": 96.892184,
+                        "y": 109.44
+                    },
+                    "uuid": "4347a620-16ab-bf01-709f-2422356d76bd"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Pad 2 [BUZZER_GATE] of R_BUZZER_GATE on F.Cu",
+                    "pos": {
+                        "x": 90.59,
+                        "y": 94.017816
+                    },
+                    "uuid": "6864b778-7bcf-aa38-70c5-63085d5a7048"
+                },
+                {
+                    "description": "Pad 1 [BUZZER_GATE] of Q_BUZZER on F.Cu",
+                    "pos": {
+                        "x": 94.660012,
+                        "y": 94.175019
+                    },
+                    "uuid": "6b22853a-2a24-fae6-4093-84fa54b3fb26"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Pad 1 [BUZZER_GATE] of Q_BUZZER on F.Cu",
+                    "pos": {
+                        "x": 94.660012,
+                        "y": 94.175019
+                    },
+                    "uuid": "6b22853a-2a24-fae6-4093-84fa54b3fb26"
+                },
+                {
+                    "description": "Pad 1 [BUZZER_GATE] of R_BUZZER_PD on F.Cu",
+                    "pos": {
+                        "x": 100.985,
+                        "y": 87.247816
+                    },
+                    "uuid": "5d951fa0-4877-7b3f-117b-e9e26b6f4f03"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Pad 2 [USB_DP] of R_DP on F.Cu",
+                    "pos": {
+                        "x": 103.87,
+                        "y": 95.832184
+                    },
+                    "uuid": "5769bd9a-6ad4-b05a-7e3f-a31a6e556a26"
+                },
+                {
+                    "description": "Track [USB_DP] on F.Cu, length 2.2982 mm",
+                    "pos": {
+                        "x": 108.784096,
+                        "y": 96.314973
+                    },
+                    "uuid": "44949520-084a-4181-3400-121e704a65bd"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Track [USB_DP] on F.Cu, length 2.2982 mm",
+                    "pos": {
+                        "x": 108.784096,
+                        "y": 96.314973
+                    },
+                    "uuid": "44949520-084a-4181-3400-121e704a65bd"
+                },
+                {
+                    "description": "Pad 10 [USB_DP] of J_DATA on F.Cu",
+                    "pos": {
+                        "x": 109.599938,
+                        "y": 91.358476
+                    },
+                    "uuid": "34514400-6d66-b7df-0f1e-b3be4f295063"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Pad 8 [USB_DP] of J_DATA on F.Cu",
+                    "pos": {
+                        "x": 110.599936,
+                        "y": 91.358476
+                    },
+                    "uuid": "7a12c174-0f5a-4194-5b5e-3e4c39e941d4"
+                },
+                {
+                    "description": "Pad 10 [USB_DP] of J_DATA on F.Cu",
+                    "pos": {
+                        "x": 109.599938,
+                        "y": 91.358476
+                    },
+                    "uuid": "34514400-6d66-b7df-0f1e-b3be4f295063"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Track [USB_DM] on F.Cu, length 2.2982 mm",
+                    "pos": {
+                        "x": 108.784096,
+                        "y": 94.415053
+                    },
+                    "uuid": "3b5c6a00-00ed-e99f-3d38-3d3e798290dd"
+                },
+                {
+                    "description": "Pad 2 [USB_DM] of R_DM on F.Cu",
+                    "pos": {
+                        "x": 103.87,
+                        "y": 97.782184
+                    },
+                    "uuid": "667fd740-148b-8c81-3d68-be3e70a2f703"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Track [USB_DM] on F.Cu, length 2.2982 mm",
+                    "pos": {
+                        "x": 108.784096,
+                        "y": 94.415053
+                    },
+                    "uuid": "3b5c6a00-00ed-e99f-3d38-3d3e798290dd"
+                },
+                {
+                    "description": "Pad 9 [USB_DM] of J_DATA on F.Cu",
+                    "pos": {
+                        "x": 110.100064,
+                        "y": 91.358476
+                    },
+                    "uuid": "5eae5000-4309-abdf-1b3e-584279865c63"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Pad 7 [USB_DM] of J_DATA on F.Cu",
+                    "pos": {
+                        "x": 111.100062,
+                        "y": 91.358476
+                    },
+                    "uuid": "170ea260-4739-61c1-5a7e-9a1e03c96a03"
+                },
+                {
+                    "description": "Pad 9 [USB_DM] of J_DATA on F.Cu",
+                    "pos": {
+                        "x": 110.100064,
+                        "y": 91.358476
+                    },
+                    "uuid": "5eae5000-4309-abdf-1b3e-584279865c63"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        }
+    ],
+    "violations": [
+        {
+            "description": "The current configuration does not include the footprint library 'tscircuit'",
+            "items": [
+                {
+                    "description": "Footprint J_PD",
+                    "pos": {
+                        "x": 95.25,
+                        "y": 88.759389
+                    },
+                    "uuid": "47e29680-6629-1ec1-1434-d4023dbf76bd"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'tscircuit'",
+            "items": [
+                {
+                    "description": "Footprint J_DATA",
+                    "pos": {
+                        "x": 110.35,
+                        "y": 88.759389
+                    },
+                    "uuid": "7b20ed68-67b5-faa8-544b-07e840e01528"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'tscircuit'",
+            "items": [
+                {
+                    "description": "Footprint U_PD",
+                    "pos": {
+                        "x": 87.355063,
+                        "y": 94.26
+                    },
+                    "uuid": "6a468920-3f7f-e97f-16b9-a3e26cf33143"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'tscircuit'",
+            "items": [
+                {
+                    "description": "Footprint R_PD",
+                    "pos": {
+                        "x": 94.05,
+                        "y": 113.075
+                    },
+                    "uuid": "46f7a1a0-5cb8-b41f-7279-c69e77c526e3"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'tscircuit'",
+            "items": [
+                {
+                    "description": "Footprint C_PD",
+                    "pos": {
+                        "x": 90.765,
+                        "y": 98.04
+                    },
+                    "uuid": "586001b2-1703-2352-2a59-bb0e6bb6996e"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'tscircuit'",
+            "items": [
+                {
+                    "description": "Footprint R_PG",
+                    "pos": {
+                        "x": 105.655,
+                        "y": 114.86
+                    },
+                    "uuid": "3aee2150-6773-1c30-09d4-59b053ca68d0"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'tscircuit'",
+            "items": [
+                {
+                    "description": "Footprint U_MCU",
+                    "pos": {
+                        "x": 99.23,
+                        "y": 96.375
+                    },
+                    "uuid": "4497e8e4-7a0b-38bc-38ae-5a5c08ae8404"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'tscircuit'",
+            "items": [
+                {
+                    "description": "Footprint C_IO1",
+                    "pos": {
+                        "x": 107.45,
+                        "y": 97.6
+                    },
+                    "uuid": "220d6d20-2c6b-42c1-36c9-18624126ee03"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'tscircuit'",
+            "items": [
+                {
+                    "description": "Footprint C_IO10",
+                    "pos": {
+                        "x": 92.05,
+                        "y": 93.86
+                    },
+                    "uuid": "08c66aa0-0197-6b01-0bf5-40a216531643"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'tscircuit'",
+            "items": [
+                {
+                    "description": "Footprint C_IO22",
+                    "pos": {
+                        "x": 94.19,
+                        "y": 96.15
+                    },
+                    "uuid": "63cf45c0-5971-701f-4f13-9a7e44b5c4dd"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'tscircuit'",
+            "items": [
+                {
+                    "description": "Footprint C_IO33",
+                    "pos": {
+                        "x": 99.63,
+                        "y": 101.41
+                    },
+                    "uuid": "06850700-1c46-197f-3207-2bfe47c83e7d"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'tscircuit'",
+            "items": [
+                {
+                    "description": "Footprint C_IO42",
+                    "pos": {
+                        "x": 101.44,
+                        "y": 102.975
+                    },
+                    "uuid": "74a98020-1e6f-f2bf-37c9-9aa271fcd7fd"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'tscircuit'",
+            "items": [
+                {
+                    "description": "Footprint C_IO49",
+                    "pos": {
+                        "x": 103.87,
+                        "y": 94.36
+                    },
+                    "uuid": "57236920-6ce4-7b9f-7d5a-71e267995f63"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'tscircuit'",
+            "items": [
+                {
+                    "description": "Footprint C_DV23",
+                    "pos": {
+                        "x": 94.19,
+                        "y": 95.09
+                    },
+                    "uuid": "270f333e-1a4d-ab22-5baa-898262f8981e"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'tscircuit'",
+            "items": [
+                {
+                    "description": "Footprint C_DV50",
+                    "pos": {
+                        "x": 104.93,
+                        "y": 94.54
+                    },
+                    "uuid": "47eff160-322e-dee1-1c6d-cc6206acb9e3"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'tscircuit'",
+            "items": [
+                {
+                    "description": "Footprint C_USB",
+                    "pos": {
+                        "x": 104.93,
+                        "y": 96.4
+                    },
+                    "uuid": "577383da-672f-9dc6-25d2-bf661b8a1efa"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'tscircuit'",
+            "items": [
+                {
+                    "description": "Footprint C_ADC",
+                    "pos": {
+                        "x": 104.93,
+                        "y": 98.26
+                    },
+                    "uuid": "33a3f1c0-4965-043f-5f26-16be74e7293d"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'tscircuit'",
+            "items": [
+                {
+                    "description": "Footprint C_VREG_IN",
+                    "pos": {
+                        "x": 106.39,
+                        "y": 98.66
+                    },
+                    "uuid": "22f1f220-38b3-049f-4e74-171e6435299d"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'tscircuit'",
+            "items": [
+                {
+                    "description": "Footprint C_VREG_OUT",
+                    "pos": {
+                        "x": 102.81,
+                        "y": 101.41
+                    },
+                    "uuid": "2615e916-3788-d96a-6ad8-64160d39a196"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'tscircuit'",
+            "items": [
+                {
+                    "description": "Footprint U_FLASH",
+                    "pos": {
+                        "x": 97.610108,
+                        "y": 106.63
+                    },
+                    "uuid": "4ab9af60-6352-05e1-115d-bb2240968f9d"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'tscircuit'",
+            "items": [
+                {
+                    "description": "Footprint C_FLASH",
+                    "pos": {
+                        "x": 95.34,
+                        "y": 106.455
+                    },
+                    "uuid": "06e4b56a-56ba-0d16-4ba7-306a11f79216"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'tscircuit'",
+            "items": [
+                {
+                    "description": "Footprint R_FLASH_CS",
+                    "pos": {
+                        "x": 92.095,
+                        "y": 92.8
+                    },
+                    "uuid": "72a47694-3147-9834-1015-462c5172248c"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'tscircuit'",
+            "items": [
+                {
+                    "description": "Footprint R_BOOT",
+                    "pos": {
+                        "x": 109.665,
+                        "y": 110.06
+                    },
+                    "uuid": "224ad3ac-22d8-3914-67fb-45d452e1ad6c"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'tscircuit'",
+            "items": [
+                {
+                    "description": "Footprint Y_MCU",
+                    "pos": {
+                        "x": 102.5,
+                        "y": 90.56
+                    },
+                    "uuid": "6c926c8c-5210-b514-10b3-d6b430a907ac"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'tscircuit'",
+            "items": [
+                {
+                    "description": "Footprint R_XOUT",
+                    "pos": {
+                        "x": 101.555,
+                        "y": 88.32
+                    },
+                    "uuid": "0c5a5062-69f9-12e2-3868-2a9e253697e2"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'tscircuit'",
+            "items": [
+                {
+                    "description": "Footprint C_XIN",
+                    "pos": {
+                        "x": 94.19,
+                        "y": 92.8
+                    },
+                    "uuid": "2f31eec0-24d4-191f-1a76-437e10186ddd"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'tscircuit'",
+            "items": [
+                {
+                    "description": "Footprint C_XOUT",
+                    "pos": {
+                        "x": 103.51,
+                        "y": 86.86
+                    },
+                    "uuid": "1fe1ace0-35a2-bf5f-4b63-d1de6124e45d"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'tscircuit'",
+            "items": [
+                {
+                    "description": "Footprint R_RUN",
+                    "pos": {
+                        "x": 85.01,
+                        "y": 101.455
+                    },
+                    "uuid": "513868d4-5128-d4ac-0c75-edd46a14b054"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'tscircuit'",
+            "items": [
+                {
+                    "description": "Footprint R_DM",
+                    "pos": {
+                        "x": 103.87,
+                        "y": 98.215
+                    },
+                    "uuid": "3d40fe1a-6520-3f66-0781-7ce6561d459a"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'tscircuit'",
+            "items": [
+                {
+                    "description": "Footprint R_DP",
+                    "pos": {
+                        "x": 103.87,
+                        "y": 96.265
+                    },
+                    "uuid": "358b179a-2813-aae6-7a4d-929a1caed01a"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'tscircuit'",
+            "items": [
+                {
+                    "description": "Footprint R_CC1",
+                    "pos": {
+                        "x": 89.58,
+                        "y": 101.67
+                    },
+                    "uuid": "4be39fe0-61a4-b25f-7765-c4de72d928a3"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'tscircuit'",
+            "items": [
+                {
+                    "description": "Footprint R_CC2",
+                    "pos": {
+                        "x": 84.98,
+                        "y": 107.445
+                    },
+                    "uuid": "01c9022a-5bd5-c056-468b-7d2a17134556"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'tscircuit'",
+            "items": [
+                {
+                    "description": "Footprint R_USB_SENSE_H",
+                    "pos": {
+                        "x": 90.64,
+                        "y": 106.545
+                    },
+                    "uuid": "740ea974-166f-e6f4-472e-db8c5b3261f4"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'tscircuit'",
+            "items": [
+                {
+                    "description": "Footprint R_USB_SENSE_L",
+                    "pos": {
+                        "x": 102.045,
+                        "y": 86.815
+                    },
+                    "uuid": "15dc7b20-6c16-0881-3db0-6a1e18892343"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'tscircuit'",
+            "items": [
+                {
+                    "description": "Footprint R_VM_H",
+                    "pos": {
+                        "x": 94.24,
+                        "y": 115.02
+                    },
+                    "uuid": "2bcb6a40-418c-7cbf-574d-8f3e6d0ea1bd"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'tscircuit'",
+            "items": [
+                {
+                    "description": "Footprint R_VM_L",
+                    "pos": {
+                        "x": 103.955,
+                        "y": 85.4
+                    },
+                    "uuid": "7f4c4860-698b-35e1-53ca-23623e0910e3"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'tscircuit'",
+            "items": [
+                {
+                    "description": "Footprint C_VM_SENSE",
+                    "pos": {
+                        "x": 97.13,
+                        "y": 115.02
+                    },
+                    "uuid": "0dc2f8e0-07fe-199f-1dbf-2c1e33803e9d"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'tscircuit'",
+            "items": [
+                {
+                    "description": "Footprint U_BUCK",
+                    "pos": {
+                        "x": 100.575013,
+                        "y": 106.585
+                    },
+                    "uuid": "4eb85480-0b3b-10a1-652e-75c240de251d"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'tscircuit'",
+            "items": [
+                {
+                    "description": "Footprint L_BUCK",
+                    "pos": {
+                        "x": 104.78,
+                        "y": 105.225
+                    },
+                    "uuid": "3dae8960-188b-0401-6ec4-91623b01e13d"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'tscircuit'",
+            "items": [
+                {
+                    "description": "Footprint C_BOOTSTRAP",
+                    "pos": {
+                        "x": 101.12,
+                        "y": 104.045
+                    },
+                    "uuid": "615c0e00-486a-649f-0dcf-28c26408b623"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'tscircuit'",
+            "items": [
+                {
+                    "description": "Footprint C_BUCK_IN",
+                    "pos": {
+                        "x": 99.285,
+                        "y": 111.09
+                    },
+                    "uuid": "13923000-4a0c-9280-5854-ab00054a1780"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'tscircuit'",
+            "items": [
+                {
+                    "description": "Footprint C_BUCK_OUT1",
+                    "pos": {
+                        "x": 105.305,
+                        "y": 101.935
+                    },
+                    "uuid": "035b04c6-6d9d-19da-216a-c7864f8d571a"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'tscircuit'",
+            "items": [
+                {
+                    "description": "Footprint C_BUCK_OUT2",
+                    "pos": {
+                        "x": 110.655,
+                        "y": 108.595
+                    },
+                    "uuid": "3f6377b2-3194-a6ee-5d73-3a721384e42e"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'tscircuit'",
+            "items": [
+                {
+                    "description": "Footprint D_PD",
+                    "pos": {
+                        "x": 87.01,
+                        "y": 99.374987
+                    },
+                    "uuid": "04c0a328-75b8-c1c8-194f-1f9857a8ff08"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'tscircuit'",
+            "items": [
+                {
+                    "description": "Footprint D_DATA",
+                    "pos": {
+                        "x": 97.595,
+                        "y": 103.444987
+                    },
+                    "uuid": "57813cc8-6aec-2f88-7e57-22486e3deaf8"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'tscircuit'",
+            "items": [
+                {
+                    "description": "Footprint U_DRV",
+                    "pos": {
+                        "x": 105.485,
+                        "y": 110.785
+                    },
+                    "uuid": "1b5d2fae-559a-eef2-396c-f26e378b2c32"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'tscircuit'",
+            "items": [
+                {
+                    "description": "Footprint C_CP",
+                    "pos": {
+                        "x": 101.115,
+                        "y": 112.995
+                    },
+                    "uuid": "54aea04a-3a59-4116-369e-dd8a586903d6"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'tscircuit'",
+            "items": [
+                {
+                    "description": "Footprint C_VCP",
+                    "pos": {
+                        "x": 103.31,
+                        "y": 115.015
+                    },
+                    "uuid": "02732720-53c6-6641-5600-0c5e00398103"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'tscircuit'",
+            "items": [
+                {
+                    "description": "Footprint C_VREG",
+                    "pos": {
+                        "x": 100.655,
+                        "y": 114.655
+                    },
+                    "uuid": "67250080-27e2-e0e0-4915-3dc045f2a3a0"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'tscircuit'",
+            "items": [
+                {
+                    "description": "Footprint C_DRV_LOGIC",
+                    "pos": {
+                        "x": 109.22,
+                        "y": 113.23
+                    },
+                    "uuid": "6d7cf7e8-34e4-4598-28ba-7ce879a6c098"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'tscircuit'",
+            "items": [
+                {
+                    "description": "Footprint C_VM",
+                    "pos": {
+                        "x": 107.67,
+                        "y": 106.65
+                    },
+                    "uuid": "7bc20bce-269f-31b2-36ff-90ce6b61acb2"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'tscircuit'",
+            "items": [
+                {
+                    "description": "Footprint C_BULK",
+                    "pos": {
+                        "x": 112.645012,
+                        "y": 96.58
+                    },
+                    "uuid": "5bd6f760-09e2-aca1-4811-9e1e65fa1723"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'tscircuit'",
+            "items": [
+                {
+                    "description": "Footprint R_SA",
+                    "pos": {
+                        "x": 108.89,
+                        "y": 106.165
+                    },
+                    "uuid": "6b0bfd60-14d2-6fff-4167-1d62685f553d"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'tscircuit'",
+            "items": [
+                {
+                    "description": "Footprint R_SB",
+                    "pos": {
+                        "x": 100.82,
+                        "y": 109.28
+                    },
+                    "uuid": "0cee3340-6a8c-f5c0-37d4-47c025ca7ac0"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'tscircuit'",
+            "items": [
+                {
+                    "description": "Footprint R_SHUNT_A",
+                    "pos": {
+                        "x": 95.405,
+                        "y": 109.285
+                    },
+                    "uuid": "5f26cb80-4a9f-a71f-0b99-e64261d373a3"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'tscircuit'",
+            "items": [
+                {
+                    "description": "Footprint U_IA",
+                    "pos": {
+                        "x": 93.275,
+                        "y": 101.18
+                    },
+                    "uuid": "6eac38f4-33b5-048c-29e9-bdf478777f8c"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'tscircuit'",
+            "items": [
+                {
+                    "description": "Footprint C_IA",
+                    "pos": {
+                        "x": 95.56,
+                        "y": 101.41
+                    },
+                    "uuid": "20bd1240-367e-24bf-4c3f-373e620049bd"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'tscircuit'",
+            "items": [
+                {
+                    "description": "Footprint R_IA",
+                    "pos": {
+                        "x": 100.69,
+                        "y": 101.455
+                    },
+                    "uuid": "3ba549e0-1a94-4381-70cd-d0e238f8a1bd"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'tscircuit'",
+            "items": [
+                {
+                    "description": "Footprint C_IADC_A",
+                    "pos": {
+                        "x": 101.75,
+                        "y": 101.41
+                    },
+                    "uuid": "3457f27e-6e09-4b02-106a-88824d3439fe"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'tscircuit'",
+            "items": [
+                {
+                    "description": "Footprint R_SHUNT_B",
+                    "pos": {
+                        "x": 93.515,
+                        "y": 106.915
+                    },
+                    "uuid": "6ef87300-3acd-ff9f-1b6b-8dc271a51b23"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'tscircuit'",
+            "items": [
+                {
+                    "description": "Footprint U_IB",
+                    "pos": {
+                        "x": 87.295,
+                        "y": 104.51
+                    },
+                    "uuid": "0bd12ba2-696f-ee22-38f1-4f5e24ad7322"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'tscircuit'",
+            "items": [
+                {
+                    "description": "Footprint C_IB",
+                    "pos": {
+                        "x": 89.58,
+                        "y": 103.575
+                    },
+                    "uuid": "5141dfaa-511f-5dd6-0c7f-64aa6a1e272a"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'tscircuit'",
+            "items": [
+                {
+                    "description": "Footprint R_IB",
+                    "pos": {
+                        "x": 97.065,
+                        "y": 101.08
+                    },
+                    "uuid": "599c4b80-0402-7700-61a1-398040c00400"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'tscircuit'",
+            "items": [
+                {
+                    "description": "Footprint C_IADC_B",
+                    "pos": {
+                        "x": 98.57,
+                        "y": 101.41
+                    },
+                    "uuid": "478f1880-31ce-0601-1c0c-f382064be103"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'tscircuit'",
+            "items": [
+                {
+                    "description": "Footprint R_REF_H",
+                    "pos": {
+                        "x": 85.935,
+                        "y": 110.44
+                    },
+                    "uuid": "69de919e-3882-abe2-251c-169e7d4526e2"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'tscircuit'",
+            "items": [
+                {
+                    "description": "Footprint R_REF_L",
+                    "pos": {
+                        "x": 106.265,
+                        "y": 93.08
+                    },
+                    "uuid": "2406dff8-3997-e288-68c9-5af80b2a9878"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'tscircuit'",
+            "items": [
+                {
+                    "description": "Footprint C_REF",
+                    "pos": {
+                        "x": 97.625,
+                        "y": 113.96
+                    },
+                    "uuid": "64dafa1e-5601-f922-10de-ec623444205e"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'tscircuit'",
+            "items": [
+                {
+                    "description": "Footprint R_ENABLE",
+                    "pos": {
+                        "x": 90.025,
+                        "y": 105.04
+                    },
+                    "uuid": "03420e40-60e0-d0c0-4180-6cc01c1e55c0"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'tscircuit'",
+            "items": [
+                {
+                    "description": "Footprint R_SLEEP",
+                    "pos": {
+                        "x": 108.485,
+                        "y": 114.86
+                    },
+                    "uuid": "77f06ea0-31d6-03ff-2463-89627a9d16c3"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'tscircuit'",
+            "items": [
+                {
+                    "description": "Footprint J_MOTOR",
+                    "pos": {
+                        "x": 112.62,
+                        "y": 104.0
+                    },
+                    "uuid": "3eacdd20-490a-b2c1-5368-88625dc65e03"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'tscircuit'",
+            "items": [
+                {
+                    "description": "Footprint U_ESD",
+                    "pos": {
+                        "x": 107.635,
+                        "y": 95.365013
+                    },
+                    "uuid": "067d4d58-19e8-4018-2d53-32d840be2598"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'tscircuit'",
+            "items": [
+                {
+                    "description": "Footprint D_TVS",
+                    "pos": {
+                        "x": 108.425,
+                        "y": 102.195
+                    },
+                    "uuid": "4312206a-2de5-fe36-6121-e32a0fd63b76"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'tscircuit'",
+            "items": [
+                {
+                    "description": "Footprint U_TEMP",
+                    "pos": {
+                        "x": 85.755,
+                        "y": 112.700079
+                    },
+                    "uuid": "1a2993ea-2d94-86aa-40ff-796a546a6c2a"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'tscircuit'",
+            "items": [
+                {
+                    "description": "Footprint C_TEMP",
+                    "pos": {
+                        "x": 85.83,
+                        "y": 114.315
+                    },
+                    "uuid": "1076fa68-6e15-bce8-344b-8098295341e8"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'tscircuit'",
+            "items": [
+                {
+                    "description": "Footprint R_TEMP_SDA",
+                    "pos": {
+                        "x": 89.58,
+                        "y": 106.545
+                    },
+                    "uuid": "2b0d821a-7753-bb66-19b4-f8e643e9c99a"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'tscircuit'",
+            "items": [
+                {
+                    "description": "Footprint R_TEMP_SCL",
+                    "pos": {
+                        "x": 109.21,
+                        "y": 98.215
+                    },
+                    "uuid": "584e5060-628e-a2e0-1d6b-962027b776a0"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'tscircuit'",
+            "items": [
+                {
+                    "description": "Footprint D_PWR",
+                    "pos": {
+                        "x": 85.941494,
+                        "y": 109.087665
+                    },
+                    "uuid": "3e5ee940-16f2-79bf-6c43-dcbe3e6ac043"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'tscircuit'",
+            "items": [
+                {
+                    "description": "Footprint R_PWR_LED",
+                    "pos": {
+                        "x": 104.57,
+                        "y": 87.875
+                    },
+                    "uuid": "008a99d6-5d14-28aa-454d-14d61851adaa"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'tscircuit'",
+            "items": [
+                {
+                    "description": "Footprint D_STATUS",
+                    "pos": {
+                        "x": 91.624496,
+                        "y": 95.617495
+                    },
+                    "uuid": "33cd2d3a-4f53-ee5a-6ada-af7a799e8f66"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'tscircuit'",
+            "items": [
+                {
+                    "description": "Footprint R_STATUS_R",
+                    "pos": {
+                        "x": 90.545,
+                        "y": 99.95
+                    },
+                    "uuid": "6e8c3700-7bb2-b681-65f1-a40250309183"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'tscircuit'",
+            "items": [
+                {
+                    "description": "Footprint Q_STATUS_R",
+                    "pos": {
+                        "x": 98.82,
+                        "y": 112.82
+                    },
+                    "uuid": "63ab23c0-4dea-1141-3828-fec22267ec43"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'tscircuit'",
+            "items": [
+                {
+                    "description": "Footprint R_STATUS_PD_R",
+                    "pos": {
+                        "x": 108.445,
+                        "y": 92.8
+                    },
+                    "uuid": "4a58dd60-3497-cae1-1ed6-b8620915a5e3"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'tscircuit'",
+            "items": [
+                {
+                    "description": "Footprint R_STATUS_G",
+                    "pos": {
+                        "x": 84.98,
+                        "y": 105.495
+                    },
+                    "uuid": "1d81f46c-7b20-b6ec-2740-8694365e3bec"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'tscircuit'",
+            "items": [
+                {
+                    "description": "Footprint Q_STATUS_G",
+                    "pos": {
+                        "x": 89.86,
+                        "y": 108.13
+                    },
+                    "uuid": "4a553b40-3494-28c1-1ed3-1642091203c3"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'tscircuit'",
+            "items": [
+                {
+                    "description": "Footprint R_STATUS_PD_G",
+                    "pos": {
+                        "x": 93.65,
+                        "y": 110.13
+                    },
+                    "uuid": "681be0c0-7ddc-f33f-6c61-fa4256a0e7c3"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'tscircuit'",
+            "items": [
+                {
+                    "description": "Footprint R_STATUS_B",
+                    "pos": {
+                        "x": 97.325,
+                        "y": 109.44
+                    },
+                    "uuid": "0dd82414-4fc6-9e6c-529a-9f140b04236c"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'tscircuit'",
+            "items": [
+                {
+                    "description": "Footprint Q_STATUS_B",
+                    "pos": {
+                        "x": 95.55,
+                        "y": 112.82
+                    },
+                    "uuid": "2ede84e0-191d-7261-035c-5fe21264b29d"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'tscircuit'",
+            "items": [
+                {
+                    "description": "Footprint R_STATUS_PD_B",
+                    "pos": {
+                        "x": 91.7,
+                        "y": 107.765
+                    },
+                    "uuid": "30e80ea0-46a9-211f-5c6a-339e722b461d"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'tscircuit'",
+            "items": [
+                {
+                    "description": "Footprint BZ1",
+                    "pos": {
+                        "x": 90.235076,
+                        "y": 112.145
+                    },
+                    "uuid": "1329efdc-584c-fc9c-628f-f6a41d6ce9e4"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'tscircuit'",
+            "items": [
+                {
+                    "description": "Footprint Q_BUZZER",
+                    "pos": {
+                        "x": 94.31,
+                        "y": 93.95
+                    },
+                    "uuid": "65189892-23bb-ba32-1da1-242e5efe028e"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'tscircuit'",
+            "items": [
+                {
+                    "description": "Footprint D_BUZZER",
+                    "pos": {
+                        "x": 105.27,
+                        "y": 100.094886
+                    },
+                    "uuid": "459f0c3e-5909-fefe-6c74-f1be7fdfe47e"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'tscircuit'",
+            "items": [
+                {
+                    "description": "Footprint R_BUZZER_GATE",
+                    "pos": {
+                        "x": 90.59,
+                        "y": 93.585
+                    },
+                    "uuid": "0503c480-10bd-4dff-267e-607e3c3f72fd"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'tscircuit'",
+            "items": [
+                {
+                    "description": "Footprint R_BUZZER_PD",
+                    "pos": {
+                        "x": 100.985,
+                        "y": 86.815
+                    },
+                    "uuid": "071ff6a0-5d59-8401-4c6c-ee9e09cc9ec3"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'tscircuit'",
+            "items": [
+                {
+                    "description": "Footprint C_BUZZER",
+                    "pos": {
+                        "x": 90.815,
+                        "y": 101.84
+                    },
+                    "uuid": "639869d8-05f9-a758-57a5-1b284abc2258"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'tscircuit'",
+            "items": [
+                {
+                    "description": "Footprint TP_3V3",
+                    "pos": {
+                        "x": 95.0,
+                        "y": 109.55
+                    },
+                    "uuid": "06eac75c-729b-399c-21b4-542449fc1e1c"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'tscircuit'",
+            "items": [
+                {
+                    "description": "Footprint TP_GND",
+                    "pos": {
+                        "x": 97.0,
+                        "y": 109.55
+                    },
+                    "uuid": "590f3e22-12a1-341e-7e51-a65e15fde762"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'tscircuit'",
+            "items": [
+                {
+                    "description": "Footprint TP_SWCLK",
+                    "pos": {
+                        "x": 101.0,
+                        "y": 109.55
+                    },
+                    "uuid": "184c1d40-22a9-f2e1-2d07-c88237659e23"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'tscircuit'",
+            "items": [
+                {
+                    "description": "Footprint TP_SWDIO",
+                    "pos": {
+                        "x": 92.58,
+                        "y": 102.14
+                    },
+                    "uuid": "3487ff20-1ec6-eca1-0905-da220cbb385d"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'tscircuit'",
+            "items": [
+                {
+                    "description": "Footprint TP_RUN",
+                    "pos": {
+                        "x": 99.0,
+                        "y": 109.55
+                    },
+                    "uuid": "32390a5c-6216-8364-0999-eedc754a611c"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'tscircuit'",
+            "items": [
+                {
+                    "description": "Footprint TP_BOOT",
+                    "pos": {
+                        "x": 88.4925,
+                        "y": 109.241093
+                    },
+                    "uuid": "777582c0-2e97-181f-2b5c-4d027ab04ddd"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'tscircuit'",
+            "items": [
+                {
+                    "description": "Footprint TP_BOOT_GND",
+                    "pos": {
+                        "x": 89.5375,
+                        "y": 109.241093
+                    },
+                    "uuid": "77336350-6d45-db90-51bf-1a7036385950"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'tscircuit'",
+            "items": [
+                {
+                    "description": "Footprint U_ENCODER",
+                    "pos": {
+                        "x": 100.0,
+                        "y": 100.0
+                    },
+                    "uuid": "2ec29fa0-51e5-1a9f-2d73-2b2253348f1d"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'tscircuit'",
+            "items": [
+                {
+                    "description": "Footprint C_ENCODER",
+                    "pos": {
+                        "x": 84.98,
+                        "y": 103.59
+                    },
+                    "uuid": "2a9444e6-77cc-f89a-1a2e-361a43708c66"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'tscircuit'",
+            "items": [
+                {
+                    "description": "Footprint C_ENCODER_BULK",
+                    "pos": {
+                        "x": 114.62,
+                        "y": 108.59
+                    },
+                    "uuid": "10e0e080-671a-6de1-42ac-04be138d88a3"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'tscircuit'",
+            "items": [
+                {
+                    "description": "Footprint R_PD_CFG",
+                    "pos": {
+                        "x": 95.715,
+                        "y": 113.96
+                    },
+                    "uuid": "735539c0-1416-ae61-4b27-dcfe559997a3"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'tscircuit'",
+            "items": [
+                {
+                    "description": "Footprint C_ESD",
+                    "pos": {
+                        "x": 97.23,
+                        "y": 112.59
+                    },
+                    "uuid": "2cf5f898-30a8-c9e8-71b8-73981419b118"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'tscircuit'",
+            "items": [
+                {
+                    "description": "Footprint H1",
+                    "pos": {
+                        "x": 113.0,
+                        "y": 113.0
+                    },
+                    "uuid": "7ac4e040-2aca-e1df-2fa5-5c0275ea661d"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'tscircuit'",
+            "items": [
+                {
+                    "description": "Footprint H2",
+                    "pos": {
+                        "x": 87.0,
+                        "y": 87.0
+                    },
+                    "uuid": "5e817520-470e-4cff-1361-f0e26dd22ec3"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'tscircuit'",
+            "items": [
+                {
+                    "description": "Footprint <no reference designator>",
+                    "pos": {
+                        "x": 90.924888,
+                        "y": 86.410302
+                    },
+                    "uuid": "277caa3e-678b-3722-096c-e77e7a65061e"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'tscircuit'",
+            "items": [
+                {
+                    "description": "Footprint <no reference designator>",
+                    "pos": {
+                        "x": 90.924888,
+                        "y": 90.590126
+                    },
+                    "uuid": "5cf9ccba-320e-14a6-3eea-09fa501dd766"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'tscircuit'",
+            "items": [
+                {
+                    "description": "Footprint <no reference designator>",
+                    "pos": {
+                        "x": 99.575112,
+                        "y": 90.590126
+                    },
+                    "uuid": "6d8910ca-036f-0dd6-7467-2c761aa0b4ea"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'tscircuit'",
+            "items": [
+                {
+                    "description": "Footprint <no reference designator>",
+                    "pos": {
+                        "x": 99.575112,
+                        "y": 86.410302
+                    },
+                    "uuid": "380bee4e-38ec-3052-561b-b10e1adc6d92"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'tscircuit'",
+            "items": [
+                {
+                    "description": "Footprint <no reference designator>",
+                    "pos": {
+                        "x": 106.024888,
+                        "y": 86.410302
+                    },
+                    "uuid": "66ecc620-14f8-7b61-3cfb-cf5e710fe5e3"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'tscircuit'",
+            "items": [
+                {
+                    "description": "Footprint <no reference designator>",
+                    "pos": {
+                        "x": 106.024888,
+                        "y": 90.590126
+                    },
+                    "uuid": "1eec0ca0-70e0-575f-3d2b-5de214c8ecdd"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'tscircuit'",
+            "items": [
+                {
+                    "description": "Footprint <no reference designator>",
+                    "pos": {
+                        "x": 114.675112,
+                        "y": 90.590126
+                    },
+                    "uuid": "5b3b20a0-0946-d5e1-48ad-74de655e4063"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'tscircuit'",
+            "items": [
+                {
+                    "description": "Footprint <no reference designator>",
+                    "pos": {
+                        "x": 114.675112,
+                        "y": 86.410302
+                    },
+                    "uuid": "2a9db220-7c91-fcdf-3179-b862207a925d"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        }
+    ]
+}

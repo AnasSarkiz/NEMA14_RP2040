@@ -1,14 +1,26 @@
+import { placeAssemblyReferenceText } from "./assembly-reference-text"
 import { Circuit } from "tscircuit"
 import { runAllPlacementChecks } from "@tscircuit/checks"
 import { writeFileSync } from "node:fs"
 import { addReviewedSeeds } from "./seeds"
+import { trimUsbFrontSilkscreen } from "./usb-front-silkscreen"
+import { placeCompactReferenceText } from "./reference-text"
+import { prepareCompactStencil } from "./prepare-stencil"
+import { prepareSchematic } from "./prepare-schematic"
+import { addReviewedCopper, type ReviewedCopper } from "./reviewed-copper"
+import routedCopper from "./reviewed-copper.json"
 import Board from "../../controller"
-const circuit = new Circuit({platform:{partsEngineDisabled:true,schematicDisabled:true}})
+const circuit = new Circuit({platform:{partsEngineDisabled:true}})
 circuit.pcbRoutingDisabled=true
-circuit.add(Board({routingDisabled:true}))
+circuit._featureMspSchematicTraceRouting=false
+circuit.add(Board({routingDisabled:true, routedCheckpoint:true}))
 await circuit.renderUntilSettled()
-const records=circuit.getCircuitJson()
+const layout=prepareCompactStencil(prepareSchematic(circuit.getCircuitJson()))
+placeCompactReferenceText(layout)
+const records=placeAssemblyReferenceText(layout)
+trimUsbFrontSilkscreen(records)
 addReviewedSeeds(records)
+addReviewedCopper(records, routedCopper as ReviewedCopper)
 writeFileSync("mechanical/compact/board.circuit.json",JSON.stringify(records))
 const findings=await runAllPlacementChecks(records,{consolidateOverlaps:false})
 writeFileSync("mechanical/compact/placement.json",JSON.stringify(findings,null,2)+"\n")

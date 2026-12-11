@@ -1,0 +1,3587 @@
+{
+  "board_sha256": "679f211bf05b19cc15255a44bc7897102bb76c96ad4b21d11318dca30d5f4e73",
+  "parent_board_sha256": "35432f9b2a6f7f24a6f5fba2341d6f8d5c6dfbe066dceae6006982cd02e82d81",
+  "previous_complete_nets": 52,
+  "complete_nets": 52,
+  "newly_connected_nets": [],
+  "previous_terminal_groups_split": 0,
+  "largest_ground_terminal_group_before_after": [
+    69,
+    69
+  ],
+  "usb_ground_reference": {
+    "segments": 15,
+    "fully_covered_segments": 15,
+    "unsupported_centerline_mm": 0.0,
+    "differential_impedance_verified": false
+  },
+  "buck_surface_connections": [
+    {
+      "net": "BUCK_BST",
+      "pins": [
+        "U_BUCK.BST",
+        "C_BOOTSTRAP.pin1"
+      ],
+      "same_layer_width_mm": 0.299996,
+      "layer": "top"
+    },
+    {
+      "net": "BUCK_SW",
+      "pins": [
+        "U_BUCK.SW",
+        "C_BOOTSTRAP.pin2"
+      ],
+      "same_layer_width_mm": 0.259999,
+      "layer": "top"
+    },
+    {
+      "net": "BUCK_SW",
+      "pins": [
+        "U_BUCK.SW",
+        "L_BUCK.pin1"
+      ],
+      "same_layer_width_mm": 0.259999,
+      "layer": "top"
+    }
+  ],
+  "swdio": {
+    "terminals": [
+      "U_MCU.SWDIO",
+      "TP_SWDIO.pin1"
+    ],
+    "trace_width_mm": 0.16,
+    "layers": [
+      "top",
+      "inner2",
+      "top",
+      "bottom"
+    ],
+    "new_through_vias": 3,
+    "pad_mm": 0.45,
+    "drill_mm": 0.3,
+    "previous_terminal_groups_split_in_gerber": 0
+  },
+  "V3V3_terminal_groups_before_after": [
+    46,
+    43
+  ],
+  "added_V3V3_pairs": [
+    [
+      "U_MCU.ADC_AVDD",
+      "C_VREG_IN.pin1"
+    ],
+    [
+      "U_ENCODER.VDD5V",
+      "U_ENCODER.VDD3V3"
+    ],
+    [
+      "C_BUCK_OUT1.pin1",
+      "C_BUCK_OUT2.pin1"
+    ]
+  ],
+  "sense2_routing": {
+    "terminals": [
+      "U_DRV.SENSE2",
+      "R_SB.pin1"
+    ],
+    "placement_changes_xy_mm": {
+      "C_BUCK_IN": [
+        0.125,
+        0
+      ],
+      "C_BUCK_OUT1": [
+        0.05,
+        0
+      ],
+      "Q_STATUS_B": [
+        0.05,
+        0
+      ]
+    },
+    "tracks": [
+      {
+        "layer": "top",
+        "width_mm": 0.32,
+        "length_mm": 1.558191
+      },
+      {
+        "layer": "inner2",
+        "width_mm": 0.45,
+        "length_mm": 1.340657
+      },
+      {
+        "layer": "top",
+        "width_mm": 0.32,
+        "length_mm": 0.553395
+      }
+    ],
+    "through_vias": [
+      {
+        "net": "SENSE2",
+        "at": [
+          -1.85735481,
+          -9.18200742
+        ],
+        "outer": 0.45,
+        "hole": 0.3
+      },
+      {
+        "net": "SENSE2",
+        "at": [
+          -2.506939577218799,
+          -8.009232745756744
+        ],
+        "outer": 0.45,
+        "hole": 0.3
+      }
+    ],
+    "restored_connections": [
+      "TP_GND.pin1",
+      "STATUS_B_C",
+      "LED_B"
+    ],
+    "driver_return_corridors_passing": 0
+  },
+  "flash_data_2": {
+    "tracks": [
+      {
+        "layer": "top",
+        "length_mm": 1.372753,
+        "width_mm": 0.16
+      },
+      {
+        "layer": "top",
+        "length_mm": 0.333,
+        "width_mm": 0.16
+      },
+      {
+        "layer": "inner2",
+        "length_mm": 13.50387,
+        "width_mm": 0.16
+      }
+    ],
+    "vias": [
+      {
+        "net": "QSPI_SD2",
+        "outer": 0.45,
+        "hole": 0.3,
+        "at": [
+          7.0534825,
+          6.23129581
+        ]
+      },
+      {
+        "net": "QSPI_SD2",
+        "outer": 0.45,
+        "hole": 0.3,
+        "at": [
+          14.07394805,
+          0.9537993
+        ]
+      }
+    ],
+    "chip_select_via_move_xy_mm": [
+      [
+        7.54,
+        6.055
+      ],
+      [
+        7.64,
+        6.075
+      ]
+    ],
+    "plotted_ground_projection": {
+      "reference_layer": "inner1",
+      "signal_layers": [
+        "top",
+        "inner2"
+      ],
+      "transition_radius_mm": 0.5,
+      "measures": {
+        "QSPI_SD2": {
+          "length": 15.209623,
+          "unsupported_length": 1.481972,
+          "unsupported_area": 0.28379,
+          "unsupported_length_outside_transition": 0.0,
+          "unsupported_area_outside_transition": 0.0,
+          "segments": 13,
+          "through_vias": 2
+        }
+      }
+    },
+    "timing_verified": false
+  },
+  "six_top_supply_connections": {
+    "net": "V3V3",
+    "terminal_groups_before_after": [
+      43,
+      37
+    ],
+    "kicad_unconnected_items_before_after": [
+      102,
+      96
+    ],
+    "tracks": [
+      {
+        "layer": "top",
+        "width_mm": 0.3,
+        "length_mm": 0.32,
+        "from": "U_MCU.IOVDD49",
+        "to": "U_MCU.USB_VDD"
+      },
+      {
+        "layer": "top",
+        "width_mm": 0.3,
+        "length_mm": 0.56,
+        "from": "existing V3V3 copper",
+        "to": "C_ENCODER.pin1"
+      },
+      {
+        "layer": "top",
+        "width_mm": 0.3,
+        "length_mm": 0.68,
+        "from": "R_PG.pin1",
+        "to": "C_IO10.pin1"
+      },
+      {
+        "layer": "top",
+        "width_mm": 0.3,
+        "length_mm": 0.68,
+        "from": "C_BUCK_OUT1.pin1",
+        "to": "R_REF_H.pin1"
+      },
+      {
+        "layer": "top",
+        "width_mm": 0.3,
+        "length_mm": 1.962433,
+        "from": "existing V3V3 copper",
+        "to": "existing V3V3 copper"
+      },
+      {
+        "layer": "top",
+        "width_mm": 0.3,
+        "length_mm": 3.419654,
+        "from": "C_ADC.pin1",
+        "to": "R_TEMP_SCL.pin2"
+      }
+    ],
+    "vias_added": 0,
+    "supply_drop_verified": false
+  },
+  "local_supply_and_ground": {
+    "supply_terminal_groups_before_after": [
+      37,
+      30
+    ],
+    "supply_width_mm": 0.3,
+    "supply_branches": [
+      {
+        "layers": [
+          "top",
+          "bottom"
+        ],
+        "planar_length_mm": 1.88,
+        "start": "C_IO33.pin1",
+        "end": "U_ENCODER.VDD5V",
+        "through_vias_xy_mm": [
+          [
+            1.82,
+            -0.34
+          ]
+        ]
+      },
+      {
+        "layers": [
+          "top"
+        ],
+        "planar_length_mm": 7.623239,
+        "start": "existing V3V3 copper",
+        "end": "C_BUCK_OUT2.pin1",
+        "through_vias_xy_mm": []
+      },
+      {
+        "layers": [
+          "top",
+          "bottom",
+          "top"
+        ],
+        "planar_length_mm": 2.674397,
+        "start": "existing V3V3 copper",
+        "end": "BZ1.pin1",
+        "through_vias_xy_mm": [
+          [
+            -8.14,
+            -9.86
+          ],
+          [
+            -8.58,
+            -8.18
+          ]
+        ]
+      },
+      {
+        "layers": [
+          "bottom",
+          "top"
+        ],
+        "planar_length_mm": 4.763974,
+        "start": "existing V3V3 copper",
+        "end": "C_ENCODER.pin1",
+        "through_vias_xy_mm": [
+          [
+            -8.98,
+            -4.98
+          ]
+        ]
+      },
+      {
+        "layers": [
+          "bottom",
+          "top"
+        ],
+        "planar_length_mm": 5.16,
+        "start": "existing V3V3 copper",
+        "end": "C_BUZZER.pin1",
+        "through_vias_xy_mm": [
+          [
+            -10.94,
+            -4.98
+          ]
+        ]
+      },
+      {
+        "layers": [
+          "inner2",
+          "top"
+        ],
+        "planar_length_mm": 7.233038,
+        "start": "existing V3V3 copper",
+        "end": "U_BUCK.FB",
+        "through_vias_xy_mm": [
+          [
+            0.74,
+            -6.34
+          ]
+        ]
+      },
+      {
+        "layers": [
+          "bottom",
+          "top"
+        ],
+        "planar_length_mm": 4.824766,
+        "start": "existing V3V3 copper",
+        "end": "L_BUCK.pin2",
+        "through_vias_xy_mm": [
+          [
+            4.82,
+            -5.78
+          ]
+        ]
+      }
+    ],
+    "ground_terminal_groups_before_after": [
+      20,
+      18
+    ],
+    "ground_branches": [
+      {
+        "target": "C_IO1.pin2",
+        "length_mm": 0.3412,
+        "xy": [
+          10.136546172682042,
+          5.845890378343404
+        ],
+        "outer_mm": 0.45,
+        "width_mm": 0.35
+      },
+      {
+        "target": "C_XOUT.pin2",
+        "length_mm": 1.5103,
+        "xy": [
+          -3.222355,
+          7.30163008
+        ],
+        "outer_mm": 0.6,
+        "width_mm": 0.3
+      }
+    ],
+    "kicad_unconnected_before_after": [
+      96,
+      87
+    ],
+    "driver_to_shunt_returns_verified": false,
+    "rail_voltage_drop_verified": false
+  },
+  "green_status": {
+    "terminals": [
+      "U_MCU.GPIO2",
+      "Q_STATUS_G.pin1",
+      "R_STATUS_PD_G.pin1"
+    ],
+    "tracks": [
+      {
+        "layer": "top",
+        "width_mm": 0.16,
+        "length_mm": 4.078386
+      },
+      {
+        "layer": "inner2",
+        "width_mm": 0.16,
+        "length_mm": 7.040185
+      },
+      {
+        "layer": "top",
+        "width_mm": 0.16,
+        "length_mm": 10.749956
+      }
+    ],
+    "vias": [
+      {
+        "net": "LED_G",
+        "at": [
+          7.14,
+          2.64
+        ],
+        "outer": 0.45,
+        "hole": 0.3
+      },
+      {
+        "net": "LED_G",
+        "at": [
+          12.405,
+          0.255
+        ],
+        "outer": 0.45,
+        "hole": 0.3
+      }
+    ],
+    "restored_LED_B_track_length_before_after_mm": [
+      18.078652,
+      19.017383
+    ],
+    "kicad_unconnected_items_before_after": [
+      87,
+      86
+    ]
+  },
+  "motor_voltage_sense": {
+    "old_inner1_GND_area_mm2": 849.9821037082327,
+    "new_inner1_GND_area_mm2": 841.5578918961438,
+    "copper_removed_mm2": 8.424211812090318,
+    "new_slot_and_antipads_to_prior_USB_flash_clock_copper_projection_mm": 0.9031288676497103,
+    "existing_bottom_trace_centering_mm": 0.05183688158700254,
+    "new_tracks": [
+      {
+        "layer": "top",
+        "length_mm": 5.0788419539703655,
+        "width_mm": 0.16
+      },
+      {
+        "layer": "bottom",
+        "length_mm": 2.887149627380081,
+        "width_mm": 0.16
+      },
+      {
+        "layer": "inner1",
+        "length_mm": 16.720496828830523,
+        "width_mm": 0.16
+      }
+    ],
+    "new_vias": [
+      {
+        "net": "VM_SENSE",
+        "at": [
+          -7.52553214,
+          5.53294903
+        ],
+        "outer": 0.45,
+        "hole": 0.3
+      },
+      {
+        "net": "VM_SENSE",
+        "at": [
+          5.07,
+          -3.3
+        ],
+        "outer": 0.45,
+        "hole": 0.3
+      }
+    ],
+    "terminals": [
+      "R_VM_H.pin2",
+      "R_VM_L.pin1",
+      "C_VM_SENSE.pin1",
+      "U_MCU.GPIO28"
+    ],
+    "restored_signal": "TEMP_SCL",
+    "layer_policy_pass": true,
+    "analog_accuracy_verified": false
+  },
+  "local_core_bypass": {
+    "new_top_sections": [
+      {
+        "width_mm": 0.24,
+        "length_mm": 0.156
+      },
+      {
+        "width_mm": 0.3,
+        "length_mm": 0.349585
+      },
+      {
+        "width_mm": 0.18,
+        "length_mm": 1.608035
+      },
+      {
+        "width_mm": 0.3,
+        "length_mm": 0.346133
+      }
+    ],
+    "core_rail_groups_before_after": [
+      6,
+      5
+    ],
+    "plotted_connections": [
+      {
+        "net": "V1V1",
+        "pins": [
+          "U_MCU.DVDD50",
+          "U_MCU.VREG_OUT"
+        ],
+        "same_layer_width_mm": null
+      },
+      {
+        "net": "V1V1",
+        "pins": [
+          "U_MCU.DVDD50",
+          "C_DV50.pin1"
+        ],
+        "same_layer_width_mm": 0.179996,
+        "layer": "top"
+      }
+    ],
+    "regulator_output_connected_to_bypass": false
+  },
+  "buck_switch_to_inductor": {
+    "terminals": [
+      "U_BUCK.SW",
+      "C_BOOTSTRAP.pin2",
+      "L_BUCK.pin1"
+    ],
+    "new_switch_trace_sections": [
+      {
+        "width_mm": 0.35,
+        "layer": "top",
+        "length_mm": 0.215736
+      },
+      {
+        "width_mm": 0.26,
+        "layer": "top",
+        "length_mm": 0.411592
+      },
+      {
+        "width_mm": 0.35,
+        "layer": "top",
+        "length_mm": 0.103228
+      },
+      {
+        "width_mm": 0.45,
+        "layer": "top",
+        "length_mm": 1.452
+      }
+    ],
+    "new_switch_vias": 0,
+    "restored_STATUS_B_C": [
+      {
+        "net": "STATUS_B_C",
+        "tracks": [
+          {
+            "net": "STATUS_B_C",
+            "layer": "top",
+            "width": 0.16,
+            "points": [
+              [
+                1.806,
+                -2.73
+              ],
+              [
+                4.242,
+                -2.772
+              ],
+              [
+                4.452,
+                -3.024
+              ],
+              [
+                5.082,
+                -5.208
+              ]
+            ],
+            "start": "pcb_port_331"
+          },
+          {
+            "net": "STATUS_B_C",
+            "layer": "bottom",
+            "width": 0.16,
+            "points": [
+              [
+                5.082,
+                -5.208
+              ],
+              [
+                5.292,
+                -5.67
+              ],
+              [
+                5.46,
+                -7.602
+              ],
+              [
+                5.124,
+                -7.896
+              ],
+              [
+                3.402,
+                -8.358
+              ],
+              [
+                2.478,
+                -8.022
+              ]
+            ]
+          }
+        ],
+        "vias": [
+          [
+            5.082,
+            -5.208
+          ]
+        ]
+      }
+    ],
+    "new_status_vias": 1,
+    "power_loss_and_switching_waveform_verified": false
+  },
+  "charge_pump": {
+    "source_component_port_net_and_trace_records_unchanged": true,
+    "nonpolar_capacitor_mpn": "CL05B104KB5NNNC",
+    "rotated_top_parts": {
+      "C_CP": {
+        "before_deg": 0.0,
+        "after_deg": 180.0
+      },
+      "C_VCP": {
+        "before_deg": -90.0,
+        "after_deg": 90.0
+      }
+    },
+    "additional_vias": 0,
+    "refilled_kicad_unconnected_before_after": [
+      83,
+      82
+    ],
+    "surface_connections": [
+      {
+        "net": "CP1",
+        "layer": "top",
+        "width_mm": 0.24,
+        "centerline_mm": 0.723579,
+        "gerber_connection_neck_mm": 0.24
+      },
+      {
+        "net": "CP2",
+        "layer": "top",
+        "width_mm": 0.24,
+        "centerline_mm": 0.720005,
+        "gerber_connection_neck_mm": 0.24
+      },
+      {
+        "net": "VCP",
+        "layer": "top",
+        "width_mm": 0.3,
+        "centerline_mm": 0.849525,
+        "gerber_connection_neck_mm": 0.28001
+      }
+    ]
+  },
+  "motor_supply_reservoir": {
+    "terminal_join": [
+      "U_DRV.VBB1",
+      "C_VCP.pin2"
+    ],
+    "PD_VBUS_terminal_groups_before_after": [
+      9,
+      8
+    ],
+    "kicad_unconnected_before_after": [
+      82,
+      81
+    ],
+    "via_pad_drill_mm": [
+      0.45,
+      0.3
+    ],
+    "new_vias": 2,
+    "status_via_shift_mm": 0.12518556,
+    "status_via_pad_before_after_mm": [
+      0.6,
+      0.45
+    ],
+    "current_sense_and_other_prior_terminal_groups_split": 0,
+    "planar_trace_sections": [
+      {
+        "layer": "top",
+        "width_mm": 0.45,
+        "length_mm": 1.563842
+      },
+      {
+        "layer": "top",
+        "width_mm": 0.45,
+        "length_mm": 0.333
+      },
+      {
+        "layer": "bottom",
+        "width_mm": 0.45,
+        "length_mm": 6.788001
+      }
+    ],
+    "via_artwork": {
+      "VBB1": {
+        "F_Mask": {
+          "drill_edge_to_opening_mm": 0.157,
+          "pad_edge_to_opening_mm": 0.082
+        },
+        "F_Paste": {
+          "drill_edge_to_opening_mm": 0.157,
+          "pad_edge_to_opening_mm": 0.082
+        },
+        "B_Mask": {
+          "drill_edge_to_opening_mm": 2.920245,
+          "pad_edge_to_opening_mm": 2.845246
+        },
+        "B_Paste": {
+          "drill_edge_to_opening_mm": null,
+          "pad_edge_to_opening_mm": null
+        }
+      },
+      "C_VCP.pin2": {
+        "F_Mask": {
+          "drill_edge_to_opening_mm": 0.233,
+          "pad_edge_to_opening_mm": 0.158
+        },
+        "F_Paste": {
+          "drill_edge_to_opening_mm": 0.314,
+          "pad_edge_to_opening_mm": 0.239001
+        },
+        "B_Mask": {
+          "drill_edge_to_opening_mm": 2.125936,
+          "pad_edge_to_opening_mm": 2.050936
+        },
+        "B_Paste": {
+          "drill_edge_to_opening_mm": null,
+          "pad_edge_to_opening_mm": null
+        }
+      },
+      "red-status": {
+        "F_Mask": {
+          "drill_edge_to_opening_mm": 0.461707,
+          "pad_edge_to_opening_mm": 0.386707
+        },
+        "F_Paste": {
+          "drill_edge_to_opening_mm": 0.461707,
+          "pad_edge_to_opening_mm": 0.386707
+        },
+        "B_Mask": {
+          "drill_edge_to_opening_mm": 3.509572,
+          "pad_edge_to_opening_mm": 3.434574
+        },
+        "B_Paste": {
+          "drill_edge_to_opening_mm": null,
+          "pad_edge_to_opening_mm": null
+        }
+      },
+      "bottom_composed_copper_width_between_via_centers_mm": 0.449963
+    },
+    "VBB1_connected_to_PD_input": false,
+    "VBB2_and_motor_supply_bypass_pin1_open": true
+  },
+  "driver_second_motor_supply": {
+    "terminal_group": [
+      "U_DRV.VBB1",
+      "U_DRV.VBB2",
+      "C_VCP.pin2"
+    ],
+    "PD_VBUS_terminal_groups_before_after": [
+      8,
+      7
+    ],
+    "kicad_unconnected_before_after": [
+      81,
+      80
+    ],
+    "new_through_vias": 1,
+    "pad_drill_mm": [
+      0.45,
+      0.3
+    ],
+    "bottom_branch_length_mm": 1.4263659132004332,
+    "SENSE2_inner2_added_length_mm": 0.018144680182482498,
+    "widths_and_mask_paste_clearances_mm": {
+      "VBB2": {
+        "F_Mask": {
+          "drill_edge_to_opening_mm": 0.248,
+          "pad_edge_to_opening_mm": 0.173
+        },
+        "F_Paste": {
+          "drill_edge_to_opening_mm": 0.248,
+          "pad_edge_to_opening_mm": 0.173
+        },
+        "B_Mask": {
+          "drill_edge_to_opening_mm": 0.243228,
+          "pad_edge_to_opening_mm": 0.168229
+        },
+        "B_Paste": {
+          "drill_edge_to_opening_mm": null,
+          "pad_edge_to_opening_mm": null
+        }
+      },
+      "VBB1": {
+        "F_Mask": {
+          "drill_edge_to_opening_mm": 0.157,
+          "pad_edge_to_opening_mm": 0.082
+        },
+        "F_Paste": {
+          "drill_edge_to_opening_mm": 0.157,
+          "pad_edge_to_opening_mm": 0.082
+        },
+        "B_Mask": {
+          "drill_edge_to_opening_mm": 2.920245,
+          "pad_edge_to_opening_mm": 2.845246
+        },
+        "B_Paste": {
+          "drill_edge_to_opening_mm": null,
+          "pad_edge_to_opening_mm": null
+        }
+      },
+      "C_VCP.pin2": {
+        "F_Mask": {
+          "drill_edge_to_opening_mm": 0.233,
+          "pad_edge_to_opening_mm": 0.158
+        },
+        "F_Paste": {
+          "drill_edge_to_opening_mm": 0.314,
+          "pad_edge_to_opening_mm": 0.239001
+        },
+        "B_Mask": {
+          "drill_edge_to_opening_mm": 2.125936,
+          "pad_edge_to_opening_mm": 2.050936
+        },
+        "B_Paste": {
+          "drill_edge_to_opening_mm": null,
+          "pad_edge_to_opening_mm": null
+        }
+      },
+      "red-status": {
+        "F_Mask": {
+          "drill_edge_to_opening_mm": 0.461707,
+          "pad_edge_to_opening_mm": 0.386707
+        },
+        "F_Paste": {
+          "drill_edge_to_opening_mm": 0.461707,
+          "pad_edge_to_opening_mm": 0.386707
+        },
+        "B_Mask": {
+          "drill_edge_to_opening_mm": 3.509572,
+          "pad_edge_to_opening_mm": 3.434574
+        },
+        "B_Paste": {
+          "drill_edge_to_opening_mm": null,
+          "pad_edge_to_opening_mm": null
+        }
+      },
+      "bottom_composed_copper_width_between_via_centers_mm": 0.44996,
+      "bottom_VBB1_to_VBB2_width_mm": 0.44996,
+      "inner2_SENSE2_width_mm": 0.449971
+    },
+    "power_inlet_and_motor_bypass_connected": false
+  },
+  "motor_bypass": {
+    "terminal_group": [
+      "C_VM.pin1",
+      "U_DRV.VBB1",
+      "U_DRV.VBB2",
+      "C_VCP.pin2"
+    ],
+    "power_inlet_connected": false,
+    "PD_VBUS_terminal_groups_before_after": [
+      7,
+      6
+    ],
+    "kicad_unconnected_before_after": [
+      80,
+      79
+    ],
+    "new_via": {
+      "pad_drill_mm": [
+        0.45,
+        0.3
+      ],
+      "at_mm": [
+        -0.11415756698467919,
+        -11.83422266616234
+      ]
+    },
+    "top_length_mm": 0.4858212541059671,
+    "bottom_length_mm": 2.689712578521454,
+    "widths_and_openings_mm": {
+      "motor-decoupling": {
+        "F_Mask": {
+          "drill_edge_to_opening_mm": 0.228717,
+          "pad_edge_to_opening_mm": 0.153718
+        },
+        "F_Paste": {
+          "drill_edge_to_opening_mm": 0.334551,
+          "pad_edge_to_opening_mm": 0.259552
+        },
+        "B_Mask": {
+          "drill_edge_to_opening_mm": 1.749979,
+          "pad_edge_to_opening_mm": 1.674979
+        },
+        "B_Paste": {
+          "drill_edge_to_opening_mm": null,
+          "pad_edge_to_opening_mm": null
+        }
+      },
+      "VBB2": {
+        "F_Mask": {
+          "drill_edge_to_opening_mm": 0.248,
+          "pad_edge_to_opening_mm": 0.173
+        },
+        "F_Paste": {
+          "drill_edge_to_opening_mm": 0.248,
+          "pad_edge_to_opening_mm": 0.173
+        },
+        "B_Mask": {
+          "drill_edge_to_opening_mm": 0.243228,
+          "pad_edge_to_opening_mm": 0.168229
+        },
+        "B_Paste": {
+          "drill_edge_to_opening_mm": null,
+          "pad_edge_to_opening_mm": null
+        }
+      },
+      "VBB1": {
+        "F_Mask": {
+          "drill_edge_to_opening_mm": 0.157,
+          "pad_edge_to_opening_mm": 0.082
+        },
+        "F_Paste": {
+          "drill_edge_to_opening_mm": 0.157,
+          "pad_edge_to_opening_mm": 0.082
+        },
+        "B_Mask": {
+          "drill_edge_to_opening_mm": 2.920245,
+          "pad_edge_to_opening_mm": 2.845246
+        },
+        "B_Paste": {
+          "drill_edge_to_opening_mm": null,
+          "pad_edge_to_opening_mm": null
+        }
+      },
+      "C_VCP.pin2": {
+        "F_Mask": {
+          "drill_edge_to_opening_mm": 0.233,
+          "pad_edge_to_opening_mm": 0.158
+        },
+        "F_Paste": {
+          "drill_edge_to_opening_mm": 0.314,
+          "pad_edge_to_opening_mm": 0.239001
+        },
+        "B_Mask": {
+          "drill_edge_to_opening_mm": 2.125936,
+          "pad_edge_to_opening_mm": 2.050936
+        },
+        "B_Paste": {
+          "drill_edge_to_opening_mm": null,
+          "pad_edge_to_opening_mm": null
+        }
+      },
+      "red-status": {
+        "F_Mask": {
+          "drill_edge_to_opening_mm": 0.461707,
+          "pad_edge_to_opening_mm": 0.386707
+        },
+        "F_Paste": {
+          "drill_edge_to_opening_mm": 0.461707,
+          "pad_edge_to_opening_mm": 0.386707
+        },
+        "B_Mask": {
+          "drill_edge_to_opening_mm": 3.509572,
+          "pad_edge_to_opening_mm": 3.434574
+        },
+        "B_Paste": {
+          "drill_edge_to_opening_mm": null,
+          "pad_edge_to_opening_mm": null
+        }
+      },
+      "bottom_composed_copper_width_between_via_centers_mm": 0.449963,
+      "bottom_VBB1_to_VBB2_width_mm": 0.44996,
+      "inner2_SENSE2_width_mm": 0.44996,
+      "bottom_VBB1_to_C_VM_width_mm": 0.449962
+    },
+    "C_ESD_translation_mm": [
+      0.2,
+      0.3
+    ],
+    "C_ESD_ground_continuity_retained": true,
+    "changed_fitted_envelope_minimum_mm": [
+      0.44998729999992904,
+      "C_BUCK_IN",
+      "C_ESD"
+    ]
+  },
+  "driver_bulk_feed": {
+    "joined_group": [
+      "C_BULK.pin1",
+      "C_VM.pin1",
+      "C_VCP.pin2",
+      "D_PD.anode",
+      "R_VM_H.pin1",
+      "U_DRV.VBB1",
+      "U_DRV.VBB2",
+      "U_PD.VBUS"
+    ],
+    "PD_VBUS_terminal_groups_before_after": [
+      6,
+      5
+    ],
+    "kicad_unconnected_before_after": [
+      79,
+      78
+    ],
+    "new_vias": 0,
+    "PD_VBUS_inner2_length_mm": 7.581195230800964,
+    "DATA_VBUS_inner1_length_mm": 5.874292338817136,
+    "new_widths_mm": {
+      "inner1_DATA_VBUS_detour_width_mm": 0.44996,
+      "inner2_PD_bulk_feed_width_mm": 0.44996
+    },
+    "reference": {
+      "inner1_ground_before_mm2": 839.428690809643,
+      "inner1_ground_after_mm2": 835.5280732366182,
+      "removed_mm2": 3.900617573248979,
+      "minimum_gap_to_projected_critical_copper_mm": 3.50352295128709,
+      "nearest_net": "BUCK_SW",
+      "nearest_trace": "compact_routed_trace_289"
+    },
+    "receptacle_VBUS_pads_connected_to_bulk_group": false
+  },
+  "power_port_protection": {
+    "terminal_group": [
+      "J_PD.VBUS2",
+      "D_TVS.pin2"
+    ],
+    "fully_powered_from_receptacle": false,
+    "PD_VBUS_terminal_groups_before_after": [
+      5,
+      4
+    ],
+    "kicad_unconnected_before_after": [
+      78,
+      77
+    ],
+    "new_vias": 0,
+    "layer": "top",
+    "length_mm": 5.650034303748213,
+    "minimum_plotted_neck_mm": 0.449984,
+    "branch_exposure_other_than_endpoint_openings_mm2": 0.0,
+    "next_mask_opening_clearance_mm": 0.1531035004442614
+  },
+  "first_power_receptacle_feed": {
+    "terminal_group": [
+      "C_BULK.pin1",
+      "C_VCP.pin2",
+      "C_VM.pin1",
+      "D_PD.anode",
+      "D_TVS.pin2",
+      "J_PD.VBUS2",
+      "R_VM_H.pin1",
+      "U_DRV.VBB1",
+      "U_DRV.VBB2",
+      "U_PD.VBUS"
+    ],
+    "PD_VBUS_terminal_groups_before_after": [
+      4,
+      3
+    ],
+    "kicad_unconnected_before_after": [
+      77,
+      76
+    ],
+    "new_vias": 1,
+    "via_pad_drill_mm": [
+      0.45,
+      0.3
+    ],
+    "inner2_input_length_mm": 15.393896410635167,
+    "inner1_sensor_data_length_mm": 17.25227053308731,
+    "bottom_enable_length_increase_mm": 0.05966426895777488,
+    "new_via_artwork_mm": {
+      "F_Mask": {
+        "drill_edge_to_opening_mm": 0.157,
+        "pad_edge_to_opening_mm": 0.082
+      },
+      "F_Paste": {
+        "drill_edge_to_opening_mm": 0.375091,
+        "pad_edge_to_opening_mm": 0.300092
+      },
+      "B_Mask": {
+        "drill_edge_to_opening_mm": 1.153531,
+        "pad_edge_to_opening_mm": 1.078532
+      },
+      "B_Paste": {
+        "drill_edge_to_opening_mm": null,
+        "pad_edge_to_opening_mm": null
+      }
+    },
+    "minimum_plotted_input_copper_mm": 0.44996,
+    "minimum_plotted_sensor_copper_mm": 0.159995,
+    "reference": {
+      "inner1_ground_before_mm2": 835.5280732366182,
+      "inner1_ground_after_mm2": 827.3797036365329,
+      "removed_mm2": 8.148369600174481,
+      "minimum_gap_to_projected_critical_copper_mm": 1.085844746456995,
+      "nearest_net": "QSPI_SD2",
+      "nearest_trace": "compact_routed_trace_254"
+    },
+    "second_power_contact_connected": false
+  },
+  "usb_protection_bypass": {
+    "before": {
+      "board_sha256": "abea3d2cb2beb27fb6ca28d8039dd8f8eeec513af85cba007622c6d27921c15f",
+      "power_pad_center_distance_mm": 20.35024760514154,
+      "ground_pad_center_distance_mm": 21.15156365828704,
+      "supply_plotted_segments_mm": null,
+      "ground_plotted_segments_mm": [
+        0.9394603416089469,
+        21.77342295067423,
+        1.0310982384743945
+      ],
+      "supply_planar_length_mm": null,
+      "ground_planar_length_mm": 23.743981530757573,
+      "supply_full_stack_transitions": 0,
+      "ground_top_to_inner1_transitions": 2,
+      "bypass_loop_connected": false,
+      "method": "Pad and barrel centerline witnesses on drilled Gerber polygons. Vertical travel excluded from planar sums. Plane path is one demonstrated path, not a current or inductance measurement."
+    },
+    "after": {
+      "board_sha256": "58559235868b1a0ae26fd62f74ca2185d845446c2f44db611fb4ba3c243d6f03",
+      "power_pad_center_distance_mm": 3.627897137992891,
+      "ground_pad_center_distance_mm": 1.193621798487696,
+      "supply_plotted_segments_mm": [
+        0.6401964803527112,
+        2.8420635109018924,
+        1.1691066364472504
+      ],
+      "ground_plotted_segments_mm": [
+        1.193621798487696
+      ],
+      "supply_planar_length_mm": 4.651366627701854,
+      "ground_planar_length_mm": 1.193621798487696,
+      "supply_full_stack_transitions": 2,
+      "ground_top_to_inner1_transitions": 0,
+      "bypass_loop_connected": true,
+      "method": "Pad and barrel centerline witnesses on drilled Gerber polygons. Vertical travel excluded from planar sums. Plane path is one demonstrated path, not a current or inductance measurement."
+    },
+    "new_position_mm": [
+      14.56,
+      6.66
+    ],
+    "old_position_mm": [
+      0.83,
+      -11.29
+    ],
+    "buzzer_trace_extra_mm": 4.281764544356513,
+    "plane_mm2": 826.9188871040932,
+    "DATA_VBUS_islands_before_after": [
+      5,
+      4
+    ],
+    "impedance_reference": {
+      "source": "https://docs.oshpark.com/services/four-layer/",
+      "vendor_table": "https://docs.oshpark.com/resources/four-layer-impedance-table.png",
+      "vendor_nominal_ohms": 91.5,
+      "model": "2D odd-mode electrostatic finite difference, rectangular copper; assumed conformal mask Dk 3.6. Reference stack only. Copper trapezoid, dispersion and package omitted.",
+      "grids": [
+        {
+          "width_mm": 0.2286,
+          "gap_mm": 0.127,
+          "grid_mm": 0.006,
+          "ohms": 96.86
+        },
+        {
+          "width_mm": 0.2286,
+          "gap_mm": 0.127,
+          "grid_mm": 0.004,
+          "ohms": 93.29
+        },
+        {
+          "width_mm": 0.2,
+          "gap_mm": 1.7,
+          "grid_mm": 0.006,
+          "ohms": 138.98
+        },
+        {
+          "width_mm": 0.2,
+          "gap_mm": 1.7,
+          "grid_mm": 0.004,
+          "ohms": 136.72
+        },
+        {
+          "width_mm": 0.275,
+          "gap_mm": 0.16,
+          "grid_mm": 0.006,
+          "ohms": 95.43
+        },
+        {
+          "width_mm": 0.275,
+          "gap_mm": 0.16,
+          "grid_mm": 0.004,
+          "ohms": 92.53
+        },
+        {
+          "width_mm": 0.285,
+          "gap_mm": 0.16,
+          "grid_mm": 0.006,
+          "ohms": 94.46
+        },
+        {
+          "width_mm": 0.285,
+          "gap_mm": 0.16,
+          "grid_mm": 0.004,
+          "ohms": 90.92
+        },
+        {
+          "width_mm": 0.28,
+          "gap_mm": 0.16,
+          "grid_mm": 0.006,
+          "ohms": 94.58
+        },
+        {
+          "width_mm": 0.28,
+          "gap_mm": 0.16,
+          "grid_mm": 0.004,
+          "ohms": 91.52
+        }
+      ]
+    },
+    "corridor_screen": [
+      {
+        "width_mm": 0.28,
+        "gap_mm": 0.16,
+        "pair_outside_width_mm": 0.7200000000000001,
+        "fanout_search_radius_mm": 1.0,
+        "pairs": {
+          "device_side_A to resistors": {
+            "shared_regions": 0,
+            "nearest_centers_within_mm": 1.0
+          },
+          "device_side_A to connector_A": {
+            "shared_regions": 1,
+            "nearest_centers_within_mm": 1.0
+          },
+          "device_side_A to connector_B": {
+            "shared_regions": 1,
+            "nearest_centers_within_mm": 1.0
+          },
+          "device_side_B to resistors": {
+            "shared_regions": 0,
+            "nearest_centers_within_mm": 1.0
+          },
+          "device_side_B to connector_A": {
+            "shared_regions": 1,
+            "nearest_centers_within_mm": 1.0
+          },
+          "device_side_B to connector_B": {
+            "shared_regions": 1,
+            "nearest_centers_within_mm": 1.0
+          }
+        }
+      },
+      {
+        "width_mm": 0.28,
+        "gap_mm": 0.16,
+        "pair_outside_width_mm": 0.7200000000000001,
+        "fanout_search_radius_mm": 1.5,
+        "pairs": {
+          "device_side_A to resistors": {
+            "shared_regions": 0,
+            "nearest_centers_within_mm": 1.5
+          },
+          "device_side_A to connector_A": {
+            "shared_regions": 1,
+            "nearest_centers_within_mm": 1.5
+          },
+          "device_side_A to connector_B": {
+            "shared_regions": 1,
+            "nearest_centers_within_mm": 1.5
+          },
+          "device_side_B to resistors": {
+            "shared_regions": 0,
+            "nearest_centers_within_mm": 1.5
+          },
+          "device_side_B to connector_A": {
+            "shared_regions": 1,
+            "nearest_centers_within_mm": 1.5
+          },
+          "device_side_B to connector_B": {
+            "shared_regions": 1,
+            "nearest_centers_within_mm": 1.5
+          }
+        }
+      },
+      {
+        "width_mm": 0.285,
+        "gap_mm": 0.16,
+        "pair_outside_width_mm": 0.73,
+        "fanout_search_radius_mm": 1.0,
+        "pairs": {
+          "device_side_A to resistors": {
+            "shared_regions": 0,
+            "nearest_centers_within_mm": 1.0
+          },
+          "device_side_A to connector_A": {
+            "shared_regions": 1,
+            "nearest_centers_within_mm": 1.0
+          },
+          "device_side_A to connector_B": {
+            "shared_regions": 1,
+            "nearest_centers_within_mm": 1.0
+          },
+          "device_side_B to resistors": {
+            "shared_regions": 0,
+            "nearest_centers_within_mm": 1.0
+          },
+          "device_side_B to connector_A": {
+            "shared_regions": 1,
+            "nearest_centers_within_mm": 1.0
+          },
+          "device_side_B to connector_B": {
+            "shared_regions": 1,
+            "nearest_centers_within_mm": 1.0
+          }
+        }
+      },
+      {
+        "width_mm": 0.285,
+        "gap_mm": 0.16,
+        "pair_outside_width_mm": 0.73,
+        "fanout_search_radius_mm": 1.5,
+        "pairs": {
+          "device_side_A to resistors": {
+            "shared_regions": 0,
+            "nearest_centers_within_mm": 1.5
+          },
+          "device_side_A to connector_A": {
+            "shared_regions": 1,
+            "nearest_centers_within_mm": 1.5
+          },
+          "device_side_A to connector_B": {
+            "shared_regions": 1,
+            "nearest_centers_within_mm": 1.5
+          },
+          "device_side_B to resistors": {
+            "shared_regions": 0,
+            "nearest_centers_within_mm": 1.5
+          },
+          "device_side_B to connector_A": {
+            "shared_regions": 1,
+            "nearest_centers_within_mm": 1.5
+          },
+          "device_side_B to connector_B": {
+            "shared_regions": 1,
+            "nearest_centers_within_mm": 1.5
+          }
+        }
+      },
+      {
+        "width_mm": 0.275,
+        "gap_mm": 0.16,
+        "pair_outside_width_mm": 0.7100000000000001,
+        "fanout_search_radius_mm": 1.0,
+        "pairs": {
+          "device_side_A to resistors": {
+            "shared_regions": 0,
+            "nearest_centers_within_mm": 1.0
+          },
+          "device_side_A to connector_A": {
+            "shared_regions": 1,
+            "nearest_centers_within_mm": 1.0
+          },
+          "device_side_A to connector_B": {
+            "shared_regions": 1,
+            "nearest_centers_within_mm": 1.0
+          },
+          "device_side_B to resistors": {
+            "shared_regions": 0,
+            "nearest_centers_within_mm": 1.0
+          },
+          "device_side_B to connector_A": {
+            "shared_regions": 1,
+            "nearest_centers_within_mm": 1.0
+          },
+          "device_side_B to connector_B": {
+            "shared_regions": 1,
+            "nearest_centers_within_mm": 1.0
+          }
+        }
+      },
+      {
+        "width_mm": 0.275,
+        "gap_mm": 0.16,
+        "pair_outside_width_mm": 0.7100000000000001,
+        "fanout_search_radius_mm": 1.5,
+        "pairs": {
+          "device_side_A to resistors": {
+            "shared_regions": 0,
+            "nearest_centers_within_mm": 1.5
+          },
+          "device_side_A to connector_A": {
+            "shared_regions": 1,
+            "nearest_centers_within_mm": 1.5
+          },
+          "device_side_A to connector_B": {
+            "shared_regions": 1,
+            "nearest_centers_within_mm": 1.5
+          },
+          "device_side_B to resistors": {
+            "shared_regions": 0,
+            "nearest_centers_within_mm": 1.5
+          },
+          "device_side_B to connector_A": {
+            "shared_regions": 1,
+            "nearest_centers_within_mm": 1.5
+          },
+          "device_side_B to connector_B": {
+            "shared_regions": 1,
+            "nearest_centers_within_mm": 1.5
+          }
+        }
+      }
+    ]
+  },
+  "receptacle_and_logic_grounds": {
+    "routed_segments": [
+      {
+        "net": "GND",
+        "start": "pcb_port_29",
+        "end": "pcb_port_16",
+        "width_mm": 0.45,
+        "length_mm": 1.33491067575061
+      },
+      {
+        "net": "DATA_VBUS",
+        "start": "pcb_port_31",
+        "end": "pcb_port_372",
+        "width_mm": 0.3,
+        "length_mm": 2.697432228511644
+      },
+      {
+        "net": "GND",
+        "start": "pcb_port_109",
+        "end": null,
+        "width_mm": 0.3,
+        "length_mm": 1.6126654743147146
+      },
+      {
+        "net": "GND",
+        "start": "pcb_port_67",
+        "end": "pcb_port_105",
+        "width_mm": 0.2,
+        "length_mm": 2.7503322191462978
+      }
+    ],
+    "GND_terminal_groups_before_after": [
+      18,
+      15
+    ],
+    "DATA_VBUS_terminal_groups_before_after": [
+      4,
+      3
+    ],
+    "kicad_unconnected_before_after": [
+      75,
+      71
+    ],
+    "fresh_io_ground_via_xy_mm": [
+      5.477182010261268,
+      10.725147064398136
+    ],
+    "top_drill_to_mask_mm": 0.3166358198032636,
+    "top_drill_to_paste_mm": 0.3166358198032636,
+    "usb_reference_equal": true,
+    "flash_reference_equal": true
+  },
+  "driver_ground_and_local_supply": {
+    "measured_segments": [
+      {
+        "net": "BUZZER_SINK",
+        "start": "BZ1.pin2",
+        "end": "Q_BUZZER.pin2",
+        "width_mm": 0.16,
+        "length_mm": 9.03022545858428
+      },
+      {
+        "net": "GND",
+        "start": "U_DRV.ROSC",
+        "end": "U_DRV.EP",
+        "width_mm": 0.25,
+        "length_mm": 0.5205267626425281
+      },
+      {
+        "net": "GND",
+        "start": "C_DRV_LOGIC.pin2",
+        "end": "U_DRV.GND18",
+        "width_mm": 0.3,
+        "length_mm": 0.5954045626425266
+      },
+      {
+        "net": "V3V3",
+        "start": "U_IB.REF1",
+        "end": "U_IB.VS",
+        "width_mm": 0.2,
+        "length_mm": 2.564653470029418
+      },
+      {
+        "net": "V3V3",
+        "start": "U_MCU.IOVDD33",
+        "end": "C_IO33.pin1",
+        "width_mm": 0.25,
+        "length_mm": 2.389498718191485
+      },
+      {
+        "net": "GND",
+        "start": "U_DRV.GND",
+        "end": "U_DRV.EP",
+        "width_mm": 0.4,
+        "length_mm": 0.5202727626425272
+      },
+      {
+        "net": "GND",
+        "start": "U_DRV.GND18",
+        "end": "U_DRV.EP",
+        "width_mm": 0.4,
+        "length_mm": 0.520526762642529
+      },
+      {
+        "net": "GND",
+        "start": "U_DRV.EP",
+        "end": "ground via",
+        "width_mm": 0.375,
+        "length_mm": 2.744413426162033
+      }
+    ],
+    "GND_terminal_groups_before_after": [
+      15,
+      10
+    ],
+    "V3V3_terminal_groups_before_after": [
+      30,
+      28
+    ],
+    "kicad_unconnected_before_after": [
+      71,
+      64
+    ],
+    "new_tented_via": {
+      "net": "GND",
+      "outer": 0.45,
+      "hole": 0.3,
+      "at": [
+        -8.190000000000001,
+        -11.435000000000006
+      ]
+    },
+    "top_drill_to_mask_opening_mm": 0.32789549716819294,
+    "top_drill_to_paste_mm": 0.3278954971681938,
+    "core_warning_pairs_on_fitted_board_mm": {
+      "R_SHUNT_A / C_IADC_B": 11.298665850444529,
+      "C_TEMP / D_PWR": 15.902194212400055
+    },
+    "still_open": [
+      "R_SA.pin2 and R_SB.pin2 dedicated 0.60 mm returns",
+      "C_VREG_OUT ground return",
+      "driver thermal/process qualification"
+    ]
+  },
+  "buck_output_and_buzzer_ground": {
+    "copper": [
+      {
+        "index": 55,
+        "net": "I_A_RAW",
+        "layer": "inner2",
+        "width_mm": 0.16,
+        "length_mm": 6.689553835217255,
+        "prior_length_mm": 6.608244850185225
+      },
+      {
+        "index": 97,
+        "net": "DATA_CC1",
+        "layer": "bottom",
+        "width_mm": 0.16,
+        "length_mm": 22.96517939139088,
+        "prior_length_mm": 22.90241375859932
+      },
+      {
+        "index": 320,
+        "net": "GND",
+        "layer": "top",
+        "width_mm": 0.45,
+        "length_mm": 0.7976064401114318,
+        "prior_length_mm": null
+      },
+      {
+        "index": 321,
+        "net": "GND",
+        "layer": "top",
+        "width_mm": 0.3,
+        "length_mm": 0.44630573816088237,
+        "prior_length_mm": null
+      }
+    ],
+    "vias": [
+      {
+        "position_mm": [
+          8.499875265527056,
+          -10.062606840111432
+        ],
+        "outer_mm": 0.45,
+        "hole_mm": 0.3,
+        "top_drill_to_mask_opening_mm": 0.2994797344729445,
+        "top_drill_to_paste_mm": 0.38432823447294423
+      },
+      {
+        "position_mm": [
+          -5.201035577387318,
+          5.711127238160882
+        ],
+        "outer_mm": 0.45,
+        "hole_mm": 0.3,
+        "top_drill_to_mask_opening_mm": 0.2261242737434257,
+        "top_drill_to_paste_mm": 0.2988077381608827
+      }
+    ],
+    "ground_groups_before_after": [
+      10,
+      8
+    ],
+    "kicad_unconnected_before_after": [
+      64,
+      62
+    ],
+    "wago_references": 106,
+    "wago_pin_groups": 380,
+    "witnesses": [
+      {
+        "source": "C_BUCK_OUT2.pin2",
+        "width": 0.45,
+        "points": [
+          [
+            8.499875265527056,
+            -9.2650004
+          ],
+          [
+            8.499875265527056,
+            -10.062606840111432
+          ]
+        ],
+        "new_via": true,
+        "via": [
+          8.499875265527056,
+          -10.062606840111432
+        ],
+        "length": 0.7976064401114318,
+        "replace": 55,
+        "replacement": [
+          [
+            8.584999999999877,
+            -10.995000000000022
+          ],
+          [
+            8.983585777312957,
+            -10.148493240817798
+          ],
+          [
+            8.914999999999875,
+            -4.395000000000056
+          ]
+        ]
+      },
+      {
+        "source": "Q_BUZZER.pin3",
+        "width": 0.3,
+        "points": [
+          [
+            -5.201035577387318,
+            5.2648215
+          ],
+          [
+            -5.201035577387318,
+            5.711127238160882
+          ]
+        ],
+        "new_via": true,
+        "via": [
+          -5.201035577387318,
+          5.711127238160882
+        ],
+        "length": 0.44630573816088237,
+        "replace": 97,
+        "replacement": [
+          [
+            11.115,
+            9.795
+          ],
+          [
+            2.873005695724655,
+            12.701154274077465
+          ],
+          [
+            2.5580056957246535,
+            12.946154274077465
+          ],
+          [
+            2.138005695724652,
+            13.051154274077465
+          ],
+          [
+            0.07300569572464344,
+            12.596154274077465
+          ],
+          [
+            -2.3769943042753665,
+            10.286154274077468
+          ],
+          [
+            -5.421994304275379,
+            4.231154274077472
+          ],
+          [
+            -6.21,
+            3.415
+          ]
+        ]
+      }
+    ]
+  },
+  "driver_control_supply": {
+    "new_traces": [
+      {
+        "layer": "top",
+        "width_mm": 0.25,
+        "length_mm": 1.0717045013125022,
+        "start_xy": [
+          -6.3781281,
+          -4.863013
+        ],
+        "end_xy": [
+          -7.0571803,
+          -4.0338938
+        ]
+      },
+      {
+        "layer": "bottom",
+        "width_mm": 0.25,
+        "length_mm": 5.370809849526208,
+        "start_xy": [
+          -7.0571803,
+          -4.0338938
+        ],
+        "end_xy": [
+          -5.144273,
+          -9.0524976
+        ]
+      },
+      {
+        "layer": "inner1",
+        "width_mm": 0.25,
+        "length_mm": 9.50762154274681,
+        "start_xy": [
+          0.74,
+          -6.34
+        ],
+        "end_xy": [
+          -7.0571803,
+          -4.0338938
+        ]
+      }
+    ],
+    "tented_new_via": {
+      "net": "V3V3",
+      "outer": 0.45,
+      "hole": 0.3,
+      "at": [
+        -7.0571803,
+        -4.0338938
+      ],
+      "drill_edge_to_aperture_mm": {
+        "mask": 0.1981039844513631,
+        "bottom_mask": 1.2283614195648211,
+        "paste": 0.3152211950714861
+      }
+    },
+    "rail_groups_before_after": [
+      28,
+      26
+    ],
+    "regulator_connected_terminals": [
+      "BZ1.pin1",
+      "C_ADC.pin1",
+      "C_BUCK_OUT1.pin1",
+      "C_BUCK_OUT2.pin1",
+      "C_BUZZER.pin1",
+      "C_ENCODER.pin1",
+      "C_IO33.pin1",
+      "L_BUCK.pin2",
+      "R_ENABLE.pin1",
+      "R_PWR_LED.pin1",
+      "R_REF_H.pin1",
+      "R_TEMP_SCL.pin2",
+      "R_TEMP_SDA.pin2",
+      "TP_3V3.pin1",
+      "U_BUCK.FB",
+      "U_DRV.MS1",
+      "U_DRV.MS2",
+      "U_DRV.MS3",
+      "U_DRV.RESET_N",
+      "U_ENCODER.VDD3V3",
+      "U_ENCODER.VDD5V",
+      "U_MCU.IOVDD33"
+    ],
+    "kicad_unconnected_before_after": [
+      62,
+      60
+    ],
+    "largest_ground_plane_mm2": 821.8299755742,
+    "protected_projection_new_loss_mm2": 0,
+    "protected_nets": [
+      "BUCK_BST",
+      "BUCK_SW",
+      "CP1",
+      "CP2",
+      "I_A_ADC",
+      "I_A_RAW",
+      "I_B_ADC",
+      "I_B_RAW",
+      "MCU_DM",
+      "MCU_DP",
+      "QSPI_SCLK",
+      "QSPI_SD1",
+      "QSPI_SD2",
+      "QSPI_SD3",
+      "QSPI_SS",
+      "SENSE1",
+      "SENSE2",
+      "USB_DM",
+      "USB_DP",
+      "VCP",
+      "VREF",
+      "XIN",
+      "XOUT",
+      "XTAL_OUT"
+    ],
+    "other_projected_centerline_over_removed_ground_mm": {
+      "ENABLE_N": 0.8359085954650964,
+      "TEMP_SDA": 1.5480688807768606,
+      "LED_B": 0.36519760517372196,
+      "SLEEP": 0.6047428926206837,
+      "RUN": 0.6166538486452751,
+      "LOGIC_IN": 0.06699999999999973,
+      "DATA_VBUS": 0.41432615522286365,
+      "V3V3": 1.0312553943696021
+    },
+    "previous_shunt_corridor_to_removed_ground_mm": {
+      "a": 5.15525252289927,
+      "b": 0.47028859353038144
+    }
+  },
+  "protected_supply_routing": {
+    "board_sha256": "573198aeced0d94cceea1497e00ed86c3c68bc1925db335995414ddf8bc1accc",
+    "parent_board_sha256": "58559235868b1a0ae26fd62f74ca2185d845446c2f44db611fb4ba3c243d6f03",
+    "vias": 176,
+    "tracks": 334,
+    "nets_complete": 50,
+    "kicad_opens_before_after": [
+      60,
+      57
+    ],
+    "vias_added": [
+      {
+        "at": [
+          11.339999999999957,
+          -1.7100000000000222
+        ],
+        "mask": 0.33962249999997823,
+        "bottom_mask": 9.005715464892962,
+        "paste": 0.4561941057034481
+      },
+      {
+        "at": [
+          11.429999999999957,
+          -7.920000000000012
+        ],
+        "mask": 0.17488649999998707,
+        "bottom_mask": 2.967133618595076,
+        "paste": 0.2798864999999875
+      },
+      {
+        "at": [
+          7.019999999999964,
+          -13.410000000000004
+        ],
+        "mask": 0.7338406144517984,
+        "bottom_mask": 3.6440904915400267,
+        "paste": 0.7338406144517965
+      },
+      {
+        "at": [
+          10.979999999999958,
+          -10.170000000000009
+        ],
+        "mask": 0.449354999999958,
+        "bottom_mask": 1.127082493794877,
+        "paste": 0.5342034999999576
+      },
+      {
+        "at": [
+          10.364999999999753,
+          10.589999999999751
+        ],
+        "mask": 1.1512583404182168,
+        "bottom_mask": 2.5140058788027337,
+        "paste": 1.3491294254055863
+      },
+      {
+        "at": [
+          -10.260000000000051,
+          -5.835000000000093
+        ],
+        "mask": 0.6670736852456968,
+        "bottom_mask": 2.8621419806119786,
+        "paste": 0.9243332175760086
+      }
+    ],
+    "V3V3_groups_before_after": [
+      26,
+      24
+    ],
+    "DATA_VBUS_groups_before_after": [
+      3,
+      2
+    ],
+    "new_trace_lengths_mm": [
+      {
+        "net": "V3V3",
+        "layer": "top",
+        "width": 0.25,
+        "length": 0.9178235124467016
+      },
+      {
+        "net": "V3V3",
+        "layer": "top",
+        "width": 0.25,
+        "length": 1.4136056883551937
+      },
+      {
+        "net": "V3V3",
+        "layer": "top",
+        "width": 0.25,
+        "length": 0.08999999999999986
+      },
+      {
+        "net": "V3V3",
+        "layer": "top",
+        "width": 0.25,
+        "length": 0.35999999999999943
+      },
+      {
+        "net": "V3V3",
+        "layer": "bottom",
+        "width": 0.25,
+        "length": 6.210652139671002
+      },
+      {
+        "net": "V3V3",
+        "layer": "inner1",
+        "width": 0.25,
+        "length": 5.449077696968692
+      },
+      {
+        "net": "DATA_VBUS",
+        "layer": "top",
+        "width": 0.25,
+        "length": 2.748804229764958
+      },
+      {
+        "net": "DATA_VBUS",
+        "layer": "inner2",
+        "width": 0.25,
+        "length": 41.028575238279295
+      },
+      {
+        "net": "DATA_VBUS",
+        "layer": "inner1",
+        "width": 0.25,
+        "length": 3.12939690675376
+      }
+    ],
+    "return_plane_removed_mm2": 6.766727425464653,
+    "additional_void_on_prior_critical_projections_mm2": {
+      "USB_DM": 0.0,
+      "USB_DP": 0.0,
+      "CP1": 0.0,
+      "MCU_DM": 0.0,
+      "CP2": 0.0,
+      "XOUT": 0.0,
+      "XTAL_OUT": 0.0,
+      "XIN": 0.0,
+      "I_B_ADC": 0.0,
+      "I_A_ADC": 0.0,
+      "VREF": 0.0,
+      "I_B_RAW": 0.0,
+      "QSPI_SD3": 0.0,
+      "QSPI_SCLK": 0.0,
+      "QSPI_SS": 0.0,
+      "QSPI_SD1": 0.0,
+      "I_A_RAW": 0.0,
+      "SENSE1": 0.0,
+      "BUCK_BST": 0.0,
+      "BUCK_SW": 0.0,
+      "MCU_DP": 0.0,
+      "SENSE2": 0.0,
+      "QSPI_SD2": 0.0,
+      "VCP": 0.0
+    },
+    "connected_pins": {
+      "V3V3": [
+        "L_BUCK.pin2",
+        "D_BUZZER.cathode",
+        "U_IA.VS"
+      ],
+      "DATA_VBUS": [
+        "J_DATA.VBUS1",
+        "U_ESD.VBUS",
+        "C_ESD.pin1",
+        "D_DATA.anode",
+        "R_USB_SENSE_H.pin1"
+      ]
+    },
+    "remaining_DATA_VBUS_pin": "D_STATUS._POS",
+    "fabrication_qualified": false
+  },
+  "local_supply_fanouts": {
+    "upper_copper_only": true,
+    "new_trace_records": 21,
+    "added_vias": 0,
+    "groups_before_after": {
+      "V3V3": [
+        24,
+        22
+      ],
+      "GND": [
+        8,
+        7
+      ]
+    },
+    "kicad_unconnected_before_after": [
+      57,
+      54
+    ],
+    "branches": [
+      {
+        "case": [
+          "V3V3",
+          0
+        ],
+        "anchors": [
+          "U_IB.VS",
+          "compact_routed_via_149"
+        ],
+        "length_by_width_mm": {
+          "0.25": 8.270617222691017,
+          "0.2": 1.8181201111376954
+        },
+        "trace_indices": [
+          334,
+          335,
+          336,
+          337,
+          338,
+          339,
+          340
+        ],
+        "trace_geometry": [
+          {
+            "net": "V3V3",
+            "layer": "top",
+            "width": 0.25,
+            "points": [
+              [
+                -8.7235281,
+                1.2660417
+              ],
+              [
+                -8.0077091,
+                1.5398071
+              ],
+              [
+                -7.8070457,
+                0.9121006
+              ]
+            ],
+            "start": "pcb_port_262"
+          },
+          {
+            "net": "V3V3",
+            "layer": "top",
+            "width": 0.2,
+            "points": [
+              [
+                -7.8070457,
+                0.9121006
+              ],
+              [
+                -7.7401578,
+                0.7028651
+              ],
+              [
+                -7.7602712,
+                0.4790807
+              ],
+              [
+                -7.9428218,
+                0.1710675
+              ]
+            ]
+          },
+          {
+            "net": "V3V3",
+            "layer": "top",
+            "width": 0.25,
+            "points": [
+              [
+                -7.9428218,
+                0.1710675
+              ],
+              [
+                -8.0645222,
+                -0.0342746
+              ],
+              [
+                -9.1575492,
+                -0.2208444
+              ]
+            ]
+          },
+          {
+            "net": "V3V3",
+            "layer": "top",
+            "width": 0.2,
+            "points": [
+              [
+                -9.1575492,
+                -0.2208444
+              ],
+              [
+                -9.4854573,
+                -0.2768154
+              ],
+              [
+                -9.7424224,
+                -0.4889543
+              ]
+            ]
+          },
+          {
+            "net": "V3V3",
+            "layer": "top",
+            "width": 0.25,
+            "points": [
+              [
+                -9.7424224,
+                -0.4889543
+              ],
+              [
+                -10.2563525,
+                -0.9132322
+              ],
+              [
+                -11.3052631,
+                -2.5512072
+              ],
+              [
+                -10.3160866,
+                -3.7000647
+              ]
+            ]
+          },
+          {
+            "net": "V3V3",
+            "layer": "top",
+            "width": 0.2,
+            "points": [
+              [
+                -10.3160866,
+                -3.7000647
+              ],
+              [
+                -10.0878152,
+                -3.9651856
+              ]
+            ]
+          },
+          {
+            "net": "V3V3",
+            "layer": "top",
+            "width": 0.25,
+            "points": [
+              [
+                -10.0878152,
+                -3.9651856
+              ],
+              [
+                -9.4790912,
+                -4.6721748
+              ],
+              [
+                -9.1674935,
+                -4.9789324
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "case": [
+          "V3V3",
+          1
+        ],
+        "anchors": [
+          "compact_routed_trace_261",
+          "C_USB.pin1"
+        ],
+        "length_by_width_mm": {
+          "0.25": 3.737074733222725,
+          "0.16": 2.4652739641735884,
+          "0.2": 0.4626328823443895
+        },
+        "trace_indices": [
+          341,
+          342,
+          343,
+          344,
+          345,
+          346,
+          347,
+          348,
+          349,
+          350,
+          351
+        ],
+        "trace_geometry": [
+          {
+            "net": "V3V3",
+            "layer": "top",
+            "width": 0.25,
+            "points": [
+              [
+                7.6897234,
+                2.0568173
+              ],
+              [
+                7.7342692,
+                1.2148036
+              ],
+              [
+                9.232949,
+                1.0073064
+              ]
+            ]
+          },
+          {
+            "net": "V3V3",
+            "layer": "top",
+            "width": 0.16,
+            "points": [
+              [
+                9.232949,
+                1.0073064
+              ],
+              [
+                9.5787982,
+                0.9594225
+              ]
+            ]
+          },
+          {
+            "net": "V3V3",
+            "layer": "top",
+            "width": 0.2,
+            "points": [
+              [
+                9.5787982,
+                0.9594225
+              ],
+              [
+                9.8093643,
+                0.9274999
+              ]
+            ]
+          },
+          {
+            "net": "V3V3",
+            "layer": "top",
+            "width": 0.25,
+            "points": [
+              [
+                9.8093643,
+                0.9274999
+              ],
+              [
+                10.0399304,
+                0.8955772
+              ]
+            ]
+          },
+          {
+            "net": "V3V3",
+            "layer": "top",
+            "width": 0.16,
+            "points": [
+              [
+                10.0399304,
+                0.8955772
+              ],
+              [
+                10.2823229,
+                0.9623351
+              ],
+              [
+                10.976439,
+                0.9724809
+              ],
+              [
+                11.153302,
+                1.1506519
+              ],
+              [
+                11.1672472,
+                1.2647364
+              ]
+            ]
+          },
+          {
+            "net": "V3V3",
+            "layer": "top",
+            "width": 0.2,
+            "points": [
+              [
+                11.1672472,
+                1.2647364
+              ],
+              [
+                11.1811924,
+                1.3788209
+              ]
+            ]
+          },
+          {
+            "net": "V3V3",
+            "layer": "top",
+            "width": 0.16,
+            "points": [
+              [
+                11.1811924,
+                1.3788209
+              ],
+              [
+                11.2230279,
+                1.7210745
+              ]
+            ]
+          },
+          {
+            "net": "V3V3",
+            "layer": "top",
+            "width": 0.25,
+            "points": [
+              [
+                11.2230279,
+                1.7210745
+              ],
+              [
+                11.2788086,
+                2.1774126
+              ]
+            ]
+          },
+          {
+            "net": "V3V3",
+            "layer": "top",
+            "width": 0.2,
+            "points": [
+              [
+                11.2788086,
+                2.1774126
+              ],
+              [
+                11.2927538,
+                2.2914972
+              ]
+            ]
+          },
+          {
+            "net": "V3V3",
+            "layer": "top",
+            "width": 0.16,
+            "points": [
+              [
+                11.2927538,
+                2.2914972
+              ],
+              [
+                11.3485345,
+                2.7478353
+              ]
+            ]
+          },
+          {
+            "net": "V3V3",
+            "layer": "top",
+            "width": 0.25,
+            "points": [
+              [
+                11.3485345,
+                2.7478353
+              ],
+              [
+                11.3764249,
+                2.9760043
+              ],
+              [
+                11.83,
+                3.0432998
+              ]
+            ],
+            "end": "pcb_port_122"
+          }
+        ]
+      },
+      {
+        "case": [
+          "GND",
+          0
+        ],
+        "anchors": [
+          "C_TEMP.pin2",
+          "compact_routed_via_168"
+        ],
+        "length_by_width_mm": {
+          "0.25": 0.9933796221732287,
+          "0.2": 0.9995905407733723
+        },
+        "trace_indices": [
+          352,
+          353,
+          354
+        ],
+        "trace_geometry": [
+          {
+            "net": "GND",
+            "layer": "top",
+            "width": 0.25,
+            "points": [
+              [
+                -6.6860646,
+                6.085
+              ],
+              [
+                -6.3756975,
+                5.7402814
+              ]
+            ],
+            "start": "pcb_port_303"
+          },
+          {
+            "net": "GND",
+            "layer": "top",
+            "width": 0.2,
+            "points": [
+              [
+                -6.3756975,
+                5.7402814
+              ],
+              [
+                -6.2205139,
+                5.5679221
+              ],
+              [
+                -6.1699598,
+                5.5575113
+              ],
+              [
+                -5.4539135,
+                5.5596802
+              ]
+            ]
+          },
+          {
+            "net": "GND",
+            "layer": "top",
+            "width": 0.25,
+            "points": [
+              [
+                -5.4539135,
+                5.5596802
+              ],
+              [
+                -5.0958904,
+                5.5607647
+              ],
+              [
+                -5.0135363,
+                5.7112009
+              ]
+            ]
+          }
+        ]
+      }
+    ],
+    "connected_pins": {
+      "V3V3": [
+        [
+          "U_IB.VS",
+          "U_IB.REF1",
+          "L_BUCK.pin2"
+        ],
+        [
+          "C_USB.pin1",
+          "U_MCU.USB_VDD"
+        ]
+      ],
+      "GND": [
+        [
+          "C_TEMP.pin2",
+          "U_MCU.GND",
+          "Q_BUZZER.pin3"
+        ]
+      ]
+    },
+    "qualified_for_manufacture": false
+  },
+  "masked_capacitor_landings": {
+    "board_sha256": "7b0461cec150a199ebe9eb34461d4101d87385e29dc50e1c13fef0981d135735",
+    "control_sha256": "a2b9c96fe13710105060b08e4d238b7080330450764583082e9e53b0b775bb9d",
+    "named_pins_in_same_main_rail_group": [
+      "C_IA.pin1",
+      "U_IA.VS",
+      "C_ENCODER_BULK.pin1",
+      "U_ENCODER.VDD3V3",
+      "L_BUCK.pin2"
+    ],
+    "native_and_cam_rail_groups_before_after": [
+      22,
+      20
+    ],
+    "kicad_unconnected_before_after": [
+      54,
+      52
+    ],
+    "ground_plane_removed_mm2": 0.8039473356918693,
+    "changed_copper_over_existing_critical_projection_mm2": 0.0,
+    "added_trace_records": 14,
+    "added_vias": 2,
+    "branches": [
+      {
+        "pad": "C_IA.pin1",
+        "new_via_index": 176,
+        "via": {
+          "net": "V3V3",
+          "at": [
+            6.75706445,
+            -12.90973827
+          ],
+          "hole": 0.3,
+          "outer": 0.45
+        },
+        "old_via_target": "compact_routed_via_172",
+        "via_center_spacing": 0.5651521051507995,
+        "trace_indices": [
+          355,
+          356,
+          357,
+          358,
+          359,
+          360,
+          361,
+          362,
+          363,
+          364
+        ],
+        "top_length": 2.8666666696076875,
+        "inner2_length": 0.5651524553236831,
+        "measured_mm": {
+          "pad_to_top_mask_open": 0.8965496896386301,
+          "pad_to_bottom_mask_open": 3.8187406571390783,
+          "hole_to_top_mask_open": 0.9715471796824351,
+          "hole_to_bottom_mask_open": 3.8937400296474047,
+          "hole_to_top_paste": 0.9715471796824333,
+          "pad_to_board_edge": 2.5652617299999996,
+          "drill_edge_to_nearest_other_drill": 0.26516172337850646
+        },
+        "trace_length_by_layer_width_mm": {
+          "top_0.25": 1.047911233279871,
+          "top_0.2": 0.3794350710270047,
+          "top_0.16": 1.439320275210309,
+          "inner2_0.25": 0.5651524553236831
+        }
+      },
+      {
+        "pad": "C_ENCODER_BULK.pin1",
+        "new_via_index": 177,
+        "via": {
+          "net": "V3V3",
+          "at": [
+            15.182463471087111,
+            -10.316993313028885
+          ],
+          "hole": 0.3,
+          "outer": 0.45
+        },
+        "old_via_target": "compact_routed_via_173",
+        "via_center_spacing": 4.205033443374391,
+        "trace_indices": [
+          365,
+          366,
+          367,
+          368
+        ],
+        "top_length": 1.1165835377631013,
+        "inner2_length": 4.2084868932855395,
+        "measured_mm": {
+          "pad_to_top_mask_open": 0.8318778130288855,
+          "pad_to_bottom_mask_open": 1.0336246341914648,
+          "hole_to_top_mask_open": 0.9068778130288848,
+          "hole_to_bottom_mask_open": 1.1086236154421494,
+          "hole_to_top_paste": 1.6857421287992869,
+          "pad_to_board_edge": 0.2925365289128887,
+          "drill_edge_to_nearest_other_drill": 0.4057645888215559
+        },
+        "trace_length_by_layer_width_mm": {
+          "top_0.25": 0.38145489191470294,
+          "top_0.2": 0.73512860664646,
+          "inner2_0.25": 4.2084868932855395
+        }
+      }
+    ],
+    "manufacturing_qualified": false
+  },
+  "mcu_supply_and_flash_capacitor": {
+    "board_sha256": "e23775c0d17ab7a0dfb844df59ecb92ab21ec98faec9d717ae3044b69afcd658",
+    "control_sha256": "7b0461cec150a199ebe9eb34461d4101d87385e29dc50e1c13fef0981d135735",
+    "named_pins_in_same_main_rail_group": [
+      "L_BUCK.pin2",
+      "U_MCU.IOVDD42",
+      "U_MCU.IOVDD49",
+      "U_MCU.VREG_IN",
+      "U_MCU.USB_VDD",
+      "U_MCU.ADC_AVDD",
+      "C_USB.pin1",
+      "C_VREG_IN.pin1",
+      "C_FLASH.pin1"
+    ],
+    "native_and_cam_rail_groups_before_after": [
+      20,
+      18
+    ],
+    "kicad_unconnected_before_after": [
+      52,
+      50
+    ],
+    "ground_plane_removed_mm2": 0.8673097094635999,
+    "changed_copper_over_existing_critical_projection_mm2": 0.0,
+    "added_trace_records": 4,
+    "added_vias": 2,
+    "branches": [
+      {
+        "pad": "U_MCU.IOVDD42",
+        "new_via_index": 178,
+        "via": {
+          "net": "V3V3",
+          "at": [
+            8.006261309051663,
+            0.5566101124770095
+          ],
+          "hole": 0.3,
+          "outer": 0.45
+        },
+        "old_via_target": "compact_routed_via_170",
+        "via_center_spacing": 4.031294464748115,
+        "trace_indices": [
+          369,
+          370
+        ],
+        "top_length": 0.301190509051664,
+        "inner2_length": 5.154912056318893,
+        "measured_mm": {
+          "pad_to_top_mask_open": 0.051190309051663434,
+          "pad_to_bottom_mask_open": 5.763773423413699,
+          "hole_to_top_mask_open": 0.12619030905166273,
+          "hole_to_bottom_mask_open": 5.8387724598081645,
+          "hole_to_top_paste": 0.16183502520533902,
+          "pad_to_board_edge": 7.468738690948337,
+          "drill_edge_to_nearest_other_drill": 0.3901460892291004
+        },
+        "trace_length_by_layer_width_mm": {
+          "top_0.25": 0.3011905000000006,
+          "inner2_0.25": 5.154912056318893
+        }
+      },
+      {
+        "pad": "C_FLASH.pin1",
+        "new_via_index": 179,
+        "via": {
+          "net": "V3V3",
+          "at": [
+            15.196330593097592,
+            0.7506705549551067
+          ],
+          "hole": 0.3,
+          "outer": 0.45
+        },
+        "old_via_target": "compact_routed_via_171",
+        "via_center_spacing": 9.453347238363188,
+        "trace_indices": [
+          371,
+          372
+        ],
+        "top_length": 3.4556817869926566,
+        "inner2_length": 9.708880785229328,
+        "measured_mm": {
+          "pad_to_top_mask_open": 0.3705157587511383,
+          "pad_to_bottom_mask_open": 7.450673149479631,
+          "hole_to_top_mask_open": 0.4455140038554895,
+          "hole_to_bottom_mask_open": 7.525672732023388,
+          "hole_to_top_paste": 0.5150396208317296,
+          "pad_to_board_edge": 0.27866940690240766,
+          "drill_edge_to_nearest_other_drill": 0.34715615051734017
+        },
+        "trace_length_by_layer_width_mm": {
+          "top_0.25": 3.4556817424541815,
+          "inner2_0.25": 9.708880785229328
+        }
+      }
+    ],
+    "manufacturing_qualified": false
+  },
+  "logic_input_routing": {
+    "board_sha256": "1268260253c317b48e66ee0b5023e69347098508da99d62f4b0716f2899fd099",
+    "control_sha256": "e23775c0d17ab7a0dfb844df59ecb92ab21ec98faec9d717ae3044b69afcd658",
+    "fully_connected_nets_before_after": [
+      50,
+      51
+    ],
+    "kicad_unconnected_before_after": [
+      50,
+      49
+    ],
+    "kicad_findings": {
+      "lib_footprint_issues": 116
+    },
+    "completed_net": "LOGIC_IN",
+    "plotted_buck_input": {
+      "net": "LOGIC_IN",
+      "pins": [
+        "U_BUCK.VIN",
+        "C_BUCK_IN.pin1"
+      ],
+      "same_layer_width_mm": 0.310065,
+      "layer": "top"
+    },
+    "terminal_groups": {
+      "V3V3": 18,
+      "GND": 7
+    },
+    "measured_conductors": [
+      {
+        "index": 109,
+        "net": "PWR_LED_A",
+        "layer": "inner1",
+        "width": 0.16,
+        "length": 25.220632565790318
+      },
+      {
+        "index": 369,
+        "net": "V3V3",
+        "layer": "top",
+        "width": 0.25,
+        "length": 0.7411574837337793
+      },
+      {
+        "index": 370,
+        "net": "V3V3",
+        "layer": "inner2",
+        "width": 0.25,
+        "length": 5.841996419967542
+      },
+      {
+        "index": 373,
+        "net": "LOGIC_IN",
+        "layer": "top",
+        "width": 0.45,
+        "length": 4.466880344061106
+      },
+      {
+        "index": 374,
+        "net": "LOGIC_IN",
+        "layer": "top",
+        "width": 0.45,
+        "length": 1.821046317234719
+      },
+      {
+        "index": 375,
+        "net": "LOGIC_IN",
+        "layer": "bottom",
+        "width": 0.45,
+        "length": 24.55672336163878
+      }
+    ],
+    "total_logic_feed_planar_mm": 30.844650022934605,
+    "rerouted_net": "PWR_LED_A",
+    "new_and_relocated_vias": [
+      {
+        "index": 178,
+        "net": "V3V3",
+        "at": [
+          11.164601575466179,
+          2.3198310778087854
+        ],
+        "hole": 0.3,
+        "outer": 0.45,
+        "measured_mm": {
+          "ring_to_top_mask": 0.17039642453382164,
+          "ring_to_bottom_mask": 6.730182743697811,
+          "hole_to_top_mask": 0.24539642453382093,
+          "hole_to_top_paste": 0.32639692453382096,
+          "ring_to_outline": 4.310398424533821,
+          "drill_edge_to_nearest_other_drill": 1.1392508760968407
+        }
+      },
+      {
+        "index": 180,
+        "net": "LOGIC_IN",
+        "at": [
+          -11.340041915231694,
+          -3.3253493642745147
+        ],
+        "outer": 0.45,
+        "hole": 0.3,
+        "measured_mm": {
+          "ring_to_top_mask": 1.4500514152316963,
+          "ring_to_bottom_mask": 3.3203369568798897,
+          "hole_to_top_mask": 1.5250514152316956,
+          "hole_to_top_paste": 1.6320951210853116,
+          "ring_to_outline": 4.1349580847683045,
+          "drill_edge_to_nearest_other_drill": 1.4023326476801126
+        }
+      },
+      {
+        "index": 181,
+        "net": "LOGIC_IN",
+        "at": [
+          0.5282890362548526,
+          -11.721690273681352
+        ],
+        "outer": 0.45,
+        "hole": 0.3,
+        "measured_mm": {
+          "ring_to_top_mask": 0.27204422631864844,
+          "ring_to_bottom_mask": 1.447347936757338,
+          "hole_to_top_mask": 0.3470442263186478,
+          "hole_to_top_paste": 0.5169242263186486,
+          "ring_to_outline": 3.7533097263186477,
+          "drill_edge_to_nearest_other_drill": 0.35226997812965455
+        }
+      }
+    ],
+    "retained_drill_count": 182,
+    "ground_area_lost_mm2": 20.733979649962457,
+    "ground_area_restored_mm2": 0.4608165216149025,
+    "overlap_of_removed_ground_with_protected_traces_mm2": 0.0,
+    "main_ground_region_area_mm2": 793.118827975356,
+    "manufacturing_qualified": false,
+    "indicator_to_conditional_shunt_edges_mm": {
+      "a": 8.010325238208502,
+      "b": 3.4129188116434404
+    },
+    "reserved_return_conflicts_unchanged": true,
+    "floating_ground_fill_removed": {
+      "kicad_warning": {
+        "description": "Isolated copper fill",
+        "items": [
+          {
+            "description": "Zone [GND] on In1.Cu, priority 0",
+            "pos": {
+              "x": 95.849786,
+              "y": 104.680133
+            },
+            "uuid": "599b9c20-2c77-d2c1-00ab-f69e2dcfbffd"
+          }
+        ],
+        "severity": "warning",
+        "type": "isolated_copper"
+      },
+      "removed_area_mm2": 8.317628668760797,
+      "intersecting_ground_vias": 0,
+      "nearby_projected_track_areas_mm2": {
+        "ENABLE_N": 0.16522857661978596,
+        "STATUS_G_C": 0.3204779791769881,
+        "STATUS_G_K": 0.15112122076463783,
+        "TEMP_SDA": 0.22001244918154705,
+        "DATA_PRESENT": 0.09563816603371893,
+        "LOGIC_IN": 1.7571524189117556,
+        "DATA_VBUS": 0.0064226189550608,
+        "V3V3": 0.2538909699442767,
+        "PD_VBUS": 0.22027953157091984
+      },
+      "source_masked_stitch_options": 0,
+      "short_ligament_options": 0
+    }
+  },
+  "phase_a_pickups": {
+    "reference_sha256": "1268260253c317b48e66ee0b5023e69347098508da99d62f4b0716f2899fd099",
+    "candidate_sha256": "a94a70ef721373c63720ab1e5998a53afb40f9bdeff7aa51635791d4c760434e",
+    "rerouted_indices": [
+      246,
+      247
+    ],
+    "relocated_vias": [
+      139
+    ],
+    "added": [
+      {
+        "index": 376,
+        "net": "A_PLUS",
+        "layer": "top",
+        "width_mm": 0.2,
+        "length_mm": 0.30278858631895555
+      },
+      {
+        "index": 377,
+        "net": "A_PLUS",
+        "layer": "inner1",
+        "width_mm": 0.3,
+        "length_mm": 3.877578066761935
+      },
+      {
+        "index": 378,
+        "net": "A_PLUS",
+        "layer": "top",
+        "width_mm": 0.2,
+        "length_mm": 0.3265151678017785
+      },
+      {
+        "index": 379,
+        "net": "A_DRV_PLUS",
+        "layer": "top",
+        "width_mm": 0.2,
+        "length_mm": 1.9963129066521121
+      }
+    ],
+    "main_plane_before_mm2": 793.118827975356,
+    "main_plane_after_mm2": 789.7644024059397,
+    "ground_loss_beneath_protected_signals_mm2": {},
+    "new_barrels": [
+      {
+        "net": "A_PLUS",
+        "at": [
+          -0.1612936863189554,
+          -12.778098338434638
+        ],
+        "outer": 0.45,
+        "hole": 0.3,
+        "index": 182
+      },
+      {
+        "net": "A_PLUS",
+        "at": [
+          3.716281042593768,
+          -12.773010555947064
+        ],
+        "outer": 0.45,
+        "hole": 0.3,
+        "index": 183
+      }
+    ],
+    "changed_sense_terminals": {
+      "A_DRV_PLUS": [
+        [
+          "U_DRV.OUT1A"
+        ],
+        [
+          "R_SHUNT_A.pin1",
+          "U_IA.IN_POS"
+        ]
+      ],
+      "A_PLUS": [
+        [
+          "R_SHUNT_A.pin2",
+          "U_IA.IN_NEG"
+        ],
+        [
+          "J_MOTOR.A_PLUS"
+        ]
+      ]
+    },
+    "masked_winding_launch_sites_with_5p5mm_search_radius": {
+      "0.3": {
+        "R_SHUNT_A.pin1": 0,
+        "U_DRV.OUT1A": 0,
+        "R_SHUNT_A.pin2": 1,
+        "J_MOTOR.A_PLUS": 0
+      },
+      "0.45": {
+        "R_SHUNT_A.pin1": 0,
+        "U_DRV.OUT1A": 0,
+        "R_SHUNT_A.pin2": 1,
+        "J_MOTOR.A_PLUS": 0
+      }
+    },
+    "changed_via_aperture_clearances_mm": {
+      "139": {
+        "F_Mask": 0.16255118744224803,
+        "B_Mask": 2.93476950896647,
+        "F_Paste": 0.16255118744224803
+      },
+      "182": {
+        "F_Mask": 0.05278868631895536,
+        "B_Mask": 2.5602984304732224,
+        "F_Paste": 0.2593401863189555
+      },
+      "183": {
+        "F_Mask": 0.07652303422065118,
+        "B_Mask": 3.440011002730243,
+        "F_Paste": 0.07652303422065118
+      }
+    },
+    "supplemental_return_clearance_mm": {
+      "a": 1.0737466825174462,
+      "b": 3.9587016072900245
+    },
+    "review": {
+      "board_sha256": "a94a70ef721373c63720ab1e5998a53afb40f9bdeff7aa51635791d4c760434e",
+      "placement_targets_passed": 59,
+      "connected_nets": 51,
+      "open_nets": [
+        "A_DRV_PLUS",
+        "A_MINUS",
+        "A_PLUS",
+        "B_DRV_PLUS",
+        "B_MINUS",
+        "B_PLUS",
+        "DATA_VBUS",
+        "DIR",
+        "GND",
+        "PD_VBUS",
+        "PD_VHV",
+        "QSPI_SD0",
+        "SLEEP",
+        "STEP",
+        "USB_DM",
+        "USB_DP",
+        "V1V1",
+        "V3V3",
+        "VREF"
+      ],
+      "native_and_plotted_short_groups": 0,
+      "native_and_plotted_copper_clearance_errors": 0,
+      "plotted_vias": {
+        "design_pad_min_mm": 0.45,
+        "circular_plated_drill_mm": 0.3,
+        "via_count": 184,
+        "matched_drills": 184,
+        "complete_nominal_rings_by_layer": {
+          "top": 184,
+          "inner1": 184,
+          "inner2": 184,
+          "bottom": 184
+        },
+        "errors": []
+      },
+      "paste_apertures_top_bottom": [
+        355,
+        0
+      ],
+      "kicad_version": "10.0.8",
+      "kicad_unconnected_items": 47,
+      "kicad_findings": {
+        "lib_footprint_issues": 116
+      },
+      "manufacturing_qualified": false
+    },
+    "shunt_pickup_verification": [
+      {
+        "branch": "KELVIN_A_POS",
+        "source_pickup_port": "source_port_240",
+        "source_intent_starts_at_shunt": true,
+        "pickup_pad_ids": [
+          "pcb_smtpad_233"
+        ],
+        "routed_branch_traces": 1,
+        "routed_power_traces": 0,
+        "touches_actual_shunt_pad": true,
+        "shared_copper_outside_shunt_mm2": null,
+        "named_branch_overlap_measurement_available": false,
+        "pickup_geometry_pass": false,
+        "full_branch_continuity_verified": false,
+        "named_branch_continuity_verified": true,
+        "pad_cut_topology": {
+          "all_three_terminals_connected_before_cut": false,
+          "amplifier_connected_to_winding_without_shunt_pad": false,
+          "actual_shunt_pad_is_required_pickup": false,
+          "cut_layer": "top",
+          "method": "Remove actual SMT pad copper on its own layer; preserve physical barrels and split disconnected wire/pour pieces. Trace names are not used."
+        }
+      },
+      {
+        "branch": "KELVIN_A_NEG",
+        "source_pickup_port": "source_port_241",
+        "source_intent_starts_at_shunt": true,
+        "pickup_pad_ids": [
+          "pcb_smtpad_232"
+        ],
+        "routed_branch_traces": 3,
+        "routed_power_traces": 0,
+        "touches_actual_shunt_pad": true,
+        "shared_copper_outside_shunt_mm2": null,
+        "named_branch_overlap_measurement_available": false,
+        "pickup_geometry_pass": false,
+        "full_branch_continuity_verified": false,
+        "named_branch_continuity_verified": true,
+        "pad_cut_topology": {
+          "all_three_terminals_connected_before_cut": false,
+          "amplifier_connected_to_winding_without_shunt_pad": false,
+          "actual_shunt_pad_is_required_pickup": false,
+          "cut_layer": "top",
+          "method": "Remove actual SMT pad copper on its own layer; preserve physical barrels and split disconnected wire/pour pieces. Trace names are not used."
+        }
+      },
+      {
+        "branch": "KELVIN_B_POS",
+        "source_pickup_port": "source_port_256",
+        "source_intent_starts_at_shunt": true,
+        "pickup_pad_ids": [
+          "pcb_smtpad_249"
+        ],
+        "routed_branch_traces": 0,
+        "routed_power_traces": 0,
+        "touches_actual_shunt_pad": false,
+        "shared_copper_outside_shunt_mm2": null,
+        "named_branch_overlap_measurement_available": false,
+        "pickup_geometry_pass": false,
+        "full_branch_continuity_verified": false,
+        "named_branch_continuity_verified": false,
+        "pad_cut_topology": {
+          "all_three_terminals_connected_before_cut": false,
+          "amplifier_connected_to_winding_without_shunt_pad": false,
+          "actual_shunt_pad_is_required_pickup": false,
+          "cut_layer": "top",
+          "method": "Remove actual SMT pad copper on its own layer; preserve physical barrels and split disconnected wire/pour pieces. Trace names are not used."
+        }
+      },
+      {
+        "branch": "KELVIN_B_NEG",
+        "source_pickup_port": "source_port_257",
+        "source_intent_starts_at_shunt": true,
+        "pickup_pad_ids": [
+          "pcb_smtpad_248"
+        ],
+        "routed_branch_traces": 0,
+        "routed_power_traces": 0,
+        "touches_actual_shunt_pad": false,
+        "shared_copper_outside_shunt_mm2": null,
+        "named_branch_overlap_measurement_available": false,
+        "pickup_geometry_pass": false,
+        "full_branch_continuity_verified": false,
+        "named_branch_continuity_verified": false,
+        "pad_cut_topology": {
+          "all_three_terminals_connected_before_cut": false,
+          "amplifier_connected_to_winding_without_shunt_pad": false,
+          "actual_shunt_pad_is_required_pickup": false,
+          "cut_layer": "top",
+          "method": "Remove actual SMT pad copper on its own layer; preserve physical barrels and split disconnected wire/pour pieces. Trace names are not used."
+        }
+      }
+    ]
+  },
+  "temperature_address": {
+    "board_sha256": "eaa820b703072800802e28bad13dfff57f6be885f60a087d4a8932de8d112351",
+    "baseline_board_sha256": "a94a70ef721373c63720ab1e5998a53afb40f9bdeff7aa51635791d4c760434e",
+    "source_tracks": {
+      "replacement": 72,
+      "new_ground_strap": 380
+    },
+    "address_strap_mm": 1.0838064286556954,
+    "address_strap_width_mm": 0.25,
+    "inner1_replacement_mm": 1.87,
+    "reused_through_via_indices": [
+      33,
+      30
+    ],
+    "remaining_ground_islands_by_terminal_count": [
+      83,
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "ground_plane_area_mm2": 789.2867285929038,
+    "ground_area_removed_mm2": 0.4776738144079708,
+    "ground_plane_components": 1,
+    "changed_reference_by_trace": {
+      "85": {
+        "net": "TEMP_SCL",
+        "lost_ground_projection_mm2": 0.09499269461880819
+      },
+      "380": {
+        "net": "GND",
+        "lost_ground_projection_mm2": 0.1342229122397967
+      }
+    },
+    "alternative_bottom_length_mm": 4.187049417986136,
+    "alternative_bottom_adjacent_ground_centerline_mm": 0,
+    "alternative_clock_preserving_inner1_length_mm": 12.013301883416188,
+    "alternative_clock_preserving_single_ground_region_mm2": [
+      785.1460964204357
+    ],
+    "limits": [
+      "The compact I2C crossing reduces the reference beneath TEMP_SCL locally. I2C timing, return-current and emissions performance remain unqualified.",
+      "The earlier protected USB, QSPI and shunt reference projections, critical-path measurements, and modeled connector access pass their prior checks.",
+      "Motor rear threads, physical harness clearance and fabrication qualification remain open."
+    ],
+    "review": {
+      "board_sha256": "eaa820b703072800802e28bad13dfff57f6be885f60a087d4a8932de8d112351",
+      "placement_targets_passed": 59,
+      "connected_nets": 51,
+      "open_nets": [
+        "A_DRV_PLUS",
+        "A_MINUS",
+        "A_PLUS",
+        "B_DRV_PLUS",
+        "B_MINUS",
+        "B_PLUS",
+        "DATA_VBUS",
+        "DIR",
+        "GND",
+        "PD_VBUS",
+        "PD_VHV",
+        "QSPI_SD0",
+        "SLEEP",
+        "STEP",
+        "USB_DM",
+        "USB_DP",
+        "V1V1",
+        "V3V3",
+        "VREF"
+      ],
+      "native_and_plotted_short_groups": 0,
+      "native_and_plotted_copper_clearance_errors": 0,
+      "plotted_vias": {
+        "design_pad_min_mm": 0.45,
+        "circular_plated_drill_mm": 0.3,
+        "via_count": 184,
+        "matched_drills": 184,
+        "complete_nominal_rings_by_layer": {
+          "top": 184,
+          "inner1": 184,
+          "inner2": 184,
+          "bottom": 184
+        },
+        "errors": []
+      },
+      "paste_apertures_top_bottom": [
+        355,
+        0
+      ],
+      "kicad_version": "10.0.8",
+      "kicad_unconnected_items": 46,
+      "kicad_findings": {
+        "lib_footprint_issues": 116
+      },
+      "manufacturing_qualified": false
+    }
+  },
+  "motor_sleep": {
+    "parent": "eaa820b703072800802e28bad13dfff57f6be885f60a087d4a8932de8d112351",
+    "board_sha256": "35432f9b2a6f7f24a6f5fba2341d6f8d5c6dfbe066dceae6006982cd02e82d81",
+    "review": {
+      "board_sha256": "35432f9b2a6f7f24a6f5fba2341d6f8d5c6dfbe066dceae6006982cd02e82d81",
+      "placement_targets_passed": 59,
+      "connected_nets": 52,
+      "open_nets": [
+        "A_DRV_PLUS",
+        "A_MINUS",
+        "A_PLUS",
+        "B_DRV_PLUS",
+        "B_MINUS",
+        "B_PLUS",
+        "DATA_VBUS",
+        "DIR",
+        "GND",
+        "PD_VBUS",
+        "PD_VHV",
+        "QSPI_SD0",
+        "STEP",
+        "USB_DM",
+        "USB_DP",
+        "V1V1",
+        "V3V3",
+        "VREF"
+      ],
+      "native_and_plotted_short_groups": 0,
+      "native_and_plotted_copper_clearance_errors": 0,
+      "plotted_vias": {
+        "design_pad_min_mm": 0.45,
+        "circular_plated_drill_mm": 0.3,
+        "via_count": 183,
+        "matched_drills": 183,
+        "complete_nominal_rings_by_layer": {
+          "top": 183,
+          "inner1": 183,
+          "inner2": 183,
+          "bottom": 183
+        },
+        "errors": []
+      },
+      "paste_apertures_top_bottom": [
+        355,
+        0
+      ],
+      "kicad_version": "10.0.8",
+      "kicad_unconnected_items": 45,
+      "kicad_findings": {
+        "lib_footprint_issues": 116
+      },
+      "manufacturing_qualified": false
+    },
+    "connected_sleep_terminals": [
+      "R_SLEEP.pin1",
+      "U_DRV.SLEEP",
+      "U_MCU.GPIO9"
+    ],
+    "motor_sleep_added_planar_length_by_layer_mm": {
+      "top": 1.3469401558602492,
+      "inner2": 3.2230772769259506,
+      "bottom": 7.032583394145431
+    },
+    "reused_target_barrel_xy": [
+      -3.9,
+      1.765
+    ],
+    "new_sleep_barrels": [
+      [
+        2.42326739951182,
+        5.599604661048989
+      ],
+      [
+        -0.19047279013167226,
+        7.485496851519803
+      ]
+    ],
+    "new_or_moved_barrels": [
+      {
+        "net": "ENABLE_N",
+        "at": [
+          3.4930532141298136,
+          6.151423518178893
+        ],
+        "min_mask_or_top_paste_mm": 0.24995238777443649
+      },
+      {
+        "net": "PD_GOOD",
+        "at": [
+          -14.3958,
+          7.5907
+        ],
+        "min_mask_or_top_paste_mm": 0.17416850000000003
+      },
+      {
+        "net": "PD_GOOD",
+        "at": [
+          5.0134,
+          9.2452
+        ],
+        "min_mask_or_top_paste_mm": 0.16183192139642597
+      },
+      {
+        "net": "SLEEP",
+        "at": [
+          2.42326739951182,
+          5.599604661048989
+        ],
+        "min_mask_or_top_paste_mm": 0.175319521278506
+      },
+      {
+        "net": "SLEEP",
+        "at": [
+          -0.19047279013167226,
+          7.485496851519803
+        ],
+        "min_mask_or_top_paste_mm": 0.1704868515198031
+      }
+    ],
+    "plotted_ground_area_mm2_native_polygon": 787.7108780725031,
+    "removed_ground_mm2": 1.575850520573988,
+    "removed_reference_projection_by_net_mm2": {
+      "ENABLE_N": 0.006443538010952258,
+      "PD_GOOD": 0.14991102990864497,
+      "SLEEP": 0.21264642638011524
+    },
+    "supplemental_shunt_reserve_clearance_mm": {
+      "a": 1.634050243888384,
+      "b": 0.16584327856391334
+    },
+    "pin_function_groups": 380,
+    "wago_reference_count": 106,
+    "motor_pinout": {
+      "1": "A_PLUS",
+      "2": "A_MINUS",
+      "3": "B_PLUS",
+      "4": "B_MINUS"
+    },
+    "router": {
+      "version": "Freerouting 2.6.0",
+      "input": {
+        "physical_source": "f6e91bcb3618f54083c9922ca5f3e5eeb342264c",
+        "board_sha256": "ba66618990cecd3426799059967bce19d9bcbe05f6f967c75f076b9535aeb456",
+        "released_items": {
+          "ENABLE_N": 24,
+          "PD_GOOD": 16,
+          "TEMP_SCL": 24
+        },
+        "fixed_items": {
+          "USB_DM": 7,
+          "USB_DP": 5,
+          "CP1": 1,
+          "MCU_DM": 2,
+          "CP2": 1,
+          "XOUT": 2,
+          "XTAL_OUT": 2,
+          "XIN": 5,
+          "PD_CC2": 5,
+          "PD_CC1": 5,
+          "I_B_ADC": 4,
+          "BUZZER_GATE": 10,
+          "I_A_ADC": 6,
+          "STATUS_R_K": 1,
+          "VREG": 1,
+          "RUN": 13,
+          "VREF": 13,
+          "STATUS_G_C": 3,
+          "BUZZER_SINK": 31,
+          "I_B_RAW": 9,
+          "QSPI_SD3": 6,
+          "QSPI_SCLK": 7,
+          "BUZZER_PWM": 5,
+          "QSPI_SS": 28,
+          "QSPI_SD1": 10,
+          "VM_SENSE": 34,
+          "I_A_RAW": 7,
+          "STATUS_G_K": 5,
+          "STATUS_B_K": 8,
+          "LED_R": 17,
+          "TEMP_SDA": 23,
+          "DATA_PRESENT": 21,
+          "LED_B": 21,
+          "SLEEP": 7,
+          "DATA_CC1": 13,
+          "STATUS_R_C": 9,
+          "LED_G": 28,
+          "PWR_LED_A": 17,
+          "DATA_CC2": 13,
+          "PD_CFG": 9,
+          "SENSE1": 10,
+          "GND": 159,
+          "SWCLK": 8,
+          "BOOT_PAD": 14,
+          "LOGIC_IN": 21,
+          "PD_VBUS": 51,
+          "PD_VHV": 5,
+          "DATA_VBUS": 40,
+          "V3V3": 163,
+          "BUCK_BST": 3,
+          "BUCK_SW": 11,
+          "MCU_DP": 3,
+          "SWDIO": 13,
+          "SENSE2": 8,
+          "STATUS_B_C": 13,
+          "QSPI_SD2": 15,
+          "V1V1": 12,
+          "VCP": 2,
+          "A_PLUS": 5,
+          "A_DRV_PLUS": 4
+        },
+        "requested_nets": [
+          "DIR",
+          "ENABLE_N",
+          "PD_GOOD",
+          "SLEEP",
+          "STEP",
+          "TEMP_SCL"
+        ]
+      },
+      "invocation": {
+        "command": [
+          "/home/agent/nema14-route-work/locked-dsn/temurin25/jdk-25.0.5.1+2-jre/bin/java",
+          "-XX:ActiveProcessorCount=2",
+          "-Xmx710m",
+          "-jar",
+          "/home/agent/nema14-route-work/locked-dsn/freerouting-2.6.0.jar",
+          "-de",
+          "trial.dsn+trial.kicad_pro",
+          "-do",
+          "trial.ses",
+          "--gui.enabled=false",
+          "--usage_and_diagnostic_data.disable_analytics=true",
+          "--router.autorouter.ignore_net_classes=hold",
+          "--router.autorouter.max_passes=4",
+          "--router.optimizer.enabled=false"
+        ],
+        "elapsed_s": 32.30404811599874,
+        "peak_kib": 597300,
+        "exit": 0,
+        "via_keepouts": 404
+      },
+      "raw_output_segments": 23,
+      "raw_output_vias": 2,
+      "raw_open_count": 51,
+      "raw_adopted": false
+    },
+    "shipping_hold": "18 electrical nets remain incomplete. I2C clock crossing, USB differential channel, shunt power, protected return paths, process acceptance and physical assembly validation remain open."
+  },
+  "regulator_inner_escape": {
+    "net": "V1V1",
+    "pins": [
+      "U_MCU.VREG_OUT",
+      "U_MCU.DVDD50",
+      "C_DV50.pin1"
+    ],
+    "islands_before_after": [
+      5,
+      4
+    ],
+    "new_via_net": "V3V3",
+    "proof": "../compact-autorouter/mcu-inner-escape/results.json"
+  }
+}

@@ -1,0 +1,201 @@
+{
+  "parent_commit": "eecfcb7b43e0923d8b0f264d392000b2a8bce4e5",
+  "board_sha256": "5992bc03886e537b041424ee353f022b060248f21bbe52e4c8fb186b3d048825",
+  "status": "Development routing; fabrication checks remain open.",
+  "connected_nets": 68,
+  "total_nets": 70,
+  "disconnected": {
+    "QSPI_SD0": 2,
+    "BUCK_SW": 2
+  },
+  "phase_b_positive_pickup": {
+    "branch": "KELVIN_B_POS",
+    "source_pickup_port": "source_port_256",
+    "source_intent_starts_at_shunt": true,
+    "pickup_pad_ids": [
+      "pcb_smtpad_249"
+    ],
+    "routed_branch_traces": 8,
+    "routed_power_traces": 3,
+    "touches_actual_shunt_pad": true,
+    "shared_copper_outside_shunt_mm2": 0.0,
+    "named_branch_overlap_measurement_available": true,
+    "pickup_geometry_pass": true,
+    "full_branch_continuity_verified": true,
+    "named_branch_continuity_verified": true,
+    "pad_cut_topology": {
+      "all_three_terminals_connected_before_cut": true,
+      "amplifier_connected_to_winding_without_shunt_pad": false,
+      "actual_shunt_pad_is_required_pickup": true,
+      "cut_layer": "top",
+      "method": "Remove actual SMT pad copper on its own layer; preserve physical barrels and split disconnected wire/pour pieces. Trace names are not used."
+    }
+  },
+  "route_centerline_mm": 78.33328872254988,
+  "width_mm": 0.2,
+  "independent_single_barrel_removals_reopening_pickup_mm": [
+    [
+      8.99705542705686,
+      -1.93869129160957
+    ],
+    [
+      8.751384390364489,
+      0.8000479668861759
+    ],
+    [
+      4.393157052598988,
+      0.4769383081797778
+    ],
+    [
+      4.894019114129826,
+      7.6954718334451755
+    ],
+    [
+      2.270844301358509,
+      13.359601800012456
+    ],
+    [
+      -15.203190332896611,
+      -6.103500718648909
+    ],
+    [
+      -13.261848286018981,
+      -2.7191080985244094
+    ]
+  ],
+  "ground_terminal_count": 88,
+  "ground_straps": [
+    {
+      "net": "GND",
+      "width": 0.45,
+      "layer": "bottom",
+      "points": [
+        [
+          -3.70272921,
+          -14.43962579
+        ],
+        [
+          -2.84558669,
+          -13.4322122
+        ],
+        [
+          -1.20867712,
+          -13.51685063
+        ],
+        [
+          -0.13727079,
+          -13.96037421
+        ]
+      ]
+    },
+    {
+      "net": "GND",
+      "width": 0.45,
+      "layer": "bottom",
+      "points": [
+        [
+          0.1751108,
+          13.8896974
+        ],
+        [
+          5.70212899,
+          14.27540427
+        ],
+        [
+          5.4248892,
+          13.8896974
+        ]
+      ]
+    },
+    {
+      "net": "GND",
+      "width": 0.45,
+      "layer": "inner2",
+      "points": [
+        [
+          -14.06446304,
+          7.46775283
+        ],
+        [
+          -14.60643573,
+          9.57554925
+        ],
+        [
+          -10.82405812,
+          11.02042541
+        ],
+        [
+          -9.9205874,
+          12.56101803
+        ],
+        [
+          -9.46701492,
+          12.8353742
+        ]
+      ]
+    }
+  ],
+  "via_pad_and_drill_mm_counts": {
+    "0.60/0.30": 216,
+    "0.45/0.30": 9
+  },
+  "individual_cam_flash_and_drill_matches": {
+    "F_Cu.gbr": {
+      "matched": 225,
+      "max_centre_error_mm": 5.203149349737499e-07
+    },
+    "In1_Cu.gbr": {
+      "matched": 225,
+      "max_centre_error_mm": 5.203149349737499e-07
+    },
+    "In2_Cu.gbr": {
+      "matched": 225,
+      "max_centre_error_mm": 5.203149349737499e-07
+    },
+    "B_Cu.gbr": {
+      "matched": 225,
+      "max_centre_error_mm": 5.203149349737499e-07
+    },
+    "drill-L1-L4.drl": {
+      "matched": 225,
+      "max_centre_error_mm": 5.925200304179799e-05
+    }
+  },
+  "cam_assigned_terminals": 336,
+  "circuit_json_and_cam_shorts": 0,
+  "refilled_kicad": {
+    "exporter": "0.0.284",
+    "version": "10.0.8",
+    "all_track_errors": true,
+    "findings": {
+      "warning": 429
+    },
+    "warnings_by_type": {
+      "track_dangling": 12,
+      "via_dangling": 2,
+      "isolated_copper": 20,
+      "silk_edge_clearance": 6,
+      "lib_footprint_issues": 124,
+      "silk_overlap": 199,
+      "silk_over_copper": 50,
+      "nonmirrored_text_on_back_layer": 16
+    },
+    "unconnected_items": [
+      [
+        "Pad 5 [QSPI_SD0] of U_FLASH on F.Cu",
+        "Pad 53 [QSPI_SD0] of U_MCU on F.Cu"
+      ],
+      [
+        "Pad 2 [BUCK_SW] of C_BOOTSTRAP on F.Cu",
+        "Pad 1 [BUCK_SW] of L_BUCK on F.Cu"
+      ]
+    ]
+  },
+  "usb_reference_segments_fully_supported": 29,
+  "usb_segments_checked": 55,
+  "limitations": [
+    "Long routed sense branch requires analog noise and settling validation.",
+    "9 minimum-size lands have 0.075 mm nominal radial annulus. Production drill registration and annular ring remain to be qualified.",
+    "Two nets open; ground reference, placement, wide motor-driver returns, stackup, thermal and rear mounting checks remain open."
+  ]
+}

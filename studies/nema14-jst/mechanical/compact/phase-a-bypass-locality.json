@@ -1,0 +1,336 @@
+{
+  "parent_commit": "87ae6b023e9825671aa4e42b9bc2bd0752efe7fe",
+  "board_sha256": "d95a72a47aadb8f88e19b713a0cd7d902113f6d7912f06c5c2194169035536ab",
+  "component": "C_IA",
+  "placement_before": {
+    "pcbX": -7.25,
+    "pcbY": -5.25,
+    "pcbRotation": 270
+  },
+  "placement_after": {
+    "pcbX": -5.1,
+    "pcbY": -2.05,
+    "pcbRotation": 315,
+    "layer": "bottom"
+  },
+  "locality_before": [
+    {
+      "a": "C_IA",
+      "pa": "pin1",
+      "b": "U_IA",
+      "pb": "VS",
+      "limit": 3,
+      "weight": 8,
+      "distance_l1_mm": 5.831874,
+      "straight_distance_mm": 4.612521,
+      "pass": false
+    },
+    {
+      "a": "C_IA",
+      "pa": "pin2",
+      "b": "U_IA",
+      "pb": "GND",
+      "limit": 5,
+      "weight": 4,
+      "distance_l1_mm": 3.772106,
+      "straight_distance_mm": 2.729264,
+      "pass": true
+    }
+  ],
+  "locality_after": [
+    {
+      "a": "C_IA",
+      "pa": "pin1",
+      "b": "U_IA",
+      "pb": "VS",
+      "limit": 3,
+      "weight": 8,
+      "distance_l1_mm": 2.958068,
+      "straight_distance_mm": 2.18675,
+      "pass": true
+    },
+    {
+      "a": "C_IA",
+      "pa": "pin2",
+      "b": "U_IA",
+      "pb": "GND",
+      "limit": 5,
+      "weight": 4,
+      "distance_l1_mm": 4.952202,
+      "straight_distance_mm": 3.704125,
+      "pass": true
+    }
+  ],
+  "all_targets_passed": 48,
+  "total_targets": 59,
+  "power": {
+    "trace": {
+      "net": "V3V3",
+      "width": 0.25,
+      "layer": "bottom",
+      "start": "pcb_port_250",
+      "points": [
+        [
+          -4.802933127515033,
+          -2.3470668724849673
+        ],
+        [
+          -4.178043931655727,
+          -2.2718266833761995
+        ],
+        [
+          -3.92,
+          -2.24
+        ]
+      ]
+    },
+    "length_mm": 0.889401815437085,
+    "terminates_at": {
+      "net": "V3V3",
+      "at": [
+        -3.92,
+        -2.24
+      ],
+      "outer": 0.6,
+      "hole": 0.3
+    }
+  },
+  "ground": {
+    "trace": {
+      "net": "GND",
+      "width": 0.25,
+      "layer": "bottom",
+      "start": "pcb_port_251",
+      "points": [
+        [
+          -5.397066872484968,
+          -1.7529331275150317
+        ],
+        [
+          -5.049758618415488,
+          -1.4056248734455516
+        ],
+        [
+          -4.9719768724849684,
+          -1.3278431275150315
+        ]
+      ]
+    },
+    "length_mm": 0.601168043229179,
+    "joins_track": "compact_routed_trace_341"
+  },
+  "SWCLK": {
+    "before": {
+      "net": "SWCLK",
+      "at": [
+        -4.48,
+        -2.8
+      ],
+      "outer": 0.6,
+      "hole": 0.3
+    },
+    "after": {
+      "net": "SWCLK",
+      "at": [
+        -4.423163315702085,
+        -2.8568366842979156
+      ],
+      "outer": 0.45,
+      "hole": 0.3
+    },
+    "center_move_mm": 0.08037920977443042,
+    "bottom_drill": {
+      "Mask_nearest_opening_to_hole_edge_mm": 0.22900030296444598,
+      "Mask_area_over_hole_mm2": 0.0,
+      "Paste_nearest_opening_to_hole_edge_mm": 0.3040002908177781,
+      "Paste_area_over_hole_mm2": 0.0
+    }
+  },
+  "independent_fault_tests": {
+    "capacitor_ground": {
+      "removed": "compact_routed_trace_171",
+      "opens": [
+        {
+          "net": "GND",
+          "group_sizes": [
+            87,
+            1
+          ],
+          "isolated_components": [
+            [
+              "C_IA.pin2"
+            ]
+          ]
+        }
+      ],
+      "shorts": [],
+      "clearance": []
+    },
+    "capacitor_supply": {
+      "removed": "compact_routed_trace_187",
+      "opens": [
+        {
+          "net": "V3V3",
+          "group_sizes": [
+            53,
+            1
+          ],
+          "isolated_components": [
+            [
+              "C_IA.pin1"
+            ]
+          ]
+        }
+      ],
+      "shorts": [],
+      "clearance": []
+    },
+    "debug_via": {
+      "removed": "compact_routed_via_41",
+      "opens": [
+        {
+          "net": "SWCLK",
+          "group_sizes": [
+            1,
+            1
+          ],
+          "isolated_components": [
+            [
+              "U_MCU.SWCLK"
+            ],
+            [
+              "TP_SWCLK.pin1"
+            ]
+          ]
+        }
+      ],
+      "shorts": [],
+      "clearance": []
+    }
+  },
+  "via_counts_by_pad": {
+    "0.6": 198,
+    "0.45": 30
+  },
+  "drill_readback": {
+    "design_pad_min_mm": 0.45,
+    "circular_plated_drill_mm": 0.3,
+    "via_count": 228,
+    "matched_drills": 228,
+    "complete_nominal_rings_by_layer": {
+      "top": 228,
+      "inner1": 228,
+      "inner2": 228,
+      "bottom": 228
+    },
+    "errors": []
+  },
+  "assembly_placement_transfer": {
+    "board_sha256": "d95a72a47aadb8f88e19b713a0cd7d902113f6d7912f06c5c2194169035536ab",
+    "fitted": 96,
+    "fitted_part_numbers": 44,
+    "sides": {
+      "bottom": 47,
+      "top": 49
+    },
+    "do_not_place": [
+      "C_ENCODER",
+      "C_ENCODER_BULK",
+      "TP_3V3",
+      "TP_BOOT",
+      "TP_BOOT_GND",
+      "TP_GND",
+      "TP_RUN",
+      "TP_SWCLK",
+      "TP_SWDIO",
+      "U_ENCODER"
+    ],
+    "ignored_unreferenced_paste_shapes": 16,
+    "kicad_pos_board_center_mm": [
+      100.0,
+      -100.0
+    ],
+    "maximum_native_to_kicad_position_error_mm": 2.5e-07,
+    "copper_transfer": {
+      "matched_copper_lands": 374,
+      "assigned": 336,
+      "unassigned": 38,
+      "maximum_center_error_mm": 6.708e-07
+    },
+    "fabrication_release": false
+  },
+  "initial_silkscreen_overlap_mm2": 0.003725,
+  "initial_affected_reference": "C_IO33",
+  "final_silkscreen": {
+    "top": {
+      "protected_marks": {},
+      "ink_over_exposed_copper_mm2": 0.0,
+      "ink_outside_outline_mm2": 0.0,
+      "affected_lands": [],
+      "pass": true
+    },
+    "bottom": {
+      "protected_marks": {
+        "TP_3V3": {
+          "plotted_fraction": 1.0,
+          "mask_opening_overlap_mm2": 0.0,
+          "edge_overhang_mm2": 0.0,
+          "pass": true
+        },
+        "TP_GND": {
+          "plotted_fraction": 1.0,
+          "mask_opening_overlap_mm2": 0.0,
+          "edge_overhang_mm2": 0.0,
+          "pass": true
+        },
+        "TP_SWCLK": {
+          "plotted_fraction": 1.0,
+          "mask_opening_overlap_mm2": 0.0,
+          "edge_overhang_mm2": 0.0,
+          "pass": true
+        },
+        "TP_SWDIO": {
+          "plotted_fraction": 1.0,
+          "mask_opening_overlap_mm2": 0.0,
+          "edge_overhang_mm2": 0.0,
+          "pass": true
+        },
+        "TP_RUN": {
+          "plotted_fraction": 1.0,
+          "mask_opening_overlap_mm2": 0.0,
+          "edge_overhang_mm2": 0.0,
+          "pass": true
+        },
+        "TP_BOOT": {
+          "plotted_fraction": 1.0,
+          "mask_opening_overlap_mm2": 0.0,
+          "edge_overhang_mm2": 0.0,
+          "pass": true
+        },
+        "TP_BOOT_GND": {
+          "plotted_fraction": 1.0,
+          "mask_opening_overlap_mm2": 0.0,
+          "edge_overhang_mm2": 0.0,
+          "pass": true
+        },
+        "square ts": {
+          "plotted_fraction": 1.0,
+          "mask_opening_overlap_mm2": 0.0,
+          "edge_overhang_mm2": 0.0,
+          "pass": true
+        }
+      },
+      "ink_over_exposed_copper_mm2": 0.0,
+      "ink_outside_outline_mm2": 0.0,
+      "affected_lands": [],
+      "pass": true
+    }
+  },
+  "native_connectivity": true,
+  "kicad_refilled": {
+    "unconnected_items": 0,
+    "errors": 0,
+    "warnings": 417
+  },
+  "qualified": false
+}

@@ -1,0 +1,350 @@
+{
+  "parent": "79f2926eec3be81b704eaa5571f8378f69d4c674",
+  "board_sha256": "fc44ef78e42a7e8f7f9cea288e19622b66ec55c2faa2c3c71052f26546534443",
+  "assembly_sha256": "e66548fb7d25ee2f23cfefa596b68c74604681f678e9f85429ea032a2b84c7bf",
+  "method": "Width is twice the largest disk radius that can pass through the polarity-composited copper between the actual SMT land centers. The complete four-layer reader also subtracts drills. Only the two short bottom-layer USB protector links changed.",
+  "authored_width_rule_mm": 0.16,
+  "parent_measurements": [
+    {
+      "net": "USB_DP",
+      "pins": [
+        "U_ESD.DP1",
+        "U_ESD.DP2"
+      ],
+      "same_layer_width_mm": 0.131818,
+      "layer": "bottom"
+    },
+    {
+      "net": "USB_DM",
+      "pins": [
+        "U_ESD.DM1",
+        "U_ESD.DM2"
+      ],
+      "same_layer_width_mm": 0.13177,
+      "layer": "bottom"
+    }
+  ],
+  "revised_measurements": [
+    {
+      "net": "USB_DP",
+      "pins": [
+        "U_ESD.DP1",
+        "U_ESD.DP2"
+      ],
+      "same_layer_width_mm": 0.16,
+      "layer": "bottom"
+    },
+    {
+      "net": "USB_DM",
+      "pins": [
+        "U_ESD.DM1",
+        "U_ESD.DM2"
+      ],
+      "same_layer_width_mm": 0.16,
+      "layer": "bottom"
+    }
+  ],
+  "independent_crop_and_fault_controls": [
+    {
+      "version": "Before",
+      "measurements": {
+        "DM": {
+          "trace": 173,
+          "width_mm": 0.16,
+          "points": [
+            [
+              9.175,
+              13.225
+            ],
+            [
+              9.175,
+              11.975
+            ]
+          ],
+          "written_centerline_length_mm": 1.25,
+          "min_continuous_plotted_width_mm": 0.13176730026113975,
+          "trace_overlap_with_two_smt_lands_mm2": [
+            0.007437038176036997,
+            0.007437038176036997
+          ],
+          "minimum_trace_to_other_net_gap_mm": 0.21999999999999886,
+          "nearest_other_net": "GND",
+          "nearest_other_shape": "compact_routed_via_106",
+          "intentional_local_open_detected": true
+        },
+        "DP": {
+          "trace": 169,
+          "width_mm": 0.16,
+          "points": [
+            [
+              11.075,
+              13.225
+            ],
+            [
+              11.075,
+              11.975
+            ]
+          ],
+          "written_centerline_length_mm": 1.25,
+          "min_continuous_plotted_width_mm": 0.13181404057979482,
+          "trace_overlap_with_two_smt_lands_mm2": [
+            0.007444261124351572,
+            0.007444261124351573
+          ],
+          "minimum_trace_to_other_net_gap_mm": 0.21999999999999886,
+          "nearest_other_net": "DATA_VBUS",
+          "nearest_other_shape": "compact_routed_via_101",
+          "intentional_local_open_detected": true
+        }
+      },
+      "local_shorted_pair_control_detected": true
+    },
+    {
+      "version": "Revised",
+      "measurements": {
+        "DM": {
+          "trace": 173,
+          "width_mm": 0.16,
+          "points": [
+            [
+              9.42504,
+              13.749096
+            ],
+            [
+              9.42504,
+              13.325
+            ],
+            [
+              9.175,
+              13.07496
+            ],
+            [
+              9.175,
+              12.12504
+            ],
+            [
+              9.42504,
+              11.875
+            ],
+            [
+              9.42504,
+              11.450904
+            ]
+          ],
+          "written_centerline_length_mm": 2.5053319182715357,
+          "min_continuous_plotted_width_mm": 0.1599999748021363,
+          "trace_overlap_with_two_smt_lands_mm2": [
+            0.10309127888154596,
+            0.1030912788815461
+          ],
+          "minimum_trace_to_other_net_gap_mm": 0.21999999999999886,
+          "nearest_other_net": "GND",
+          "nearest_other_shape": "compact_routed_via_106",
+          "intentional_local_open_detected": true
+        },
+        "DP": {
+          "trace": 169,
+          "width_mm": 0.16,
+          "points": [
+            [
+              11.32496,
+              13.749096
+            ],
+            [
+              11.32496,
+              13.325
+            ],
+            [
+              11.075,
+              13.07504
+            ],
+            [
+              11.075,
+              12.12496
+            ],
+            [
+              11.32496,
+              11.875
+            ],
+            [
+              11.32496,
+              11.450904
+            ]
+          ],
+          "written_centerline_length_mm": 2.50526564410156,
+          "min_continuous_plotted_width_mm": 0.15999997480213524,
+          "trace_overlap_with_two_smt_lands_mm2": [
+            0.10309127888154622,
+            0.1030912788815462
+          ],
+          "minimum_trace_to_other_net_gap_mm": 0.2199999999999989,
+          "nearest_other_net": "DATA_VBUS",
+          "nearest_other_shape": "compact_routed_via_101",
+          "intentional_local_open_detected": true
+        }
+      },
+      "local_shorted_pair_control_detected": true
+    }
+  ],
+  "plot_layers": {
+    "B_Cu.gbr": {
+      "text_excluding_timestamps_identical": false,
+      "drawn_geometry_identical": false,
+      "ordered_primitives_before": [
+        845,
+        "aaba16813507c912d33bf52607cc2de449a67a6b8fcd02aa022ed020c93bb759"
+      ],
+      "ordered_primitives_after": [
+        853,
+        "7a346fce59f62e444de5a5f2cae7e6c08eb94c255d4dc9e3673a0fe965b8ff9f"
+      ]
+    },
+    "B_Fab.gbr": {
+      "text_excluding_timestamps_identical": true,
+      "drawn_geometry_identical": true,
+      "ordered_primitives_before": null,
+      "ordered_primitives_after": null
+    },
+    "B_Mask.gbr": {
+      "text_excluding_timestamps_identical": true,
+      "drawn_geometry_identical": true,
+      "ordered_primitives_before": null,
+      "ordered_primitives_after": null
+    },
+    "B_Paste.gbr": {
+      "text_excluding_timestamps_identical": true,
+      "drawn_geometry_identical": true,
+      "ordered_primitives_before": null,
+      "ordered_primitives_after": null
+    },
+    "B_SilkScreen.gbr": {
+      "text_excluding_timestamps_identical": true,
+      "drawn_geometry_identical": true,
+      "ordered_primitives_before": null,
+      "ordered_primitives_after": null
+    },
+    "Edge_Cuts.gbr": {
+      "text_excluding_timestamps_identical": true,
+      "drawn_geometry_identical": true,
+      "ordered_primitives_before": null,
+      "ordered_primitives_after": null
+    },
+    "F_Cu.gbr": {
+      "text_excluding_timestamps_identical": true,
+      "drawn_geometry_identical": true,
+      "ordered_primitives_before": null,
+      "ordered_primitives_after": null
+    },
+    "F_Fab.gbr": {
+      "text_excluding_timestamps_identical": true,
+      "drawn_geometry_identical": true,
+      "ordered_primitives_before": null,
+      "ordered_primitives_after": null
+    },
+    "F_Mask.gbr": {
+      "text_excluding_timestamps_identical": true,
+      "drawn_geometry_identical": true,
+      "ordered_primitives_before": null,
+      "ordered_primitives_after": null
+    },
+    "F_Paste.gbr": {
+      "text_excluding_timestamps_identical": true,
+      "drawn_geometry_identical": true,
+      "ordered_primitives_before": null,
+      "ordered_primitives_after": null
+    },
+    "F_SilkScreen.gbr": {
+      "text_excluding_timestamps_identical": true,
+      "drawn_geometry_identical": true,
+      "ordered_primitives_before": null,
+      "ordered_primitives_after": null
+    },
+    "In1_Cu.gbr": {
+      "text_excluding_timestamps_identical": true,
+      "drawn_geometry_identical": true,
+      "ordered_primitives_before": null,
+      "ordered_primitives_after": null
+    },
+    "In2_Cu.gbr": {
+      "text_excluding_timestamps_identical": true,
+      "drawn_geometry_identical": true,
+      "ordered_primitives_before": null,
+      "ordered_primitives_after": null
+    },
+    "drill-L1-L4.drl": {
+      "text_excluding_timestamps_identical": true,
+      "drawn_geometry_identical": true,
+      "ordered_primitives_before": null,
+      "ordered_primitives_after": null
+    },
+    "drill_npth.drl": {
+      "text_excluding_timestamps_identical": true,
+      "drawn_geometry_identical": true,
+      "ordered_primitives_before": null,
+      "ordered_primitives_after": null
+    }
+  },
+  "net_count": 70,
+  "fully_connected": 58,
+  "missing_joins": 16,
+  "physical_short_groups": [],
+  "clearance_violations": [],
+  "refilled_kicad": {
+    "kicad_version": "10.0.8",
+    "reported_shorting_items": 0,
+    "unconnected_items": 16,
+    "findings": {
+      "error": {},
+      "warning": {
+        "lib_footprint_issues": 124,
+        "silk_edge_clearance": 23,
+        "silk_over_copper": 199,
+        "silk_overlap": 199,
+        "via_dangling": 2
+      }
+    },
+    "keepout_examples": [],
+    "edge_rule_example": null
+  },
+  "locality_passes": 39,
+  "locality_total": 59,
+  "electrical_release": false,
+  "fabrication_ready": false,
+  "port_motion_checks": 37,
+  "parity_components": 106,
+  "fitted": 96,
+  "assigned_lands": 336,
+  "transferred_lands": 374,
+  "drills": {
+    "plated": 204,
+    "nonplated": 6
+  },
+  "final_footprint_courtyards": 106,
+  "overlapping_same_side_courtyards": [],
+  "fitted_body_box_overlaps": [],
+  "closest_same_side_courtyards": {
+    "a": "C_VREG_OUT",
+    "b": "C_BUCK_OUT2",
+    "side": "top",
+    "minimum_xy_gap_mm": 0.024997600000119746,
+    "overlap_mm2": 0.0
+  },
+  "courtyard_pairs_below_0p1_mm": 54,
+  "source_placer_warning_pairs_at_final_positions": [
+    {
+      "a": "R_SHUNT_A",
+      "b": "C_IADC_B",
+      "side": "top",
+      "minimum_xy_gap_mm": 7.015987899999981,
+      "overlap_mm2": 0.0
+    },
+    {
+      "a": "C_TEMP",
+      "b": "D_PWR",
+      "side": "top",
+      "minimum_xy_gap_mm": 1.9889048000000162,
+      "overlap_mm2": 0.0
+    }
+  ],
+  "electrical_limit": "MCU-side USB segments, contiguous adjacent ground reference and stack-specific impedance remain open. The two revised protector links are a pad-entry check only."
+}

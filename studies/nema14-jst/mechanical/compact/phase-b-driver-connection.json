@@ -1,0 +1,198 @@
+{
+  "parent_commit": "90b2c57976557915890dc961e486f3dcb0a27f96",
+  "board_sha256": "9b40c14c19e27ebc40afcd49f7c105892936a89b98f4331ef3d48a4e2c3a1594",
+  "engineering_status": "Development board. Seven missing connections. Motor current, Kelvin sensing, USB impedance and assembly process remain unqualified.",
+  "source_branch": "POWER_B_DRV",
+  "branch": [
+    {
+      "layer": "top",
+      "width_mm": 0.45,
+      "length_mm": 1.641025,
+      "from_mm": [
+        3.4775119,
+        -11.375001
+      ],
+      "to_mm": [
+        1.837512,
+        -11.433001
+      ]
+    },
+    {
+      "layer": "inner1",
+      "width_mm": 0.45,
+      "length_mm": 9.170781,
+      "from_mm": [
+        1.837512,
+        -11.433001
+      ],
+      "to_mm": [
+        6.68,
+        -5.19
+      ]
+    },
+    {
+      "layer": "top",
+      "width_mm": 0.45,
+      "length_mm": 1.063817,
+      "from_mm": [
+        6.68,
+        -5.19
+      ],
+      "to_mm": [
+        6.750002,
+        -6.25
+      ]
+    }
+  ],
+  "branch_length_mm": 11.875623,
+  "through_vias": {
+    "retained_driver_mm": [
+      1.837512,
+      -11.433001
+    ],
+    "former_boot_mm": [
+      6.72,
+      -5.04
+    ],
+    "new_motor_mm": [
+      6.68,
+      -5.19
+    ],
+    "outer_mm": 0.6,
+    "drill_mm": 0.3,
+    "net_change_in_drill_count": 0
+  },
+  "boot_resistor": {
+    "from": {
+      "layer": "top",
+      "center_mm": [
+        8.75,
+        -1.75
+      ],
+      "rotation_deg": 90
+    },
+    "to": {
+      "layer": "bottom",
+      "center_mm": [
+        3.3,
+        -5.3
+      ],
+      "rotation_deg": 0
+    },
+    "existing_boot_and_ground_test_pads_unchanged": true,
+    "new_bottom_route_centerline_mm": {
+      "QSPI_SS": 6.27601,
+      "BOOT_PAD": 3.802183
+    }
+  },
+  "motor_positive_islands": [
+    [
+      "R_SHUNT_B.pin1",
+      "U_DRV.OUT2A"
+    ],
+    [
+      "U_IB.IN_POS"
+    ]
+  ],
+  "through_via_removal_control": [
+    {
+      "net": "B_DRV_PLUS",
+      "previously_joined": [
+        "U_DRV.OUT2A",
+        "R_SHUNT_B.pin1"
+      ],
+      "measured_groups": [
+        [
+          "R_SHUNT_B.pin1"
+        ],
+        [
+          "U_DRV.OUT2A"
+        ]
+      ],
+      "missing": []
+    }
+  ],
+  "open_nets_by_terminal_island_count": {
+    "QSPI_SD0": 2,
+    "BUZZER_PWM": 2,
+    "ENABLE_N": 2,
+    "TEMP_SCL": 2,
+    "LED_B": 2,
+    "BUCK_SW": 2,
+    "B_DRV_PLUS": 2
+  },
+  "native_clearance_pass": true,
+  "native_shorts": [],
+  "plotted_shorted_groups": [],
+  "preserved_terminal_groups_lost": [],
+  "corrected_kicad": {
+    "exporter": "0.0.284",
+    "version": "10.0.8",
+    "missing_joins": 7,
+    "error_level_violations": {},
+    "warnings": {
+      "track_dangling": 2,
+      "via_dangling": 1,
+      "isolated_copper": 2,
+      "silk_edge_clearance": 6,
+      "lib_footprint_issues": 124,
+      "silk_overlap": 199,
+      "silk_over_copper": 50,
+      "nonmirrored_text_on_back_layer": 16
+    }
+  },
+  "usb_ground_full_width": {
+    "native": [
+      29,
+      55
+    ],
+    "refilled_kicad": [
+      29,
+      55
+    ],
+    "plotted_gerber_ground_with_plated_via": [
+      29,
+      55
+    ]
+  },
+  "placement_targets": [
+    44,
+    59
+  ],
+  "printed_encoder_reference": {
+    "dx": 0.0,
+    "dy": 1.8,
+    "angle": 180,
+    "mask_gap_mm": 0.44352155694837525,
+    "other_legend_gap_mm": 0.18008490285942264,
+    "body_gap_mm": 0.4631569412676324,
+    "original_intersection_mm2": 0.06420545006546644
+  },
+  "printed_ink_over_exposed_copper_mm2": {
+    "top": 0.0,
+    "bottom": 0.0
+  },
+  "drills": {
+    "plated": 212,
+    "nonplated": 6
+  },
+  "assigned_lands": 336,
+  "component_count": 96,
+  "fitted_by_side": {
+    "bottom": 45,
+    "top": 51
+  },
+  "mechanical": {
+    "unchanged_case_CAD": true,
+    "mechanical_nodes": 15,
+    "fitted_body_count": 96,
+    "only_moved_part": "R_BOOT",
+    "case_volume_overlap_mm3": 0,
+    "cover_sweep_over_fitted_bounds_mm3": 0,
+    "resistor_to_fastened_fixture_gap_at_least_mm": 3.0
+  },
+  "closed_case_continuous_motion_checks": 37,
+  "glb_nodes": 112,
+  "glb_sha256": "68005063ae151334bd1f3ac1005d16a509ba17c25c87a3a284e76f40e0d5130f",
+  "manufacturing_qualified": false
+}

@@ -1,0 +1,354 @@
+{
+  "status": "Isolated routing experiment. Active PCB is the 47-open control. Full manufacturing and high-current return qualification are open.",
+  "control_commit": "abbacf94f434d0f214efd132b86901c55a306fdd",
+  "control_board_sha256": "a94a70ef721373c63720ab1e5998a53afb40f9bdeff7aa51635791d4c760434e",
+  "trial_board_sha256": "b712914767f5d12676e3113aedd957f0be74ba438fa81c39ad83f4c20bbefc4d",
+  "control_metrics": {
+    "board_sha256": "a94a70ef721373c63720ab1e5998a53afb40f9bdeff7aa51635791d4c760434e",
+    "placement_targets_passed": 59,
+    "connected_nets": 51,
+    "open_nets": [
+      "A_DRV_PLUS",
+      "A_MINUS",
+      "A_PLUS",
+      "B_DRV_PLUS",
+      "B_MINUS",
+      "B_PLUS",
+      "DATA_VBUS",
+      "DIR",
+      "GND",
+      "PD_VBUS",
+      "PD_VHV",
+      "QSPI_SD0",
+      "SLEEP",
+      "STEP",
+      "USB_DM",
+      "USB_DP",
+      "V1V1",
+      "V3V3",
+      "VREF"
+    ],
+    "native_and_plotted_short_groups": 0,
+    "native_and_plotted_copper_clearance_errors": 0,
+    "plotted_vias": {
+      "design_pad_min_mm": 0.45,
+      "circular_plated_drill_mm": 0.3,
+      "via_count": 184,
+      "matched_drills": 184,
+      "complete_nominal_rings_by_layer": {
+        "top": 184,
+        "inner1": 184,
+        "inner2": 184,
+        "bottom": 184
+      },
+      "errors": []
+    },
+    "paste_apertures_top_bottom": [
+      355,
+      0
+    ],
+    "kicad_version": "10.0.8",
+    "kicad_unconnected_items": 47,
+    "kicad_findings": {
+      "lib_footprint_issues": 116
+    },
+    "manufacturing_qualified": false
+  },
+  "trial_unconnected_items": 48,
+  "trial_net_count": 70,
+  "trial_whole_connected_nets": 51,
+  "trial_native_and_plotted_shorts": 0,
+  "trial_native_and_plotted_clearance_findings": 0,
+  "trial_vias": {
+    "design_pad_min_mm": 0.45,
+    "circular_plated_drill_mm": 0.3,
+    "via_count": 185,
+    "matched_drills": 185,
+    "complete_nominal_rings_by_layer": {
+      "top": 185,
+      "inner1": 185,
+      "inner2": 185,
+      "bottom": 185
+    },
+    "errors": []
+  },
+  "trial_cam_acceptance": false,
+  "lost_terminal_joins": [
+    "C_VM.pin2 capacitor ground",
+    "Q_STATUS_R.pin1 red LED gate"
+  ],
+  "isolated_terminals": {
+    "GND": [
+      [
+        "C_VREG_OUT.pin2"
+      ],
+      [
+        "C_VM_SENSE.pin2"
+      ],
+      [
+        "C_VM.pin2"
+      ],
+      [
+        "R_SA.pin2"
+      ],
+      [
+        "R_SB.pin2"
+      ],
+      [
+        "U_IB.REF2"
+      ],
+      [
+        "U_TEMP.ADD0"
+      ]
+    ],
+    "LED_R": [
+      [
+        "R_STATUS_PD_R.pin1",
+        "U_MCU.GPIO25"
+      ],
+      [
+        "Q_STATUS_R.pin1"
+      ]
+    ]
+  },
+  "power_path": {
+    "layer": "inner2",
+    "width": 0.45,
+    "driver": {
+      "xy": [
+        -1.578946,
+        -11.62732
+      ],
+      "top": [
+        [
+          -1.9110692169811574,
+          -11.672494217359919
+        ],
+        [
+          -1.578946,
+          -11.62732
+        ]
+      ],
+      "length": 0.3351813556449616
+    },
+    "shunt": {
+      "xy": [
+        -0.037594,
+        -13.721789
+      ],
+      "top": [
+        [
+          0.16169489999999995,
+          -14.2639304
+        ],
+        [
+          -0.037594,
+          -13.721789
+        ]
+      ],
+      "length": 0.5776100442834856
+    },
+    "trunk": [
+      [
+        -1.578946,
+        -11.62732
+      ],
+      [
+        -0.6214693354818692,
+        -13.202397994588077
+      ],
+      [
+        -0.037594,
+        -13.721789
+      ]
+    ],
+    "total_mm": 3.537516657241429,
+    "conflicts": [
+      "compact_routed_trace_170",
+      "compact_routed_trace_194",
+      "compact_routed_via_97"
+    ]
+  },
+  "kelvin_check": {
+    "branch": "KELVIN_A_POS",
+    "source_pickup_port": "source_port_240",
+    "source_intent_starts_at_shunt": true,
+    "pickup_pad_ids": [
+      "pcb_smtpad_233"
+    ],
+    "routed_branch_traces": 1,
+    "routed_power_traces": 3,
+    "touches_actual_shunt_pad": true,
+    "shared_copper_outside_shunt_mm2": 0.0,
+    "named_branch_overlap_measurement_available": true,
+    "pickup_geometry_pass": true,
+    "full_branch_continuity_verified": true,
+    "named_branch_continuity_verified": true,
+    "pad_cut_topology": {
+      "all_three_terminals_connected_before_cut": true,
+      "amplifier_connected_to_winding_without_shunt_pad": false,
+      "actual_shunt_pad_is_required_pickup": true,
+      "cut_layer": "top",
+      "method": "Remove actual SMT pad copper on its own layer; preserve physical barrels and split disconnected wire/pour pieces. Trace names are not used."
+    }
+  },
+  "router_name": "Freerouting 2.6.0",
+  "router_jar_sha256": "a2929fe37767a71d119f52ac99a1615a9aa2b0538742fa514ddafd72a7785729",
+  "kicad_validation_version": "10.0.8",
+  "search_plane": {
+    "holes": 85,
+    "input_chars": 590275,
+    "reduced_chars": 87159,
+    "nominal_simplification_um": 5,
+    "removed_copper_mm2": 0.0,
+    "added_search_copper_mm2": 3.56830219936138
+  },
+  "solver_comparisons": [
+    {
+      "trial": "phase-a-winding-repair-router",
+      "returned_segments": [
+        {
+          "net": "GND",
+          "width_mm": 0.16,
+          "count": 27
+        }
+      ],
+      "new_vias": 0,
+      "missing_locked_features": 0,
+      "unconnected_items": 46,
+      "kicad_findings": {
+        "via_dangling": 1,
+        "lib_footprint_issues": 116
+      },
+      "dsn_sha256": "5f921d98fc924370eaa841f88621539b05f847c2af06501c30e8af23a3f83ffe",
+      "project_sha256": "a4ad0a42c3ce33c3c6a11931e80100ce29ed80ff697650022444817866adc17e",
+      "ses_sha256": "81674427e1654a61a94bf5ba4f803c1b9ef0bf13c1cc60088b536fa2b27f9601",
+      "validated_project_sha256": "a4ad0a42c3ce33c3c6a11931e80100ce29ed80ff697650022444817866adc17e",
+      "elapsed_s": 35.00675027001125,
+      "peak_child_rss_kib": 560492,
+      "returncode": 0
+    },
+    {
+      "trial": "phase-a-winding-project-replay",
+      "returned_segments": [
+        {
+          "net": "GND",
+          "width_mm": 0.16,
+          "count": 27
+        }
+      ],
+      "new_vias": 0,
+      "missing_locked_features": 0,
+      "unconnected_items": 46,
+      "kicad_findings": {
+        "via_dangling": 1,
+        "lib_footprint_issues": 116
+      },
+      "dsn_sha256": "5f921d98fc924370eaa841f88621539b05f847c2af06501c30e8af23a3f83ffe",
+      "project_sha256": "1ceac92fffedbac62148ea5c937f495c6c06d612e496c192b78c5ce5230986d3",
+      "ses_sha256": "81674427e1654a61a94bf5ba4f803c1b9ef0bf13c1cc60088b536fa2b27f9601",
+      "validated_project_sha256": "1ceac92fffedbac62148ea5c937f495c6c06d612e496c192b78c5ce5230986d3",
+      "elapsed_s": 33.57548737101024,
+      "peak_child_rss_kib": 547072,
+      "returncode": 0
+    },
+    {
+      "trial": "phase-a-winding-wide-ground",
+      "returned_segments": [
+        {
+          "net": "GND",
+          "width_mm": 0.16,
+          "count": 27
+        }
+      ],
+      "new_vias": 0,
+      "missing_locked_features": 0,
+      "unconnected_items": 46,
+      "kicad_findings": {
+        "via_dangling": 1,
+        "lib_footprint_issues": 116
+      },
+      "dsn_sha256": "0b963645d9681c8353e0450efc2ca1603db6d5b827a56e0b332c9d6237888678",
+      "project_sha256": "9a1a2018695ded65dc5e5a6536a9f994c9b5347e900a13d59e0a91eeadb480d6",
+      "ses_sha256": "d16dba87841e61a8f97150b851edd0fc917fa313e0fbc8156ed64551e2ef13ba",
+      "validated_project_sha256": "9a1a2018695ded65dc5e5a6536a9f994c9b5347e900a13d59e0a91eeadb480d6",
+      "elapsed_s": 34.235346474000835,
+      "peak_child_rss_kib": 586664,
+      "returncode": 0
+    },
+    {
+      "trial": "phase-a-winding-no-neck",
+      "returned_segments": [
+        {
+          "net": "GND",
+          "width_mm": 0.45,
+          "count": 15
+        }
+      ],
+      "new_vias": 0,
+      "missing_locked_features": 0,
+      "unconnected_items": 48,
+      "kicad_findings": {
+        "via_dangling": 1,
+        "lib_footprint_issues": 116
+      },
+      "dsn_sha256": "0b963645d9681c8353e0450efc2ca1603db6d5b827a56e0b332c9d6237888678",
+      "project_sha256": "12185e2bfd8ce734974ef2f03612549adc0b79f7cf60ee887ac11ae88dc383ed",
+      "ses_sha256": "d5b9980a2efd314a16fd45c49dfd2bbd1de6ccb2a69b11f5c7f62aacaf5a59de",
+      "validated_project_sha256": "a4ad0a42c3ce33c3c6a11931e80100ce29ed80ff697650022444817866adc17e",
+      "elapsed_s": 20.992430038997554,
+      "peak_child_rss_kib": 387672,
+      "returncode": 0
+    }
+  ],
+  "control_with_first_session_ground_tracks": {
+    "ground_groups_before": 7,
+    "ground_groups_after": 5,
+    "newly_grounded_singletons": [
+      "R_SA.pin2",
+      "R_SB.pin2"
+    ],
+    "native_short_records": 4,
+    "native_clearance_records": 8,
+    "shorted_with": [
+      "LED_R"
+    ],
+    "returned_ground_trace_width_mm": 0.16,
+    "required_shunt_ground_path_width_mm": 0.6,
+    "accepted_ground_segments": 0
+  },
+  "capacitor_placement_search": {
+    "xy_step_mm": 0.05,
+    "rotation_increments_deg": 90,
+    "window_half_width_mm": 4.5,
+    "qualified_poses": 0,
+    "requirements": "Actual fitted-body clearance, copper edge/hole/screw gaps, driver supply proximity and direct 0.45 mm top access to existing supply and ground.",
+    "counts_by_rotation": {
+      "0": [
+        18,
+        7,
+        0
+      ],
+      "90": [
+        0,
+        0,
+        0
+      ],
+      "180": [
+        18,
+        0,
+        0
+      ],
+      "270": [
+        0,
+        0,
+        0
+      ]
+    }
+  },
+  "matchpack_warning_comparison": {
+    "scope": "Emitted compact fitted body box separation in millimeters for the two names printed by the layout solver",
+    "R_SHUNT_A_to_C_IADC_B_mm": 11.298665850444529,
+    "C_TEMP_to_D_PWR_mm": 15.902194212400055
+  }
+}

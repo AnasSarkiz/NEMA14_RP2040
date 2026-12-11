@@ -1,5 +1,6 @@
 import { checkPadTraceClearance,checkHoleTraceClearance,checkEachPcbTraceNonOverlapping,checkPcbCopperOverKeepout,checkPcbTracesOutOfBoard,checkCopperToBoardEdgeClearance,checkCopperToCutoutClearance,checkPcbTraceSelfShorts } from "@tscircuit/checks"
-import type { AnyCircuitElement, PcbTrace } from "circuit-json"
+import type { AnyCircuitElement } from "circuit-json"
+import type { ReviewedTrace } from "./reviewed-copper"
 import saved from "./seed-geometry.json"
 
 export function addReviewedSeeds(board:AnyCircuitElement[]) {
@@ -25,10 +26,10 @@ export function addReviewedSeeds(board:AnyCircuitElement[]) {
    if(Math.hypot(pad.x-seed.centers[i][0],pad.y-seed.centers[i][1])>1e-4)throw Error("Seed pad moved")
    Object.assign(r,i===0?{start_pcb_port_id:pad.pcb_port_id}:{end_pcb_port_id:pad.pcb_port_id})
   }
-  const seedTrace:PcbTrace={type:"pcb_trace",pcb_trace_id:seed.id,source_net_id:net.source_net_id,source_trace_id:ends[0].trace.source_trace_id,
+  const seedTrace:ReviewedTrace={type:"pcb_trace",pcb_trace_id:seed.id,source_net_id:net.source_net_id,source_trace_id:ends[0].trace.source_trace_id,
     subcircuit_connectivity_map_key:ends[0].trace.subcircuit_connectivity_map_key,pcb_port_ids:ends.map(e=>e.pad.pcb_port_id),route}
   const combined=[...board,seedTrace]
-  const findings=[...checkPadTraceClearance(combined,{minClearance:.15}),...checkHoleTraceClearance(combined,{minClearance:.15}),...checkEachPcbTraceNonOverlapping(combined,{minClearance:.15}),...checkPcbCopperOverKeepout(combined),...checkPcbTracesOutOfBoard(combined),...checkCopperToBoardEdgeClearance(combined),...checkCopperToCutoutClearance(combined),...checkPcbTraceSelfShorts(combined)]
+  const findings=[...checkPadTraceClearance(combined,{minClearance:.15}),...checkHoleTraceClearance(combined,{minClearance:.2}),...checkEachPcbTraceNonOverlapping(combined,{minClearance:.15}),...checkPcbCopperOverKeepout(combined),...checkPcbTracesOutOfBoard(combined),...checkCopperToBoardEdgeClearance(combined),...checkCopperToCutoutClearance(combined),...checkPcbTraceSelfShorts(combined)]
   if(findings.length) throw Error(JSON.stringify(findings))
   board.push(seedTrace)
  }

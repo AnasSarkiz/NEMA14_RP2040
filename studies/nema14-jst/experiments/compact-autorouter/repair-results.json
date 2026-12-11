@@ -1,0 +1,578 @@
+{
+  "control_commit": "6160ec110675773a33482b4ab31803504e8983e3",
+  "control_board_sha256": "58559235868b1a0ae26fd62f74ca2185d845446c2f44db611fb4ba3c243d6f03",
+  "router": "@tscircuit/capacity-autorouter@0.0.958",
+  "evidence": {
+    "clean-driver-repair": {
+      "board_sha256": "8a31432e2cfb0f5932b0beded5ade4bd0d4c1b7f6b22f23827a37ac0595137c7",
+      "connected_nets": 13,
+      "plotted_connected_nets": 13,
+      "native_short_pairs": 0,
+      "native_spacing": 0,
+      "plotted_shorted_groups": 0,
+      "plotted_spacing": 0,
+      "native_drill_spacing": 0,
+      "native_board_edge": 0,
+      "lost_control_terminal_groups": 59,
+      "kicad_unconnected": 236,
+      "kicad_findings": {
+        "lib_footprint_issues": 116
+      },
+      "through_vias": 30
+    },
+    "clean-selected": {
+      "board_sha256": "6db6884e1535cb3d68dd61dac705497f20206f187bc94c4cffee34ab3bba0b69",
+      "connected_nets": 14,
+      "plotted_connected_nets": 14,
+      "native_short_pairs": 0,
+      "native_spacing": 0,
+      "plotted_shorted_groups": 0,
+      "plotted_spacing": 0,
+      "native_drill_spacing": 0,
+      "native_board_edge": 0,
+      "lost_control_terminal_groups": 58,
+      "kicad_unconnected": 234,
+      "kicad_findings": {
+        "lib_footprint_issues": 116
+      },
+      "through_vias": 32
+    },
+    "clean-width": {
+      "board_sha256": "3bf0b5fdb4cce843f9894b971ad3fce15732073ba8f76c3fc66ccc5f570c3d00",
+      "connected_nets": 14,
+      "plotted_connected_nets": 14,
+      "native_short_pairs": 0,
+      "native_spacing": 0,
+      "plotted_shorted_groups": 0,
+      "plotted_spacing": 0,
+      "native_drill_spacing": 0,
+      "native_board_edge": 0,
+      "lost_control_terminal_groups": 58,
+      "kicad_unconnected": 234,
+      "kicad_findings": {
+        "lib_footprint_issues": 116
+      },
+      "through_vias": 32
+    },
+    "fixed-planar": {
+      "board_sha256": "4f0a69552612dc03367680671dbc2ae4b79e8035f91742efa0122c1f3f940137",
+      "connected_nets": 50,
+      "plotted_connected_nets": 50,
+      "native_short_pairs": 3,
+      "native_spacing": 12,
+      "plotted_shorted_groups": 2,
+      "plotted_spacing": 3,
+      "native_drill_spacing": 0,
+      "native_board_edge": 3,
+      "lost_control_terminal_groups": 0,
+      "kicad_unconnected": 57,
+      "kicad_findings": {
+        "shorting_items": 3,
+        "clearance": 6,
+        "copper_edge_clearance": 3,
+        "solder_mask_bridge": 2,
+        "lib_footprint_issues": 116
+      },
+      "through_vias": 170
+    },
+    "fixed-io22": {
+      "board_sha256": "b9e05afb097d917426b13c90386f09371fd39dd597829469c2d37e64c9306b04",
+      "connected_nets": 50,
+      "plotted_connected_nets": 50,
+      "native_short_pairs": 2,
+      "native_spacing": 4,
+      "plotted_shorted_groups": 1,
+      "plotted_spacing": 1,
+      "native_drill_spacing": 0,
+      "native_board_edge": 0,
+      "lost_control_terminal_groups": 0,
+      "kicad_unconnected": 59,
+      "kicad_findings": {
+        "shorting_items": 3,
+        "clearance": 1,
+        "solder_mask_bridge": 2,
+        "lib_footprint_issues": 116
+      },
+      "through_vias": 170
+    }
+  },
+  "runs": {
+    "immutable-compact-ids": {
+      "exit_code": -9,
+      "wall_seconds": 12.352267024994944,
+      "maximum_rss_kib": 2162396,
+      "aliases_before": 96195,
+      "aliases_after": 7254,
+      "obstacles": 1419,
+      "connections": 60,
+      "output": false,
+      "phase": "topologyMergingSolver",
+      "error": null,
+      "solved": false,
+      "budget_s": 80,
+      "effort": 1
+    },
+    "locked-control": {
+      "exit_code": -9,
+      "wall_seconds": 52.48591943499923,
+      "maximum_rss_kib": 2478692,
+      "nets": [
+        "DIR",
+        "STEP",
+        "SLEEP"
+      ],
+      "immutable_trace_records": 32,
+      "immutable_vias": 32,
+      "obstacles": 1036,
+      "output": false,
+      "phase": "highDensityRouteSolver",
+      "error": null,
+      "solved": false,
+      "budget_s": 85,
+      "effort": 1
+    },
+    "locked-light": {
+      "exit_code": -9,
+      "wall_seconds": 45.484203375992365,
+      "maximum_rss_kib": 2324356,
+      "nets": [
+        "BUZZER_GATE",
+        "BUZZER_PWM",
+        "BUZZER_SINK",
+        "PWR_LED_A"
+      ],
+      "immutable_trace_records": 32,
+      "immutable_vias": 32,
+      "obstacles": 1036,
+      "output": false,
+      "phase": "edgeSolver",
+      "error": null,
+      "solved": false,
+      "budget_s": 85,
+      "effort": 1
+    },
+    "locked-logic": {
+      "exit_code": 0,
+      "wall_seconds": 49.581924689002335,
+      "maximum_rss_kib": 2132216,
+      "nets": [
+        "ENABLE_N",
+        "PD_GOOD",
+        "DATA_PRESENT"
+      ],
+      "immutable_trace_records": 32,
+      "immutable_vias": 32,
+      "obstacles": 1036,
+      "output": false,
+      "phase": "portPointPathingSolver",
+      "error": "Static reachability precheck failed: 1 route(s) have no legal path under the current reservation and start-region rules DATA_PRESENT_mst1 (pcb_port_166->pcb_port_89)",
+      "solved": false,
+      "budget_s": 85,
+      "effort": 1
+    },
+    "locked-pd": {
+      "exit_code": 0,
+      "wall_seconds": 56.94471875500312,
+      "maximum_rss_kib": 1883168,
+      "nets": [
+        "PD_CC1",
+        "PD_CC2",
+        "PD_CFG"
+      ],
+      "immutable_trace_records": 32,
+      "immutable_vias": 32,
+      "obstacles": 1036,
+      "output": false,
+      "phase": "portPointPathingSolver",
+      "error": "Static reachability precheck failed: 1 route(s) have no legal path under the current reservation and start-region rules PD_CC2 (pcb_port_11->pcb_port_37)",
+      "solved": false,
+      "budget_s": 85,
+      "effort": 1
+    },
+    "locked-sensor": {
+      "exit_code": -9,
+      "wall_seconds": 51.37550295800611,
+      "maximum_rss_kib": 2301104,
+      "nets": [
+        "TEMP_SCL",
+        "TEMP_SDA"
+      ],
+      "immutable_trace_records": 32,
+      "immutable_vias": 32,
+      "obstacles": 1036,
+      "output": false,
+      "phase": "necessaryCrampedPortPointSolver",
+      "error": null,
+      "solved": false,
+      "budget_s": 85,
+      "effort": 1
+    },
+    "locked-status": {
+      "exit_code": -9,
+      "wall_seconds": 48.09428686899628,
+      "maximum_rss_kib": 2483216,
+      "nets": [
+        "STATUS_G_C",
+        "STATUS_G_K",
+        "STATUS_R_C",
+        "STATUS_B_C",
+        "STATUS_B_K"
+      ],
+      "immutable_trace_records": 32,
+      "immutable_vias": 32,
+      "obstacles": 1036,
+      "output": false,
+      "phase": "uniformPortDistributionSolver",
+      "error": null,
+      "solved": false,
+      "budget_s": 85,
+      "effort": 1
+    },
+    "planar-gnd--0-1": {
+      "exit_code": 0,
+      "elapsed_s": 4.461451663002663,
+      "distance_mm": 1.3707175543575707,
+      "net": "GND__0_1",
+      "output": false,
+      "phase": "portPointPathingSolver",
+      "error": "aJ ran out of iterations",
+      "solved": false,
+      "budget_s": 14,
+      "effort": 1
+    },
+    "planar-gnd--0-2": {
+      "exit_code": 0,
+      "elapsed_s": 4.275892948004184,
+      "distance_mm": 1.4229230914494286,
+      "net": "GND__0_2",
+      "output": false,
+      "phase": "portPointPathingSolver",
+      "error": "aJ ran out of iterations",
+      "solved": false,
+      "budget_s": 14,
+      "effort": 1
+    },
+    "planar-gnd--0-3": {
+      "exit_code": 0,
+      "elapsed_s": 0.4213623469986487,
+      "distance_mm": 1.2402337540674984,
+      "net": "GND__0_3",
+      "output": true,
+      "phase": "none",
+      "error": null,
+      "solved": true,
+      "budget_s": 14,
+      "effort": 1
+    },
+    "planar-gnd--0-4": {
+      "exit_code": 0,
+      "elapsed_s": 0.7897443429974373,
+      "distance_mm": 2.151546013068742,
+      "net": "GND__0_4",
+      "output": true,
+      "phase": "none",
+      "error": null,
+      "solved": true,
+      "budget_s": 14,
+      "effort": 1
+    },
+    "planar-gnd--0-6": {
+      "exit_code": 0,
+      "elapsed_s": 4.5127510800011805,
+      "distance_mm": 1.581151737399848,
+      "net": "GND__0_6",
+      "output": false,
+      "phase": "portPointPathingSolver",
+      "error": "aJ ran out of iterations",
+      "solved": false,
+      "budget_s": 14,
+      "effort": 1
+    },
+    "planar-gnd--6-7": {
+      "exit_code": 0,
+      "elapsed_s": 5.269712018001883,
+      "distance_mm": 1.104998958572921,
+      "net": "GND__6_7",
+      "output": false,
+      "phase": "portPointPathingSolver",
+      "error": "aJ ran out of iterations",
+      "solved": false,
+      "budget_s": 14,
+      "effort": 1
+    },
+    "planar-v1v1--0-1": {
+      "exit_code": 0,
+      "elapsed_s": 6.10836437499529,
+      "distance_mm": 1.9999959999999999,
+      "net": "V1V1__0_1",
+      "output": false,
+      "phase": "portPointPathingSolver",
+      "error": "aJ ran out of iterations",
+      "solved": false,
+      "budget_s": 14,
+      "effort": 1
+    },
+    "planar-v3v3--0-4": {
+      "exit_code": 0,
+      "elapsed_s": 4.8245718400066835,
+      "distance_mm": 1.7291835573891505,
+      "net": "V3V3__0_4",
+      "output": false,
+      "phase": "portPointPathingSolver",
+      "error": "aJ ran out of iterations",
+      "solved": false,
+      "budget_s": 14,
+      "effort": 1
+    },
+    "planar-v3v3--1-2": {
+      "exit_code": 0,
+      "elapsed_s": 5.260750586996437,
+      "distance_mm": 2.0420051281306826,
+      "net": "V3V3__1_2",
+      "output": false,
+      "phase": "portPointPathingSolver",
+      "error": "aJ ran out of iterations",
+      "solved": false,
+      "budget_s": 14,
+      "effort": 1
+    },
+    "planar-v3v3--1-8": {
+      "exit_code": 0,
+      "elapsed_s": 5.640647113999876,
+      "distance_mm": 1.682739940133649,
+      "net": "V3V3__1_8",
+      "output": false,
+      "phase": "portPointPathingSolver",
+      "error": "aJ ran out of iterations",
+      "solved": false,
+      "budget_s": 14,
+      "effort": 1
+    },
+    "planar-v3v3--1-9": {
+      "exit_code": 0,
+      "elapsed_s": 5.172434267005883,
+      "distance_mm": 1.6354264096843365,
+      "net": "V3V3__1_9",
+      "output": false,
+      "phase": "portPointPathingSolver",
+      "error": "aJ ran out of iterations",
+      "solved": false,
+      "budget_s": 14,
+      "effort": 1
+    },
+    "planar-v3v3--10-11": {
+      "exit_code": 0,
+      "elapsed_s": 3.902943563000008,
+      "distance_mm": 1.1367609212587588,
+      "net": "V3V3__10_11",
+      "output": false,
+      "phase": "portPointPathingSolver",
+      "error": "aJ ran out of iterations",
+      "solved": false,
+      "budget_s": 14,
+      "effort": 1
+    },
+    "planar-v3v3--11-12": {
+      "exit_code": 0,
+      "elapsed_s": 3.657911715999944,
+      "distance_mm": 2.136469117937599,
+      "net": "V3V3__11_12",
+      "output": false,
+      "phase": "portPointPathingSolver",
+      "error": "aJ ran out of iterations",
+      "solved": false,
+      "budget_s": 14,
+      "effort": 1
+    },
+    "planar-v3v3--13-23": {
+      "exit_code": 0,
+      "elapsed_s": 5.16735665199667,
+      "distance_mm": 1.117704026117827,
+      "net": "V3V3__13_23",
+      "output": false,
+      "phase": "portPointPathingSolver",
+      "error": "aJ ran out of iterations",
+      "solved": false,
+      "budget_s": 14,
+      "effort": 1
+    },
+    "planar-v3v3--17-18": {
+      "exit_code": 0,
+      "elapsed_s": 4.585210689998348,
+      "distance_mm": 1.2999720000000003,
+      "net": "V3V3__17_18",
+      "output": false,
+      "phase": "portPointPathingSolver",
+      "error": "aJ ran out of iterations",
+      "solved": false,
+      "budget_s": 14,
+      "effort": 1
+    },
+    "planar-v3v3--18-19": {
+      "exit_code": 0,
+      "elapsed_s": 0.39156190799258184,
+      "distance_mm": 2.1134230224060677,
+      "net": "V3V3__18_19",
+      "output": false,
+      "phase": "portPointPathingSolver",
+      "error": "Static reachability precheck failed: 1 route(s) have no legal path under the current reservation and start-region rules V3V3__18_19 (pcb_port_246->pcb_port_250)",
+      "solved": false,
+      "budget_s": 14,
+      "effort": 1
+    },
+    "planar-v3v3--20-21": {
+      "exit_code": 0,
+      "elapsed_s": 5.300515538001491,
+      "distance_mm": 1.9460010307386786,
+      "net": "V3V3__20_21",
+      "output": false,
+      "phase": "portPointPathingSolver",
+      "error": "aJ ran out of iterations",
+      "solved": false,
+      "budget_s": 14,
+      "effort": 1
+    },
+    "planar-v3v3--22-23": {
+      "exit_code": 0,
+      "elapsed_s": 6.44310334999318,
+      "distance_mm": 2.012164490606084,
+      "net": "V3V3__22_23",
+      "output": false,
+      "phase": "portPointPathingSolver",
+      "error": "aJ ran out of iterations",
+      "solved": false,
+      "budget_s": 14,
+      "effort": 1
+    },
+    "planar-v3v3--3-7": {
+      "exit_code": 0,
+      "elapsed_s": 1.0326458010094939,
+      "distance_mm": 2.1452848604427808,
+      "net": "V3V3__3_7",
+      "output": true,
+      "phase": "none",
+      "error": null,
+      "solved": true,
+      "budget_s": 14,
+      "effort": 1
+    },
+    "planar-v3v3--5-6": {
+      "exit_code": 0,
+      "elapsed_s": 0.28854894399410114,
+      "distance_mm": 2.1267487386715422,
+      "net": "V3V3__5_6",
+      "output": false,
+      "phase": "portPointPathingSolver",
+      "error": "Static reachability precheck failed: 1 route(s) have no legal path under the current reservation and start-region rules V3V3__5_6 (pcb_port_49->pcb_port_106)",
+      "solved": false,
+      "budget_s": 14,
+      "effort": 1
+    }
+  },
+  "driver_via_repair": {
+    "inherited": "clean-second-edge",
+    "new_via": [
+      1.3521488679115257,
+      -13.81991434759599
+    ],
+    "length": 3.710639484382679,
+    "layer": "inner2"
+  },
+  "selected_branches": {
+    "checked": 58,
+    "accepted": [
+      [
+        "clean-plated-08",
+        "STATUS_R_K",
+        "STATUS_R_K_0"
+      ],
+      [
+        "clean-plated-08",
+        "LED_G",
+        "LED_G_mst1_0"
+      ]
+    ],
+    "rejected": {
+      "fixed copper or hardware": 17,
+      "ground reference reserved": 29,
+      "via at land": 6,
+      "drill spacing": 4
+    }
+  },
+  "nominal_width_review": {
+    "fields": [
+      "prior_length_below_0.45_mm",
+      "final_length_below_0.45_mm",
+      "length_widened_mm",
+      "min_final_width_mm"
+    ],
+    "by_net": {
+      "B_PLUS": [
+        0.0,
+        0.0,
+        0.0,
+        0.45
+      ],
+      "A_PLUS": [
+        0.38501052307951555,
+        0.0,
+        0.38501052307951555,
+        0.45
+      ],
+      "SENSE2": [
+        2.254242850391313,
+        2.254242850391313,
+        2.254242850391313,
+        0.295
+      ],
+      "B_DRV_PLUS": [
+        1.8236726683095952,
+        1.6140091299061001,
+        1.6648829322160397,
+        0.31
+      ],
+      "A_DRV_PLUS": [
+        2.041021253257507,
+        2.041021253257507,
+        2.041021253257507,
+        0.207
+      ],
+      "SENSE1": [
+        1.6826873176870625,
+        1.6826873176870625,
+        0.9490801222205187,
+        0.16
+      ],
+      "A_MINUS": [
+        1.4760318911110015,
+        1.2393703822586215,
+        1.1891186051057736,
+        0.16
+      ],
+      "B_MINUS": [
+        9.840328174685288,
+        9.03002217990956,
+        6.933367987807691,
+        0.225
+      ],
+      "LOGIC_IN": [
+        2.4385711467902755,
+        2.4385711467902755,
+        2.206246649374208,
+        0.23
+      ],
+      "PD_VBUS": [
+        13.79552287820096,
+        12.913436996834543,
+        9.774913891147461,
+        0.1875
+      ]
+    }
+  },
+  "transfer_to_control": {
+    "unique_planar_runs": 189,
+    "runs_near_distinct_islands": 12,
+    "options": 0,
+    "accepted": []
+  }
+}

@@ -1,0 +1,172 @@
+{
+  "board_sha256": "686d4422567cc2ce083aabad95f3721d6f584cfc7bb9e1a3a83d49e882df4c78",
+  "native_disconnected_nets": [
+    {
+      "net": "QSPI_SD0",
+      "islands": [
+        [
+          "U_MCU.QSPI_SD0"
+        ],
+        [
+          "U_FLASH.IO0"
+        ]
+      ]
+    }
+  ],
+  "native_shorts": 0,
+  "native_clearance_violations": 0,
+  "through_via_plots": {
+    "design_pad_min_mm": 0.45,
+    "circular_plated_drill_mm": 0.3,
+    "via_count": 227,
+    "matched_drills": 227,
+    "complete_nominal_rings_by_layer": {
+      "top": 227,
+      "inner1": 227,
+      "inner2": 227,
+      "bottom": 227
+    },
+    "errors": []
+  },
+  "via_counts_by_diameter_mm": {
+    "0.45": 14,
+    "0.60": 213
+  },
+  "switch_connection": {
+    "pins": [
+      "C_BOOTSTRAP.pin2",
+      "L_BUCK.pin1",
+      "U_BUCK.SW"
+    ],
+    "trace_width_mm": 0.6,
+    "via_pad_drill_mm": [
+      0.6,
+      0.3
+    ],
+    "via_xy_mm": [
+      4.33,
+      -6.57
+    ]
+  },
+  "ground_bridge": {
+    "length": 3.5674938276345443,
+    "net": "GND",
+    "width": 0.35,
+    "layer": "bottom",
+    "points": [
+      [
+        5.579884,
+        -8.900116
+      ],
+      [
+        4.46992155,
+        -8.20755655
+      ],
+      [
+        3.52862992,
+        -8.81223671
+      ],
+      [
+        2.4175,
+        -8.55547
+      ]
+    ]
+  },
+  "independent_kicad": {
+    "version": "10.0.8",
+    "converter": "0.0.284",
+    "refill": true,
+    "violations": {
+      "warning": 440
+    },
+    "unconnected_items": [
+      {
+        "description": "Missing connection between items",
+        "items": [
+          {
+            "description": "Pad 5 [QSPI_SD0] of U_FLASH on F.Cu",
+            "pos": {
+              "x": 99.452711,
+              "y": 106.190434
+            },
+            "uuid": "3c7241e0-7d09-1b01-3684-77e210002b3d"
+          },
+          {
+            "description": "Pad 53 [QSPI_SD0] of U_MCU on F.Cu",
+            "pos": {
+              "x": 103.422494,
+              "y": 95.022393
+            },
+            "uuid": "1558ca86-79af-16da-08b6-f83a68412666"
+          }
+        ],
+        "severity": "error",
+        "type": "unconnected_items"
+      }
+    ]
+  },
+  "fitted_body_check": {
+    "assembly_sha256": "e774ea6c53fd46ff450b39a3c9b87232ca282f7b8ff92c2ebfb24f5588f99e41",
+    "method": "Pairwise distance between translated per-material 3D bounding boxes from the exact delivered GLB. Each value is a lower bound for nominal model separation. This does not include manufacturing tolerances.",
+    "fitted_components": 96,
+    "pairs_screened": 4560,
+    "unresolved_pairs": [],
+    "smallest_gaps_mm": [
+      [
+        "C_REF",
+        "L_BUCK",
+        0.448151
+      ],
+      [
+        "C_ESD",
+        "D_DATA",
+        0.537724
+      ],
+      [
+        "U_FLASH",
+        "U_IA",
+        0.541357
+      ],
+      [
+        "C_FLASH",
+        "U_FLASH",
+        0.564978
+      ],
+      [
+        "BZ1",
+        "R_PD",
+        0.569082
+      ],
+      [
+        "BZ1",
+        "R_PG",
+        0.569082
+      ],
+      [
+        "R_SHUNT_A",
+        "U_IA",
+        0.574015
+      ],
+      [
+        "D_PD",
+        "D_TVS",
+        0.579987
+      ]
+    ],
+    "builder_warning_pairs_mm": [
+      [
+        "R_SHUNT_A",
+        "C_IADC_B",
+        7.626186
+      ],
+      [
+        "C_TEMP",
+        "D_PWR",
+        2.512272
+      ]
+    ]
+  },
+  "remaining_unassigned_inner1_regions": 33,
+  "tested_enclosure_sweeps": 37,
+  "fabrication_ready": false
+}

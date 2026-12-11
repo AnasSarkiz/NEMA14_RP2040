@@ -1,0 +1,47 @@
+--- a/studies/nema14-jst/mechanical/compact/single-sided-copper.ts
++++ b/studies/nema14-jst/mechanical/compact/single-sided-copper.ts
+@@ -130,7 +130,7 @@
+     {"net":"GND","layer":"top","width":0.25,"points":[[-10.42,-1.237184],[-12.37,-0.105]],"start":"pcb_port_162"},
+     {"net":"GND","layer":"top","width":0.25,"points":[[2.045,13.617816],[4.295,13.535]],"start":"pcb_port_168"},
+     {"net":"GND","layer":"top","width":0.25,"points":[[4.387816,14.6],[4.295,13.535]],"start":"pcb_port_172"},
+-    {"net":"GND","layer":"top","width":0.45,"points":[[1.524973,-5.385104],[2.15,-6.32]],"start":"pcb_port_178"},
++    {"net":"GND","layer":"top","width":0.45,"points":[[1.74,-4.9],[2.14,-4.52],[2.2,-4.22]],"start":"pcb_port_178"},
+     {"net":"GND","layer":"top","width":0.45,"points":[[-2.30758,-11.09],[-3.625,-11.545]],"start":"pcb_port_186"},
+     {"net":"GND","layer":"top","width":0.45,"points":[[4.305002,-1.935],[2.7,-2.525]],"start":"pcb_port_188"},
+     {"net":"GND","layer":"top","width":0.45,"points":[[11.654998,-8.595],[12.875,-8.575]],"start":"pcb_port_190"},
+@@ -191,7 +191,7 @@
+     {"net":"GND","layer":"top","width":0.45,"points":[[-1.550045,8.641524],[0.8,9.65],[2.4,9.55],[2.48,9.465]],"start":"pcb_port_12"},
+     {"net":"GND","layer":"top","width":0.45,"points":[[-7.950006,8.641422],[-9.4,8.45],[-10.15,7.6],[-10.3,7.55]],"start":"pcb_port_13"},
+     {"net":"GND","layer":"top","width":0.2,"points":[[-2.449884,-15.02],[-2.25,-14.05],[-2.4,-12.45],[-2.9,-12.0],[-3.625,-11.545]],"start":"pcb_port_174"},
+-    {"net":"GND","layer":"top","width":0.2,"points":[[-0.045024,-14.655],[0.9,-13.9],[2.05,-13.45],[2.05,-12.2]],"start":"pcb_port_229"},
++    {"net":"GND","layer":"top","width":0.2,"points":[[-0.045024,-14.655],[-0.824,-15.188]],"start":"pcb_port_229"},
+     {"net":"GND","layer":"top","width":0.2,"points":[[-6.39988,1.747096],[-6.1,0.85],[-4.5,0.3]],"start":"pcb_port_247"},
+     {"net":"GND","layer":"top","width":0.2,"points":[[6.697816,6.92],[6.2,7.5],[4.735,8.365]],"start":"pcb_port_275"},
+     {"net":"GND","layer":"top","width":0.2,"points":[[-1.954884,-13.96],[-2.75,-12.1],[-3.625,-11.545]],"start":"pcb_port_277"},
+@@ -239,6 +239,8 @@
+     {"net":"BUCK_SW","layer":"top","width":0.23,"points":[[0.78,-4.9],[1.36,-4.26]],"start":"pcb_port_179","end":"pcb_port_184"},
+     {"net":"GND","layer":"top","width":0.25,"points":[[1.2,-2.76],[1.46,-2.44],[1.92,-2.4],[2.54,-2.48]],"start":"pcb_port_115"},
+     {"net":"DATA_PRESENT","layer":"bottom","width":0.16,"points":[[1.655,1.16],[-0.09,-2.295],[-0.09,-3.555],[-1.14,-5.095],[-1.35,-5.165]]},
++    {"net":"BUCK_SW","layer":"top","width":0.55,"points":[[0.575013,-5.385104],[0.86,-6.204],[1.036,-6.348],[1.204,-6.396],[1.964,-6.396],[3.379952,-5.225]],"start":"pcb_port_179","end":"pcb_port_181"},
++    {"net":"CP1","width":0.3,"layer":"top","points":[[2.985005,-10.784873],[2.44,-10.852],[2.248,-11.092],[1.624,-12.9],[1.535116,-12.995]],"start":"pcb_port_198","end":"pcb_port_224"},
+   ],
+   vias: [
+     {"net":"I_A_ADC","at":[0.72,1.16],"outer":0.6,"hole":0.3},
+@@ -307,7 +309,7 @@
+     {"net":"GND","at":[-2.855,3.305],"outer":0.6,"hole":0.3},
+     {"net":"GND","at":[8.475,0.775],"outer":0.6,"hole":0.3},
+     {"net":"GND","at":[-2.635,-1.975],"outer":0.45,"hole":0.3},
+-    {"net":"GND","at":[2.15,-6.32],"outer":0.6,"hole":0.3},
++    {"net":"GND","at":[2.2,-4.22],"outer":0.45,"hole":0.3},
+     {"net":"GND","at":[3.965,6.825],"outer":0.6,"hole":0.3},
+     {"net":"GND","at":[5.56,2.7],"outer":0.45,"hole":0.3},
+     {"net":"GND","at":[7.485,1.435],"outer":0.45,"hole":0.3},
+@@ -352,7 +354,7 @@
+     {"net":"VM_SENSE","at":[7.95,-1.7],"outer":0.6,"hole":0.3},
+     {"net":"VM_SENSE","at":[2.75,14.25],"outer":0.6,"hole":0.3},
+     {"net":"GND","at":[-10.3,7.55],"outer":0.45,"hole":0.3},
+-    {"net":"GND","at":[2.05,-12.2],"outer":0.6,"hole":0.3},
++    {"net":"GND","at":[-0.824,-15.188],"outer":0.45,"hole":0.3},
+     {"net":"GND","at":[-4.5,0.3],"outer":0.6,"hole":0.3},
+     {"net":"PD_CFG","at":[-11.08,7.61],"outer":0.45,"hole":0.3},
+     {"net":"PD_CFG","at":[9.255,0.575],"outer":0.6,"hole":0.3},

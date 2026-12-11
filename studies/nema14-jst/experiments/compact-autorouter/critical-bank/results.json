@@ -1,0 +1,263 @@
+{
+  "accepted_board_commit": "021893100a3cf25fa9afc4c203b847a6f2f05c96",
+  "baseline_PR_commit": "57ae8d7e7d94ec4bb5abdc7946a8dc3c14901a2e",
+  "router": {
+    "command": [
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+      "/workspace/scratch/07b71d1575ce/nema14-compact-resume/routing-lab/offline.py",
+      "/workspace/scratch/07b71d1575ce/nema14-jst-revision/v1/node_modules/.bin/bun",
+      "/tmp/n14-dec8/capacity1169/route.ts",
+      "/workspace/scratch/07b71d1575ce/nema14-compact-resume/routing-lab/critical-bank/input.srj.json",
+      "/workspace/scratch/07b71d1575ce/nema14-compact-resume/routing-lab/critical-bank/router",
+      "100",
+      "2"
+    ],
+    "elapsed_s": 3.878207945999975,
+    "peak_kib": 439824,
+    "returncode": 0,
+    "resource_stop": null,
+    "has_output": false,
+    "sha256_input": "01e6302806253d976ff638b4f4cdbe60e84dd634254ea80aabe1a2bea89920f3",
+    "status": {
+      "input_sha256": "01e6302806253d976ff638b4f4cdbe60e84dd634254ea80aabe1a2bea89920f3",
+      "router": "0.0.1169",
+      "effort": 2,
+      "seconds_budget": 100,
+      "elapsed_ms": 2994,
+      "solved": false,
+      "failed": true,
+      "error": "Static reachability precheck failed: 1 route(s) have no legal path under the current reservation and start-region rules dvdd50_bypass__dvdd50_supply__dvdd23_supply__dvdd23_bypass__vreg_out_cap_mst3 (pcb_port_128->pcb_port_93)",
+      "phase": "portPointPathingSolver",
+      "phases": [
+        {
+          "phase": "preprocessSimpleRouteJsonSolver",
+          "elapsed_ms": 0
+        },
+        {
+          "phase": "topologyPlanningSolver",
+          "elapsed_ms": 500
+        },
+        {
+          "phase": "nodeDimensionSubdivisionSolver",
+          "elapsed_ms": 1673
+        },
+        {
+          "phase": "necessaryCrampedPortPointSolver",
+          "elapsed_ms": 2173
+        },
+        {
+          "phase": "portPointPathingSolver",
+          "elapsed_ms": 2704
+        }
+      ]
+    }
+  },
+  "router_request_connections": 23,
+  "fixed_native_trace_objects": 373,
+  "comparison": {
+    "control": {
+      "board_sha256": "35432f9b2a6f7f24a6f5fba2341d6f8d5c6dfbe066dceae6006982cd02e82d81",
+      "physically_connected_nets": 52,
+      "open_net_names": [
+        "A_DRV_PLUS",
+        "A_MINUS",
+        "A_PLUS",
+        "B_DRV_PLUS",
+        "B_MINUS",
+        "B_PLUS",
+        "DATA_VBUS",
+        "DIR",
+        "GND",
+        "PD_VBUS",
+        "PD_VHV",
+        "QSPI_SD0",
+        "STEP",
+        "USB_DM",
+        "USB_DP",
+        "V1V1",
+        "V3V3",
+        "VREF"
+      ],
+      "kicad_unconnected_items": 45,
+      "kicad_findings": {
+        "lib_footprint_issues": 116
+      },
+      "native_and_plot_short_groups": 0,
+      "native_and_plot_copper_clearance_findings": 0,
+      "plated_vias": {
+        "design_pad_min_mm": 0.45,
+        "circular_plated_drill_mm": 0.3,
+        "via_count": 183,
+        "matched_drills": 183,
+        "complete_nominal_rings_by_layer": {
+          "top": 183,
+          "inner1": 183,
+          "inner2": 183,
+          "bottom": 183
+        },
+        "errors": []
+      },
+      "retention_failures": [],
+      "top_bottom_paste": [
+        355,
+        0
+      ],
+      "remaining_USB_segments_with_underlying_ground": [
+        17,
+        17
+      ]
+    },
+    "seed": {
+      "board_sha256": "740d3fe109afced6d428a991365101ad31ae0143a4f7a115f413538e031f8b88",
+      "physically_connected_nets": 51,
+      "open_net_names": [
+        "A_DRV_PLUS",
+        "A_MINUS",
+        "A_PLUS",
+        "B_DRV_PLUS",
+        "B_MINUS",
+        "B_PLUS",
+        "DATA_VBUS",
+        "DIR",
+        "GND",
+        "MCU_DP",
+        "PD_VBUS",
+        "PD_VHV",
+        "QSPI_SD0",
+        "STEP",
+        "USB_DM",
+        "USB_DP",
+        "V1V1",
+        "V3V3",
+        "VREF"
+      ],
+      "kicad_unconnected_items": 49,
+      "kicad_findings": {
+        "via_dangling": 1,
+        "lib_footprint_issues": 116
+      },
+      "native_and_plot_short_groups": 0,
+      "native_and_plot_copper_clearance_findings": 0,
+      "plated_vias": {
+        "design_pad_min_mm": 0.45,
+        "circular_plated_drill_mm": 0.3,
+        "via_count": 183,
+        "matched_drills": 183,
+        "complete_nominal_rings_by_layer": {
+          "top": 183,
+          "inner1": 183,
+          "inner2": 183,
+          "bottom": 183
+        },
+        "errors": []
+      },
+      "retention_failures": [
+        "GND",
+        "MCU_DP",
+        "V1V1"
+      ],
+      "top_bottom_paste": [
+        355,
+        0
+      ],
+      "remaining_USB_segments_with_underlying_ground": [
+        14,
+        14
+      ]
+    },
+    "repair": {
+      "board_sha256": "5183661421adaecb7d91cab4bcdcacc85387e9e097e880bd861c02fbf66284a1",
+      "physically_connected_nets": 50,
+      "open_net_names": [
+        "A_DRV_PLUS",
+        "A_MINUS",
+        "A_PLUS",
+        "B_DRV_PLUS",
+        "B_MINUS",
+        "B_PLUS",
+        "DATA_VBUS",
+        "DIR",
+        "GND",
+        "MCU_DM",
+        "MCU_DP",
+        "PD_VBUS",
+        "PD_VHV",
+        "QSPI_SD0",
+        "STEP",
+        "USB_DM",
+        "USB_DP",
+        "V1V1",
+        "V3V3",
+        "VREF"
+      ],
+      "kicad_unconnected_items": 52,
+      "kicad_findings": {
+        "track_dangling": 1,
+        "via_dangling": 1,
+        "lib_footprint_issues": 116
+      },
+      "native_and_plot_short_groups": 0,
+      "native_and_plot_copper_clearance_findings": 0,
+      "plated_vias": {
+        "design_pad_min_mm": 0.45,
+        "circular_plated_drill_mm": 0.3,
+        "via_count": 185,
+        "matched_drills": 185,
+        "complete_nominal_rings_by_layer": {
+          "top": 185,
+          "inner1": 185,
+          "inner2": 185,
+          "bottom": 185
+        },
+        "errors": []
+      },
+      "retention_failures": [
+        "GND",
+        "MCU_DM",
+        "MCU_DP",
+        "V1V1",
+        "V3V3"
+      ],
+      "top_bottom_paste": [
+        355,
+        0
+      ],
+      "remaining_USB_segments_with_underlying_ground": [
+        12,
+        12
+      ]
+    }
+  },
+  "all_control_terminal_groups": 115,
+  "assigned_unique_terminal_names": 336,
+  "targeted_repair": {
+    "pins": [
+      "U_MCU.VREG_OUT",
+      "C_VREG_OUT.pin1"
+    ],
+    "outer_top_pad_to_via_annuli": [
+      true,
+      true
+    ],
+    "bottom_annuli_same_continuous_copper": true,
+    "two_excellon_center_errors_and_area_equivalent_drill_diameters_mm": [
+      [
+        2.58208646774663e-05,
+        0.299984940254428
+      ],
+      [
+        1.7865831164112602e-05,
+        0.29998494025442785
+      ]
+    ],
+    "copper_length_mm": {
+      "source_top": 2.135076022356967,
+      "target_top": 1.529227404247335,
+      "bottom": 3.5593667072623347
+    },
+    "independent_plotted_connection": true,
+    "production_qualified": false
+  },
+  "release_decision": "Retain control. The coordinated request failed before routed output; the isolated manual regulator connection loses five previously joined groups.",
+  "fabrication_ready": false
+}

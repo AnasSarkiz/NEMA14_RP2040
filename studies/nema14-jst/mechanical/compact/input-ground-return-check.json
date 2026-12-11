@@ -1,0 +1,122 @@
+{
+  "parent_commit": "8209a0e17fd83fc6c78020a8669a24ed31fdc2ef",
+  "board_sha256": "0da81f8ad3672db80904cca7bd08d24c08523404a5fcc2226ae1c8e461a21b75",
+  "assembly_glb_sha256": "ef2889af05ea26ad439ba80db0d894b61525e5cb15223d8fdee252d59ba2b8e2",
+  "source_changes": [
+    "Replace the single-layer PD_VBUS junction via with a 0.45 mm top copper junction centered on its former position.",
+    "Move its 0.60/0.30 mm through via to the input capacitor ground.",
+    "Connect C_BUCK_IN.pin2 to this via with a centered 0.45 mm top trace and restore inner1 ground copper at the vacant PD_VBUS drill."
+  ],
+  "measurements": {
+    "center_to_cap_mm": 1.5065984406176256,
+    "previous_nearest_ground_barrel_mm": 2.51073173724313,
+    "center_to_regulator_ground_barrel_mm": 3.494596176767991,
+    "straight_trace_width_mm": 0.45,
+    "trace_to_foreign_copper_mm": 0.29579686612379974,
+    "trace_nearest": [
+      "compact_routed_via_122",
+      "V3V3"
+    ],
+    "barrel_to_foreign_copper_mm": 0.19835078753148042,
+    "barrel_nearest": [
+      "compact_routed_trace_82",
+      "DATA_PRESENT"
+    ],
+    "native_pad_trace_overlap_mm2": 0.47710474045742646,
+    "top_plotted_same_copper_island_pad_mm2": 2.5660797324613966,
+    "top_plotted_same_copper_island_barrel_mm2": 0.21203898867103665,
+    "inner1_ground_added_mm2": 0.7485482435601059,
+    "inner1_ground_lost_mm2": 1.7841109308968183e-11,
+    "common_ground_region": {
+      "native_inner1": {
+        "new_barrel_overlap_mm2": 0.21205218157724076,
+        "regulator_barrel_overlap_mm2": 0.21205218157724065,
+        "old_clearance_restored_mm2": 0.6667442857211342
+      },
+      "gerber_inner1": {
+        "new_barrel_overlap_mm2": 0.21203920351841565,
+        "regulator_barrel_overlap_mm2": 0.21204318158000168,
+        "old_clearance_restored_mm2": 0.6667442581738069
+      },
+      "refilled_kicad_inner1": {
+        "new_barrel_overlap_mm2": 0.21205218157724076,
+        "regulator_barrel_overlap_mm2": 0.21205218157724065,
+        "old_clearance_restored_mm2": 0.6666279730920668
+      }
+    },
+    "unchanged_cam_files": {
+      "B_Mask.gbr": true,
+      "F_Mask.gbr": true,
+      "B_Paste.gbr": true,
+      "F_Paste.gbr": true,
+      "drill_npth.drl": true,
+      "Edge_Cuts.gbr": true
+    },
+    "old_drill_center": [
+      -2.5174,
+      10.5543
+    ],
+    "new_drill_center": [
+      -0.4334261,
+      -10.5764655
+    ],
+    "new_drill_mm": 0.3,
+    "outer_diameter_mm": 0.6
+  },
+  "comparison": {
+    "other_site_xy_mm": [
+      -1.1866849,
+      -12.9493379
+    ],
+    "other_pad_center_distance_mm": 1.1085675,
+    "other_center_to_regulator_barrel_mm": 5.6829767,
+    "selection": "The selected drill is 2.188 mm closer in plan to the regulator ground barrel than the alternative. Distances measure geometry. Loop impedance and temperature require separate checks."
+  },
+  "checks": {
+    "complete_nets": 57,
+    "total_nets": 70,
+    "open_nets": 13,
+    "missing_joins": 18,
+    "previously_connected_terminal_groups_severed": 0,
+    "native_shorts": [],
+    "gerber_shorts": [],
+    "gerber_clearance_errors": [],
+    "minimum_spacing_rule_mm": 0.15,
+    "input_drill_counts": {
+      "plated": 205,
+      "nonplated": 6
+    },
+    "plotted_contacts": 336,
+    "fitted_components": 96,
+    "matched_kicad_lands": 374,
+    "motion_sweeps_clear": 37,
+    "controlled_plotted_short": [
+      [
+        "GND",
+        "V3V3"
+      ]
+    ],
+    "refilled": {
+      "kicad_version": "10.0.8",
+      "reported_shorting_items": 0,
+      "unconnected_items": 18,
+      "findings": {
+        "error": {},
+        "warning": {
+          "lib_footprint_issues": 124,
+          "silk_edge_clearance": 23,
+          "silk_over_copper": 199,
+          "silk_overlap": 199,
+          "via_dangling": 2
+        }
+      },
+      "keepout_examples": [],
+      "edge_rule_example": null
+    },
+    "remaining_dangling_vias": [
+      "Via [V1V1] on F.Cu - B.Cu",
+      "Via [B_DRV_PLUS] on F.Cu - B.Cu"
+    ]
+  },
+  "fabrication_ready": false
+}

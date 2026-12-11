@@ -1,0 +1,204 @@
+{
+  "parent": "ef89c005eec32b1cb07c8cf0fd557af8123d6fd6",
+  "board_sha256": "7396e76cd72d64b7546d96da7bdd28448e0edae76a0c5989165d51a04bc18e26",
+  "complete_nets_of_70": 56,
+  "remaining_joins": 19,
+  "open_nets": 14,
+  "shorts": 0,
+  "spacing_rule_mm": 0.15,
+  "assigned_plotted_ports": 336,
+  "matched_kicad_lands": 374,
+  "fitted_parts": 96,
+  "tracks": [
+    {
+      "index": 38,
+      "net": "STEP",
+      "layer": "bottom",
+      "width": 0.16,
+      "mm": 14.363277,
+      "previous_mm": 13.477443,
+      "foreign_gap_mm": 0.212637,
+      "nearest": "compact_routed_via_11"
+    },
+    {
+      "index": 58,
+      "net": "BOOT_PAD",
+      "layer": "top",
+      "width": 0.16,
+      "mm": 5.128158,
+      "previous_mm": 5.570193,
+      "foreign_gap_mm": 0.158128,
+      "nearest": "pcb_smtpad_136"
+    },
+    {
+      "index": 430,
+      "net": "V3V3",
+      "layer": "top",
+      "width": 0.3,
+      "mm": 1.679178,
+      "previous_mm": null,
+      "foreign_gap_mm": 0.275914,
+      "nearest": "pcb_smtpad_179"
+    },
+    {
+      "index": 431,
+      "net": "V3V3",
+      "layer": "inner1",
+      "width": 0.3,
+      "mm": 5.130861,
+      "previous_mm": null,
+      "foreign_gap_mm": 0.15301,
+      "nearest": "compact_routed_via_65"
+    }
+  ],
+  "new_via": {
+    "net": "V3V3",
+    "at": [
+      7.9343417,
+      -2.9213648
+    ],
+    "outer": 0.6,
+    "hole": 0.3,
+    "foreign_gap_mm": 0.158978,
+    "nearest": "compact_routed_trace_58"
+  },
+  "main_3v3_terminals": 49,
+  "remaining_3v3_groups": [
+    [
+      "BZ1.pin1",
+      "C_ADC.pin1",
+      "C_BUCK_OUT1.pin1",
+      "C_BUCK_OUT2.pin1",
+      "C_BUZZER.pin1",
+      "C_DRV_LOGIC.pin1",
+      "C_ENCODER.pin1",
+      "C_ENCODER_BULK.pin1",
+      "C_FLASH.pin1",
+      "C_IA.pin1",
+      "C_IB.pin1",
+      "C_IO1.pin1",
+      "C_IO10.pin1",
+      "C_IO22.pin1",
+      "C_IO33.pin1",
+      "C_IO42.pin1",
+      "C_IO49.pin1",
+      "C_TEMP.pin1",
+      "C_USB.pin1",
+      "C_VREG_IN.pin1",
+      "D_BUZZER.cathode",
+      "L_BUCK.pin2",
+      "R_ENABLE.pin1",
+      "R_FLASH_CS.pin1",
+      "R_PG.pin1",
+      "R_PWR_LED.pin1",
+      "R_REF_H.pin1",
+      "R_RUN.pin1",
+      "R_TEMP_SCL.pin2",
+      "R_TEMP_SDA.pin2",
+      "TP_3V3.pin1",
+      "U_DRV.VDD",
+      "U_ENCODER.VDD3V3",
+      "U_ENCODER.VDD5V",
+      "U_FLASH.VCC",
+      "U_IA.REF1",
+      "U_IA.VS",
+      "U_IB.REF1",
+      "U_IB.VS",
+      "U_MCU.ADC_AVDD",
+      "U_MCU.IOVDD1",
+      "U_MCU.IOVDD10",
+      "U_MCU.IOVDD22",
+      "U_MCU.IOVDD33",
+      "U_MCU.IOVDD42",
+      "U_MCU.IOVDD49",
+      "U_MCU.USB_VDD",
+      "U_MCU.VREG_IN",
+      "U_TEMP.V_POS"
+    ],
+    [
+      "U_BUCK.FB"
+    ],
+    [
+      "U_DRV.MS1",
+      "U_DRV.MS2",
+      "U_DRV.MS3",
+      "U_DRV.RESET_N"
+    ]
+  ],
+  "ground": {
+    "removed_ground_area": 3.1843848186418353,
+    "broken_ground_groups": {
+      "0.15": [],
+      "0.25": [],
+      "0.4": [],
+      "0.6": []
+    },
+    "projection_mm2": {
+      "BOOT_PAD": 0.25435055165190107,
+      "SLEEP": 0.13623337511803124,
+      "PD_VBUS": 0.8671549502856102,
+      "V3V3": 0.17729343358914906
+    }
+  },
+  "isolated_cuts": {
+    "power": {
+      "missing_joins": 20,
+      "isolated": "C_BUCK_OUT1.pin1"
+    },
+    "step": {
+      "missing_joins": 20,
+      "isolated": "U_DRV.STEP"
+    },
+    "boot": {
+      "missing_joins": 20,
+      "isolated": "R_BOOT.pin2"
+    }
+  },
+  "plotted_short_control": [
+    [
+      "GND",
+      "V3V3"
+    ]
+  ],
+  "fault_sha256": "133e326f3cfe0359dfef6678975fd5185f3958c45f674f8471e303a981278770",
+  "drills": {
+    "plated": 205,
+    "nonplated": 6
+  },
+  "kicad_refilled": {
+    "kicad_version": "10.0.8",
+    "reported_shorting_items": 0,
+    "unconnected_items": 19,
+    "findings": {
+      "error": {},
+      "warning": {
+        "lib_footprint_issues": 124,
+        "silk_edge_clearance": 23,
+        "silk_over_copper": 199,
+        "silk_overlap": 199,
+        "via_dangling": 4
+      }
+    },
+    "keepout_examples": [],
+    "edge_rule_example": null
+  },
+  "closed_case_sweeps": 37,
+  "matchpack_initial_warning_pairs": [
+    {
+      "pair": [
+        "R_SHUNT_A",
+        "C_IADC_B"
+      ],
+      "final_supplier_bounds_separation_mm": 7.626186
+    },
+    {
+      "pair": [
+        "C_TEMP",
+        "D_PWR"
+      ],
+      "final_supplier_bounds_separation_mm": 2.512271
+    }
+  ],
+  "model_sha256": "9ebb8fb711e94ad33f2a936d63e9d1f4770fc636f2d86f354dfdcc20928280a7",
+  "fabrication_release": false
+}

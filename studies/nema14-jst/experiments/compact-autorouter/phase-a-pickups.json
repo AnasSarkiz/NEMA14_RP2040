@@ -1,0 +1,266 @@
+{
+  "reference_sha256": "1268260253c317b48e66ee0b5023e69347098508da99d62f4b0716f2899fd099",
+  "candidate_sha256": "a94a70ef721373c63720ab1e5998a53afb40f9bdeff7aa51635791d4c760434e",
+  "rerouted_indices": [
+    246,
+    247
+  ],
+  "relocated_vias": [
+    139
+  ],
+  "added": [
+    {
+      "index": 376,
+      "net": "A_PLUS",
+      "layer": "top",
+      "width_mm": 0.2,
+      "length_mm": 0.30278858631895555
+    },
+    {
+      "index": 377,
+      "net": "A_PLUS",
+      "layer": "inner1",
+      "width_mm": 0.3,
+      "length_mm": 3.877578066761935
+    },
+    {
+      "index": 378,
+      "net": "A_PLUS",
+      "layer": "top",
+      "width_mm": 0.2,
+      "length_mm": 0.3265151678017785
+    },
+    {
+      "index": 379,
+      "net": "A_DRV_PLUS",
+      "layer": "top",
+      "width_mm": 0.2,
+      "length_mm": 1.9963129066521121
+    }
+  ],
+  "main_plane_before_mm2": 793.118827975356,
+  "main_plane_after_mm2": 789.7644024059397,
+  "ground_loss_beneath_protected_signals_mm2": {},
+  "new_barrels": [
+    {
+      "net": "A_PLUS",
+      "at": [
+        -0.1612936863189554,
+        -12.778098338434638
+      ],
+      "outer": 0.45,
+      "hole": 0.3,
+      "index": 182
+    },
+    {
+      "net": "A_PLUS",
+      "at": [
+        3.716281042593768,
+        -12.773010555947064
+      ],
+      "outer": 0.45,
+      "hole": 0.3,
+      "index": 183
+    }
+  ],
+  "changed_sense_terminals": {
+    "A_DRV_PLUS": [
+      [
+        "U_DRV.OUT1A"
+      ],
+      [
+        "R_SHUNT_A.pin1",
+        "U_IA.IN_POS"
+      ]
+    ],
+    "A_PLUS": [
+      [
+        "R_SHUNT_A.pin2",
+        "U_IA.IN_NEG"
+      ],
+      [
+        "J_MOTOR.A_PLUS"
+      ]
+    ]
+  },
+  "masked_winding_launch_sites_with_5p5mm_search_radius": {
+    "0.3": {
+      "R_SHUNT_A.pin1": 0,
+      "U_DRV.OUT1A": 0,
+      "R_SHUNT_A.pin2": 1,
+      "J_MOTOR.A_PLUS": 0
+    },
+    "0.45": {
+      "R_SHUNT_A.pin1": 0,
+      "U_DRV.OUT1A": 0,
+      "R_SHUNT_A.pin2": 1,
+      "J_MOTOR.A_PLUS": 0
+    }
+  },
+  "changed_via_aperture_clearances_mm": {
+    "139": {
+      "F_Mask": 0.16255118744224803,
+      "B_Mask": 2.93476950896647,
+      "F_Paste": 0.16255118744224803
+    },
+    "182": {
+      "F_Mask": 0.05278868631895536,
+      "B_Mask": 2.5602984304732224,
+      "F_Paste": 0.2593401863189555
+    },
+    "183": {
+      "F_Mask": 0.07652303422065118,
+      "B_Mask": 3.440011002730243,
+      "F_Paste": 0.07652303422065118
+    }
+  },
+  "supplemental_return_clearance_mm": {
+    "a": 1.0737466825174462,
+    "b": 3.9587016072900245
+  },
+  "review": {
+    "board_sha256": "a94a70ef721373c63720ab1e5998a53afb40f9bdeff7aa51635791d4c760434e",
+    "placement_targets_passed": 59,
+    "connected_nets": 51,
+    "open_nets": [
+      "A_DRV_PLUS",
+      "A_MINUS",
+      "A_PLUS",
+      "B_DRV_PLUS",
+      "B_MINUS",
+      "B_PLUS",
+      "DATA_VBUS",
+      "DIR",
+      "GND",
+      "PD_VBUS",
+      "PD_VHV",
+      "QSPI_SD0",
+      "SLEEP",
+      "STEP",
+      "USB_DM",
+      "USB_DP",
+      "V1V1",
+      "V3V3",
+      "VREF"
+    ],
+    "native_and_plotted_short_groups": 0,
+    "native_and_plotted_copper_clearance_errors": 0,
+    "plotted_vias": {
+      "design_pad_min_mm": 0.45,
+      "circular_plated_drill_mm": 0.3,
+      "via_count": 184,
+      "matched_drills": 184,
+      "complete_nominal_rings_by_layer": {
+        "top": 184,
+        "inner1": 184,
+        "inner2": 184,
+        "bottom": 184
+      },
+      "errors": []
+    },
+    "paste_apertures_top_bottom": [
+      355,
+      0
+    ],
+    "kicad_version": "10.0.8",
+    "kicad_unconnected_items": 47,
+    "kicad_findings": {
+      "lib_footprint_issues": 116
+    },
+    "manufacturing_qualified": false
+  },
+  "shunt_pickup_verification": [
+    {
+      "branch": "KELVIN_A_POS",
+      "source_pickup_port": "source_port_240",
+      "source_intent_starts_at_shunt": true,
+      "pickup_pad_ids": [
+        "pcb_smtpad_233"
+      ],
+      "routed_branch_traces": 1,
+      "routed_power_traces": 0,
+      "touches_actual_shunt_pad": true,
+      "shared_copper_outside_shunt_mm2": null,
+      "named_branch_overlap_measurement_available": false,
+      "pickup_geometry_pass": false,
+      "full_branch_continuity_verified": false,
+      "named_branch_continuity_verified": true,
+      "pad_cut_topology": {
+        "all_three_terminals_connected_before_cut": false,
+        "amplifier_connected_to_winding_without_shunt_pad": false,
+        "actual_shunt_pad_is_required_pickup": false,
+        "cut_layer": "top",
+        "method": "Remove actual SMT pad copper on its own layer; preserve physical barrels and split disconnected wire/pour pieces. Trace names are not used."
+      }
+    },
+    {
+      "branch": "KELVIN_A_NEG",
+      "source_pickup_port": "source_port_241",
+      "source_intent_starts_at_shunt": true,
+      "pickup_pad_ids": [
+        "pcb_smtpad_232"
+      ],
+      "routed_branch_traces": 3,
+      "routed_power_traces": 0,
+      "touches_actual_shunt_pad": true,
+      "shared_copper_outside_shunt_mm2": null,
+      "named_branch_overlap_measurement_available": false,
+      "pickup_geometry_pass": false,
+      "full_branch_continuity_verified": false,
+      "named_branch_continuity_verified": true,
+      "pad_cut_topology": {
+        "all_three_terminals_connected_before_cut": false,
+        "amplifier_connected_to_winding_without_shunt_pad": false,
+        "actual_shunt_pad_is_required_pickup": false,
+        "cut_layer": "top",
+        "method": "Remove actual SMT pad copper on its own layer; preserve physical barrels and split disconnected wire/pour pieces. Trace names are not used."
+      }
+    },
+    {
+      "branch": "KELVIN_B_POS",
+      "source_pickup_port": "source_port_256",
+      "source_intent_starts_at_shunt": true,
+      "pickup_pad_ids": [
+        "pcb_smtpad_249"
+      ],
+      "routed_branch_traces": 0,
+      "routed_power_traces": 0,
+      "touches_actual_shunt_pad": false,
+      "shared_copper_outside_shunt_mm2": null,
+      "named_branch_overlap_measurement_available": false,
+      "pickup_geometry_pass": false,
+      "full_branch_continuity_verified": false,
+      "named_branch_continuity_verified": false,
+      "pad_cut_topology": {
+        "all_three_terminals_connected_before_cut": false,
+        "amplifier_connected_to_winding_without_shunt_pad": false,
+        "actual_shunt_pad_is_required_pickup": false,
+        "cut_layer": "top",
+        "method": "Remove actual SMT pad copper on its own layer; preserve physical barrels and split disconnected wire/pour pieces. Trace names are not used."
+      }
+    },
+    {
+      "branch": "KELVIN_B_NEG",
+      "source_pickup_port": "source_port_257",
+      "source_intent_starts_at_shunt": true,
+      "pickup_pad_ids": [
+        "pcb_smtpad_248"
+      ],
+      "routed_branch_traces": 0,
+      "routed_power_traces": 0,
+      "touches_actual_shunt_pad": false,
+      "shared_copper_outside_shunt_mm2": null,
+      "named_branch_overlap_measurement_available": false,
+      "pickup_geometry_pass": false,
+      "full_branch_continuity_verified": false,
+      "named_branch_continuity_verified": false,
+      "pad_cut_topology": {
+        "all_three_terminals_connected_before_cut": false,
+        "amplifier_connected_to_winding_without_shunt_pad": false,
+        "actual_shunt_pad_is_required_pickup": false,
+        "cut_layer": "top",
+        "method": "Remove actual SMT pad copper on its own layer; preserve physical barrels and split disconnected wire/pour pieces. Trace names are not used."
+      }
+    }
+  ]
+}

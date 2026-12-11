@@ -1,0 +1,85 @@
+{
+  "trial_board_sha256": "c6e98227612e040e14dee31eca398ec90d74c99a16b08dab9e7092ac45e80bb5",
+  "independent_return_measurements": [
+    {
+      "source": "R_SA.pin2",
+      "length_mm": 3.242016191028288,
+      "width_mm": 0.6,
+      "direct_strip_to_ground_plane_outside_ep_mm2": 0.0
+    },
+    {
+      "source": "R_SB.pin2",
+      "length_mm": 2.8193750852036907,
+      "width_mm": 0.6,
+      "direct_strip_to_ground_plane_outside_ep_mm2": 0.0
+    }
+  ],
+  "native": {
+    "pcb_traces": 243,
+    "pcb_vias": 129,
+    "geometric_clearance_pass": true,
+    "endpoint_coverage_pass": true,
+    "shorts": [],
+    "clearance_violations": [],
+    "disconnected_reference_groups": []
+  },
+  "gerber": {
+    "open_nets": 38,
+    "named_clearance_errors": [],
+    "shorts": [],
+    "lost_connections": [],
+    "through_vias": {
+      "design_pad_min_mm": 0.45,
+      "circular_plated_drill_mm": 0.3,
+      "via_count": 129,
+      "matched_drills": 129,
+      "complete_nominal_rings_by_layer": {
+        "top": 129,
+        "inner1": 129,
+        "inner2": 129,
+        "bottom": 129
+      },
+      "errors": []
+    },
+    "paste_apertures": {
+      "top": 355,
+      "bottom": 0
+    },
+    "unreviewed_reader_warnings": []
+  },
+  "kicad": {
+    "unconnected_items": 108,
+    "violations_by_type": {
+      "lib_footprint_issues": 116
+    }
+  },
+  "electrical_locality_targets_met": 44,
+  "electrical_locality_targets_total": 59,
+  "sense_pin_placement": [
+    {
+      "a": "R_SA",
+      "pa": "pin1",
+      "b": "U_DRV",
+      "pb": "SENSE1",
+      "limit": 4,
+      "weight": 8,
+      "distance_l1_mm": 5.277736,
+      "straight_distance_mm": 3.746629,
+      "pass": false
+    },
+    {
+      "a": "R_SB",
+      "pa": "pin1",
+      "b": "U_DRV",
+      "pb": "SENSE2",
+      "limit": 4,
+      "weight": 8,
+      "distance_l1_mm": 5.412472,
+      "straight_distance_mm": 4.528147,
+      "pass": false
+    }
+  ],
+  "selected_return_process_qualified": false,
+  "routed_kelvin_full_continuity_verified": false,
+  "active_board_sha256": "48c127dc1e9ac7a642f34029a1e337cbda431498002f43775e148f60c8648add"
+}

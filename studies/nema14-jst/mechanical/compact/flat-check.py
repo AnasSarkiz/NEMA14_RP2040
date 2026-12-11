@@ -19,7 +19,7 @@ leds=["D_PWR","D_STATUS"]
 assert np.allclose(variable("led_xy"),[[mid(n,0),mid(n,1)] for n in leds])
 assert np.allclose(variable("usb"),[mid(n,0)for n in ["J_PD","J_DATA"]])
 for n in ["J_PD","J_DATA"]:
-    assert abs(bounds[n][1][1]-variable("mouth"))<1e-5
+    assert abs(bounds[n][1][1]-variable("shell_front_y"))<1e-5
     assert abs(np.diff(bounds[n][0]).item()-variable("usb_shell_w"))<1e-5
     assert abs(np.diff(bounds[n][2]).item()-variable("usb_shell_h"))<1e-5
 @lru_cache(maxsize=2)
@@ -95,7 +95,7 @@ result={"outside_mm":[35,35,15.8],"seam_at_pcb_top_z":7.9,"nominal_seam_gap":.2,
         "supplier_triangle_led_rays":optics,"roof_thickness":1.6,"crown_area_mm2":round(section.area,2),"roof_gap_over_C_BULK":round(14.2-bounds["C_BULK"][2][1],3),
         "led_positions":dict(zip(leds,variable("led_xy"))),"led_side_ray_obstructions":{n:blockers(n) for n in leds},
         "long_head_below_crown_mm":.35,"short_head_to_pcb_underside_mm":1.8,"two_plug_gaps_mm":[3.1,2.4],
-        "usb_center_web_mm":1.7,"jst_lower_ligament_to_local_seam_mm":1.1,
+        "usb_center_web_nose_mm":1.0,"usb_center_web_backing_mm":2.7,"jst_lower_ligament_to_local_seam_mm":1.1,
         "tray_floor_down":print_screen(base,False),"cover_crown_down":print_screen(cover,True)}
 (here/"flat-checks.json").write_text(json.dumps(result,indent=2)+'\n')
 print({k:v for k,v in result.items() if k not in ["tray_floor_down","cover_crown_down"]})

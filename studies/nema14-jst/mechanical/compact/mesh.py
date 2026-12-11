@@ -2,23 +2,35 @@
 import argparse,hashlib,json,math,struct,urllib.request
 from pathlib import Path
 args=argparse.ArgumentParser()
-args.add_argument("--model-cache",type=Path,required=True)
+source=args.add_mutually_exclusive_group(required=True)
+source.add_argument("--model-cache",type=Path,help="Download missing objects into this content-addressed cache")
+source.add_argument("--supplier-dirs",type=Path,nargs="+",help="Resolve all pinned objects from local supplier imports")
 opts=args.parse_args()
 board=json.loads(Path("board.circuit.json").read_text())
 manifest=json.loads(Path("model-hashes.json").read_text())
+local_models={}
+for supplier_dir in opts.supplier_dirs or []:
+    for obj in sorted(supplier_dir.glob("*/*.obj")):
+        local_models[hashlib.sha256(obj.read_bytes()).hexdigest()]=obj
 names={r["source_component_id"]:r["name"] for r in board if r["type"]=="source_component"}
 bounds={}; meshes={"electronics":[],"jst":[],"usb":[]}
 for part in (r for r in board if r["type"]=="cad_component"):
     name=names[part["source_component_id"]]
     url=part["model_obj_url"].split("?cachebust_origin=")[0].split("&cachebust_origin=")[0]
-    target=opts.model_cache/(manifest[url]+".obj")
-    if not target.exists():
-        opts.model_cache.mkdir(parents=True,exist_ok=True)
-        raw=urllib.request.urlopen(url,timeout=45).read()
-        if hashlib.sha256(raw).hexdigest()!=manifest[url]:raise ValueError(url)
-        target.write_bytes(raw)
+    digest=manifest[url]
+    if opts.supplier_dirs:
+        if digest not in local_models:
+            raise FileNotFoundError(f"No supplier OBJ matching {url} (SHA-256 {digest})")
+        target=local_models[digest]
+    else:
+        target=opts.model_cache/(digest+".obj")
+        if not target.exists():
+            opts.model_cache.mkdir(parents=True,exist_ok=True)
+            raw=urllib.request.urlopen(url,timeout=45).read()
+            if hashlib.sha256(raw).hexdigest()!=digest:raise ValueError(url)
+            target.write_bytes(raw)
     raw=target.read_bytes()
-    assert hashlib.sha256(raw).hexdigest()==manifest[url]
+    if hashlib.sha256(raw).hexdigest()!=digest:raise ValueError(f"Model hash mismatch: {target}")
     verts=[];tris=[]
     for row in raw.decode().splitlines():
         if row.startswith("v "):

@@ -1,0 +1,81 @@
+{
+  "parent_commit": "79b0be08930cce6be09602a682a82c7a395baa7c",
+  "board_sha256": "8663c017cca43c97c07cd00e09a4dc9eed553c4f1e24856c86839360e3fac619",
+  "board_before_sha256": "7396e76cd72d64b7546d96da7bdd28448e0edae76a0c5989165d51a04bc18e26",
+  "regulator": "AP63203WU-7",
+  "body_projection_mm2": 8.120000000000001,
+  "area_measured_under_body": {
+    "native": {
+      "before_mm2": 0.008923121851842,
+      "after_mm2": 1.1174504166190822,
+      "after_percent": 13.761704638166036
+    },
+    "gerber": {
+      "before_mm2": 0.008923311092011225,
+      "after_mm2": 1.117450520995267,
+      "after_percent": 13.76170592358703
+    },
+    "kicad": {
+      "before_mm2": 0.008919757591299494,
+      "after_mm2": 1.1168812118158615,
+      "after_percent": 13.754694726796323
+    }
+  },
+  "source_polygon_mm2": 7.147441980140568,
+  "refilled_polygon_mm2": 7.144971335536499,
+  "foreign_copper_gap_mm": 0.2072125318180278,
+  "ground_via": "compact_routed_via_178",
+  "ground_trace_from_U_BUCK_GND": "compact_routed_trace_397",
+  "existing_trace_width_mm": 0.45,
+  "drill_mm": 0.3,
+  "via_diameter_mm": 0.6,
+  "refilled_existing_via_178_annulus_overlap_mm2": 0.21205218157724065,
+  "plotted_existing_via_178_annulus_overlap_mm2": 0.21204318158000157,
+  "additional_vias": 0,
+  "other_ground_contacts": [
+    "compact_routed_trace_163",
+    "compact_routed_via_87",
+    "compact_routed_via_178"
+  ],
+  "unchanged_nonbottom_copper_drills_mask_paste": {
+    "F_Cu.gbr": true,
+    "In1_Cu.gbr": true,
+    "In2_Cu.gbr": true,
+    "B_Mask.gbr": true,
+    "F_Mask.gbr": true,
+    "B_Paste.gbr": true,
+    "F_Paste.gbr": true,
+    "drill-L1-L4.drl": true,
+    "drill_npth.drl": true
+  },
+  "physical_scope": "Ground copper area measured under the supplier body. No barrel is centered beneath it. Junction temperature, board stack, regulator switching layout and fabrication acceptance remain open.",
+  "complete_nets_of_70": 56,
+  "remaining_joins": 19,
+  "open_nets": 14,
+  "shorts": 0,
+  "native_or_plotted_clearance_violations": 0,
+  "assigned_plotted_ports": 336,
+  "matched_kicad_lands": 374,
+  "wago_references": 106,
+  "fitted_components": 96,
+  "closed_case_motion_sweeps": 37,
+  "refilled_drc": {
+    "kicad_version": "10.0.8",
+    "reported_shorting_items": 0,
+    "unconnected_items": 19,
+    "findings": {
+      "error": {},
+      "warning": {
+        "lib_footprint_issues": 124,
+        "silk_edge_clearance": 23,
+        "silk_over_copper": 199,
+        "silk_overlap": 199,
+        "via_dangling": 4
+      }
+    },
+    "keepout_examples": [],
+    "edge_rule_example": null
+  },
+  "assembly_glb_sha256": "cb2d3d4d9b1e0e922cd5cc1fab1c0a225a01e802993c0d0e2989bc58b3cfa5e0",
+  "fabrication_ready": false
+}

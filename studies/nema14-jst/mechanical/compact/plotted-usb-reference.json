@@ -1,0 +1,675 @@
+{
+  "board_sha256": "d95a72a47aadb8f88e19b713a0cd7d902113f6d7912f06c5c2194169035536ab",
+  "prior_commit": "87ae6b023e9825671aa4e42b9bc2bd0752efe7fe",
+  "method": "Projection onto drilled Gerber regions assigned exclusively to GND through the plated-hole graph, including connector holes. Internal signal layers have no specified reference. Length sums individual segments, including connector branches.",
+  "previous": {
+    "segments": 46,
+    "fully_covered_segments": 39,
+    "total_centerline_mm": 39.14170601767829,
+    "unsupported_centerline_mm": 3.714450291393443
+  },
+  "current": {
+    "segments": 46,
+    "fully_covered_segments": 39,
+    "total_centerline_mm": 39.14170601767829,
+    "unsupported_centerline_mm": 3.714450291393443
+  },
+  "primary_top_runs": {
+    "USB_DP_mm": 9.563848634118877,
+    "USB_DM_mm": 10.934032713713904,
+    "width_mm": 0.16,
+    "min_edge_gap_mm": 0.16272366901777965,
+    "dm_length_fraction_within_035_mm_edge_gap": 0.7162422799316994,
+    "impedance_verified": false
+  },
+  "files": {
+    "In1_Cu.gbr": "dcaeeadc131f1478c8f610947b6609e89be7f1a984a9242d525c416ceb167ad6",
+    "In2_Cu.gbr": "2644f32560a4366b9dbc41071ad1036f21df6a3e069a16f1a04a0ad1299f9a3f",
+    "drill-L1-L4.drl": "f7f6352c34f52d285581ae24840c43000570bca9b6ece3fd39a0d2ced1d4123e",
+    "drill_npth.drl": "9424998a86c87dd910c566b0cd75826791eb5b4f649b9696ebfd529b78aa4f54"
+  },
+  "routes": {
+    "QSPI_SD3": {
+      "before_length_mm": 17.99750994082257,
+      "after_length_mm": 16.300574963678176,
+      "old_vias": [
+        {
+          "net": "QSPI_SD3",
+          "at": [
+            4.68,
+            4.88
+          ],
+          "outer": 0.6,
+          "hole": 0.3
+        },
+        {
+          "net": "QSPI_SD3",
+          "at": [
+            4.32,
+            -3.88
+          ],
+          "outer": 0.6,
+          "hole": 0.3
+        }
+      ],
+      "new_vias": [
+        {
+          "net": "QSPI_SD3",
+          "at": [
+            5.771566157744258,
+            3.678972080947366
+          ],
+          "outer": 0.45,
+          "hole": 0.3
+        },
+        {
+          "net": "QSPI_SD3",
+          "at": [
+            4.413501868203494,
+            -3.619546054133466
+          ],
+          "outer": 0.45,
+          "hole": 0.3
+        }
+      ],
+      "trace_width_mm": 0.16,
+      "other_nets_track_geometry_identical": true,
+      "ground_added_inner1_mm2": 5.624039581520623,
+      "ground_removed_inner1_mm2": 1.816791001391299
+    },
+    "PD_VHV": {
+      "assigned_pins": [
+        "U_PD.VHV",
+        "R_PD.pin2",
+        "C_PD.pin1"
+      ],
+      "authored_copper_before_mm": 96.27342771244611,
+      "authored_copper_after_mm": 24.306376344931124,
+      "removed_through_vias": 1,
+      "other_nets_track_geometry_identical": true,
+      "inner2_ground_restore_mm2": 2.831011593572904
+    },
+    "ENABLE_N": {
+      "before_branch_length_mm": 38.38478656737326,
+      "after_branch_length_mm": 44.9221233824206,
+      "layers": [
+        "inner1",
+        "bottom",
+        "inner1"
+      ],
+      "width_mm": 0.16,
+      "added_vias": [
+        {
+          "net": "ENABLE_N",
+          "at": [
+            8.823882036412899,
+            5.487180364425551
+          ],
+          "hole": 0.3,
+          "outer": 0.45
+        },
+        {
+          "net": "ENABLE_N",
+          "at": [
+            14.0,
+            5.74
+          ],
+          "hole": 0.3,
+          "outer": 0.45
+        }
+      ],
+      "other_nets_tracks_unchanged": true,
+      "other_vias_unchanged": true,
+      "rejected_shortcut": {
+        "length_mm": 42.7902,
+        "reason": "Separated 25 ground terminals from the remaining 63 in the native copper check."
+      },
+      "independent_via_cut_tests": [
+        {
+          "removed_via": "compact_routed_via_226",
+          "opened_nets": [
+            "ENABLE_N"
+          ],
+          "terminal_islands": [
+            [
+              "R_ENABLE.pin2",
+              "U_MCU.GPIO8"
+            ],
+            [
+              "U_DRV.ENABLE_N"
+            ]
+          ]
+        },
+        {
+          "removed_via": "compact_routed_via_227",
+          "opened_nets": [
+            "ENABLE_N"
+          ],
+          "terminal_islands": [
+            [
+              "R_ENABLE.pin2",
+              "U_MCU.GPIO8"
+            ],
+            [
+              "U_DRV.ENABLE_N"
+            ]
+          ]
+        }
+      ]
+    },
+    "C_IO49_placement_change": {
+      "evidence": "rp2040-io49-bypass-check.json",
+      "flash_SD3_before_mm": 16.300574963678176,
+      "flash_SD3_after_mm": 16.039727024301314
+    }
+  },
+  "independent_direct_through_land_check": true,
+  "measured_segments": [
+    {
+      "trace": "compact_routed_trace_0",
+      "segment": 0,
+      "net": "USB_DP",
+      "layer": "top",
+      "reference_layer": "inner1",
+      "length_mm": 0.09999999999999964,
+      "unsupported_centerline_mm": 0.0,
+      "unsupported_area_mm2": 0.0,
+      "full_width_covered": true
+    },
+    {
+      "trace": "compact_routed_trace_0",
+      "segment": 1,
+      "net": "USB_DP",
+      "layer": "top",
+      "reference_layer": "inner1",
+      "length_mm": 0.2545584412271574,
+      "unsupported_centerline_mm": 0.0,
+      "unsupported_area_mm2": 0.0,
+      "full_width_covered": true
+    },
+    {
+      "trace": "compact_routed_trace_0",
+      "segment": 2,
+      "net": "USB_DP",
+      "layer": "top",
+      "reference_layer": "inner1",
+      "length_mm": 0.5500000000000007,
+      "unsupported_centerline_mm": 0.0,
+      "unsupported_area_mm2": 0.0,
+      "full_width_covered": true
+    },
+    {
+      "trace": "compact_routed_trace_0",
+      "segment": 3,
+      "net": "USB_DP",
+      "layer": "top",
+      "reference_layer": "inner1",
+      "length_mm": 0.21213203435596475,
+      "unsupported_centerline_mm": 0.0,
+      "unsupported_area_mm2": 0.0,
+      "full_width_covered": true
+    },
+    {
+      "trace": "compact_routed_trace_0",
+      "segment": 4,
+      "net": "USB_DP",
+      "layer": "top",
+      "reference_layer": "inner1",
+      "length_mm": 0.1299999999999999,
+      "unsupported_centerline_mm": 0.0,
+      "unsupported_area_mm2": 0.0,
+      "full_width_covered": true
+    },
+    {
+      "trace": "compact_routed_trace_91",
+      "segment": 0,
+      "net": "USB_DM",
+      "layer": "top",
+      "reference_layer": "inner1",
+      "length_mm": 0.11000000000000121,
+      "unsupported_centerline_mm": 0.0,
+      "unsupported_area_mm2": 0.0,
+      "full_width_covered": true
+    },
+    {
+      "trace": "compact_routed_trace_91",
+      "segment": 1,
+      "net": "USB_DM",
+      "layer": "top",
+      "reference_layer": "inner1",
+      "length_mm": 0.24041630560342606,
+      "unsupported_centerline_mm": 0.0,
+      "unsupported_area_mm2": 0.0,
+      "full_width_covered": true
+    },
+    {
+      "trace": "compact_routed_trace_91",
+      "segment": 2,
+      "net": "USB_DM",
+      "layer": "top",
+      "reference_layer": "inner1",
+      "length_mm": 0.5499999999999989,
+      "unsupported_centerline_mm": 0.0,
+      "unsupported_area_mm2": 0.0,
+      "full_width_covered": true
+    },
+    {
+      "trace": "compact_routed_trace_91",
+      "segment": 3,
+      "net": "USB_DM",
+      "layer": "top",
+      "reference_layer": "inner1",
+      "length_mm": 0.2262741699796954,
+      "unsupported_centerline_mm": 0.0,
+      "unsupported_area_mm2": 0.0,
+      "full_width_covered": true
+    },
+    {
+      "trace": "compact_routed_trace_91",
+      "segment": 4,
+      "net": "USB_DM",
+      "layer": "top",
+      "reference_layer": "inner1",
+      "length_mm": 0.120000000000001,
+      "unsupported_centerline_mm": 0.0,
+      "unsupported_area_mm2": 0.0,
+      "full_width_covered": true
+    },
+    {
+      "trace": "compact_routed_trace_145",
+      "segment": 0,
+      "net": "USB_DM",
+      "layer": "top",
+      "reference_layer": "inner1",
+      "length_mm": 1.6900473071733808,
+      "unsupported_centerline_mm": 0.4599968024320223,
+      "unsupported_area_mm2": 0.0832793915932936,
+      "full_width_covered": false
+    },
+    {
+      "trace": "compact_routed_trace_146",
+      "segment": 0,
+      "net": "USB_DM",
+      "layer": "bottom",
+      "reference_layer": "inner2",
+      "length_mm": 1.1423659658795873,
+      "unsupported_centerline_mm": 0.4579881260383723,
+      "unsupported_area_mm2": 0.08295684693377059,
+      "full_width_covered": false
+    },
+    {
+      "trace": "compact_routed_trace_146",
+      "segment": 1,
+      "net": "USB_DM",
+      "layer": "bottom",
+      "reference_layer": "inner2",
+      "length_mm": 0.7927016995061882,
+      "unsupported_centerline_mm": 0.0,
+      "unsupported_area_mm2": 0.0,
+      "full_width_covered": true
+    },
+    {
+      "trace": "compact_routed_trace_147",
+      "segment": 0,
+      "net": "USB_DP",
+      "layer": "top",
+      "reference_layer": "inner1",
+      "length_mm": 0.6254998001598402,
+      "unsupported_centerline_mm": 0.0,
+      "unsupported_area_mm2": 0.0,
+      "full_width_covered": true
+    },
+    {
+      "trace": "compact_routed_trace_147",
+      "segment": 1,
+      "net": "USB_DP",
+      "layer": "top",
+      "reference_layer": "inner1",
+      "length_mm": 1.7119068315769987,
+      "unsupported_centerline_mm": 0.0,
+      "unsupported_area_mm2": 0.0,
+      "full_width_covered": true
+    },
+    {
+      "trace": "compact_routed_trace_147",
+      "segment": 2,
+      "net": "USB_DP",
+      "layer": "top",
+      "reference_layer": "inner1",
+      "length_mm": 1.5660459763365824,
+      "unsupported_centerline_mm": 0.4599959669199693,
+      "unsupported_area_mm2": 0.08327939176750146,
+      "full_width_covered": false
+    },
+    {
+      "trace": "compact_routed_trace_148",
+      "segment": 0,
+      "net": "USB_DP",
+      "layer": "bottom",
+      "reference_layer": "inner2",
+      "length_mm": 0.6674814490935297,
+      "unsupported_centerline_mm": 0.45799610769875676,
+      "unsupported_area_mm2": 0.08295683912358078,
+      "full_width_covered": false
+    },
+    {
+      "trace": "compact_routed_trace_149",
+      "segment": 0,
+      "net": "USB_DP",
+      "layer": "bottom",
+      "reference_layer": "inner2",
+      "length_mm": 0.4240960000000005,
+      "unsupported_centerline_mm": 0.0,
+      "unsupported_area_mm2": 0.0,
+      "full_width_covered": true
+    },
+    {
+      "trace": "compact_routed_trace_149",
+      "segment": 1,
+      "net": "USB_DP",
+      "layer": "bottom",
+      "reference_layer": "inner2",
+      "length_mm": 0.3534968220507797,
+      "unsupported_centerline_mm": 0.0,
+      "unsupported_area_mm2": 0.0,
+      "full_width_covered": true
+    },
+    {
+      "trace": "compact_routed_trace_149",
+      "segment": 2,
+      "net": "USB_DP",
+      "layer": "bottom",
+      "reference_layer": "inner2",
+      "length_mm": 0.9500799999999998,
+      "unsupported_centerline_mm": 0.0,
+      "unsupported_area_mm2": 0.0,
+      "full_width_covered": true
+    },
+    {
+      "trace": "compact_routed_trace_149",
+      "segment": 3,
+      "net": "USB_DP",
+      "layer": "bottom",
+      "reference_layer": "inner2",
+      "length_mm": 0.3534968220507797,
+      "unsupported_centerline_mm": 0.0,
+      "unsupported_area_mm2": 0.0,
+      "full_width_covered": true
+    },
+    {
+      "trace": "compact_routed_trace_149",
+      "segment": 4,
+      "net": "USB_DP",
+      "layer": "bottom",
+      "reference_layer": "inner2",
+      "length_mm": 0.4240960000000005,
+      "unsupported_centerline_mm": 0.0,
+      "unsupported_area_mm2": 0.0,
+      "full_width_covered": true
+    },
+    {
+      "trace": "compact_routed_trace_150",
+      "segment": 0,
+      "net": "USB_DM",
+      "layer": "bottom",
+      "reference_layer": "inner2",
+      "length_mm": 0.4240960000000005,
+      "unsupported_centerline_mm": 0.0,
+      "unsupported_area_mm2": 0.0,
+      "full_width_covered": true
+    },
+    {
+      "trace": "compact_routed_trace_150",
+      "segment": 1,
+      "net": "USB_DM",
+      "layer": "bottom",
+      "reference_layer": "inner2",
+      "length_mm": 0.35360995913576654,
+      "unsupported_centerline_mm": 0.0,
+      "unsupported_area_mm2": 0.0,
+      "full_width_covered": true
+    },
+    {
+      "trace": "compact_routed_trace_150",
+      "segment": 2,
+      "net": "USB_DM",
+      "layer": "bottom",
+      "reference_layer": "inner2",
+      "length_mm": 0.9499200000000005,
+      "unsupported_centerline_mm": 0.0,
+      "unsupported_area_mm2": 0.0,
+      "full_width_covered": true
+    },
+    {
+      "trace": "compact_routed_trace_150",
+      "segment": 3,
+      "net": "USB_DM",
+      "layer": "bottom",
+      "reference_layer": "inner2",
+      "length_mm": 0.35360995913576776,
+      "unsupported_centerline_mm": 0.0,
+      "unsupported_area_mm2": 0.0,
+      "full_width_covered": true
+    },
+    {
+      "trace": "compact_routed_trace_150",
+      "segment": 4,
+      "net": "USB_DM",
+      "layer": "bottom",
+      "reference_layer": "inner2",
+      "length_mm": 0.4240960000000005,
+      "unsupported_centerline_mm": 0.0,
+      "unsupported_area_mm2": 0.0,
+      "full_width_covered": true
+    },
+    {
+      "trace": "compact_routed_trace_418",
+      "segment": 0,
+      "net": "MCU_DP",
+      "layer": "top",
+      "reference_layer": "inner1",
+      "length_mm": 0.27750600000000025,
+      "unsupported_centerline_mm": 0.0,
+      "unsupported_area_mm2": 0.0,
+      "full_width_covered": true
+    },
+    {
+      "trace": "compact_routed_trace_418",
+      "segment": 1,
+      "net": "MCU_DP",
+      "layer": "top",
+      "reference_layer": "inner1",
+      "length_mm": 0.21999999999999975,
+      "unsupported_centerline_mm": 0.0,
+      "unsupported_area_mm2": 0.0,
+      "full_width_covered": true
+    },
+    {
+      "trace": "compact_routed_trace_418",
+      "segment": 2,
+      "net": "MCU_DP",
+      "layer": "top",
+      "reference_layer": "inner1",
+      "length_mm": 0.7831965006159058,
+      "unsupported_centerline_mm": 0.0,
+      "unsupported_area_mm2": 0.0,
+      "full_width_covered": true
+    },
+    {
+      "trace": "compact_routed_trace_419",
+      "segment": 0,
+      "net": "MCU_DM",
+      "layer": "top",
+      "reference_layer": "inner1",
+      "length_mm": 0.27750600000000025,
+      "unsupported_centerline_mm": 0.0,
+      "unsupported_area_mm2": 0.0,
+      "full_width_covered": true
+    },
+    {
+      "trace": "compact_routed_trace_419",
+      "segment": 1,
+      "net": "MCU_DM",
+      "layer": "top",
+      "reference_layer": "inner1",
+      "length_mm": 0.21999999999999975,
+      "unsupported_centerline_mm": 0.0,
+      "unsupported_area_mm2": 0.0,
+      "full_width_covered": true
+    },
+    {
+      "trace": "compact_routed_trace_419",
+      "segment": 2,
+      "net": "MCU_DM",
+      "layer": "top",
+      "reference_layer": "inner1",
+      "length_mm": 1.1655886259641521,
+      "unsupported_centerline_mm": 0.0,
+      "unsupported_area_mm2": 0.0,
+      "full_width_covered": true
+    },
+    {
+      "trace": "compact_routed_trace_524",
+      "segment": 0,
+      "net": "USB_DP",
+      "layer": "top",
+      "reference_layer": "inner1",
+      "length_mm": 3.4591089517061,
+      "unsupported_centerline_mm": 0.9529761322356065,
+      "unsupported_area_mm2": 0.15247618115769734,
+      "full_width_covered": false
+    },
+    {
+      "trace": "compact_routed_trace_524",
+      "segment": 1,
+      "net": "USB_DP",
+      "layer": "top",
+      "reference_layer": "inner1",
+      "length_mm": 6.104739682412776,
+      "unsupported_centerline_mm": 0.0,
+      "unsupported_area_mm2": 0.0,
+      "full_width_covered": true
+    },
+    {
+      "trace": "compact_routed_trace_525",
+      "segment": 0,
+      "net": "USB_DM",
+      "layer": "top",
+      "reference_layer": "inner1",
+      "length_mm": 0.8130228965466523,
+      "unsupported_centerline_mm": 0.0,
+      "unsupported_area_mm2": 0.0,
+      "full_width_covered": true
+    },
+    {
+      "trace": "compact_routed_trace_525",
+      "segment": 1,
+      "net": "USB_DM",
+      "layer": "top",
+      "reference_layer": "inner1",
+      "length_mm": 0.4800000000000005,
+      "unsupported_centerline_mm": 0.0,
+      "unsupported_area_mm2": 0.0,
+      "full_width_covered": true
+    },
+    {
+      "trace": "compact_routed_trace_525",
+      "segment": 2,
+      "net": "USB_DM",
+      "layer": "top",
+      "reference_layer": "inner1",
+      "length_mm": 1.2020399327809372,
+      "unsupported_centerline_mm": 0.306649318587348,
+      "unsupported_area_mm2": 0.05911673513763745,
+      "full_width_covered": false
+    },
+    {
+      "trace": "compact_routed_trace_525",
+      "segment": 3,
+      "net": "USB_DM",
+      "layer": "top",
+      "reference_layer": "inner1",
+      "length_mm": 1.4434680460612899,
+      "unsupported_centerline_mm": 0.618847837481368,
+      "unsupported_area_mm2": 0.10906849816068047,
+      "full_width_covered": false
+    },
+    {
+      "trace": "compact_routed_trace_525",
+      "segment": 4,
+      "net": "USB_DM",
+      "layer": "top",
+      "reference_layer": "inner1",
+      "length_mm": 0.33923696713183543,
+      "unsupported_centerline_mm": 0.0,
+      "unsupported_area_mm2": 0.0,
+      "full_width_covered": true
+    },
+    {
+      "trace": "compact_routed_trace_525",
+      "segment": 5,
+      "net": "USB_DM",
+      "layer": "top",
+      "reference_layer": "inner1",
+      "length_mm": 2.1777350891785305,
+      "unsupported_centerline_mm": 0.0,
+      "unsupported_area_mm2": 0.0,
+      "full_width_covered": true
+    },
+    {
+      "trace": "compact_routed_trace_525",
+      "segment": 6,
+      "net": "USB_DM",
+      "layer": "top",
+      "reference_layer": "inner1",
+      "length_mm": 0.47999999999999965,
+      "unsupported_centerline_mm": 0.0,
+      "unsupported_area_mm2": 0.0,
+      "full_width_covered": true
+    },
+    {
+      "trace": "compact_routed_trace_525",
+      "segment": 7,
+      "net": "USB_DM",
+      "layer": "top",
+      "reference_layer": "inner1",
+      "length_mm": 0.7199999999999996,
+      "unsupported_centerline_mm": 0.0,
+      "unsupported_area_mm2": 0.0,
+      "full_width_covered": true
+    },
+    {
+      "trace": "compact_routed_trace_525",
+      "segment": 8,
+      "net": "USB_DM",
+      "layer": "top",
+      "reference_layer": "inner1",
+      "length_mm": 0.9600000000000011,
+      "unsupported_centerline_mm": 0.0,
+      "unsupported_area_mm2": 0.0,
+      "full_width_covered": true
+    },
+    {
+      "trace": "compact_routed_trace_525",
+      "segment": 9,
+      "net": "USB_DM",
+      "layer": "top",
+      "reference_layer": "inner1",
+      "length_mm": 1.6685310696077102,
+      "unsupported_centerline_mm": 0.0,
+      "unsupported_area_mm2": 0.0,
+      "full_width_covered": true
+    },
+    {
+      "trace": "compact_routed_trace_525",
+      "segment": 10,
+      "net": "USB_DM",
+      "layer": "top",
+      "reference_layer": "inner1",
+      "length_mm": 0.6499987124069481,
+      "unsupported_centerline_mm": 0.0,
+      "unsupported_area_mm2": 0.0,
+      "full_width_covered": true
+    }
+  ]
+}

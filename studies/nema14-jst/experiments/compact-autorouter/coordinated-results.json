@@ -1,0 +1,669 @@
+{
+  "control_commit": "a60e96bcf3c7aa9f7182c93277326b49c653f3f4",
+  "active_board_sha256": "a2b9c96fe13710105060b08e4d238b7080330450764583082e9e53b0b775bb9d",
+  "freerouting_jar_sha256": "a2929fe37767a71d119f52ac99a1615a9aa2b0538742fa514ddafd72a7785729",
+  "original_orientation": {
+    "angle_at_fixed_led_center": 0,
+    "requested_nets": 35,
+    "elapsed_s": 147.52761933799775,
+    "max_child_rss_kib": 649144,
+    "result_kicad_net_groups_complete": 42,
+    "kicad_unconnected_items": 55,
+    "kicad_violations": {
+      "track_dangling": 1,
+      "lib_footprint_issues": 116
+    },
+    "open_by_net": {
+      "V3V3": 11,
+      "GND": 8,
+      "QSPI_SD0": 1,
+      "USB_DP": 2,
+      "USB_DM": 1,
+      "LOGIC_IN": 1,
+      "PD_VBUS": 2,
+      "STEP": 1,
+      "DIR": 1,
+      "ENABLE_N": 2,
+      "V1V1": 3,
+      "SWCLK": 1,
+      "BUZZER_PWM": 1,
+      "LED_R": 1,
+      "VM_SENSE": 1,
+      "DATA_PRESENT": 2,
+      "BOOT_PAD": 1,
+      "BUZZER_GATE": 1,
+      "A_DRV_PLUS": 2,
+      "A_PLUS": 2,
+      "VREF": 1,
+      "B_MINUS": 1,
+      "A_MINUS": 1,
+      "B_DRV_PLUS": 2,
+      "B_PLUS": 2,
+      "STATUS_B_C": 1,
+      "PD_VHV": 1,
+      "STATUS_G_C": 1
+    },
+    "added_segments": 396,
+    "added_vias": 67,
+    "dsn_sha256": "da1a0a8e905998f3c505165b4761e6526b0c9c470b5991a277dcedd8719866c4",
+    "ses_sha256": "f8c2605c9bf727ad9ffc2c2ea598d0b50dbbb8a03cb204a8678f2a7a794b72fc"
+  },
+  "rotated_180": {
+    "angle_at_fixed_led_center": 180,
+    "requested_nets": 35,
+    "elapsed_s": 164.06546882999828,
+    "max_child_rss_kib": 649144,
+    "result_kicad_net_groups_complete": 35,
+    "kicad_unconnected_items": 64,
+    "kicad_violations": {
+      "lib_footprint_issues": 116
+    },
+    "open_by_net": {
+      "V3V3": 11,
+      "GND": 7,
+      "QSPI_SD0": 1,
+      "USB_DP": 2,
+      "USB_DM": 1,
+      "LOGIC_IN": 1,
+      "PD_VBUS": 2,
+      "LED_G": 2,
+      "LED_B": 2,
+      "TEMP_SDA": 3,
+      "TEMP_SCL": 1,
+      "STEP": 1,
+      "DIR": 1,
+      "ENABLE_N": 1,
+      "SLEEP": 1,
+      "PD_GOOD": 1,
+      "V1V1": 2,
+      "SWCLK": 1,
+      "SWDIO": 1,
+      "BUZZER_PWM": 1,
+      "LED_R": 1,
+      "VM_SENSE": 2,
+      "DATA_PRESENT": 2,
+      "BOOT_PAD": 1,
+      "DATA_CC1": 1,
+      "A_DRV_PLUS": 2,
+      "A_PLUS": 2,
+      "VREF": 1,
+      "B_MINUS": 1,
+      "A_MINUS": 1,
+      "B_DRV_PLUS": 2,
+      "B_PLUS": 2,
+      "STATUS_G_K": 1,
+      "PD_VHV": 1,
+      "STATUS_G_C": 1
+    },
+    "added_segments": 295,
+    "added_vias": 47,
+    "dsn_sha256": "bbb5a50842c860ffb62ea3d8acbf4e95b564792dc9d11edf438cde5652468b0c",
+    "ses_sha256": "74d0cb79499f73fec3c350f0182ad44ffb87fefbc869ff908499fe4d8256717f"
+  },
+  "retained_design": {
+    "upper_copper_only": true,
+    "new_trace_records": 21,
+    "added_vias": 0,
+    "groups_before_after": {
+      "V3V3": [
+        24,
+        22
+      ],
+      "GND": [
+        8,
+        7
+      ]
+    },
+    "kicad_unconnected_before_after": [
+      57,
+      54
+    ],
+    "branches": [
+      {
+        "case": [
+          "V3V3",
+          0
+        ],
+        "anchors": [
+          "U_IB.VS",
+          "compact_routed_via_149"
+        ],
+        "length_by_width_mm": {
+          "0.25": 8.270617222691017,
+          "0.2": 1.8181201111376954
+        },
+        "trace_indices": [
+          334,
+          335,
+          336,
+          337,
+          338,
+          339,
+          340
+        ],
+        "trace_geometry": [
+          {
+            "net": "V3V3",
+            "layer": "top",
+            "width": 0.25,
+            "points": [
+              [
+                -8.7235281,
+                1.2660417
+              ],
+              [
+                -8.0077091,
+                1.5398071
+              ],
+              [
+                -7.8070457,
+                0.9121006
+              ]
+            ],
+            "start": "pcb_port_262"
+          },
+          {
+            "net": "V3V3",
+            "layer": "top",
+            "width": 0.2,
+            "points": [
+              [
+                -7.8070457,
+                0.9121006
+              ],
+              [
+                -7.7401578,
+                0.7028651
+              ],
+              [
+                -7.7602712,
+                0.4790807
+              ],
+              [
+                -7.9428218,
+                0.1710675
+              ]
+            ]
+          },
+          {
+            "net": "V3V3",
+            "layer": "top",
+            "width": 0.25,
+            "points": [
+              [
+                -7.9428218,
+                0.1710675
+              ],
+              [
+                -8.0645222,
+                -0.0342746
+              ],
+              [
+                -9.1575492,
+                -0.2208444
+              ]
+            ]
+          },
+          {
+            "net": "V3V3",
+            "layer": "top",
+            "width": 0.2,
+            "points": [
+              [
+                -9.1575492,
+                -0.2208444
+              ],
+              [
+                -9.4854573,
+                -0.2768154
+              ],
+              [
+                -9.7424224,
+                -0.4889543
+              ]
+            ]
+          },
+          {
+            "net": "V3V3",
+            "layer": "top",
+            "width": 0.25,
+            "points": [
+              [
+                -9.7424224,
+                -0.4889543
+              ],
+              [
+                -10.2563525,
+                -0.9132322
+              ],
+              [
+                -11.3052631,
+                -2.5512072
+              ],
+              [
+                -10.3160866,
+                -3.7000647
+              ]
+            ]
+          },
+          {
+            "net": "V3V3",
+            "layer": "top",
+            "width": 0.2,
+            "points": [
+              [
+                -10.3160866,
+                -3.7000647
+              ],
+              [
+                -10.0878152,
+                -3.9651856
+              ]
+            ]
+          },
+          {
+            "net": "V3V3",
+            "layer": "top",
+            "width": 0.25,
+            "points": [
+              [
+                -10.0878152,
+                -3.9651856
+              ],
+              [
+                -9.4790912,
+                -4.6721748
+              ],
+              [
+                -9.1674935,
+                -4.9789324
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "case": [
+          "V3V3",
+          1
+        ],
+        "anchors": [
+          "compact_routed_trace_261",
+          "C_USB.pin1"
+        ],
+        "length_by_width_mm": {
+          "0.25": 3.737074733222725,
+          "0.16": 2.4652739641735884,
+          "0.2": 0.4626328823443895
+        },
+        "trace_indices": [
+          341,
+          342,
+          343,
+          344,
+          345,
+          346,
+          347,
+          348,
+          349,
+          350,
+          351
+        ],
+        "trace_geometry": [
+          {
+            "net": "V3V3",
+            "layer": "top",
+            "width": 0.25,
+            "points": [
+              [
+                7.6897234,
+                2.0568173
+              ],
+              [
+                7.7342692,
+                1.2148036
+              ],
+              [
+                9.232949,
+                1.0073064
+              ]
+            ]
+          },
+          {
+            "net": "V3V3",
+            "layer": "top",
+            "width": 0.16,
+            "points": [
+              [
+                9.232949,
+                1.0073064
+              ],
+              [
+                9.5787982,
+                0.9594225
+              ]
+            ]
+          },
+          {
+            "net": "V3V3",
+            "layer": "top",
+            "width": 0.2,
+            "points": [
+              [
+                9.5787982,
+                0.9594225
+              ],
+              [
+                9.8093643,
+                0.9274999
+              ]
+            ]
+          },
+          {
+            "net": "V3V3",
+            "layer": "top",
+            "width": 0.25,
+            "points": [
+              [
+                9.8093643,
+                0.9274999
+              ],
+              [
+                10.0399304,
+                0.8955772
+              ]
+            ]
+          },
+          {
+            "net": "V3V3",
+            "layer": "top",
+            "width": 0.16,
+            "points": [
+              [
+                10.0399304,
+                0.8955772
+              ],
+              [
+                10.2823229,
+                0.9623351
+              ],
+              [
+                10.976439,
+                0.9724809
+              ],
+              [
+                11.153302,
+                1.1506519
+              ],
+              [
+                11.1672472,
+                1.2647364
+              ]
+            ]
+          },
+          {
+            "net": "V3V3",
+            "layer": "top",
+            "width": 0.2,
+            "points": [
+              [
+                11.1672472,
+                1.2647364
+              ],
+              [
+                11.1811924,
+                1.3788209
+              ]
+            ]
+          },
+          {
+            "net": "V3V3",
+            "layer": "top",
+            "width": 0.16,
+            "points": [
+              [
+                11.1811924,
+                1.3788209
+              ],
+              [
+                11.2230279,
+                1.7210745
+              ]
+            ]
+          },
+          {
+            "net": "V3V3",
+            "layer": "top",
+            "width": 0.25,
+            "points": [
+              [
+                11.2230279,
+                1.7210745
+              ],
+              [
+                11.2788086,
+                2.1774126
+              ]
+            ]
+          },
+          {
+            "net": "V3V3",
+            "layer": "top",
+            "width": 0.2,
+            "points": [
+              [
+                11.2788086,
+                2.1774126
+              ],
+              [
+                11.2927538,
+                2.2914972
+              ]
+            ]
+          },
+          {
+            "net": "V3V3",
+            "layer": "top",
+            "width": 0.16,
+            "points": [
+              [
+                11.2927538,
+                2.2914972
+              ],
+              [
+                11.3485345,
+                2.7478353
+              ]
+            ]
+          },
+          {
+            "net": "V3V3",
+            "layer": "top",
+            "width": 0.25,
+            "points": [
+              [
+                11.3485345,
+                2.7478353
+              ],
+              [
+                11.3764249,
+                2.9760043
+              ],
+              [
+                11.83,
+                3.0432998
+              ]
+            ],
+            "end": "pcb_port_122"
+          }
+        ]
+      },
+      {
+        "case": [
+          "GND",
+          0
+        ],
+        "anchors": [
+          "C_TEMP.pin2",
+          "compact_routed_via_168"
+        ],
+        "length_by_width_mm": {
+          "0.25": 0.9933796221732287,
+          "0.2": 0.9995905407733723
+        },
+        "trace_indices": [
+          352,
+          353,
+          354
+        ],
+        "trace_geometry": [
+          {
+            "net": "GND",
+            "layer": "top",
+            "width": 0.25,
+            "points": [
+              [
+                -6.6860646,
+                6.085
+              ],
+              [
+                -6.3756975,
+                5.7402814
+              ]
+            ],
+            "start": "pcb_port_303"
+          },
+          {
+            "net": "GND",
+            "layer": "top",
+            "width": 0.2,
+            "points": [
+              [
+                -6.3756975,
+                5.7402814
+              ],
+              [
+                -6.2205139,
+                5.5679221
+              ],
+              [
+                -6.1699598,
+                5.5575113
+              ],
+              [
+                -5.4539135,
+                5.5596802
+              ]
+            ]
+          },
+          {
+            "net": "GND",
+            "layer": "top",
+            "width": 0.25,
+            "points": [
+              [
+                -5.4539135,
+                5.5596802
+              ],
+              [
+                -5.0958904,
+                5.5607647
+              ],
+              [
+                -5.0135363,
+                5.7112009
+              ]
+            ]
+          }
+        ]
+      }
+    ],
+    "connected_pins": {
+      "V3V3": [
+        [
+          "U_IB.VS",
+          "U_IB.REF1",
+          "L_BUCK.pin2"
+        ],
+        [
+          "C_USB.pin1",
+          "U_MCU.USB_VDD"
+        ]
+      ],
+      "GND": [
+        [
+          "C_TEMP.pin2",
+          "U_MCU.GND",
+          "Q_BUZZER.pin3"
+        ]
+      ]
+    },
+    "qualified_for_manufacture": false
+  },
+  "full_placement_check": "96 fitted on top; seven bottom probe pads and bottom encoder DNP",
+  "led_pose_screen": {
+    "0": {
+      "body": 12,
+      "lands": 0,
+      "including_R_NEG": 0,
+      "including_G_NEG": 0,
+      "including_B_NEG": 0,
+      "including__POS": 0
+    },
+    "90": {
+      "body": 0,
+      "lands": 0,
+      "including_R_NEG": 0,
+      "including_G_NEG": 0,
+      "including_B_NEG": 0,
+      "including__POS": 0
+    },
+    "180": {
+      "body": 12,
+      "lands": 0,
+      "including_R_NEG": 0,
+      "including_G_NEG": 0,
+      "including_B_NEG": 0,
+      "including__POS": 0
+    },
+    "270": {
+      "body": 0,
+      "lands": 0,
+      "including_R_NEG": 0,
+      "including_G_NEG": 0,
+      "including_B_NEG": 0,
+      "including__POS": 0
+    }
+  },
+  "fet_pose_screen": {
+    "0": {
+      "body": 65,
+      "lands": 37,
+      "BUZZER_GATE": 37,
+      "BUZZER_SINK": 0,
+      "GND": 0
+    },
+    "90": {
+      "body": 12,
+      "lands": 0,
+      "BUZZER_GATE": 0,
+      "BUZZER_SINK": 0,
+      "GND": 0
+    },
+    "180": {
+      "body": 65,
+      "lands": 37,
+      "BUZZER_GATE": 37,
+      "BUZZER_SINK": 0,
+      "GND": 0
+    },
+    "270": {
+      "body": 12,
+      "lands": 0,
+      "BUZZER_GATE": 0,
+      "BUZZER_SINK": 0,
+      "GND": 0
+    }
+  },
+  "fabrication_ready": false
+}

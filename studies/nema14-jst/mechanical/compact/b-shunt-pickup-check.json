@@ -1,0 +1,192 @@
+{
+  "board_sha256": "33a8c7aefea7a30a88fe4c2830fd3f81f6ba16d260aa4f2c3dc6d60c40afb749",
+  "previous_commit": "8009fb603c99dad78796ce8188d932b7572bfae6",
+  "routes": {
+    "KELVIN_B_NEG": {
+      "segments": [
+        {
+          "trace": "compact_routed_trace_96",
+          "layer": "top",
+          "width_mm": 0.2,
+          "length_mm": 2.017056,
+          "minimum_gap_to_other_net_mm": 0.333067,
+          "nearest": "pcb_smtpad_251"
+        },
+        {
+          "trace": "compact_routed_trace_97",
+          "layer": "inner2",
+          "width_mm": 0.2,
+          "length_mm": 13.652144,
+          "minimum_gap_to_other_net_mm": 0.3,
+          "nearest": "compact_routed_trace_93"
+        },
+        {
+          "trace": "compact_routed_trace_98",
+          "layer": "bottom",
+          "width_mm": 0.2,
+          "length_mm": 22.680773,
+          "minimum_gap_to_other_net_mm": 0.282448,
+          "nearest": "compact_routed_via_159"
+        },
+        {
+          "trace": "compact_routed_trace_99",
+          "layer": "top",
+          "width_mm": 0.2,
+          "length_mm": 18.940925,
+          "minimum_gap_to_other_net_mm": 0.285,
+          "nearest": "compact_routed_via_182"
+        }
+      ],
+      "total_centerline_mm": 57.290898
+    },
+    "POWER_B_COIL": {
+      "segments": [
+        {
+          "trace": "compact_routed_trace_95",
+          "layer": "top",
+          "width_mm": 0.45,
+          "length_mm": 5.083173,
+          "minimum_gap_to_other_net_mm": 0.153973,
+          "nearest": "compact_routed_via_56"
+        }
+      ],
+      "total_centerline_mm": 5.083173
+    }
+  },
+  "previous_power_centerline_mm": 6.919949,
+  "previous_off_pad_junction_mm": [
+    12,
+    -3.76
+  ],
+  "pickup": {
+    "branch": "KELVIN_B_NEG",
+    "source_pickup_port": "source_port_257",
+    "source_intent_starts_at_shunt": true,
+    "pickup_pad_ids": [
+      "pcb_smtpad_248"
+    ],
+    "routed_branch_traces": 4,
+    "routed_power_traces": 1,
+    "touches_actual_shunt_pad": true,
+    "shared_copper_outside_shunt_mm2": 0.0,
+    "named_branch_overlap_measurement_available": true,
+    "pickup_geometry_pass": true,
+    "full_branch_continuity_verified": true,
+    "named_branch_continuity_verified": true,
+    "pad_cut_topology": {
+      "all_three_terminals_connected_before_cut": true,
+      "amplifier_connected_to_winding_without_shunt_pad": false,
+      "actual_shunt_pad_is_required_pickup": true,
+      "cut_layer": "top",
+      "method": "Remove actual SMT pad copper on its own layer; preserve physical barrels and split disconnected wire/pour pieces. Trace names are not used."
+    }
+  },
+  "existing_barrels": [
+    {
+      "id": "compact_routed_via_60",
+      "net": "B_PLUS",
+      "at": [
+        -12.64,
+        0.48
+      ],
+      "outer": 0.6,
+      "hole": 0.3
+    },
+    {
+      "id": "compact_routed_via_61",
+      "net": "B_PLUS",
+      "at": [
+        -6.24,
+        9.76
+      ],
+      "outer": 0.6,
+      "hole": 0.3
+    },
+    {
+      "id": "compact_routed_via_62",
+      "net": "B_PLUS",
+      "at": [
+        14.32,
+        7.84
+      ],
+      "outer": 0.6,
+      "hole": 0.3
+    }
+  ],
+  "cut_via_61": {
+    "missing_joins": 26,
+    "full_pickup_continuity": false,
+    "named_pickup_continuity": false
+  },
+  "corrected_kicad": {
+    "kicad_version": "10.0.8",
+    "reported_shorting_items": 0,
+    "unconnected_items": 25,
+    "findings": {
+      "error": {},
+      "warning": {
+        "lib_footprint_issues": 124,
+        "silk_edge_clearance": 23,
+        "silk_over_copper": 199,
+        "silk_overlap": 199,
+        "track_dangling": 2,
+        "via_dangling": 4
+      }
+    },
+    "keepout_examples": [],
+    "edge_rule_example": null
+  },
+  "cam_fault_controls": {
+    "input_sha256": "33a8c7aefea7a30a88fe4c2830fd3f81f6ba16d260aa4f2c3dc6d60c40afb749",
+    "terminal_shorted_net_groups": [
+      [
+        "GND",
+        "PD_VBUS"
+      ]
+    ],
+    "isolated_pad_errors": [
+      {
+        "layer": "top",
+        "pins": [
+          "J_PD.SBU2"
+        ],
+        "connected_to": [
+          "PD_CC1"
+        ],
+        "reason": "no-connect land touches assigned copper"
+      },
+      {
+        "layer": "top",
+        "pins": [
+          "J_PD.DM1",
+          "J_PD.DP1"
+        ],
+        "bounds_mm": [
+          -5.1499355,
+          7.991525500000001,
+          -4.3500645,
+          9.291522500000001
+        ],
+        "reason": "copper island does not belong to one isolated footprint land"
+      },
+      {
+        "layer": "top",
+        "pins": [],
+        "bounds_mm": [
+          15.22,
+          15.02,
+          15.38,
+          15.18
+        ],
+        "reason": "copper island does not belong to one isolated footprint land"
+      }
+    ]
+  },
+  "remaining": {
+    "unconnected_nets": 16,
+    "missing_joins": 25,
+    "positive_shunt_pickup_B": false,
+    "driver_to_B_shunt": false
+  },
+  "assembly_sha256": "0eefe83a14390057a1a0d9005dbe3a8c9f9d9697147a2838d2795228e5936165"
+}

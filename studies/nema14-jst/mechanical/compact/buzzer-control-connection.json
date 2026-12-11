@@ -1,0 +1,290 @@
+{
+  "parent_commit": "aeb20eb9307160e19036a9edc9fdb336f8361af8",
+  "board_sha256": "f64f335ac3d61ea82e2c4b6ea25c5b89ebfd5c65100267d3ccad7525c17c9921",
+  "connected_nets": 67,
+  "total_nets": 70,
+  "open_nets_by_islands": {
+    "QSPI_SD0": 2,
+    "BUCK_SW": 2,
+    "B_DRV_PLUS": 2
+  },
+  "buzzer_control": {
+    "terminals": [
+      "R_BUZZER_GATE.pin1",
+      "U_MCU.GPIO16"
+    ],
+    "width_mm": 0.16,
+    "layers": [
+      "F.Cu",
+      "In2.Cu",
+      "In1.Cu",
+      "B.Cu"
+    ],
+    "length_mm": 45.027408,
+    "via_outer_drill_mm": [
+      0.6,
+      0.3
+    ],
+    "single_barrel_faults": [
+      {
+        "removed_xy_mm": [
+          -5.792,
+          0.43
+        ],
+        "measured_groups": [
+          [
+            "R_BUZZER_GATE.pin1"
+          ],
+          [
+            "U_MCU.GPIO16"
+          ]
+        ]
+      },
+      {
+        "removed_xy_mm": [
+          -6.375,
+          2.775
+        ],
+        "measured_groups": [
+          [
+            "R_BUZZER_GATE.pin1"
+          ],
+          [
+            "U_MCU.GPIO16"
+          ]
+        ]
+      },
+      {
+        "removed_xy_mm": [
+          0.075,
+          -12.75
+        ],
+        "measured_groups": [
+          [
+            "R_BUZZER_GATE.pin1"
+          ],
+          [
+            "U_MCU.GPIO16"
+          ]
+        ]
+      }
+    ]
+  },
+  "supporting_copper": {
+    "V1V1_relocated_through_via_xy_mm": [
+      -4.395,
+      0.21
+    ],
+    "V1V1_width_mm": 0.3,
+    "phase_B_shunt_ground_width_mm": 0.6,
+    "phase_B_shunt_ground_centerline_mm": [
+      [
+        1.046636,
+        -12.3
+      ],
+      [
+        0.75,
+        -13.1
+      ],
+      [
+        0.16,
+        -13.92
+      ]
+    ],
+    "PD_GOOD_width_mm": 0.16,
+    "STATUS_R_C_width_mm": 0.16,
+    "BOOT_PAD_width_mm": 0.16,
+    "inner2_ground_bridge_mm": 0.2,
+    "refill_ground_via_xy_mm": [
+      11.935,
+      3.81
+    ],
+    "ground_via_top_trace_width_mm": 0.28,
+    "without_last_ground_via_and_trace": {
+      "native_and_gerber_open_nets": 3,
+      "refilled_kicad_missing_joins": 4,
+      "refilled_ground_terminal_islands": [
+        31,
+        57
+      ]
+    }
+  },
+  "native": {
+    "shorts": 0,
+    "clearance_violations": 0,
+    "protected_terminal_groups_lost": 0,
+    "all_endpoints_covered": true
+  },
+  "plotted": {
+    "shorts": 0,
+    "clearance_violations": 0,
+    "holes": {
+      "plated": 226,
+      "nonplated": 6
+    },
+    "mismatched_holes": 0
+  },
+  "refilled_kicad": {
+    "exporter": "0.0.284",
+    "kicad": "10.0.8",
+    "error_severity_violations": 0,
+    "missing_joins": 3,
+    "warnings": 425,
+    "warnings_by_type": {
+      "track_dangling": 12,
+      "via_dangling": 2,
+      "isolated_copper": 16,
+      "silk_edge_clearance": 6,
+      "lib_footprint_issues": 124,
+      "silk_overlap": 199,
+      "silk_over_copper": 50,
+      "nonmirrored_text_on_back_layer": 16
+    },
+    "parent_warnings": 417
+  },
+  "usb_ground_comparison": {
+    "native": {
+      "before": 29,
+      "after": 29,
+      "total": 55,
+      "new_full_width_segments": [],
+      "lost_segments": [],
+      "three_esd_segments": {
+        "compact_routed_trace_168#2": {
+          "covered": true,
+          "uncovered_mm2": 0.0
+        },
+        "compact_routed_trace_168#3": {
+          "covered": true,
+          "uncovered_mm2": 0.0
+        },
+        "compact_routed_trace_168#4": {
+          "covered": true,
+          "uncovered_mm2": 0.0
+        }
+      },
+      "missing_relative_to_current_native": []
+    },
+    "refilled_kicad": {
+      "before": 29,
+      "after": 29,
+      "total": 55,
+      "new_full_width_segments": [],
+      "lost_segments": [],
+      "three_esd_segments": {
+        "compact_routed_trace_168#2": {
+          "covered": true,
+          "uncovered_mm2": 0.0
+        },
+        "compact_routed_trace_168#3": {
+          "covered": true,
+          "uncovered_mm2": 0.0
+        },
+        "compact_routed_trace_168#4": {
+          "covered": true,
+          "uncovered_mm2": 0.0
+        }
+      },
+      "missing_relative_to_current_native": []
+    },
+    "plotted_gerber_ground_with_plated_via": {
+      "before": 29,
+      "after": 29,
+      "total": 55,
+      "new_full_width_segments": [],
+      "lost_segments": [],
+      "three_esd_segments": {
+        "compact_routed_trace_168#2": {
+          "covered": true,
+          "uncovered_mm2": 0.0
+        },
+        "compact_routed_trace_168#3": {
+          "covered": true,
+          "uncovered_mm2": 0.0
+        },
+        "compact_routed_trace_168#4": {
+          "covered": true,
+          "uncovered_mm2": 0.0
+        }
+      },
+      "missing_relative_to_current_native": []
+    }
+  },
+  "placement_passed": 44,
+  "placement_total": 59,
+  "model_sha256": "15cc52b9a3e9349581e676b2da12337b37b5149c5d3bbace35058e488314210a",
+  "model_nodes": 112,
+  "assigned_pins": 336,
+  "fitted_components": 96,
+  "case_sweeps": 37,
+  "manufacturing_qualified": false,
+  "fitted_component_model_bounds": {
+    "assembly_sha256": "15cc52b9a3e9349581e676b2da12337b37b5149c5d3bbace35058e488314210a",
+    "method": "Pairwise distance between translated per-material 3D bounding boxes from the exact delivered GLB. Each value is a lower bound for nominal model separation. This does not include manufacturing tolerances.",
+    "fitted_components": 96,
+    "pairs_screened": 4560,
+    "unresolved_pairs": [],
+    "smallest_gaps_mm": [
+      [
+        "C_ESD",
+        "D_DATA",
+        0.537724
+      ],
+      [
+        "U_FLASH",
+        "U_IA",
+        0.541357
+      ],
+      [
+        "C_FLASH",
+        "U_FLASH",
+        0.564978
+      ],
+      [
+        "BZ1",
+        "R_PD",
+        0.569082
+      ],
+      [
+        "BZ1",
+        "R_PG",
+        0.569082
+      ],
+      [
+        "R_SHUNT_A",
+        "U_IA",
+        0.574015
+      ],
+      [
+        "D_PD",
+        "D_TVS",
+        0.579987
+      ],
+      [
+        "R_FLASH_CS",
+        "R_PD",
+        0.592018
+      ]
+    ],
+    "builder_warning_pairs_mm": [
+      [
+        "R_SHUNT_A",
+        "C_IADC_B",
+        7.626186
+      ],
+      [
+        "C_TEMP",
+        "D_PWR",
+        2.512272
+      ]
+    ]
+  },
+  "historical_exporter_diagnostic": {
+    "version": "0.0.230",
+    "native_source_sha256": "f64f335ac3d61ea82e2c4b6ea25c5b89ebfd5c65100267d3ccad7525c17c9921",
+    "as_exported_open_joins": 12,
+    "refilled_open_joins": 4,
+    "extra_refilled_finding": "GND",
+    "details": "kicad-drc-summary.json"
+  }
+}

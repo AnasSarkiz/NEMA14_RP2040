@@ -1,0 +1,172 @@
+{
+  "accepted_control": "abbacf94f434d0f214efd132b86901c55a306fdd",
+  "board_sha256": "a94a70ef721373c63720ab1e5998a53afb40f9bdeff7aa51635791d4c760434e",
+  "capacitor_and_red_switch": {
+    "capacitor": 14,
+    "switch": 7,
+    "pairs": 0,
+    "grid_mm": 0.05,
+    "third_part": [
+      {
+        "third": "C_BUCK_IN",
+        "two_part_nonoverlapping": 2370361,
+        "three_part_results": 0,
+        "third_candidate_count": 2,
+        "third_part_poses_generated": true
+      },
+      {
+        "third": "C_DRV_LOGIC",
+        "two_part_nonoverlapping": 0,
+        "three_part_results": 0,
+        "third_candidate_count": 0,
+        "third_part_poses_generated": false
+      },
+      {
+        "third": "C_REF",
+        "two_part_nonoverlapping": 0,
+        "three_part_results": 0,
+        "third_candidate_count": 0,
+        "third_part_poses_generated": false
+      },
+      {
+        "third": "C_VM_SENSE",
+        "two_part_nonoverlapping": 0,
+        "three_part_results": 0,
+        "third_candidate_count": 0,
+        "third_part_poses_generated": false
+      },
+      {
+        "third": "Q_BUZZER",
+        "two_part_nonoverlapping": 0,
+        "three_part_results": 0,
+        "third_candidate_count": 0,
+        "third_part_poses_generated": false
+      },
+      {
+        "third": "Q_STATUS_B",
+        "two_part_nonoverlapping": 0,
+        "three_part_results": 0,
+        "third_candidate_count": 0,
+        "third_part_poses_generated": false
+      },
+      {
+        "third": "Q_STATUS_G",
+        "two_part_nonoverlapping": 420,
+        "three_part_results": 0,
+        "third_candidate_count": 30,
+        "third_part_poses_generated": true
+      }
+    ]
+  },
+  "regional_router": {
+    "version": "Freerouting 2.6.0",
+    "jar_sha256": "a2929fe37767a71d119f52ac99a1615a9aa2b0538742fa514ddafd72a7785729",
+    "input": {
+      "board_sha256": "87d5314f24550b31f8ae7c973dc066c256b4f3f13d5a5f4b80d0d2e27fcf9d18",
+      "held_native_tracks": [
+        0,
+        226,
+        277,
+        287,
+        288
+      ],
+      "held_native_via": 153,
+      "removed_kicad_items": {
+        "0": 5,
+        "226": 3,
+        "277": 1,
+        "287": 7,
+        "288": 1,
+        "via153": 1
+      },
+      "requested_nets": [
+        "USB_DP",
+        "USB_DM",
+        "GND",
+        "V1V1"
+      ]
+    },
+    "invocation": {
+      "command": [
+        "/home/agent/nema14-route-work/locked-dsn/temurin25/jdk-25.0.5.1+2-jre/bin/java",
+        "-XX:ActiveProcessorCount=2",
+        "-Xmx710m",
+        "-jar",
+        "/home/agent/nema14-route-work/locked-dsn/freerouting-2.6.0.jar",
+        "-de",
+        "trial.dsn+trial.kicad_pro",
+        "-do",
+        "trial.ses",
+        "--gui.enabled=false",
+        "--usage_and_diagnostic_data.disable_analytics=true",
+        "--router.autorouter.ignore_net_classes=hold",
+        "--router.autorouter.max_passes=4",
+        "--router.optimizer.enabled=false"
+      ],
+      "elapsed_s": 36.793765504000476,
+      "peak_kib": 641236,
+      "exit": 0,
+      "via_keepouts": 404
+    },
+    "added_segments_by_net": {
+      "USB_DM": 4,
+      "V1V1": 4,
+      "GND": 26
+    },
+    "added_track_widths_mm": [
+      0.17
+    ],
+    "added_vias": 0,
+    "missing_fixed_items": {
+      "tracks": [],
+      "vias": []
+    },
+    "kicad_unconnected_items": 47,
+    "kicad_open_by_net": {
+      "V3V3": 17,
+      "GND": 6,
+      "QSPI_SD0": 1,
+      "USB_DP": 2,
+      "USB_DM": 1,
+      "DATA_VBUS": 1,
+      "PD_VBUS": 2,
+      "STEP": 1,
+      "DIR": 1,
+      "SLEEP": 1,
+      "V1V1": 4,
+      "A_DRV_PLUS": 1,
+      "A_PLUS": 1,
+      "VREF": 1,
+      "B_MINUS": 1,
+      "A_MINUS": 1,
+      "B_DRV_PLUS": 2,
+      "B_PLUS": 2,
+      "PD_VHV": 1
+    },
+    "original_kicad_open_by_net": {
+      "GND": 6,
+      "PD_VBUS": 2,
+      "V3V3": 17,
+      "V1V1": 4,
+      "STEP": 1,
+      "DIR": 1,
+      "SLEEP": 1,
+      "QSPI_SD0": 1,
+      "DATA_VBUS": 1,
+      "A_DRV_PLUS": 1,
+      "A_MINUS": 1,
+      "B_DRV_PLUS": 2,
+      "B_MINUS": 1,
+      "VREF": 1,
+      "A_PLUS": 1,
+      "B_PLUS": 2,
+      "USB_DP": 2,
+      "USB_DM": 1,
+      "PD_VHV": 1
+    },
+    "kicad_violations": {
+      "lib_footprint_issues": 116
+    },
+    "promoted": false
+  }
+}

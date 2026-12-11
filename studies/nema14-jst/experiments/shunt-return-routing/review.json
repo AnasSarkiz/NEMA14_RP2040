@@ -1,0 +1,135 @@
+{
+  "board_sha256": "3391e09e4f278901af396f54e817474ed626589c7098f4ed79189608ccbeecf9",
+  "connected_nets": 54,
+  "open_nets": [
+    "A_MINUS",
+    "A_PLUS",
+    "B_DRV_PLUS",
+    "B_MINUS",
+    "DATA_VBUS",
+    "DIR",
+    "GND",
+    "PD_VBUS",
+    "PD_VHV",
+    "QSPI_SD0",
+    "STEP",
+    "USB_DM",
+    "USB_DP",
+    "V1V1",
+    "V3V3",
+    "VREF"
+  ],
+  "phase_a": {
+    "board_sha256": "3391e09e4f278901af396f54e817474ed626589c7098f4ed79189608ccbeecf9",
+    "via_intersections": [
+      {
+        "target": "R_SA.pin2",
+        "via_id": "compact_routed_via_212",
+        "xy_mm": [
+          -0.6907,
+          -14.3774
+        ],
+        "hole_mm": 0.3,
+        "land_mm": 0.45,
+        "top_mask_exposure_mm2": 0.0,
+        "top_paste_overlap_mm2": 0.0,
+        "nominal_hole_to_paste_mm": 0.2086974999999995,
+        "nominal_hole_to_mask_opening_mm": 0.08772650000000048
+      },
+      {
+        "target": "U_DRV.EP",
+        "via_id": "compact_routed_via_213",
+        "xy_mm": [
+          -3.567,
+          -12.4339
+        ],
+        "hole_mm": 0.3,
+        "land_mm": 0.6,
+        "top_mask_exposure_mm2": 0.07068268062642288,
+        "top_paste_overlap_mm2": 0.0,
+        "nominal_hole_to_paste_mm": 0.03166417684589004,
+        "nominal_hole_to_mask_opening_mm": 0.0
+      }
+    ],
+    "drawn_width_mm": 0.6,
+    "gerber_strip_coverage_tolerance_mm": 0.0002,
+    "plotted_planar_lengths_mm": {
+      "top": 0.6774210243788759,
+      "inner1": 3.8242838344539436
+    },
+    "total_planar_mm": 4.501704858832819,
+    "verified_strip_has_no_unrelated_drill": true,
+    "selective_fill_markers": 1,
+    "manufacturing_remark": "Review-only SK marks the plated through-via location(s) for selective nonconductive epoxy fill, planarization and continuous copper cap. Confirm this exact drill map, four-layer stack, finished cap flatness and stencil process before release.",
+    "qualified": false
+  },
+  "assembly": {
+    "control_sha256": "a1ebe0d5d3bfb96f8b93a17a42c95dbac61d69b302f10595dc0a7acf7e757400",
+    "candidate_sha256": "3391e09e4f278901af396f54e817474ed626589c7098f4ed79189608ccbeecf9",
+    "identical_objects_by_type": {
+      "source_component": 106,
+      "source_port": 374,
+      "source_trace": 356,
+      "source_net": 70,
+      "pcb_component": 106,
+      "cad_component": 96,
+      "pcb_smtpad": 366,
+      "pcb_plated_hole": 8,
+      "pcb_hole": 6,
+      "pcb_keepout": 2,
+      "pcb_solder_paste": 355,
+      "schematic_component": 106,
+      "schematic_trace": 349
+    },
+    "previous_closed_lid_sweeps": 37
+  },
+  "webs": {
+    "method": "Plotted inner1 copper polygons intersecting actual GND barrel centres. Erode copper by half the screening width and count GND barrel-centre pairs sharing a residual polygon. This diagnostic excludes drill modelling, impedance, current capacity and EMI.",
+    "ground_barrels": 50,
+    "by_width_mm": {
+      "0": {
+        "before": 1225,
+        "after": 1225,
+        "lost_count": 0,
+        "gained_count": 0,
+        "example_lost": []
+      },
+      "0.2": {
+        "before": 1225,
+        "after": 1225,
+        "lost_count": 0,
+        "gained_count": 0,
+        "example_lost": []
+      },
+      "0.3": {
+        "before": 1225,
+        "after": 1225,
+        "lost_count": 0,
+        "gained_count": 0,
+        "example_lost": []
+      },
+      "0.45": {
+        "before": 1176,
+        "after": 1176,
+        "lost_count": 0,
+        "gained_count": 0,
+        "example_lost": []
+      },
+      "0.6": {
+        "before": 820,
+        "after": 820,
+        "lost_count": 0,
+        "gained_count": 0,
+        "example_lost": []
+      },
+      "1.0": {
+        "before": 194,
+        "after": 194,
+        "lost_count": 0,
+        "gained_count": 0,
+        "example_lost": []
+      }
+    }
+  },
+  "manufacturing_qualified": false
+}

@@ -1,0 +1,174 @@
+{
+  "board_sha256": "5b38c29f8305cbb7a3062b90afda31fd26d0a76edc7b015938c4b3eadd5cb654",
+  "connected_nets": 54,
+  "open_nets": [
+    "A_MINUS",
+    "A_PLUS",
+    "B_DRV_PLUS",
+    "B_MINUS",
+    "DATA_VBUS",
+    "DIR",
+    "GND",
+    "PD_VBUS",
+    "PD_VHV",
+    "QSPI_SD0",
+    "STEP",
+    "USB_DM",
+    "USB_DP",
+    "V1V1",
+    "V3V3",
+    "VREF"
+  ],
+  "assembly_identical": {
+    "source_component": 106,
+    "source_port": 374,
+    "source_trace": 356,
+    "source_net": 70,
+    "pcb_component": 106,
+    "cad_component": 96,
+    "pcb_smtpad": 366,
+    "pcb_plated_hole": 8,
+    "pcb_hole": 6,
+    "pcb_keepout": 2,
+    "pcb_courtyard_outline": 106,
+    "pcb_silkscreen_path": 378,
+    "schematic_component": 106,
+    "schematic_trace": 349
+  },
+  "unchanged_paste_apertures": 354,
+  "ground": {
+    "method": "Plotted inner1 copper polygons intersecting actual GND barrel centres. Erode copper by half the screening width and count GND barrel-centre pairs sharing a residual polygon. This diagnostic excludes drill modelling, impedance, current capacity and EMI.",
+    "ground_barrels": 52,
+    "by_width_mm": {
+      "0": {
+        "before": 1326,
+        "after": 1326,
+        "lost_count": 0,
+        "gained_count": 0,
+        "example_lost": []
+      },
+      "0.2": {
+        "before": 1326,
+        "after": 1326,
+        "lost_count": 0,
+        "gained_count": 0,
+        "example_lost": []
+      },
+      "0.3": {
+        "before": 1326,
+        "after": 1326,
+        "lost_count": 0,
+        "gained_count": 0,
+        "example_lost": []
+      },
+      "0.45": {
+        "before": 1275,
+        "after": 1275,
+        "lost_count": 0,
+        "gained_count": 0,
+        "example_lost": []
+      },
+      "0.6": {
+        "before": 903,
+        "after": 903,
+        "lost_count": 0,
+        "gained_count": 0,
+        "example_lost": []
+      },
+      "1.0": {
+        "before": 214,
+        "after": 214,
+        "lost_count": 0,
+        "gained_count": 0,
+        "example_lost": []
+      }
+    }
+  },
+  "driver": {
+    "returns": [
+      {
+        "pin": "R_SA.pin2",
+        "plotted_xy_mm": 4.501704858832819,
+        "barrels": [
+          {
+            "x": -0.6907,
+            "y": -14.3774,
+            "drill_to_paste_mm": 0.2086974999999995
+          },
+          {
+            "x": -3.567,
+            "y": -12.4339,
+            "drill_to_paste_mm": 0.1290269999999989
+          }
+        ]
+      },
+      {
+        "pin": "R_SB.pin2",
+        "plotted_xy_mm": 4.986387027389914,
+        "barrels": [
+          {
+            "x": -3.367,
+            "y": -6.4027,
+            "drill_to_paste_mm": 0.21084473984162258
+          },
+          {
+            "x": -4.392,
+            "y": -10.4839,
+            "drill_to_paste_mm": 0.1099635000000001
+          }
+        ]
+      }
+    ],
+    "stencil_web_mm": 0.5200000000000004,
+    "plotted_paste_area_mm2": 5.017579599999997,
+    "plotted_paste_coverage": 0.4899999678104111,
+    "centroid_error_mm": 2.97199349111107e-07,
+    "minimum_land_edge_margin_mm": 0.12113129999999962,
+    "manufacturing_qualified": false
+  },
+  "input_rail": {
+    "method": "Shortest XY paths along centre lines and transverse distances between touching same-net conductors. Via and pad depths excluded.",
+    "boards": {
+      "final-a": {
+        "D_PD.cathode": {
+          "U_BUCK.VIN": 34.088593069292195,
+          "C_BUCK_IN.pin1": 31.693645653428437
+        },
+        "D_DATA.cathode": {
+          "U_BUCK.VIN": 40.38404354841245,
+          "C_BUCK_IN.pin1": 37.98909613254869
+        }
+      },
+      "clean-pair": {
+        "D_PD.cathode": {
+          "U_BUCK.VIN": 31.300530395197423,
+          "C_BUCK_IN.pin1": 28.905582979333666
+        },
+        "D_DATA.cathode": {
+          "U_BUCK.VIN": 14.681560976043942,
+          "C_BUCK_IN.pin1": 12.286613560180186
+        }
+      }
+    }
+  },
+  "native_shorts": 0,
+  "native_clearance": 0,
+  "vias": {
+    "design_pad_min_mm": 0.45,
+    "circular_plated_drill_mm": 0.3,
+    "via_count": 218,
+    "matched_drills": 218,
+    "complete_nominal_rings_by_layer": {
+      "top": 218,
+      "inner1": 218,
+      "inner2": 218,
+      "bottom": 218
+    },
+    "errors": []
+  },
+  "refilled_kicad": {
+    "violations": 116,
+    "unconnected_items": 34
+  },
+  "manufacturing_qualified": false
+}

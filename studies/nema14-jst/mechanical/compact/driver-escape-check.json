@@ -1,0 +1,286 @@
+{
+  "board_sha256": "e02099bfc86ccee6e065d10f8bf28f9eabf5bdcabc6d6411b5dbe6abbd35c972",
+  "previous_public_commit": "7839d4023fc34dbb50a8e6a624b4bf8af7177651",
+  "motor_driver_escapes": {
+    "A_DRV_PLUS": {
+      "layer": "top",
+      "width_mm": 0.45,
+      "coordinates_mm": [
+        [
+          3.4775119,
+          -10.47824099999999
+        ],
+        [
+          1.597512,
+          -10.612241
+        ]
+      ],
+      "length_mm": 1.884769,
+      "pad_contact_mm2": 0.014052,
+      "via_land_mm": 0.6,
+      "via_drill_mm": 0.3
+    },
+    "B_DRV_PLUS": {
+      "layer": "top",
+      "width_mm": 0.45,
+      "coordinates_mm": [
+        [
+          3.4775119,
+          -11.375000999999996
+        ],
+        [
+          1.837512,
+          -11.433001
+        ]
+      ],
+      "length_mm": 1.641025,
+      "pad_contact_mm2": 0.014398,
+      "via_land_mm": 0.6,
+      "via_drill_mm": 0.3
+    },
+    "SENSE1": {
+      "layer": "top",
+      "width_mm": 0.45,
+      "coordinates_mm": [
+        [
+          3.4775119,
+          -9.873860999999993
+        ],
+        [
+          1.957512,
+          -9.871861
+        ]
+      ],
+      "length_mm": 1.520001,
+      "pad_contact_mm2": 0.014398,
+      "via_land_mm": 0.6,
+      "via_drill_mm": 0.3
+    }
+  },
+  "restored_sense_and_ground": {
+    "R_SA": {
+      "layer": "bottom",
+      "center_mm": [
+        4.3,
+        -12.4
+      ],
+      "sense_copper_mm": [
+        [
+          3.5466360000000003,
+          -12.4
+        ],
+        [
+          1.957512,
+          -9.871861
+        ]
+      ],
+      "return_copper_mm": [
+        [
+          5.053364000000001,
+          -12.4
+        ],
+        [
+          5.2800000000000065,
+          -15.120000000000026
+        ]
+      ],
+      "return_via": "compact_routed_via_81",
+      "local_sense_width_mm": 0.45,
+      "local_ground_width_mm": 0.6,
+      "measured_connected_primitives": [
+        [
+          "pcb_smtpad_193",
+          "proposed_SENSE1",
+          "proposed_via_SENSE1",
+          "R_SA_sense",
+          "R_SA.pin1"
+        ],
+        [
+          "R_SA.pin2",
+          "compact_routed_trace_337",
+          "compact_routed_via_81"
+        ]
+      ]
+    },
+    "R_SB": {
+      "layer": "top",
+      "center_mm": [
+        1.8,
+        -12.3
+      ],
+      "sense_copper_mm": [
+        [
+          3.4775119,
+          -11.979380999999988
+        ],
+        [
+          2.5533639999999997,
+          -12.3
+        ]
+      ],
+      "return_copper_mm": [
+        [
+          1.046636,
+          -12.3
+        ],
+        [
+          0.1600000000000002,
+          -13.919999999999977
+        ]
+      ],
+      "return_via": "compact_routed_via_73",
+      "local_sense_width_mm": 0.45,
+      "local_ground_width_mm": 0.6,
+      "measured_connected_primitives": [
+        [
+          "pcb_smtpad_189",
+          "R_SB_sense",
+          "R_SB.pin1"
+        ],
+        [
+          "R_SB.pin2",
+          "R_SB_gnd",
+          "compact_routed_via_73"
+        ]
+      ]
+    }
+  },
+  "minimum_foreign_gap_mm": 0.154004,
+  "status_green": {
+    "layer": "inner2",
+    "width_mm": 0.16,
+    "length_mm": 9.491483,
+    "min_spacing_mm": 0.158182
+  },
+  "unchanged_supply_and_voltage_sense": [
+    "compact_routed_trace_341",
+    "compact_routed_trace_202"
+  ],
+  "controlled_trace_cuts": {
+    "sense1": {
+      "joins_after_cut": 28,
+      "split_groups": [
+        {
+          "net": "SENSE1",
+          "previously_joined": [
+            "R_SA.pin1",
+            "U_DRV.SENSE1"
+          ],
+          "measured_groups": [
+            [
+              "R_SA.pin1"
+            ],
+            [
+              "U_DRV.SENSE1"
+            ]
+          ],
+          "missing": []
+        }
+      ]
+    },
+    "sense2": {
+      "joins_after_cut": 28,
+      "split_groups": [
+        {
+          "net": "SENSE2",
+          "previously_joined": [
+            "R_SB.pin1",
+            "U_DRV.SENSE2"
+          ],
+          "measured_groups": [
+            [
+              "R_SB.pin1"
+            ],
+            [
+              "U_DRV.SENSE2"
+            ]
+          ],
+          "missing": []
+        }
+      ]
+    },
+    "status": {
+      "joins_after_cut": 28,
+      "split_groups": [
+        {
+          "net": "STATUS_G_C",
+          "previously_joined": [
+            "Q_STATUS_G.pin2",
+            "R_STATUS_G.pin2"
+          ],
+          "measured_groups": [
+            [
+              "Q_STATUS_G.pin2"
+            ],
+            [
+              "R_STATUS_G.pin2"
+            ]
+          ],
+          "missing": []
+        }
+      ]
+    }
+  },
+  "controlled_cam_faults": {
+    "input_sha256": "e02099bfc86ccee6e065d10f8bf28f9eabf5bdcabc6d6411b5dbe6abbd35c972",
+    "terminal_shorted_net_groups": [
+      [
+        "GND",
+        "PD_VBUS"
+      ]
+    ],
+    "isolated_pad_errors": [
+      {
+        "layer": "top",
+        "pins": [
+          "J_PD.SBU2"
+        ],
+        "connected_to": [
+          "PD_CC1"
+        ],
+        "reason": "no-connect land touches assigned copper"
+      },
+      {
+        "layer": "top",
+        "pins": [
+          "J_PD.DM1",
+          "J_PD.DP1"
+        ],
+        "bounds_mm": [
+          -5.1499355,
+          7.991525500000001,
+          -4.3500645,
+          9.291522500000001
+        ],
+        "reason": "copper island does not belong to one isolated footprint land"
+      },
+      {
+        "layer": "top",
+        "pins": [],
+        "bounds_mm": [
+          15.22,
+          15.02,
+          15.38,
+          15.18
+        ],
+        "reason": "copper island does not belong to one isolated footprint land"
+      }
+    ]
+  },
+  "previous_terminal_groups_checked": 64,
+  "previous_terminals_checked": 303,
+  "joins_open": 27,
+  "full_nets": 52,
+  "open_nets": 18,
+  "native_drc_checks_passed": 13,
+  "connector_sweeps_passed": 37,
+  "fitted_placements": 96,
+  "matching_kicad_lands": 374,
+  "placement_targets_passed": 38,
+  "placement_targets_total": 59,
+  "remaining": [
+    "Both new motor vias still need full-current paths to their shunts.",
+    "The prescribed top-to-inner1 star-return corridor still fails. R_SA is on the bottom, and R_SB exceeds the 5 mm placement target.",
+    "USB reference, thermal behavior, stackup, stencil process and actual motor rear attachment and cable fit remain unverified."
+  ]
+}

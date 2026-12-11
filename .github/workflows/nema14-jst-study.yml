@@ -25,6 +25,91 @@ jobs:
           python-version: '3.12'
       - run: python -m pip install -r requirements-geometry.txt -r requirements-cam.txt
       - run: npm run typecheck
+      - name: Replay the compact winding development checkpoint
+        run: |
+          trial=experiments/guarded-winding-routing
+          board="$RUNNER_TEMP/guarded-winding.json"
+          report="$RUNNER_TEMP/guarded-winding-native.json"
+          bun run compact:guarded-winding "$board"
+          python scripts/inspect-copper.py "$board" "$report" --development-clearance --preserve-joins "$trial/control-groups.json"
+          python experiments/compact-locality-routing/check-snapshot.py "$board" "$report" "$trial/review.json"
+      - name: Preserve the compact MCU bypass and debug connections
+        run: |
+          trial=experiments/mcu-probe-routing
+          board="$RUNNER_TEMP/mcu-probe-routing.json"
+          report="$RUNNER_TEMP/mcu-probe-native.json"
+          bun run compact:mcu-probe "$board"
+          python scripts/inspect-copper.py "$board" "$report" --development-clearance --preserve-joins "$trial/verified-terminal-groups.json"
+          python experiments/compact-locality-routing/check-snapshot.py "$board" "$report" "$trial/review.json"
+      - name: Verify the MCU 3.3 V output-feed candidate
+        run: |
+          trial=experiments/mcu-output-routing
+          board="$RUNNER_TEMP/mcu-output-routing.json"
+          report="$RUNNER_TEMP/mcu-output-native.json"
+          bun run compact:mcu-output "$board"
+          python scripts/inspect-copper.py "$board" "$report" --development-clearance --preserve-joins "$trial/verified-terminal-groups.json"
+          python experiments/compact-locality-routing/check-snapshot.py "$board" "$report" "$trial/review.json"
+      - name: Verify the regulator capacitors and phase-A filter routing
+        run: |
+          trial=experiments/regulator-filter-routing
+          board="$RUNNER_TEMP/regulator-filter.json"
+          report="$RUNNER_TEMP/regulator-filter-native.json"
+          bun run compact:regulator-filter "$board"
+          python scripts/inspect-copper.py "$board" "$report" --development-clearance --preserve-joins "$trial/verified-terminal-groups.json"
+          python experiments/compact-locality-routing/check-snapshot.py "$board" "$report" "$trial/review.json"
+      - name: Verify the phase-A current return on the compact board
+        run: |
+          trial=experiments/shunt-return-routing
+          board="$RUNNER_TEMP/shunt-return.json"
+          report="$RUNNER_TEMP/shunt-return-native.json"
+          bun run compact:shunt-return "$board"
+          python scripts/inspect-copper.py "$board" "$report" --development-clearance --preserve-joins "$trial/verified-terminal-groups.json"
+          python experiments/compact-locality-routing/check-snapshot.py "$board" "$report" "$trial/review.json"
+      - name: Verify both shunt returns and the driver stencil on fresh Gerbers
+        run: |
+          trial=experiments/paired-shunt-returns
+          board="$RUNNER_TEMP/paired-returns.json"
+          report="$RUNNER_TEMP/paired-returns-native.json"
+          bun run compact:paired-returns "$board"
+          python scripts/inspect-copper.py "$board" "$report" --development-clearance --preserve-joins "$trial/verified-terminal-groups.json"
+          python experiments/compact-locality-routing/check-snapshot.py "$board" "$report" "$trial/review.json"
+          python "$trial/check-plots.py" "$board" "$RUNNER_TEMP/paired-returns-plots" --plot
+      - name: Verify single-sided phase-A winding and independent shunt pickups
+        run: |
+          trial=experiments/phase-a-winding
+          control=experiments/paired-shunt-returns
+          board="$RUNNER_TEMP/phase-a-winding.json"
+          native="$RUNNER_TEMP/phase-a-native.json"
+          plots="$RUNNER_TEMP/phase-a-plots"
+          bun experiments/guarded-winding-routing/build.ts --phase-a-winding "$board"
+          python mechanical/compact/check-single-sided.py "$board"
+          python scripts/measure-locality.py "$board" "$RUNNER_TEMP/phase-a-locality.json"
+          python scripts/inspect-copper.py "$board" "$native" --development-clearance --preserve-joins "$control/verified-terminal-groups.json"
+          python experiments/compact-locality-routing/check-snapshot.py "$board" "$native" "$trial/review.json"
+          python "$control/check-plots.py" "$board" "$plots" --plot
+          python "$trial/check-winding.py" "$board" "$plots"
+          python "$trial/check-ground.py" "$RUNNER_TEMP/paired-returns-plots" "$plots"
+      - name: Verify phase-B winding, both sense channels and ground return
+        run: |
+          trial=experiments/paired-driver-inputs
+          board="$RUNNER_TEMP/paired-driver-inputs.json"
+          native="$RUNNER_TEMP/paired-driver-native.json"
+          plots="$RUNNER_TEMP/paired-driver-plots"
+          bun experiments/guarded-winding-routing/build.ts --paired-driver-inputs "$board"
+          python mechanical/compact/check-single-sided.py "$board"
+          python scripts/inspect-copper.py "$board" "$native" --development-clearance --preserve-joins "$trial/control-groups.json"
+          python experiments/compact-locality-routing/check-snapshot.py "$board" "$native" "$trial/review.json"
+          python experiments/paired-shunt-returns/check-plots.py "$board" "$plots" --plot
+          python "$trial/check-driver.py" "$RUNNER_TEMP/phase-a-plots" "$plots" "$board"
+      - name: Check the single-sided placement and motor-sense routing option
+        run: |
+          trial=experiments/compact-locality-routing
+          board="$RUNNER_TEMP/locality-routing.json"
+          bun "$trial/build.ts" "$board"
+          python mechanical/compact/check-single-sided.py "$board" --positions "$trial/top-placements.csv"
+          python scripts/measure-locality.py "$board" "$RUNNER_TEMP/locality-distances.json"
+          python scripts/inspect-copper.py "$board" "$RUNNER_TEMP/locality-copper.json" --development-clearance
+          python "$trial/check-snapshot.py" "$board" "$RUNNER_TEMP/locality-copper.json" "$trial/review.json"
       - run: npm run test:gate
       - run: npm run test:plug
       - run: npm run test:copper
@@ -49,13 +134,202 @@ jobs:
       - run: python3 experiments/testpoints-bottom/test.py
       - run: python3 experiments/testpoints-bottom/test-cam.py
       - run: python3 experiments/bottom-brand/test.py
-      - run: npm run source:check
       - run: npm run check:electrical
       - run: npm run check:placement
       # This intentionally remains a blocking gate while the draft layout
       # fails the documented locality targets.
       - name: Electrical locality gate (currently blocks routing)
         run: npm run check:locality
+
+  compact-development:
+    name: Compact source and closed-case connector access
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: studies/nema14-jst
+    steps:
+      - uses: actions/checkout@v4
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: '1.4.2'
+      - run: bun install --frozen-lockfile
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install solid geometry tools
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends openscad
+          python -m pip install -r mechanical/compact/requirements-flat.txt -r requirements-cam.txt
+      - name: Build and audit single-sided assembly from the current board entry point
+        run: |
+          bun mechanical/compact/build-single-sided.ts "$RUNNER_TEMP/single-sided.circuit.json"
+          python mechanical/compact/check-single-sided.py "$RUNNER_TEMP/single-sided.circuit.json" --positions mechanical/compact/single-sided-positions-review.csv
+      - name: Plot and read back the single-sided candidate
+        run: |
+          python mechanical/compact/test-single-sided-stencil.py
+          python mechanical/compact/check-cam-export.py "$RUNNER_TEMP/single-sided-plots" --board "$RUNNER_TEMP/single-sided.circuit.json" --report-only --require-clean-silkscreen --preserve-joins mechanical/compact/single-sided-routed-groups.json --measure-single-sided-power
+          cp "$RUNNER_TEMP/single-sided-plots/cam-readback.json" "$RUNNER_TEMP/single-sided-cam.json"
+      - name: Save the single-sided board and measured plots
+        uses: actions/upload-artifact@v4
+        with:
+          name: single-sided-development-board
+          path: |
+            ${{ runner.temp }}/single-sided.circuit.json
+            ${{ runner.temp }}/single-sided-cam.json
+      - name: Rebuild the previous routed checkpoint to check for regressions
+        run: npm run source:check
+      - name: Check WAGO part parity, compact schematic and physical copper
+        run: |
+          python mechanical/compact/check-wago.py
+          python mechanical/compact/check-drawing.py
+          python scripts/inspect-copper.py mechanical/compact/board.circuit.json "$RUNNER_TEMP/compact-copper.json" --development-clearance --preserve-joins mechanical/compact/connected-terminal-groups.json
+      - name: Fit verified supplier models to the generated board
+        working-directory: studies/nema14-jst/mechanical/compact
+        run: python mesh.py --supplier-dirs ../../../../imports/supplier ../../imports/supplier
+      - name: Rebuild fastened assembly and test cover, ports and tool travel
+        run: |
+          python mechanical/compact/review.py --solids-only
+          python mechanical/compact/flat-check.py
+          python mechanical/compact/reach-check.py
+      - name: Check the routed phase-A assembly against the USB backing
+        run: |
+          trial=experiments/phase-a-winding
+          board="$RUNNER_TEMP/phase-a-mechanical-board.json"
+          assembly="$RUNNER_TEMP/phase-a-assembly.circuit.json"
+          bun experiments/guarded-winding-routing/build.ts --phase-a-winding "$board"
+          python "$trial/build-assembly.py" "$board" "$assembly"
+          python "$trial/check-lid.py" "$assembly"
+      - name: Check compact electrical intent, development copper, coupon and native 3D
+        run: npm run compact:verify
+
+      - name: Check via and USB plot geometry controls
+        run: |
+          python mechanical/compact/test-via-plots.py
+          python mechanical/compact/test-usb-plot-reference.py
+      - name: Measure freshly plotted compact Gerber and drill files
+        run: python mechanical/compact/check-cam-export.py "$RUNNER_TEMP/compact-cam" --report-only --require-clean-silkscreen --preserve-joins mechanical/compact/connected-terminal-groups.json
+      - name: Stage freshly built compact copper and short-check report
+        run: |
+          mkdir -p "$RUNNER_TEMP/compact-input"
+          cp mechanical/compact/board.circuit.json "$RUNNER_TEMP/compact-copper.json" "$RUNNER_TEMP/compact-cam/cam-readback.json" "$RUNNER_TEMP/compact-input/"
+      - name: Share freshly built compact copper with the electrical release checks
+        uses: actions/upload-artifact@v4
+        with:
+          name: compact-electrical-input
+          retention-days: 3
+          path: ${{ runner.temp }}/compact-input
+
+  compact-electrical-release:
+    name: Compact electrical release checks
+    needs: compact-development
+    runs-on: ubuntu-24.04
+    defaults:
+      run:
+        working-directory: studies/nema14-jst
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install -r requirements-geometry.txt
+      - uses: actions/download-artifact@v4
+        with:
+          name: compact-electrical-input
+          path: ${{ runner.temp }}/compact-input
+      - name: Match the fresh board to the short-check report
+        id: verify
+        run: |
+          python - <<'PY'
+          import hashlib, json, os
+          from pathlib import Path
+          root = Path(os.environ["RUNNER_TEMP"]) / "compact-input"
+          board = root / "board.circuit.json"
+          report = root / "compact-copper.json"
+          audit = json.loads(report.read_text())
+          if hashlib.sha256(board.read_bytes()).hexdigest() != audit["input_sha256"]:
+              raise ValueError("Copper report belongs to a different board")
+          with open(os.environ["GITHUB_ENV"], "a") as env:
+              print(f"COMPACT_BOARD={board}", file=env)
+              print(f"COMPACT_COPPER={report}", file=env)
+          PY
+      - uses: actions/download-artifact@v4
+        with:
+          name: single-sided-development-board
+          path: ${{ runner.temp }}/single-sided
+      - name: Require verified single-sided manufacturing plots
+        if: ${{ !cancelled() }}
+        run: |
+          python - <<'PYTHON'
+          import hashlib, json, os
+          from pathlib import Path
+          folder = Path(os.environ["RUNNER_TEMP"]) / "single-sided"
+          board = folder / "single-sided.circuit.json"
+          report = json.loads((folder / "single-sided-cam.json").read_text())
+          assert report["input_sha256"] == hashlib.sha256(board.read_bytes()).hexdigest()
+          assert report["surfaces"]["bottom"]["declared_paste_apertures"] == 0
+          print("Open nets in plotted copper:", len(report["open_nets_by_terminal_island_count"]))
+          print("Shorted plotted terminal groups:", report["terminal_shorted_net_groups"])
+          if not report["cam_checks_pass"]:
+              raise SystemExit(1)
+          PYTHON
+      - name: Require electrical placement targets on the single-sided candidate
+        if: ${{ !cancelled() }}
+        run: python scripts/measure-locality.py "$RUNNER_TEMP/single-sided/single-sided.circuit.json" "$RUNNER_TEMP/single-sided-locality.json"
+      - name: Require critical electrical paths on the single-sided candidate
+        if: ${{ !cancelled() }}
+        run: python scripts/check-critical-paths.py "$RUNNER_TEMP/single-sided/single-sided.circuit.json" "$RUNNER_TEMP/single-sided-critical.json" --routed
+      - name: Require full continuity and clearance on the single-sided production candidate
+        if: ${{ !cancelled() }}
+        run: python scripts/inspect-copper.py "$RUNNER_TEMP/single-sided/single-sided.circuit.json" "$RUNNER_TEMP/single-sided-copper.json" --preserve-joins mechanical/compact/single-sided-routed-groups.json
+      - name: Require every assigned terminal, full copper continuity and zero shorts
+        run: |
+          python - <<'PY'
+          import json, os
+          from pathlib import Path
+          r = json.loads(Path(os.environ["COMPACT_COPPER"]).read_text())
+          for key in ("shorts", "clearance_violations", "missing_terminals", "disconnected_nets"):
+              print(f"{key}: {len(r[key])}")
+          for net in r["disconnected_nets"]:
+              print(f"{net['net']} has {len(net['islands'])} copper islands")
+          if not (r["endpoint_coverage_pass"] and r["full_board_connectivity_pass"] and r["geometric_clearance_pass"]):
+              raise SystemExit(1)
+          PY
+      - name: Require compact Gerber continuity, drill match and stencil coverage
+        if: ${{ !cancelled() && steps.verify.outcome == 'success' }}
+        run: |
+          python - <<'PYTHON'
+          import hashlib, json, os
+          from pathlib import Path
+          board = Path(os.environ["COMPACT_BOARD"])
+          report = json.loads((board.parent / "cam-readback.json").read_text())
+          if hashlib.sha256(board.read_bytes()).hexdigest() != report["input_sha256"]:
+              raise ValueError("CAM report belongs to a different board")
+          print("Open nets:", len(report["open_nets_by_terminal_island_count"]))
+          print("Shorted terminal groups:", report["terminal_shorted_net_groups"])
+          for side, result in report["surfaces"].items():
+              print(side, "fitted lands without paste:", result["fitted_lands_without_paste"])
+          usb = report["usb_ground_reference"]
+          print("USB segments fully covered by adjacent ground:", usb["fully_covered_segments"], "/", usb["segments"])
+          print("USB centerline without adjacent ground (mm):", usb["unsupported_centerline_mm"])
+          raise SystemExit(0 if report["cam_checks_pass"] and usb["full_width_coverage_pass"] else 1)
+          PYTHON
+      - name: Check compact electrical placement distances
+        if: ${{ !cancelled() && steps.verify.outcome == 'success' }}
+        run: python scripts/measure-locality.py "$COMPACT_BOARD" "$RUNNER_TEMP/compact-locality.json"
+      - name: Check wide sense returns, Kelvin pickup and USB ground reference
+        if: ${{ !cancelled() && steps.verify.outcome == 'success' }}
+        run: python scripts/check-critical-paths.py "$COMPACT_BOARD" "$RUNNER_TEMP/compact-critical.json" --routed
+      - name: Save measured compact electrical release results
+        if: ${{ !cancelled() && steps.verify.outcome == 'success' }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: compact-electrical-release-reports
+          retention-days: 7
+          path: |
+            ${{ runner.temp }}/compact-locality.json
+            ${{ runner.temp }}/compact-critical.json
 
   probe-comparison:
     name: Fixed-placement probe comparison (not board acceptance)
@@ -77,3 +351,118 @@ jobs:
       - run: python3 experiments/probes-complete/test.py
       - run: python3 experiments/probes-round-reserve/test.py
       - run: bun experiments/boot-checker/repro.ts
+  current-compact-routing:
+    name: Compact routing and release / ${{ matrix.variant }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      matrix:
+        variant: [control, conditional-fill, flash-bottom, driver-local-bypass, usb-flow, mcu-io-supply, usb-supply-bank, usb-esd-feed, dir-breakout, usb-flash-breakout, dir-probe-pair, vref-pd-copper, ground-rail-return, ground-shunt-pair, perimeter-ground, usb-shell-slots, signal-via-escapes]
+    defaults:
+      run:
+        working-directory: studies/nema14-jst
+    steps:
+      - uses: actions/checkout@v4
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: '1.4.2'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: bun install --frozen-lockfile
+      - run: python -m pip install -r requirements-geometry.txt -r requirements-cam.txt
+      - name: Rebuild and check the routing checkpoint
+        env:
+          VARIANT: ${{ matrix.variant }}
+        run: |
+          trial=experiments/compact-routing-checkpoint
+          board="$RUNNER_TEMP/routing.circuit.json"
+          native="$RUNNER_TEMP/routing-native.json"
+          expected_groups="$trial/control-groups.json"
+          case "$VARIANT" in
+            control)
+              bun run compact:routing-review "$board"
+              ;;
+            conditional-fill)
+              expected_groups="$trial/conditional-groups.json"
+              bun run compact:routing-review "$board" --conditional-fill
+              ;;
+            flash-bottom|driver-local-bypass|usb-flow|mcu-io-supply|usb-supply-bank|usb-esd-feed|dir-breakout|usb-flash-breakout|dir-probe-pair|vref-pd-copper|ground-rail-return|ground-shunt-pair|perimeter-ground|usb-shell-slots|signal-via-escapes)
+              expected_groups="$trial/conditional-groups.json"
+              python "$trial/trials/replay.py" "$VARIANT" "$board"
+              ;;
+            *)
+              exit 2
+              ;;
+          esac
+          python mechanical/compact/check-single-sided.py "$board"
+          python scripts/inspect-copper.py "$board" "$native" --development-clearance --preserve-joins "$expected_groups"
+          probe_options=()
+          if [ "$VARIANT" = dir-probe-pair ] || [ "$VARIANT" = vref-pd-copper ] || [ "$VARIANT" = ground-rail-return ] || [ "$VARIANT" = ground-shunt-pair ] || [ "$VARIANT" = perimeter-ground ] || [ "$VARIANT" = usb-shell-slots ] || [ "$VARIANT" = signal-via-escapes ]; then
+            probe_options+=(--probe-labels "$trial/trials/dir-probe-labels.json" --require-clean-silkscreen)
+          fi
+          python mechanical/compact/check-cam-export.py "$RUNNER_TEMP/routing-cam" "${probe_options[@]}" --board "$board" --measure-single-sided-power --report-only --preserve-joins "$expected_groups"
+          python "$trial/check.py" "$board" "$native" "$RUNNER_TEMP/routing-cam/cam-readback.json" "$trial/$VARIANT.json"
+          if [ "$VARIANT" = usb-flow ] || [ "$VARIANT" = mcu-io-supply ] || [ "$VARIANT" = usb-supply-bank ] || [ "$VARIANT" = usb-esd-feed ] || [ "$VARIANT" = dir-breakout ]; then
+            python "$trial/trials/check-usb-flow.py" "$board" "$RUNNER_TEMP/routing-cam"
+          fi
+          if [ "$VARIANT" = mcu-io-supply ] || [ "$VARIANT" = usb-supply-bank ] || [ "$VARIANT" = usb-esd-feed ] || [ "$VARIANT" = dir-breakout ]; then
+            python "$trial/trials/check-power-ground.py" "$board" "$RUNNER_TEMP/routing-cam" "$trial/mcu-io-supply.json"
+          fi
+          if [ "$VARIANT" = usb-flash-breakout ] || [ "$VARIANT" = dir-probe-pair ] || [ "$VARIANT" = vref-pd-copper ] || [ "$VARIANT" = ground-rail-return ] || [ "$VARIANT" = ground-shunt-pair ] || [ "$VARIANT" = perimeter-ground ] || [ "$VARIANT" = usb-shell-slots ] || [ "$VARIANT" = signal-via-escapes ]; then
+            for polarity in DP DM; do
+              python "$trial/trials/check-usb-flow.py" "$board" "$RUNNER_TEMP/routing-cam" --polarity "$polarity"
+            done
+          fi
+          if [ "$VARIANT" = dir-breakout ] || [ "$VARIANT" = usb-flash-breakout ] || [ "$VARIANT" = dir-probe-pair ] || [ "$VARIANT" = vref-pd-copper ] || [ "$VARIANT" = ground-rail-return ] || [ "$VARIANT" = ground-shunt-pair ] || [ "$VARIANT" = perimeter-ground ] || [ "$VARIANT" = usb-shell-slots ] || [ "$VARIANT" = signal-via-escapes ]; then
+            python "$trial/trials/check-native-bodies.py" "$board"
+          fi
+          if [ "$VARIANT" = usb-esd-feed ] || [ "$VARIANT" = dir-breakout ]; then
+            python "$trial/trials/measure-usb-corridor.py" "$board" "$RUNNER_TEMP/routing-cam" "$trial/trials/usb-esd-corridor.json" --require-coverage
+          fi
+          if [ "$VARIANT" = ground-shunt-pair ] || [ "$VARIANT" = perimeter-ground ] || [ "$VARIANT" = usb-shell-slots ] || [ "$VARIANT" = signal-via-escapes ]; then
+            reservation_options=()
+            if [ "$VARIANT" = perimeter-ground ] || [ "$VARIANT" = usb-shell-slots ] || [ "$VARIANT" = signal-via-escapes ]; then
+              reservation_options+=(--write-reservations "$RUNNER_TEMP/shunt-reservations.json")
+            fi
+            python experiments/paired-shunt-returns/check-plots.py "$board" "$RUNNER_TEMP/routing-cam" --checkpoint "$trial/$VARIANT.json" "${reservation_options[@]}"
+          fi
+      - name: Check both USB-C shell drills against the HRO drawing
+        if: matrix.variant == 'usb-shell-slots' || matrix.variant == 'signal-via-escapes'
+        run: |
+          python experiments/compact-routing-checkpoint/trials/check-usb-shell-slots.py "$RUNNER_TEMP/routing.circuit.json" "$RUNNER_TEMP/routing-cam/drill-L1-L4.drl"
+      - name: Check placement and critical paths on the fully connected candidate
+        if: matrix.variant == 'perimeter-ground' || matrix.variant == 'usb-shell-slots' || matrix.variant == 'signal-via-escapes'
+        run: |
+          board="$RUNNER_TEMP/routing.circuit.json"
+          python scripts/measure-locality.py "$board" "$RUNNER_TEMP/routed-locality.json"
+          python scripts/check-critical-paths.py "$board" "$RUNNER_TEMP/routed-critical.json" "$RUNNER_TEMP/shunt-reservations.json" --routed
+      - name: Read back the signal via drills against mask and paste
+        if: matrix.variant == 'signal-via-escapes'
+        run: |
+          trial=experiments/compact-routing-checkpoint
+          python "$trial/trials/check-via-surfaces.py" "$RUNNER_TEMP/routing.circuit.json" "$RUNNER_TEMP/routing-cam" "$trial/signal-via-escapes.json"
+      - name: Save fresh geometry and manufacturing diagnostics
+        uses: actions/upload-artifact@v4
+        with:
+          name: compact-routing-${{ matrix.variant }}
+          retention-days: 7
+          path: |
+            ${{ runner.temp }}/routing-native.json
+            ${{ runner.temp }}/routing-cam/cam-readback.json
+            ${{ runner.temp }}/shunt-reservations.json
+            ${{ runner.temp }}/routed-locality.json
+            ${{ runner.temp }}/routed-critical.json
+      - name: Preserve reviewed ground widths on the USB and flash breakout
+        if: matrix.variant == 'usb-flash-breakout' || matrix.variant == 'dir-probe-pair' || matrix.variant == 'vref-pd-copper' || matrix.variant == 'ground-rail-return' || matrix.variant == 'ground-shunt-pair' || matrix.variant == 'perimeter-ground' || matrix.variant == 'usb-shell-slots' || matrix.variant == 'signal-via-escapes'
+        run: |
+          trial=experiments/compact-routing-checkpoint
+          python "$trial/trials/check-power-ground.py" "$RUNNER_TEMP/routing.circuit.json" "$RUNNER_TEMP/routing-cam" "$trial/mcu-io-supply.json"
+      - name: Require electrical release closure
+        if: ${{ !cancelled() }}
+        env:
+          VARIANT: ${{ matrix.variant }}
+        run: |
+          trial=experiments/compact-routing-checkpoint
+          python "$trial/check.py" "$RUNNER_TEMP/routing.circuit.json" "$RUNNER_TEMP/routing-native.json" "$RUNNER_TEMP/routing-cam/cam-readback.json" "$trial/$VARIANT.json" --require-complete
