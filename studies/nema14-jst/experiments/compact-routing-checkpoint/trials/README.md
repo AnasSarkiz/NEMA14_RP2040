@@ -250,7 +250,7 @@ python experiments/compact-routing-checkpoint/trials/check-usb-shell-slots.py /t
 
 ### NEMA14 JST signal vias clear of solder paste
 
-The opt-in `signal-via-escapes` trial builds from `usb-shell-slots` at native SHA-256 `a3a2d698644d2cd493e06d3d5be1a5776d725100d5787339a94dd50d8be5ddd8`. The copper now connects the status LED supply and flash pull-up pads to their through vias outside the solder openings. Fresh Gerber and drill readback gives these nominal distances from the finished drill drawing to the nearest opening on top.
+The opt-in `signal-via-escapes` trial builds from `usb-shell-slots` with the original unlabelled board at native SHA-256 `a3a2d698644d2cd493e06d3d5be1a5776d725100d5787339a94dd50d8be5ddd8`. The copper now connects the status LED supply and flash pull-up pads to their through vias outside the solder openings. Fresh Gerber and drill readback gives these nominal distances from the finished drill drawing to the nearest opening on top.
 
 | Via | Net | New center (mm) | Move (mm) | Mask gap (mm) | Paste gap (mm) |
 | --- | --- | --- | ---: | ---: | ---: |
@@ -270,3 +270,16 @@ python experiments/compact-routing-checkpoint/trials/replay.py signal-via-escape
 python mechanical/compact/check-cam-export.py /tmp/signal-via-plots --report-only --board /tmp/signal-vias.circuit.json --probe-labels experiments/compact-routing-checkpoint/trials/dir-probe-labels.json
 python experiments/compact-routing-checkpoint/trials/check-via-surfaces.py /tmp/signal-vias.circuit.json /tmp/signal-via-plots experiments/compact-routing-checkpoint/signal-via-escapes.json
 ```
+
+
+### USB legends on the routed board
+
+The signal-via-escapes replay adds bottom-side knockout text centered under the two USB mouths.
+Viewed from underneath with the ports at the top, DATA is on the left (J_DATA) and POWER is on the right (J_PD).
+The labelled Circuit JSON SHA-256 is `fb17c5ed6a15a673c9fb257bd1d6b2aec2297093e46b4a3292a01237a38c50b9`.
+Only two bottom silkscreen records differ from the published 0.1.3 board.
+The plotted boxes are 3.268 × 1.200 mm and 3.960 × 1.200 mm respectively.
+Both clear the board edge by 0.900 mm. Their nearest bottom mask openings are 2.091 and 1.745 mm away.
+The bottom stencil is empty. After normalizing export timestamps, B_SilkScreen is the only changed Gerber or drill file.
+
+![Bottom Gerbers viewed from underneath, before and after the USB port markings](usb-port-legends.png)

@@ -13,10 +13,10 @@ import { driverStencil } from "../paired-shunt-returns/driver-stencil"
 import filterPlacement from "../regulator-filter-routing/positions.json"
 import overrides from "./placement-overrides.json"
 
-const [output, option, slotOption] = process.argv.slice(2)
+const [output, option, slotOption, legendOption] = process.argv.slice(2)
 if (!output || (option && option !== "--conditional-fill") ||
-    (slotOption && slotOption !== "--drawing-usb-shell-slots") || process.argv.length > 5) {
-  throw Error("Usage: bun build.ts OUTPUT [--conditional-fill [--drawing-usb-shell-slots]]")
+    (slotOption && slotOption !== "--drawing-usb-shell-slots") || (legendOption && legendOption !== "--usb-port-legends") || process.argv.length > 6) {
+  throw Error("Usage: bun build.ts OUTPUT [--conditional-fill [--drawing-usb-shell-slots [--usb-port-legends]]]")
 }
 const locations = { ...placement }
 type Pose = Partial<(typeof placement)[keyof typeof placement]>
@@ -35,7 +35,7 @@ const probeFile = new URL("./bottom-probe-labels.json", import.meta.url)
 const probeOverrides = existsSync(probeFile)
   ? { bottomProbeMarks: JSON.parse(readFileSync(probeFile, "utf8")) }
   : {}
-circuit.add(Board({ singleSidedPlacement: locations, drawingUsbShellSlots: slotOption === "--drawing-usb-shell-slots", ...probeOverrides }))
+circuit.add(Board({ singleSidedPlacement: locations, usbPortLegends: legendOption === "--usb-port-legends", drawingUsbShellSlots: slotOption === "--drawing-usb-shell-slots", ...probeOverrides }))
 await circuit.renderUntilSettled()
 
 // Keep these supplier outlines on the assembly drawing to preserve silkscreen clearance.

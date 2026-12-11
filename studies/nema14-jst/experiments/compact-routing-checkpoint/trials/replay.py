@@ -122,6 +122,8 @@ def replay(name, output):
         options = ["--conditional-fill"]
         if any(changes.get("drawing_usb_shell_slots") for changes in chain):
             options.append("--drawing-usb-shell-slots")
+        if trial.get("usb_port_legends"):
+            options.append("--usb-port-legends")
         subprocess.run(["bun", str(directory / "build.ts"), str(board), *options], check=True)
         result = board.read_bytes()
     digest = hashlib.sha256(result).hexdigest()
