@@ -1,5 +1,5 @@
 import React from "react"
-import { MMBT3904 } from "./MMBT3904"
+import { SmallSignalTransistor } from "./sot523"
 
 // TI RSE0010, native Y up. Trial bounding lands enclose KiCad's rounded pads.
 // Channel 1 connects only when raw DATA VBUS supplies base drive.
@@ -25,7 +25,7 @@ export function DataIsolation() {
         <smtpad portHints={["pin10"]} pcbX={0} pcbY={0.9} width={0.3} height={0.6} shape="rect" />
         <courtyardoutline outline={[{x:-1.2,y:-1.45},{x:1.2,y:-1.45},{x:1.2,y:1.45},{x:-1.2,y:1.45},{x:-1.2,y:-1.45}]} />
       </footprint>} />
-    <MMBT3904 name="Q_DATA_OE" pcbX={5} pcbY={7.5}
+    <SmallSignalTransistor name="Q_DATA_OE" pcbX={5} pcbY={7.5}
       connections={{pin1:"net.DATA_OE_BASE",pin2:"net.GND",pin3:"net.DATA_OE_N"}} />
     <resistor name="R_DATA_OE" resistance="10k" footprint="0402" pcbX={4} pcbY={6}
       connections={{pin1:"net.V3V3",pin2:"net.DATA_OE_N"}} />

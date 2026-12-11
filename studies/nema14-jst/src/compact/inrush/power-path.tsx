@@ -1,9 +1,8 @@
 import React from "react"
 import { DataIsolation } from "./data-isolation"
 import { TPS259470ARPWR } from "./TPS259470ARPWR"
-import { MMBT3906LT1G } from "./MMBT3906LT1G"
 import { SMF16A } from "./SMF16A"
-import { MMBT3904 } from "./MMBT3904"
+import { SmallSignalTransistor } from "./sot523"
 
 const n = (net: string) => "net." + net
 const stages = [
@@ -43,10 +42,10 @@ export function InputPowerPath() {
         nominalTraceWidth={name==="MOTOR_VM" ? 0.45 : name==="DATA_LIMITED" ? 0.25 : 0.16} /></React.Fragment>)}
     <DataIsolation />
     <SMF16A {...pose("D_VM_CLAMP")} connections={{K:n("MOTOR_VM"), A:n("GND")}} />
-    <MMBT3906LT1G {...pose("Q_PD_ACCEPT")} connections={{pin1:n("PG_BASE"),pin2:n("PD_VBUS"),pin3:n("PD_ACCEPTED")}} />
+    <SmallSignalTransistor pnp {...pose("Q_PD_ACCEPT")} connections={{pin1:n("PG_BASE"),pin2:n("PD_VBUS"),pin3:n("PD_ACCEPTED")}} />
     {resistor("R_PG_BASE","150k","CH224_PG_N","PG_BASE")}
     {resistor("R_PG_OFF","47k","PG_BASE","PD_VBUS")}
-    <MMBT3904 {...pose("Q_PD_STATUS")} connections={{pin1:n("STATUS_BASE"),pin2:n("GND"),pin3:n("PD_GOOD")}} />
+    <SmallSignalTransistor {...pose("Q_PD_STATUS")} connections={{pin1:n("STATUS_BASE"),pin2:n("GND"),pin3:n("PD_GOOD")}} />
     {resistor("R_STATUS_BASE","100k","PD_ACCEPTED","STATUS_BASE")}
     {resistor("R_STATUS_OFF","100k","STATUS_BASE","GND")}
     {capacitor("C_LIMIT_IN_LOGIC","100nF","DATA_VBUS")}
