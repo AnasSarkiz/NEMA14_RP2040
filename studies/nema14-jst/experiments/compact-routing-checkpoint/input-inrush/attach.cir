@@ -1,0 +1,37 @@
+NEMA14 JST controlled attach feasibility, behavioral pre-layout circuit
+* Milliseconds and capacitance corners are illustrative; switches are idealized.
+* 0-8 ms DATA only, 8-16 both at 5 V with PG deliberately low,
+* 16-22 PD elevated but PG released, 22-38 valid contract, then PD loss.
+Vdata data 0 PWL(0 0 1m 0 1.02m 5 55m 5)
+Vpd raw 0 PWL(0 0 8m 0 8.02m 5 16m 5 16.25m 15 38m 15 38.05m 0 55m 0)
+Vpg pg 0 PWL(0 3.3 8m 3.3 8.01m 0 15.9m 0 15.91m 3.3 22m 3.3 22.01m 0 38.05m 0 38.06m 3.3 55m 3.3)
+* Fitted C_PD goes through R_PD=0; logic and charge reservoir are downstream.
+Cpd raw 0 1.2u
+Cesd data 0 .12u
+Ddata data ored schottky
+Dpd raw ored schottky
+.model schottky D(IS=1u N=1.13 RS=.06)
+Rraw ored 0 1Meg
+Cpar ored 0 100p
+.options method=gear reltol=.001 trtol=3
+* Logic path is active as soon as either port can feed it. Reverse current blocked.
+* I=C*dV/dt while charging; model compliance by a finite forward conductance.
+Blogic ored logic I=min(max((v(ored)-v(logic))*2,0),.022)
+Clogic logic 0 12u
+Rlogic logic 0 2k
+* Hardware semantics required from the final implementation:
+* reverse blocked, default off; PG low alone is insufficient at 5 V.
+* Raw voltage covers 15 V test point; PG high represents no accepted contract/fault.
+Bmotor raw motor I=ternary_fcn((v(raw)>12)&&(v(pg)<.4),min(max((v(raw)-v(motor))*2,0),.095),0)
+Cmot motor 0 56.52u
+Rmot motor 0 1k
+.tran 2u 55m
+.meas tran dataonly_motor MAX v(motor) FROM=1m TO=8m
+.meas tran fallback_motor MAX v(motor) FROM=8.03m TO=15.89m
+.meas tran no_pg_motor MAX v(motor) FROM=16.26m TO=21.99m
+.meas tran data_logic FIND v(logic) AT=7.9m
+.meas tran negotiated_motor FIND v(motor) AT=37.9m
+.meas tran after_detach_logic FIND v(logic) AT=54.9m
+.meas tran data_port_reverse MAX i(Vdata) FROM=17m TO=37.9m
+.meas tran detach_pd_reverse MAX i(Vpd) FROM=38.06m TO=54.9m
+.end
