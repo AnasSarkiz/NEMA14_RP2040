@@ -57,7 +57,14 @@ def main():
     args.add_argument('--individual-board', type=Path, help='Fresh native individual-placement trial JSON.')
     args.add_argument('--save-branches', type=Path, help='Write review-only branch centerlines and barrel candidates.')
     args.add_argument('--trial-cam', type=Path, help='Fresh native trial mask/paste Gerbers, same origin as control.')
+    args.add_argument('--opposed',type=float,metavar='WIDTH_MM',
+                      help='Search two independent, opposite radial EP exits on each principal axis.')
+    args.add_argument('--current-openings',action='store_true',
+                      help='Use fresh plotted mask/paste only for aperture testing.')
     a=args.parse_args()
+    if a.current_openings and not a.trial_cam: args.error('--current-openings needs --trial-cam')
+    if a.opposed is not None and not .15 <= a.opposed <= 1:
+        args.error('Opposed paths must be between 0.15 and 1 mm wide')
     if not math.isfinite(a.sheet_um) or a.sheet_um <= 0:
         args.error('sheet thickness must be finite and positive')
     sheet_mm = a.sheet_um / 1000
@@ -97,7 +104,7 @@ def main():
         openings = unary_union([openings,*extra])
         if a.trial_cam:
             fresh = [artwork(a.trial_cam/f'{side}_{kind}.gbr') for side in ('F','B') for kind in ('Mask','Paste')]
-            openings = unary_union([openings,*fresh])
+            openings = unary_union(fresh if a.current_openings else [openings,*fresh])
             # Include every additional trial part as a physical obstruction, and
             # deliberately retain any removed control land as a conservative limit.
             control_names = set(old_names.values())
@@ -158,9 +165,58 @@ def main():
     top_obstacles=unary_union(top)
     available=outline.buffer(-.55).intersection(local).difference(unary_union(via_barriers+[openings.intersection(local.buffer(1)).buffer(.375)]))
     step=.035; xx=np.arange(x-4.7,x+4.7,step); yy=np.arange(max(-15.45,y-4.7),y+4.7,step); X,Y=np.meshgrid(xx,yy)
-    width=.35
+    width=a.opposed or .35
     free=outline.buffer(-.25-width/2).difference(top_obstacles.buffer(.15+width/2+.005))
     goal=intersects_xy(available,X,Y); start=intersects_xy(ep.buffer(-.06),X,Y)
+    if a.opposed:
+        # Each arm starts inside the EP, crosses its own side and stays
+        # within a distinct 90-degree sector beyond it. Routes may only
+        # share copper inside the EP. Include the drill and final mask lands.
+        valid=intersects_xy(free,X,Y)
+        dx,dy=X-x,Y-y
+        adjacent=[]
+        for axis,lateral,title in ((dx,dy,'X'),(dy,dx,'Y'),(dx+dy,dy-dx,'NE/SW'),(dx-dy,dx+dy,'SE/NW')):
+            arms=[]
+            for sign in (-1,1):
+                sector=sign*axis>=abs(lateral)
+                idx=shortest(valid & sector,start & sector,goal & sector,step)
+                if not idx:
+                    arms.append(None)
+                    continue
+                line=LineString([(xx[i],yy[j]) for j,i in idx])
+                end=Point(line.coords[-1])
+                arms.append((line,end))
+            print('Opposed',title,'width',width,'mm')
+            for arm in arms:
+                if arm:
+                    line,end=arm
+                    print('  xy',tuple(round(v,4) for v in end.coords[0]),'length',
+                          round(line.difference(ep).length,3),'land/openings',round(end.distance(openings)-.3,4))
+                else:
+                    print('  no routed arm')
+            if title in ('X','Y') and arms[0]: adjacent.append(arms[0])
+            if all(arms):
+                copper=[line.buffer(width/2).difference(ep) for line,end in arms]
+                assert copper[0].disjoint(copper[1])
+                print('  both arms disjoint outside EP')
+        if len(adjacent)==2:
+            copper=[line.buffer(width/2).difference(ep) for line,end in adjacent]
+            lengths=[line.difference(ep).length for line,end in adjacent]
+            barrel=math.pi*(.175**2-.15**2)
+            weights=[1/(length/(width*sheet_mm)+.20/barrel) for length in lengths]
+            shares=[w/sum(weights) for w in weights]
+            print('West/south independent arms:', copper[0].disjoint(copper[1]),
+                  'lengths',np.round(lengths,3),'shares',np.round(shares,3),
+                  'copper-only K/W',round(1000/(390*sum(weights)),2))
+            # Test geometric clearance between both real shunt low terminals
+            # and each proposed barrel before investing in the Kelvin routes.
+            if a.individual_board:
+                for name in ('R_SA','R_SB'):
+                    low=next(pad(e).centroid for e in trial if e['type']=='pcb_smtpad'
+                             and new_names[e['pcb_component_id']]==name and 'pin2' in e['port_hints'])
+                    print(name,'optimistic via to shunt plus EP length, mm',
+                          np.round([low.distance(end)+end.distance(ep) for line,end in adjacent],3))
+        return
     ends=[]
     paths=[]
     geometry=[]

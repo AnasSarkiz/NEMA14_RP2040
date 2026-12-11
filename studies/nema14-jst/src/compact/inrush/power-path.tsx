@@ -14,7 +14,7 @@ const stages = [
 // Explicit trial poses. The board-level fit screen reports conflicts before copper is routed.
 export const powerPoses: Record<string, [number, number]> = {
   U_LIMIT_LOGIC: [3.7, -5.6], R_UV_H_LOGIC: [1.8, -5.4], R_UV_L_LOGIC: [1.8, -6.5],
-  R_OV_H_LOGIC: [5.9, -5.1], R_OV_L_LOGIC: [5.9, -6.2], R_ILIM_LOGIC: [5.3, -7.7],
+  R_OV_H_LOGIC: [8.2, -5.1], R_OV_L_LOGIC: [5.9, -6.2], R_ILIM_LOGIC: [5.3, -7.7],
   C_RAMP_LOGIC: [3.7, -7.7], C_LIMIT_IN_LOGIC: [3.3, -3.6],
   U_LIMIT_PD_BOOT: [-11.7, -5.0], R_UV_H_PD_BOOT: [-13.8,-4.0], R_UV_L_PD_BOOT: [-13.8,-5.1],
   R_OV_H_PD_BOOT: [-9.5,-4.0], R_OV_L_PD_BOOT: [-9.5,-5.1], R_ILIM_PD_BOOT: [-11.7,-7.2],
@@ -22,7 +22,7 @@ export const powerPoses: Record<string, [number, number]> = {
   R_RAMP_VM: [-9.2,-10.6],
   D_VM_CLAMP: [-10.8, -10.1],
   U_LIMIT_VM: [-9, -7.3], R_UV_H_VM: [-11.2, -7.1], R_UV_L_VM: [-11.2, -8.3],
-  R_OV_H_VM: [-7, -6.5], R_OV_L_VM: [-7, -7.6], R_ILIM_VM: [-7.6, -9.4],
+  R_OV_H_VM: [-5.0, -5.15], R_OV_L_VM: [-5.0, -6.2], R_ILIM_VM: [-7.6, -9.4],
   C_RAMP_VM: [-9.2, -9.4], Q_PD_ACCEPT: [-7.9, 9.4], Q_PD_STATUS: [-5.3, 9.5],
   R_PG_BASE: [-7.9, 11.5], R_PG_OFF: [-9.4, 9.3], R_STATUS_BASE: [-5.2, 11.5],
   R_STATUS_OFF: [-3.8, 9.5],
