@@ -24,7 +24,7 @@ def main():
     pcb = Polygon([(p["x"], p["y"]) for p in outline])
     holes = [Point(e["center"]["x"], e["center"]["y"]).buffer(e["radius"])
              for e in board if e["type"] == "pcb_keepout" and e["shape"] == "circle"]
-    fixed = set(original) - {"D_TVS"}
+    fixed = (set(original) & set(trial)) - {"D_TVS"}
     free = pcb.difference(unary_union(holes + [trial[n] for n in fixed]))
     added = sum(g.area for n, g in trial.items() if n not in fixed)
     print(f"Available {free.area:.3f}, required {added:.3f} mm2")

@@ -18,16 +18,19 @@ board = json.loads(args.candidate.read_bytes())
 new = connections(board)
 changes = {
     ('R_DP','pin2'):'GATED_DP',('R_DM','pin2'):'GATED_DM',
-    ('U_PD','PG'):'CH224_PG_N', ('D_PD','anode'):'MOTOR_VM',('D_DATA','anode'):'DATA_LIMITED',
+    ('U_PD','PG'):'CH224_PG_N',
     ('U_DRV','VBB1'):'MOTOR_VM',('U_DRV','VBB2'):'MOTOR_VM',
     ('C_BULK','pin1'):'MOTOR_VM',('C_VM','pin1'):'MOTOR_VM',('C_VCP','pin2'):'MOTOR_VM',
     ('R_VM_H','pin1'):'MOTOR_VM',
 }
+removed = {pin for pin in old if pin[0] in {"D_PD","D_DATA"}}
+assert len(removed)==4 and not (removed & new.keys())
 for pin,net in old.items():
+    if pin in removed: continue
     # Old supplier defines pin1=A, pin2=K. The KiCad SMF16A trial uses pin1=K.
     mapped = {('D_TVS','pin1'):('D_TVS','A'),('D_TVS','pin2'):('D_TVS','K')}.get(pin,pin)
     assert mapped in new and new[mapped]==changes.get(pin,net),(pin,net,new.get(mapped))
-for stage,inp,out in [('LOGIC','DATA_VBUS','DATA_LIMITED'),('VM','PD_VBUS','MOTOR_VM')]:
+for stage,inp,out in [('LOGIC','DATA_VBUS','LOGIC_IN'),('PD_BOOT','PD_VBUS','LOGIC_IN'),('VM','PD_VBUS','MOTOR_VM')]:
     for pin,net in [('IN',inp),('OUT',out),('GND','GND'),('EN_UVLO','UV_'+stage),
                     ('OVLO','OV_'+stage),('ILM','ILIM_'+stage),('DVDT','RAMP_'+stage)]:
         assert new['U_LIMIT_'+stage,pin]==net,(stage,pin,net)
@@ -47,4 +50,5 @@ layers = {p['source_component_id']:p['layer'] for p in board if p['type']=='pcb_
 added = [p for p in board if p['type']=='source_component' and not any(k[0]==p['name'] for k in old)]
 assert all(layers[p['source_component_id']]=='top' for p in added)
 assert not any(p['type'] in ('pcb_trace','pcb_via','pcb_copper_pour') for p in board)
-print(f'{len(old)} released pins compared, {len(changes)} intentional changes, {len(added)} new top-side parts.')
+assert new['R_RAMP_VM','pin1']=='RAMP_VM' and new['C_RAMP_VM','pin1']=='RAMP_VM_RC'
+print(f'{len(old)-len(removed)} retained pins compared, four legacy diode pins removed, {len(changes)} intentional changes, {len(added)} new top-side parts.')

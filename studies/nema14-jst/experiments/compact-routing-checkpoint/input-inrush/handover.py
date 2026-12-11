@@ -1,4 +1,5 @@
 """Test source sequences with a turn-on-only slew model and the real OR topology."""
+import argparse
 import re
 from pathlib import Path
 import subprocess
@@ -30,7 +31,13 @@ def waveform(rows,col):
         last=value
     return 'PWL('+ ' '.join(points)+')'
 
-def run(name,rows,load):
+def run(name,rows,load,dual=False,low=5.,clip=True):
+    rows=[(t, low if d==5 else d, low if p==5 else p, pg) for t,d,p,pg in rows]
+    query=list(queries[name])
+    if dual and name=='power-first':
+        # Allow a discharged logic stage to finish soft start before negotiation.
+        rows=[(t+20 if t>=10 else t,d,p,g) for t,d,p,g in rows]
+        query=[(key,rail,tm+20 if tm>8 else 27) for key,rail,tm in query]
     # A charged ramp capacitor stays charged after power-up. No slewing is imposed on a live input step.
     lines=['NEMA14 JST two source paths, engineering model',
            '.options method=gear reltol=.001', 'Vdata datapin 0 '+waveform(rows,1),
@@ -42,12 +49,24 @@ def run(name,rows,load):
            'Ddata dout logic ortype','Dpd motor logic ortype',
            'Cmotor motor 0 56.52u','Clogic logic 0 12u',
            f'Rlogic logic 0 {load}','Rmotor motor 0 1k','Rdata dout 0 1Meg','Cpar dout 0 1n']
-    for tag,inp,out,lim in [('d','data','dout',.5),('m','pd','motor',1.)]:
+    stages=[('d','data','dout',.5),('m','pd','motor',1.)]
+    if dual:
+        lines=[line for line in lines if not line.startswith(('Ddata ','Dpd ','Rdata ','Cpar '))]
+        lines += ['Bb b_en 0 V=ternary_fcn(v(pd)>3.7,1,0)']
+        stages=[('d','data','logic',.575),('b','pd','logic',.575),('m','pd','motor',1.)]
+    for tag,inp,out,lim in stages:
+        slew=425.5 if dual and tag!='m' else 90.91
+        drop='.030' if dual else '0'
+        resistance='.045' if dual else '.04'
+        if not clip and tag=='b': lim=20.
         # ~0.091 V/ms on a fresh enable. Reset when disabled. Cap current and constant series R are illustrative.
         lines += [f'C{tag}r {tag}r 0 1u',
-                  f'B{tag}r 0 {tag}r I=ternary_fcn(v({tag}_en)>.5,min(90.91u,max(0,20-v({tag}r))*1m),-v({tag}r)/20)',
-                  f'B{tag}pass {inp} {out} I=ternary_fcn(v({tag}_en)>.5,min({lim},max(0,(min(v({inp}),v({tag}r))-v({out}))/.04)),0)']
-    for label,rail,tm in queries[name]:
+                  f'B{tag}r 0 {tag}r I=ternary_fcn(v({tag}_en)>.5,min({slew}u,max(0,20-v({tag}r))*1m),-v({tag}r)/20)',
+                  f'B{tag}pass {inp} {out} I=ternary_fcn(v({tag}_en)>.5,min({lim},max(0,(min(v({inp}),v({tag}r))-{drop}-v({out}))/{resistance})),0)']
+    if dual:
+        rise={'power-first':30,'data-first':100,'negotiation-fault':90}[name]
+        lines += [f'.meas tran pd_step_peak MIN i(Vpd) FROM={rise}m TO={rise+2}m']
+    for label,rail,tm in query:
         lines.append(f'.meas tran {label} FIND v({rail}) AT={tm}m')
     if name=='data-first':
         lines += ['.meas tran negotiate_peak MIN i(Vpd) FROM=110.1m TO=310m',
@@ -61,14 +80,22 @@ def run(name,rows,load):
         log=result.stdout
         if result.returncode: raise RuntimeError(log[-5000:])
     measures={k:float(v) for k,v in re.findall(r'^([a-z_]+)\s+=\s*([-+0-9.e]+)',log,re.M)}
-    for label,rail,tm in queries[name]:
+    for label,rail,tm in query:
         val=measures[label]
-        if label in ('data_boot','data_survives'): assert 3.8<val<5.1,(label,val)
+        if label=='fallback_logic' and dual: assert val>3.8,(label,val)
+        elif label in ('data_boot','data_survives'): assert 3.8<val<5.1,(label,val)
         elif label in ('power_logic','both_logic','no_data_logic','both_motor'): assert val>14,(label,val)
         elif label in ('fallback_motor','fallback_logic','no_contract','off'): assert val<.8,(label,val)
         elif label=='decayed_motor': assert val<1,(label,val)
     if 'handover_floor' in measures: assert measures['handover_floor']>3.8,measures
-    print(name,load,measures)
+    print(name,load,low,clip,measures)
 
-for case,rows in cases.items():
-    for resistance in (150,1000): run(case,rows,resistance)
+if __name__ == '__main__':
+    parser=argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--dual-feed',action='store_true')
+    dual=parser.parse_args().dual_feed
+    for case, rows in cases.items():
+        for resistance in ((45,150,1000) if dual else (150,1000)):
+            for voltage in ((4.45,5.) if dual else (5.,)):
+                run(case,rows,resistance,dual,voltage)
+    if dual: run('power-first',cases['power-first'],45,True,4.45,False)

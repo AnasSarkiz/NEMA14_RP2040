@@ -36,7 +36,7 @@ def main():
     control = courts(json.loads(args.control.read_bytes()))
     board = json.loads(args.candidate.read_bytes())
     candidate = courts(board)
-    fixed = set(control) - {'D_TVS'}
+    fixed = (set(control) & set(candidate)) - {'D_TVS'}
     keepouts = [Point(p['center']['x'], p['center']['y']).buffer(p['radius'])
                 for p in board if p['type'] == 'pcb_keepout' and p['shape'] == 'circle']
     outline = next(e['outline'] for e in board if e['type'] == 'pcb_board')
