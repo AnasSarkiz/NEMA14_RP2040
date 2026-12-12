@@ -1,3 +1,9 @@
+## Which NEMA14 files should I use?
+
+The prototype and order-review files on `main` below are for the existing board. They do not describe the compact **NEMA14 JST** layout with two same-edge USB-C ports and two PCB mounting holes.
+
+For the compact layout, start with [NEMA14 JST draft PR #4](https://github.com/AnasSarkiz/NEMA14_RP2040/pull/4) and its [routing and manufacturing checks](https://github.com/AnasSarkiz/NEMA14_RP2040/blob/3f1fd520b0d990340db4ed92ab87f083c6c9697d/studies/nema14-jst/experiments/compact-routing-checkpoint/README.md). These are development artifacts: do not send them to fabrication. A successful CAD rebuild is not order approval. The full routing and electrical checks, the via and stencil process, and the physical motor and connector fit still need to pass on the same board revision.
+
 ## Bottom silkscreen and lean publication — 1.13.2
 
 Registry uploads contain only previews and manufacturing downloads. Full source,
