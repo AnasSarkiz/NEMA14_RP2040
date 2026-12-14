@@ -2,7 +2,7 @@ import sys,json,copy,math; sys.path.insert(0,'/home/claude/scripts')
 from conn import *
 d=load('/home/claude/work/stage2.json'); R=json.load(open('/home/claude/work/rip.json'))
 src,pc,cid,sp,pp,net=maps(d)
-DX=-1.2
+DX=-1.0
 jd_ports={p for p,e in pp.items() if pc.get(e['pcb_component_id'])=='J_DATA'}
 tr={t['pcb_trace_id']:t for t in d if t['type']=='pcb_trace'}
 translate=[];rip_whole=[]

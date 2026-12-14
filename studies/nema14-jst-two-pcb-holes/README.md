@@ -23,6 +23,13 @@ Exact moves are in `placement.json`. C_IO10, R_REF_L and R_STATUS_PD_R are stack
 * **DATA does not move further.** A 3.0 mm gap plus about 0.2 mm of lateral play per plug requires at least 13.9 mm between centres.
 * **A −1.0 mm shift is not used.** Once components must clear the Ø5.8 mm boss by 0.3 mm (`search.py`, the same as the existing 3.2 mm-radius keepout), no legal spot is left for R_PG (0603) anywhere on the board. At −1.2 mm the freed +X strip fits it.
 
+## Update 3: R_PG changed to 0402, DATA shifted −1.0 mm (current checkpoint)
+* **R_PG footprint:** changed from 0603 (C25804) to 0402 (C25744, 10 kΩ ±1%, JLCPCB Basic). The same part is already used nine times on this board. Its live stock was not checked.
+* **Port geometry:** DATA centre at x = +9.35. The centres are 14.10 mm apart, which leaves a 3.60 mm nominal gap between two 10.5 mm plugs. The port pair is 2.30 mm off the board centre, down from 2.80 mm.
+* **Placement:** C_IO10, R_REF_L and R_STATUS_PD_R are stacked in the inter-port column at x = 3.47. R_BUZZER_PD, R_PG and R_USB_SENSE_L sit in the +X strip at x = 15.13.
+* **Checkpoint `artifacts/wip-not-routed.circuit.json`:** no new copper below 0.15 mm. **Five signal nets are still split:** LED_B, DATA_CC1, DATA_VBUS, I_B_RAW and DATA_PRESENT. The J_DATA shell GND also stays split until inner1 is re-poured.
+* **Why they are still split:** the DATA pad row now sits 0.52 mm above the RP2040 top pin row. The only via sites left for LED_B lie under original pass-through copper (QSPI_SD2 and STEP on inner2, BUZZER_SINK on the bottom layer). Letting the router rip that copper disturbed QSPI_SS and LED_G, and they could not be restored, so that attempt was discarded.
+
 ## Copper status (update 2)
 * `artifacts/wip-not-routed.circuit.json` has **0 new copper closer than 0.15 mm**, measured against every pad, hole, via and trace.
 * **6 signal nets are still split:** DATA_CC1, USB_DM, LED_R, ENABLE_N, A_MINUS and BUZZER_GATE. The J_DATA shell GND is also still split until inner1 is re-poured.

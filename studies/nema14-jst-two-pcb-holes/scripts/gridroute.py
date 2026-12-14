@@ -22,7 +22,7 @@ def dist_field(shape,X,Y):
       c=((y1>Y)!=(y2>Y)) & (X<(x2-x1)*(Y-y1)/((y2-y1) if y2!=y1 else 1e-15)+x1)
       ins^=c
     return np.where(ins,-dd,dd)
-def route(d,net_name,pa,pb,width,win,res=0.04,clear=0.155,via_od=0.45,via_cost=1.2,allowed_layers=LAY,extra_block=()):
+def route(d,net_name,pa,pb,width,win,res=0.04,clear=0.151,via_od=0.45,via_cost=1.2,allowed_layers=LAY,extra_block=()):
   its,kn=items(d); nk=[k for k,v in kn.items() if v==net_name][0]
   x0,y0,x1,y1=win; xs=np.arange(x0,x1+1e-9,res); ys=np.arange(y0,y1+1e-9,res); X,Y=np.meshgrid(xs,ys)
   free={L:np.ones(X.shape,bool) for L in LAY}; vfree=np.ones(X.shape,bool)
@@ -31,7 +31,7 @@ def route(d,net_name,pa,pb,width,win,res=0.04,clear=0.155,via_od=0.45,via_cost=1
     b=o['bb']
     if b[2]<x0-1 or b[0]>x1+1 or b[3]<y0-1 or b[1]>y1+1: continue
     df=dist_field(o['shape'],X,Y)
-    c=0.255 if o['kind']=='pcb_hole' else clear
+    c=0.251 if o['kind']=='pcb_hole' else clear
     for L in layers(o['shape']):
       free[L]&=df>=c+width/2
     vfree&=df>=c+via_od/2
