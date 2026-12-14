@@ -23,6 +23,12 @@ The table above is the first placement; Update 3 below supersedes it (DATA at +9
 * **DATA does not move further.** A 3.0 mm gap plus about 0.2 mm of lateral play per plug requires at least 13.9 mm between centres.
 * **A −1.0 mm shift is not used.** Once components must clear the Ø5.8 mm boss by 0.3 mm (`search.py`, the same as the existing 3.2 mm-radius keepout), no legal spot is left for R_PG (0603) anywhere on the board. At −1.2 mm the freed +X strip fits it.
 
+## Update 5: BOM changes (copper unchanged)
+* **R_SA and R_SB:** changed from KOA SR731JTTDR240F (C186557) to Walsin WW06PR240FTL (JLCPCB C305327). Both are 240 mΩ, ±1%, 250 mW, 0603, so they fit the existing pads. JLCPCB lists C305327 as an Extended part. Its live stock was not checked.
+* **U_BUCK:** still AP63203WU-7 (C780769), which is reported out of stock at JLCPCB. Two replacements were evaluated:
+  * **AP63203QWU-7 (JLCPCB C5248536):** the automotive grade of the same fixed 3.3 V, 1.1 MHz part, in the same TSOT-26 pinout. It is a drop-in with no copper change, and the 4.7 µH inductor stays in range. Live stock was not checked.
+  * **AP63200WU-7 (C2071868):** the adjustable 500 kHz version. It needs a divider from 3.3 V to FB (47 kΩ C25792 over 15 kΩ C25756 gives 0.8 × (1 + 47/15) = 3.31 V). The datasheet's 3.3 V design at 500 kHz uses 6.8 µH, against the 4.7 µH fitted, which gives about 1.1 A peak-to-peak ripple at 14.6 V in. **The divider does not fit as routed.** There is no free courtyard on top within 7.7 mm of FB. The only bottom-side spot is a pocket enclosed by PD_VBUS, QSPI_SS, B_MINUS and B_DRV_PLUS, with no legal via site for the 3.3 V side. Using that pocket would mean rerouting QSPI_SS or other nets.
+
 ## Update 4: fully routed checkpoint (`artifacts/checkpoint-routed.circuit.json`)
 | Check | 0.1.4 | This checkpoint |
 |---|---:|---:|
