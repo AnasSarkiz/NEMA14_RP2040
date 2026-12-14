@@ -23,7 +23,13 @@ Exact moves are in `placement.json`. C_IO10, R_REF_L and R_STATUS_PD_R are stack
 * **DATA does not move further.** A 3.0 mm gap plus about 0.2 mm of lateral play per plug requires at least 13.9 mm between centres.
 * **A −1.0 mm shift is not used.** Once components must clear the Ø5.8 mm boss by 0.3 mm (`search.py`, the same as the existing 3.2 mm-radius keepout), no legal spot is left for R_PG (0603) anywhere on the board. At −1.2 mm the freed +X strip fits it.
 
-## Copper status
+## Copper status (update 2)
+* `artifacts/wip-not-routed.circuit.json` has **0 new copper closer than 0.15 mm**, measured against every pad, hole, via and trace.
+* **6 signal nets are still split:** DATA_CC1, USB_DM, LED_R, ENABLE_N, A_MINUS and BUZZER_GATE. The J_DATA shell GND is also still split until inner1 is re-poured.
+* USB D+ is placed by hand: DP1 and DP2 join through a 0.17 mm jumper in the 0.48 mm channel under the pad row, then run straight to U_ESD DP2.
+* The remaining connections go through `rr.py`, a grid router with exact clearance and priority-based rip-up. It no longer converges: the RP2040 top-row escapes, the inter-port column and the DATA pad row compete for the same few via sites with 0.45/0.3 mm vias and the 0.15 mm rule.
+
+## Copper status (first checkpoint)
 * 83 mm of conflicting copper was ripped up, the three internal J_DATA jumpers were moved with the connector, and five GND fanout vias were placed by hand. None is a via-in-pad.
 * All other reconnection is routed with the installed `@tscircuit/capacity-autorouter` 0.0.1012 (`scripts/route_seq.mjs`): one connection at a time, inside a cropped window, with each finished route fed back in as an obstacle.
 * In `artifacts/wip-not-routed.circuit.json`, **9 nets are still split** (DATA_CC1, DATA_VBUS, V3V3, DATA_PRESENT, LED_R, LED_B, VREF, BUZZER_GATE, plus the J_DATA GND shell until inner1 is re-poured). There are **51 clearances below 0.15 mm**, including a USB D+ trace that overlaps a D− pad by 0.008 mm. The router holds about 0.12 mm at its nominal margin, so the next pass uses a 0.19 mm margin and needs hand clean-up.

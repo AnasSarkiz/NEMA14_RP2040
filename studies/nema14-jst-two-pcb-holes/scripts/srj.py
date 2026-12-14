@@ -1,6 +1,7 @@
 import sys,json,math; sys.path.insert(0,'/home/claude/scripts')
 from conn import *
 ALTS=3
+INFL=0.10
 WID={'A_MINUS':0.45,'DATA_VBUS':0.45,'V3V3':0.25,'USB_DP':0.17,'USB_DM':0.17}
 def build(path,out,bounds=None,only=None,margin=0.19):
   d=load(path); bn,kn,bad=summary(d,False)
@@ -74,7 +75,7 @@ def build(path,out,bounds=None,only=None,margin=0.19):
       obs.append(o)
   srj=dict(layerCount=4,minTraceWidth=0.16,nominalTraceWidth=0.16,minViaHoleDiameter=0.3,minViaPadDiameter=0.45,min_via_hole_diameter=0.3,min_via_pad_diameter=0.45,
     defaultObstacleMargin=margin,minTraceToPadEdgeClearance=margin,minTraceToHoleEdgeClearance=0.25,minBoardEdgeClearance=0.3,minViaEdgeToPadEdgeClearance=margin,minPadEdgeToPadEdgeClearance=margin,
-    allowViaInPad=False,obstacles=obs,connections=conns,bounds=dict(minX=bounds[0],minY=bounds[1],maxX=bounds[2],maxY=bounds[3]),
+    allowViaInPad=False,obstacles=[dict(o,width=o['width']+INFL,height=o['height']+INFL) for o in obs],connections=conns,bounds=dict(minX=bounds[0],minY=bounds[1],maxX=bounds[2],maxY=bounds[3]),
     outline=[dict(x=-15.7,y=-15.7),dict(x=15.7,y=-15.7),dict(x=15.7,y=15.7),dict(x=-15.7,y=15.7)])
   json.dump(srj,open(out,'w'))
   print('connections',len(conns),'obstacles',len(obs),'bounds',[round(b,2) for b in bounds])

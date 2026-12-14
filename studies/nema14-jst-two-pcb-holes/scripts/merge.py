@@ -16,12 +16,18 @@ for cname,trs in routed.items():
         cur=[]
         d.append({'type':'pcb_via','pcb_via_id':f'usb_sym_rvia_{cname}_{ti}_{nv}','x':p['x'],'y':p['y'],'outer_diameter':p.get('via_diameter',0.45),'hole_diameter':p.get('via_hole_diameter',0.3),'layers':['top','inner1','inner2','bottom'],'topmost_drill_layer':'top','bottommost_drill_layer':'bottom','through_hole':True,'tented_on_top':True,'tented_on_bottom':True,'source_net_id':sn['source_net_id'],'subcircuit_connectivity_map_key':sn['subcircuit_connectivity_map_key'],'subcircuit_id':'subcircuit_source_group_0'}); nv+=1
       elif p['route_type']=='through_obstacle':
+        x,y=p['start']['x'],p['start']['y']
+        if p.get('from_layer')!=p.get('to_layer'):
+          vv=[v for v in vias_exist if math.hypot(v['x']-x,v['y']-y)<v['outer_diameter']/2+0.08 and v['subcircuit_connectivity_map_key']==sn['subcircuit_connectivity_map_key']]
+          if not vv: bad.append((cname,x,y))
+          else:
+            v=vv[0]
+            cur.append({'route_type':'wire','x':v['x'],'y':v['y'],'layer':p['from_layer'],'width':p.get('width',0.16)})
+            if len(cur)>1: pieces.append(cur)
+            cur=[{'route_type':'wire','x':v['x'],'y':v['y'],'layer':p['to_layer'],'width':p.get('width',0.16)}]
+            continue
         if len(cur)>1: pieces.append(cur)
         cur=[]
-        if p.get('from_layer')!=p.get('to_layer'):
-          x,y=p['start']['x'],p['start']['y']
-          ok=any(math.hypot(v['x']-x,v['y']-y)<v['outer_diameter']/2 and v['subcircuit_connectivity_map_key']==sn['subcircuit_connectivity_map_key'] for v in vias_exist)
-          if not ok: bad.append((cname,x,y))
     if len(cur)>1: pieces.append(cur)
     for k,pc in enumerate(pieces):
       # drop zero-length
