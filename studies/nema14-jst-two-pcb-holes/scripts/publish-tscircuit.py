@@ -23,8 +23,8 @@ Changes from 0.1.8:
 - The bottom DATA knockout label moved 1.0 mm left, so it is centred on its connector (x = 9.35). POWER was already centred.
 
 Order notes:
-- Four signal vias sit in pads (VM_SENSE, VREF, 3V3, USB D−). Order with the vias filled and capped.
-- The current Gerber exporter prints each knockout's background box, not the letters POWER and DATA.
+- Five signal vias sit in pads (VM_SENSE, VREF, 3V3, STEP, USB D−). Order with the vias filled and capped.
+- Use the regenerated Gerbers from the source link: they print the POWER and DATA letters, which the 0.1.8 Gerbers did not.
 
 Checks: 71/71 nets connected, no copper closer than 0.15 mm. Copper is unchanged from 0.1.8.
 
