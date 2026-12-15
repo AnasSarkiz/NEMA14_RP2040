@@ -42,6 +42,7 @@ JLCPCB settings for `fab/NEMA14-JST-Two-PCB-Holes-Gerbers.zip`:
 * **Filled and capped vias are required.** Four vias are in pads: two thermal vias in U_DRV's exposed pad, one on U_DRV.STEP and one on J_PD.VBUS1. The STEP and VBUS pads have no room for an escape outside the pad. Without filling, solder wicks down these vias.
 * **U_ENCODER is not placed.** It is not in the BOM or the CPL.
 * **Check rotations in the JLCPCB preview**, especially J_PD, J_DATA, U_DRV, U_MCU, U_ESD and both diodes, before you confirm the order.
+* **USB-C inrush (kept as on the tested WAGO board):** C_BULK (47 µF) sits directly on PD_VBUS, so about 57 µF is on the POWER port at plug-in, above the 10 µF Type-C limit before a PD contract. The tested NEMA14 WAGO board (`NEMA14_RP2040_V2`, `src/board.tsx`) uses the same arrangement and works, so it is unchanged. At bring-up, test with 3–4 different PD chargers; if one drops out at plug-in, add a PD_GOOD-gated P-FET in front of C_BULK in the next revision.
 * **Screws:** the two Ø4.4 mm holes have outer-layer copper 2.95 mm from their centre (0.75 mm from the hole edge) under solder mask. Use nylon washers under metal screw heads.
 
 ## Update 10: order-ready
