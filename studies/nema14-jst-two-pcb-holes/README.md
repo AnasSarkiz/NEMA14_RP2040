@@ -23,12 +23,18 @@ The table above is the first placement; Update 3 below supersedes it (DATA at +9
 * **DATA does not move further.** A 3.0 mm gap plus about 0.2 mm of lateral play per plug requires at least 13.9 mm between centres.
 * **A −1.0 mm shift is not used.** Once components must clear the Ø5.8 mm boss by 0.3 mm (`search.py`, the same as the existing 3.2 mm-radius keepout), no legal spot is left for R_PG (0603) anywhere on the board. At −1.2 mm the freed +X strip fits it.
 
+## Update 7: single-sided assembly
+* R_FB_BOT (15 kΩ) moved to the top side, into R_STATUS_PD_B's former spot beside R_FB_TOP. Its ground pad joins the existing ground copper.
+* R_STATUS_PD_B (10 kΩ LED_B pull-down) moved to (−6.50, −2.50) on top. Its ground pad sits on the existing GND trace to C_ENCODER, and LED_B is rerouted (9 mm, 2 vias).
+* Every fitted part is now on the top side. The only bottom-side items are the bare test pads and the do-not-place encoder parts, as in 0.1.4.
+* Checks: 71/71 nets, 0 copper closer than 0.15 mm, 0 pour problems. Native checks match 0.1.4 apart from the two waived vias-in-pads.
+
 ## Update 6: U_BUCK changed to the in-stock AP63200WU-7 with a feedback divider
 * **U_BUCK:** AP63200WU-7 (JLCPCB C2071868, 16,015 in stock when checked). It is the adjustable 500 kHz version of the same TSOT-26 part, with the same pinout. AP63203WU-7 and AP63203QWU-7 both showed 0 at JLCPCB, and C780769 showed Out of Stock at LCSC.
 * **Divider:** R_FB_TOP 47 kΩ (C25792, top, beside the regulator) and R_FB_BOT 15 kΩ (C25756, bottom side, under the input capacitor). Vout = 0.8 V × (1 + 47/15) = 3.31 V. The new net BUCK_FB connects U_BUCK FB, the junction of both resistors and one via. The inductor stays 4.7 µH, inside the datasheet's 2.2–10 µH range (the datasheet's 3.3 V example uses 6.8 µH).
 * **Moves to make room:** R_STATUS_PD_B shifted up 0.35 mm. LED_B was rerouted (a new via beside R_STATUS_PD_B, plus a 10 mm inner-layer path). One SENSE2 bend was left unchanged.
 * **Checks:** 71/71 nets connected, 0 copper closer than 0.15 mm, 0 inner1 pour problems. Native checks match 0.1.4 apart from the two waived vias-in-pads and one fewer port warning. The R_FB_TOP courtyard touches R_STATUS_PD_B's by 0.18 mm; the pad-to-pad gap is 0.32 mm.
-* **Assembly:** R_FB_BOT is the only fitted bottom-side part, so JLCPCB has to assemble both sides.
+* **Assembly:** at Update 6 R_FB_BOT was on the bottom side; see Update 7.
 
 ## Update 5: BOM changes (copper unchanged)
 * **R_SA and R_SB:** changed from KOA SR731JTTDR240F (C186557) to Walsin WW06PR240FTL (JLCPCB C305327). Both are 240 mΩ, ±1%, 250 mW, 0603, so they fit the existing pads. JLCPCB lists C305327 as an Extended part. Its live stock was not checked.
