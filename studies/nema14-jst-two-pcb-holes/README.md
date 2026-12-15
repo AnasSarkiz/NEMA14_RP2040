@@ -1,6 +1,6 @@
-# NEMA14 JST Two PCB Holes: USB-C symmetry (work in progress)
+# NEMA14 JST Two PCB Holes: USB-C symmetry
 
-**Status: ROUTED (all nets), NOT FOR FABRICATION.** POWER and DATA are swapped to the shop NEMA17 order (Update 9). Three signal vias (VM_SENSE, 3V3, STEP) and one VBUS via still touch pads, and the enclosure, electrical, simulation, KiCad/Gerber and stock checks are still open. Nothing here has been published as a tscircuit package.
+**Status: READY TO ORDER (prototype batch).** Fabrication files are in `fab/`. Order with the settings under [Ordering](#ordering). Not yet hardware-tested: build 5 boards first.
 
 Baseline: `@tsci/AnasSarkiz.nema14-jst` 0.1.4, copied byte-for-byte into `baseline/` (272 vias, 70/70 nets, 31.4 × 31.4 mm, holes at (+13, −13) and (−13, +13)). In the 0.1.4 file, native `@tscircuit/checks` reports 16 traces inside the 3.2 mm-radius screw keepouts, 5 vias in pads, and 2 ports that are joined by pour rather than by a trace (`artifacts/drc-baseline.json`).
 
@@ -22,6 +22,38 @@ The table above is the first placement; Update 3 below supersedes it (DATA at +9
 * **Full symmetry is impossible with this bolt pattern.** With a 3.0 mm plug gap, symmetric ports sit at ±6.75 mm. At −6.75 mm the POWER receptacle overlaps the Ø5.8 mm column at (−13, +13) by 1.58 mm. In 0.1.4, POWER already clears that column by only 0.43 mm. Both diagonals put one through-PCB column in a corner on the port edge.
 * **DATA does not move further.** A 3.0 mm gap plus about 0.2 mm of lateral play per plug requires at least 13.9 mm between centres.
 * **A −1.0 mm shift is not used.** Once components must clear the Ø5.8 mm boss by 0.3 mm (`search.py`, the same as the existing 3.2 mm-radius keepout), no legal spot is left for R_PG (0603) anywhere on the board. At −1.2 mm the freed +X strip fits it.
+
+## Ordering
+
+JLCPCB settings for `fab/NEMA14-JST-Two-PCB-Holes-Gerbers.zip`:
+
+| Setting | Value |
+|---|---|
+| Layers | 4 |
+| Size | 31.4 × 31.4 mm |
+| Thickness | 1.6 mm |
+| Surface finish | ENIG (flat pads for the QFNs and the USB-C pins) |
+| Via covering | **Epoxy filled & capped** (required, see below) |
+| Min trace / space | 0.15 / 0.15 mm |
+| Vias | 0.3 mm hole, 0.45 or 0.6 mm pad |
+| Impedance control | not needed |
+| Assembly | top side only; `fab/NEMA14-JST-Two-PCB-Holes-BOM.csv` and `fab/NEMA14-JST-Two-PCB-Holes-CPL.csv` |
+
+* **Filled and capped vias are required.** Four vias are in pads: two thermal vias in U_DRV's exposed pad, one on U_DRV.STEP and one on J_PD.VBUS1. The STEP and VBUS pads have no room for an escape outside the pad. Without filling, solder wicks down these vias.
+* **U_ENCODER is not placed.** It is not in the BOM or the CPL.
+* **Check rotations in the JLCPCB preview**, especially J_PD, J_DATA, U_DRV, U_MCU, U_ESD and both diodes, before you confirm the order.
+* **USB-C inrush (kept as on the tested WAGO board):** C_BULK (47 µF) sits directly on PD_VBUS, so about 57 µF is on the POWER port at plug-in, above the 10 µF Type-C limit before a PD contract. The tested NEMA14 WAGO board (`NEMA14_RP2040_V2`, `src/board.tsx`) uses the same arrangement and works, so it is unchanged. At bring-up, test with 3–4 different PD chargers; if one drops out at plug-in, add a PD_GOOD-gated P-FET in front of C_BULK in the next revision.
+* **Screws:** the two Ø4.4 mm holes have outer-layer copper 2.95 mm from their centre (0.75 mm from the hole edge) under solder mask. Use nylon washers under metal screw heads.
+
+## Update 10: order-ready
+
+![Vias moved out of pads, before and after](artifacts/via-in-pad-fix-before-after.png)
+
+* **Vias in pads 6 → 4.** The VM_SENSE via in R_VM_L.pin1 and the 3V3 via in C_IO42.pin1 move 0.54 mm and 0.20 mm out of their pads, joined by a short 0.15 mm trace. The other four need filled and capped vias (see Ordering).
+* **C_BULK replaced.** EEEFT1V470AR (C193627) is out of stock at LCSC. It is now EFVM035ADA470M0554 (C22387982): 47 µF, 35 V, the same 5 mm can, 11,810 in stock. Its ripple rating is lower (48 mA at 120 Hz), which is fine at 0.35 A per phase next to the 100 nF C_VM.
+* **Stock checked at LCSC** for every part that is not a JLCPCB basic resistor or capacitor. The tightest are L_BUCK (1,580), GD25Q16 (2,703), WW06PR240 (4,570) and TMP102 (5,326); all are enough for a prototype run.
+* **Screw keepouts:** R_BOOT's bottom-layer trace is pulled further from the (−13, +13) hole. The rest of the copper inside the 3.2 mm keepouts is on inner layers or is from 0.1.4; see Ordering for the washer note.
+* **Native `@tscircuit/checks`:** 0 unconnected ports, 0 dangling traces, 0 contiguity errors, 71/71 nets connected. The two USB-C connectors overhang the board edge by 0.72 mm by design. Gerbers re-exported; inner 1 reads back identical to the checkpoint.
 
 ## Update 9: POWER and DATA swapped to match the shop NEMA17
 
