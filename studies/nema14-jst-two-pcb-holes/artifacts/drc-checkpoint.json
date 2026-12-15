@@ -1,7 +1,5 @@
 {
  "checkEachPcbTraceNonOverlapping": [
-  "PCB trace .J_PD > .CC2 to net.PD_CC2 overlaps with pcb_keepout \"unnamed keepout\" (accidental contact)",
-  "PCB trace .J_PD > .CC1 to net.PD_CC1 overlaps with pcb_keepout \"unnamed keepout\" (accidental contact)",
   "PCB trace .J_PD > .GND1 to net.GND overlaps with pcb_keepout \"unnamed keepout\" (accidental contact)",
   "PCB trace .J_PD > .GND1 to net.GND overlaps with pcb_keepout \"unnamed keepout\" (accidental contact)",
   "PCB trace .R_BOOT > .pin2 to net.BOOT_PAD overlaps with pcb_keepout \"unnamed keepout\" (accidental contact)",
@@ -11,10 +9,13 @@
   "PCB trace .R_PG > .pin1 to net.V3V3 overlaps with pcb_keepout \"unnamed keepout\" (accidental contact)",
   "PCB trace .R_PG > .pin1 to net.V3V3 overlaps with pcb_keepout \"unnamed keepout\" (accidental contact)",
   "PCB trace .R_PG > .pin1 to net.V3V3 overlaps with pcb_keepout \"unnamed keepout\" (accidental contact)",
-  "PCB trace .U_MCU > .GPIO8 to net.ENABLE_N overlaps with pcb_keepout \"unnamed keepout\" (accidental contact)",
-  "PCB trace .U_MCU > .GPIO29 to net.DATA_PRESENT overlaps with pcb_keepout \"unnamed keepout\" (accidental contact)",
   "PCB trace .U_MCU > .QSPI_SS to net.QSPI_SS is too close to pcb_keepout \"unnamed keepout\" (gap: 0.102mm)",
   "PCB trace .U_DRV > .OUT1B to net.A_MINUS overlaps with pcb_keepout \"unnamed keepout\" (accidental contact)",
+  "PCB trace .J_PD > .VBUS1 to net.PD_VBUS is too close to pcb_keepout \"unnamed keepout\" (gap: 0.130mm)",
+  "PCB trace .J_PD > .CC1 to net.PD_CC1 is too close to pcb_keepout \"unnamed keepout\" (gap: 0.020mm)",
+  "PCB trace .J_PD > .CC2 to net.PD_CC2 is too close to pcb_keepout \"unnamed keepout\" (gap: 0.100mm)",
+  "PCB trace .U_MCU > .GPIO8 to net.ENABLE_N is too close to pcb_keepout \"unnamed keepout\" (gap: 0.140mm)",
+  "PCB trace .U_PD > .PG to net.PD_GOOD is too close to pcb_keepout \"unnamed keepout\" (gap: 0.020mm)",
   "PCB trace .U_MCU > .GPIO6 to net.STEP overlaps with pcb_keepout \"unnamed keepout\" (accidental contact)"
  ],
  "checkPadPadClearance": [],
@@ -30,8 +31,7 @@
   "Via hole at (-4.39mm, -10.42mm) overlaps SMD pad U_DRV.EP at (-4.81mm, -11.13mm)",
   "Via hole at (6.72mm, -1.45mm) overlaps SMD pad C_IO42.pin1 at (6.66mm, -1.18mm)",
   "Via hole at (-5.81mm, -13.16mm) overlaps SMD pad U_DRV.STEP at (-5.82mm, -13.63mm)",
-  "Via hole at (12.70mm, 7.61mm) overlaps SMD pad U_ESD.DM2 at (13.02mm, 6.95mm)",
-  "Via hole at (3.29mm, 10.81mm) overlaps SMD pad R_REF_L.pin1 at (3.47mm, 10.99mm)"
+  "Via hole at (7.06mm, 8.88mm) overlaps SMD pad J_PD.VBUS1 at (6.95mm, 8.64mm)"
  ],
  "checkViasOffBoard": [],
  "checkPcbTracesOutOfBoard": [],
@@ -44,9 +44,7 @@
  "checkPcbCopperOverKeepout": [],
  "checkPcbCourtyardOverKeepout": [],
  "checkTracesAreContiguous": [],
- "checkEachPcbPortConnectedToPcbTraces": [
-  "Port [J_DATA.VBUS2] is not connected to net [DATA_VBUS] by a PCB trace."
- ],
+ "checkEachPcbPortConnectedToPcbTraces": [],
  "checkSameNameNetsAreConnected": [],
  "checkPcbTraceSelfShorts": [],
  "checkDanglingTraces": []

@@ -1,6 +1,6 @@
 # NEMA14 JST Two PCB Holes: USB-C symmetry (work in progress)
 
-**Status: ROUTED (70/70), NOT FOR FABRICATION.** Five signal vias still touch pads (Update 8), and the enclosure, electrical, simulation, KiCad/Gerber and stock checks are still open. Nothing here has been published as a tscircuit package.
+**Status: ROUTED (all nets), NOT FOR FABRICATION.** POWER and DATA are swapped to the shop NEMA17 order (Update 9). Three signal vias (VM_SENSE, 3V3, STEP) and one VBUS via still touch pads, and the enclosure, electrical, simulation, KiCad/Gerber and stock checks are still open. Nothing here has been published as a tscircuit package.
 
 Baseline: `@tsci/AnasSarkiz.nema14-jst` 0.1.4, copied byte-for-byte into `baseline/` (272 vias, 70/70 nets, 31.4 × 31.4 mm, holes at (+13, −13) and (−13, +13)). In the 0.1.4 file, native `@tscircuit/checks` reports 16 traces inside the 3.2 mm-radius screw keepouts, 5 vias in pads, and 2 ports that are joined by pour rather than by a trace (`artifacts/drc-baseline.json`).
 
@@ -22,6 +22,22 @@ The table above is the first placement; Update 3 below supersedes it (DATA at +9
 * **Full symmetry is impossible with this bolt pattern.** With a 3.0 mm plug gap, symmetric ports sit at ±6.75 mm. At −6.75 mm the POWER receptacle overlaps the Ø5.8 mm column at (−13, +13) by 1.58 mm. In 0.1.4, POWER already clears that column by only 0.43 mm. Both diagonals put one through-PCB column in a corner on the port edge.
 * **DATA does not move further.** A 3.0 mm gap plus about 0.2 mm of lateral play per plug requires at least 13.9 mm between centres.
 * **A −1.0 mm shift is not used.** Once components must clear the Ø5.8 mm boss by 0.3 mm (`search.py`, the same as the existing 3.2 mm-radius keepout), no legal spot is left for R_PG (0603) anywhere on the board. At −1.2 mm the freed +X strip fits it.
+
+## Update 9: POWER and DATA swapped to match the shop NEMA17
+
+The NEMA17 sold on shop.tscircuit.com (`seveibar/nema17-usb-stepper`) has DATA on the left and POWER on the right when you look into the ports. This board had them the other way round, so a user moving between the two would plug the charger into DATA.
+
+![Before and after, top and inner 1, USB edge at the bottom](artifacts/pwr-data-swap-before-after.png)
+
+* **Swap:** J_DATA moves to x = −4.75 and J_PD to x = +9.35 (same y = 11.24, same 180° rotation). The bottom knockout labels POWER and DATA move with their connectors, and the J_PD/J_DATA rows in the CPL are swapped. BOM is unchanged.
+* **Routing:** the eight connector nets (PD_VBUS, PD_CC1/2, DATA_VBUS, DATA_CC1/2, USB_DP/DM) and 14 nets in their path were ripped above y = 6.5 and rerouted with a 4-layer negotiated-congestion router. All 71 nets are connected; an exact geometric check finds no new clearance violation against the 0.1.9 checkpoint (0.15 mm copper, 0.2–0.25 mm to holes).
+* **Inner 1 GND:** the plane was rebuilt around the new inner-1 tracks. Three groups of GND pads were cut off and are reconnected: C_IO1/C_DV50 (redundant V3V3 loop removed, LED_R rerouted), U_MCU pin 19 group (inner-2 stitch), C_ADC/C_VREG group (via to top GND). Plane area is 607 mm² (was 621 mm²), now in two large pieces of 489 and 103 mm² joined through vias rather than one 602 mm² piece.
+* **Native `@tscircuit/checks`, against 0.1.9** (`artifacts/drc-checkpoint.json`):
+  * vias in pads 7 → 6. R_REF_L (VREF) and U_ESD.DM2 (USB D−) are fixed. One new one: a PD_VBUS via at (7.06, 8.88) touches J_PD.VBUS1. It is the same net as the pad, but the paste can still wick, so ask for it filled and capped or check it at assembly.
+  * screw-keepout findings 16 → 17: four tracks that crossed the (−13, +13) keepout no longer do (PD_CC1, PD_CC2, DATA_PRESENT, ENABLE_N); five now run 0.02–0.14 mm outside its edge (PD_CC1, PD_CC2, PD_VBUS, ENABLE_N, PD_GOOD).
+  * port connection 1 → 0; dangling traces, contiguity and every other check unchanged at 0.
+* **Enclosure:** the two openings in any NEMA14 cap swap too; the hole sizes and the 14.1 mm spacing are unchanged.
+* **Gerbers** (`fab/NEMA14-JST-Two-PCB-Holes-Gerbers.zip`) are re-exported with circuit-json-to-gerber 0.0.119. The inner-1 regions read back from the Gerber match the plane in the checkpoint pixel for pixel.
 
 ## Update 8: DATA USB-C tab paste realigned
 ![DATA tab paste before and after](artifacts/usb-data-paste-before-after.png)
