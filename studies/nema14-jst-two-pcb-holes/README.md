@@ -1,6 +1,6 @@
 # NEMA14 JST Two PCB Holes: USB-C symmetry (work in progress)
 
-**Status: ROUTED (70/70), NOT FOR FABRICATION.** Two new vias still touch pads, and the enclosure, electrical, simulation, KiCad/Gerber and stock checks are still open. Nothing here has been published as a tscircuit package.
+**Status: ROUTED (70/70), NOT FOR FABRICATION.** Four signal vias still touch pads (Update 8), and the enclosure, electrical, simulation, KiCad/Gerber and stock checks are still open. Nothing here has been published as a tscircuit package.
 
 Baseline: `@tsci/AnasSarkiz.nema14-jst` 0.1.4, copied byte-for-byte into `baseline/` (272 vias, 70/70 nets, 31.4 × 31.4 mm, holes at (+13, −13) and (−13, +13)). In the 0.1.4 file, native `@tscircuit/checks` reports 16 traces inside the 3.2 mm-radius screw keepouts, 5 vias in pads, and 2 ports that are joined by pour rather than by a trace (`artifacts/drc-baseline.json`).
 
@@ -22,6 +22,14 @@ The table above is the first placement; Update 3 below supersedes it (DATA at +9
 * **Full symmetry is impossible with this bolt pattern.** With a 3.0 mm plug gap, symmetric ports sit at ±6.75 mm. At −6.75 mm the POWER receptacle overlaps the Ø5.8 mm column at (−13, +13) by 1.58 mm. In 0.1.4, POWER already clears that column by only 0.43 mm. Both diagonals put one through-PCB column in a corner on the port edge.
 * **DATA does not move further.** A 3.0 mm gap plus about 0.2 mm of lateral play per plug requires at least 13.9 mm between centres.
 * **A −1.0 mm shift is not used.** Once components must clear the Ø5.8 mm boss by 0.3 mm (`search.py`, the same as the existing 3.2 mm-radius keepout), no legal spot is left for R_PG (0603) anywhere on the board. At −1.2 mm the freed +X strip fits it.
+
+## Update 8: DATA USB-C tab paste realigned
+![DATA tab paste before and after](artifacts/usb-data-paste-before-after.png)
+
+* **Problem:** when DATA moved 1.0 mm toward POWER (Update 3), its four shell-tab slots moved but their top paste openings (`pcb_solder_paste_20/22/24/26`) stayed at x = 6.025 and 14.675. Every opening sat 1.0 mm right of its slot. The two lower ones also overlapped the end of the DATA pad row.
+* **Fix:** the four openings moved 1.0 mm left, to x = 5.025 and 13.675, in `artifacts/checkpoint-routed.circuit.json` and in `F_Paste.gbr` inside `fab/NEMA14-JST-Two-PCB-Holes-Gerbers.zip`. They now share each slot's centre, matching the drill file and the POWER connector. Size and shape are unchanged.
+* **Nothing else changed.** The other 13 files in the zip, the BOM and the CPL are byte-identical. Every top paste opening now sits on a pad or slot, except U_DRV's split exposed-pad paste, which is intentional. `fab/gerber-readback.png` was not regenerated, because only the paste layer changed.
+* **Still open: 4 signal vias in pads.** VM_SENSE at (−4.66, 7.30) inside R_VM_L pin 1, VREF at (3.30, 10.81) inside R_REF_L pin 1, 3V3 at (6.73, −1.45) at the edge of C_IO42 pin 1, and USB D− at (12.70, 7.61) at the edge of U_ESD pin 4. The two U_DRV exposed-pad GND vias are intended thermal vias. Moving the four vias needs copper regeneration. Until then, order with the vias filled and capped.
 
 ## Update 7: single-sided assembly
 * R_FB_BOT (15 kΩ) moved to the top side, into R_STATUS_PD_B's former spot beside R_FB_TOP. Its ground pad joins the existing ground copper.
