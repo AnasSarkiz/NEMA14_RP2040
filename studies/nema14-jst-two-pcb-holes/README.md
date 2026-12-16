@@ -1,6 +1,6 @@
 # NEMA14 JST Two PCB Holes: USB-C symmetry
 
-**Status: READY TO ORDER (prototype batch).** Fabrication files are in `fab/`. Order with the settings under [Ordering](#ordering). Not yet hardware-tested: build 5 boards first.
+**Status: READY TO ORDER (prototype batch), cost-down revision (Update 11).** Fabrication files are in `fab/`. Order with the settings under [Ordering](#ordering). Not yet hardware-tested: build 5 boards first.
 
 Baseline: `@tsci/AnasSarkiz.nema14-jst` 0.1.4, copied byte-for-byte into `baseline/` (272 vias, 70/70 nets, 31.4 × 31.4 mm, holes at (+13, −13) and (−13, +13)). In the 0.1.4 file, native `@tscircuit/checks` reports 16 traces inside the 3.2 mm-radius screw keepouts, 5 vias in pads, and 2 ports that are joined by pour rather than by a trace (`artifacts/drc-baseline.json`).
 
@@ -22,6 +22,17 @@ The table above is the first placement; Update 3 below supersedes it (DATA at +9
 * **Full symmetry is impossible with this bolt pattern.** With a 3.0 mm plug gap, symmetric ports sit at ±6.75 mm. At −6.75 mm the POWER receptacle overlaps the Ø5.8 mm column at (−13, +13) by 1.58 mm. In 0.1.4, POWER already clears that column by only 0.43 mm. Both diagonals put one through-PCB column in a corner on the port edge.
 * **DATA does not move further.** A 3.0 mm gap plus about 0.2 mm of lateral play per plug requires at least 13.9 mm between centres.
 * **A −1.0 mm shift is not used.** Once components must clear the Ø5.8 mm boss by 0.3 mm (`search.py`, the same as the existing 3.2 mm-radius keepout), no legal spot is left for R_PG (0603) anywhere on the board. At −1.2 mm the freed +X strip fits it.
+
+## Update 11: cost-down (INA240s, TMP102 and DATA_PRESENT removed)
+
+![Before and after: current sensing and temperature](artifacts/cost-down-before-after.png)
+
+* **Motor current from the A4988 sense resistors.** U_IA, U_IB (INA240A1PWR), their 50 mΩ shunts R_SHUNT_A/B and bypass caps C_IA/C_IB are removed; the motor outputs go straight to J_MOTOR. R_IA and R_IB (now 1 kΩ) feed SENSE1/SENSE2 (R_SA/R_SB, 0.24 Ω to ground) through the existing 10 nF caps into GPIO26/GPIO27. Firmware: I = V_ADC / 0.24 Ω (about 84 mV at 0.35 A). The reading is the chopper current while a winding is driven, without sign: good for stall and overload detection, not for precise phase current.
+* **Temperature from a 10 kΩ NTC.** U_TEMP (TMP102) and C_TEMP are removed. R_NTC (10 kΩ, C25744) from 3V3 and TH_NTC (Murata NCP15XH103F03RC, 10 kΩ, B = 3380 K, C77131) to ground form a divider on GPIO29. They reuse the DATA_PRESENT divider footprints, so TH_NTC sits at (3.47, 13.37) near the USB-C edge. Firmware: R_ntc = 10 kΩ × V / (3.3 V − V); T = 1 / (1/298.15 + ln(R_ntc/10 kΩ)/3380) − 273.15.
+* **DATA_PRESENT removed.** GPIO29 is now the NTC input. Firmware should treat the DATA port as attached when USB enumerates. The I²C pull-ups R_TEMP_SDA/SCL stay for the do-not-place AS5600 footprint.
+* **Flash:** U_FLASH stays GD25Q16EEIGR (C2986331). It is cheaper at LCSC than the W25Q16JVUXIQ that `@tscircuit/common`'s RP2040 uses, and the RP2040 has no internal flash, so it cannot be removed.
+* **Parts removed:** 8 (2× INA240, 2× shunt, 3× 100 nF, TMP102). Changed: R_IA, R_IB, R_NTC, TH_NTC. BOM and CPL updated.
+* **Checks:** 67/67 nets connected; exact geometric check finds no clearance violation; native `@tscircuit/checks` unchanged from 0.1.12 (4 vias in pads, 2 connector overhangs, 17 screw-keepout findings) with 0 unconnected ports, 0 dangling traces and 0 contiguity errors. Gerbers re-exported; inner 1 reads back identical.
 
 ## Ordering
 
