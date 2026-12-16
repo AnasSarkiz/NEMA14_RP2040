@@ -1,6 +1,6 @@
 # NEMA14 JST Two PCB Holes: USB-C symmetry
 
-**Status: READY TO ORDER (prototype batch), Update 14 (USB-C inrush FET).** Fabrication files are in `fab/`. Order with the settings under [Ordering](#ordering). Not yet hardware-tested: build 5 boards first.
+**Status: READY TO ORDER (prototype batch), Update 15 (firmware PD voltage selection, 9-20 V).** Fabrication files are in `fab/`. Order with the settings under [Ordering](#ordering). Not yet hardware-tested: build 5 boards first.
 
 Baseline: `@tsci/AnasSarkiz.nema14-jst` 0.1.4, copied byte-for-byte into `baseline/` (272 vias, 70/70 nets, 31.4 × 31.4 mm, holes at (+13, −13) and (−13, +13)). In the 0.1.4 file, native `@tscircuit/checks` reports 16 traces inside the 3.2 mm-radius screw keepouts, 5 vias in pads, and 2 ports that are joined by pour rather than by a trace (`artifacts/drc-baseline.json`).
 
@@ -22,6 +22,32 @@ The table above is the first placement; Update 3 below supersedes it (DATA at +9
 * **Full symmetry is impossible with this bolt pattern.** With a 3.0 mm plug gap, symmetric ports sit at ±6.75 mm. At −6.75 mm the POWER receptacle overlaps the Ø5.8 mm column at (−13, +13) by 1.58 mm. In 0.1.4, POWER already clears that column by only 0.43 mm. Both diagonals put one through-PCB column in a corner on the port edge.
 * **DATA does not move further.** A 3.0 mm gap plus about 0.2 mm of lateral play per plug requires at least 13.9 mm between centres.
 * **A −1.0 mm shift is not used.** Once components must clear the Ø5.8 mm boss by 0.3 mm (`search.py`, the same as the existing 3.2 mm-radius keepout), no legal spot is left for R_PG (0603) anywhere on the board. At −1.2 mm the freed +X strip fits it.
+
+## Update 15: firmware-selectable PD voltage (5/9/12/15/20 V)
+
+![Before and after: CH224A I2C, VREF divider at the driver, 9-20 V inrush gate](artifacts/pd-voltage-select-before-after.png)
+
+Like the reference RP2040 motor controller, firmware can now choose the USB-C PD voltage. That board drives a CH224K's three config pins from GPIOs. Here the CH224A is controlled over I2C instead, so no extra GPIOs are needed.
+
+* **I2C link:** U_PD CFG2/SCL and CFG3/SDA join the RP2040 I2C bus on GPIO5/GPIO4. The bus already has 4.7 kΩ pull-ups and the optional AS5600 at 0x36. The nets are renamed I2C_SCL/I2C_SDA, and the resistor names R_TEMP_SDA/SCL are kept. The CH224A answers at 0x22 or 0x23 (scan both).
+  * At power-up the 56 kΩ on CFG1 still requests 15 V.
+  * Firmware writes register 0x0A to change the request: 0 = 5 V, 1 = 9 V, 2 = 12 V, 3 = 15 V, 4 = 20 V. The CH224A supports single-byte writes only.
+  * Register 0x09 reports the protocol status. Register 0x50 reports the source's maximum current for the active PD level, in 50 mA steps.
+* **20 V allowed:** D_TVS is now SMF22A (22 V stand-off, 35.5 V clamp, C169431), up from SMF18A. Everything else on PD_VBUS is rated ≥ 30 V: C_BULK 35 V, A4988 35 V, AP63200 32 V, Q_BULK 30 V.
+* **Inrush gate for 9-20 V:** the 10 V zener from Update 14 would keep C_BULK out at 9 V and over-drive the gate at 20 V. The gate network is now:
+  * R_BULK_G 100 kΩ from source to gate.
+  * D_BULK_CLAMP (PZU6.8BL, 6.8 V, C553780) from source to gate, limiting Vgs inside the FET's ±8 V rating.
+  * R_BULK_T (22 kΩ, C25768) in series with D_BULK_Z (now PZU5.6BL, 5.6 V, C553761) from gate to GND.
+  * Result: Vgs = −(VBUS − 5.6 V) × 100k/122k, clamped at −6.8 V. That's about 0 V at 5 V (off), −2.8 V at 9 V, −5.2 V at 12 V and −6.8 V at 15-20 V.
+  * C_BULK still follows VBUS up at the charger's own ramp rate.
+* **Why VREF moved:** I2C_SCL lives under the RP2040, and the long VREF trace from R_REF_L at the USB edge down to the A4988 walled that area off on every layer. R_REF_L now sits beside the driver at (2.3, −13.2), so VREF is a short local net with less motor noise on the current limit. The value is unchanged: VREF = 0.84 V, 0.351 A.
+* **Other moves:** R_CC2 (DATA CC2 5.1 kΩ) moved to (−9.1, 6.4) near J_DATA, and its old spot holds R_BULK_T/D_BULK_CLAMP. The DATA_CC2 detour through the lower-left corner is gone. The encoder's SCL branch and DATA_CC2 were rerouted.
+  * I2C_SCL crosses inner 1 (the ground plane) for about 13 mm. The plane stays in one piece, but it is no longer solid under that line. That's fine for 100/400 kHz I2C.
+* **Firmware:** read VM_SENSE (GPIO28, 100k/10k) after each voltage change. It reads about 0.82 V at 9 V and 1.82 V at 20 V once C_BULK is connected. Change the voltage with the A4988 disabled, as on the reference board.
+* **Checks:** 71/71 nets connected, no clearance below 0.15 mm, no trace below 0.15 mm, native checks the same as before (17 screw-keepout findings, 4 vias in pads, 2 USB-C overhangs), 0 dangling traces, 0 unconnected ports, schematic groups single-net. Inner 1 Gerber reads back identical. BOM and CPL match the board (97 placed parts).
+  * The new gate parts sit 0.07 mm from same-net pads (TH to TH, gate to gate). That's electrically fine, and the bodies are ≥ 0.5 mm apart.
+  * New extended parts at JLCPCB: SMF22A and the two zeners (the 22 kΩ is basic).
+  * Schematic sheets 1 and 4 updated (`artifacts/pd-voltage-select-schematic-sheet-*-before-after.png`).
 
 ## Update 14: USB-C inrush fixed (C_BULK switched in after the PD contract)
 
