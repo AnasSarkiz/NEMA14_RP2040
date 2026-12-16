@@ -1,6 +1,6 @@
 # NEMA14 JST Two PCB Holes: USB-C symmetry
 
-**Status: READY TO ORDER (prototype batch), Update 13 (USB detect restored, RGB on 3V3).** Fabrication files are in `fab/`. Order with the settings under [Ordering](#ordering). Not yet hardware-tested: build 5 boards first.
+**Status: READY TO ORDER (prototype batch), Update 14 (USB-C inrush FET).** Fabrication files are in `fab/`. Order with the settings under [Ordering](#ordering). Not yet hardware-tested: build 5 boards first.
 
 Baseline: `@tsci/AnasSarkiz.nema14-jst` 0.1.4, copied byte-for-byte into `baseline/` (272 vias, 70/70 nets, 31.4 × 31.4 mm, holes at (+13, −13) and (−13, +13)). In the 0.1.4 file, native `@tscircuit/checks` reports 16 traces inside the 3.2 mm-radius screw keepouts, 5 vias in pads, and 2 ports that are joined by pour rather than by a trace (`artifacts/drc-baseline.json`).
 
@@ -23,6 +23,22 @@ The table above is the first placement; Update 3 below supersedes it (DATA at +9
 * **DATA does not move further.** A 3.0 mm gap plus about 0.2 mm of lateral play per plug requires at least 13.9 mm between centres.
 * **A −1.0 mm shift is not used.** Once components must clear the Ø5.8 mm boss by 0.3 mm (`search.py`, the same as the existing 3.2 mm-radius keepout), no legal spot is left for R_PG (0603) anywhere on the board. At −1.2 mm the freed +X strip fits it.
 
+## Update 14: USB-C inrush fixed (C_BULK switched in after the PD contract)
+
+![Before and after: Q_BULK, R_BULK_G and D_BULK_Z in front of C_BULK](artifacts/inrush-fet-before-after.png)
+
+* **Problem:** C_BULK (47 µF) sat directly on POWER VBUS, so a charger saw about 58 µF at attach. The Type-C limit before a PD contract is 10 µF, and some chargers drop out or refuse to negotiate.
+* **Circuit:** Q_BULK (DMP31D0UFB4-7B, 30 V P-channel, C5248911) now sits between PD_VBUS (source) and a new net VBULK (drain). VBULK carries C_BULK+ and the VM_SENSE divider (R_VM_H). R_BULK_G (100 kΩ, C25741, already in the BOM) pulls the gate up to PD_VBUS. D_BULK_Z (PZU10BL, 10 V zener, C553576) holds the gate at 10 V once VBUS is above it.
+  * At 5 V (before the contract) the zener does not conduct, Vgs = 0 and C_BULK is disconnected. About 11 µF is left on POWER VBUS at attach, mostly C_BUCK_IN, which feeds the 3.3 V buck through D_PD.
+  * When the charger steps to 15 V, Q_BULK turns on from about 11 V and Vgs settles at about −5 V. The cap charges while VBUS rises, so the peak current is set by the charger's own slew rate (≤ 30 mV/µs → ≤ 1.4 A for ~0.1 ms) and by the small FET.
+  * Q_BULK's body diode points from VBULK to VBUS, so the 5 V rail can never charge C_BULK through it.
+  * No signal from the PD chip is needed. The CH224A PG pin shares a 3.3 V pull-up with GPIO10, so gating from it would have needed an extra transistor and a long trace.
+* **Firmware:** VM_SENSE (GPIO28) now reads VBULK. It reads about 0 V until C_BULK is connected and about 1.36 V at 15 V. Enable the A4988 only once VM_SENSE shows the 15 V rail; this also confirms the bulk cap is in.
+* **Trade-offs:** Q_BULK is a small 1 Ω (max) FET in series with the bulk cap. C_VM (100 nF) still sits right at the driver, and at 0.35 A per phase this is fine. The FET absorbs about 5 mJ once per attach (½·47 µF·15²). The two new parts are JLCPCB extended parts (about $3 each for setup). Check stock and the zener's polarity mark in JLCPCB's placement preview.
+* **Placement:** the three parts sit where the power LED D_PWR was, just above C_BULK. D_PWR moved to (−9.0, −0.8), beside R_PWR_LED. STATUS_R_C, ENABLE_N, PWR_LED_A and a short V3V3 link were rerouted around them.
+* **Schematic:** sheet 4 shows Q_BULK, R_BULK_G and D_BULK_Z with notes; C_BULK+ and R_VM_H are labelled VBULK (`artifacts/inrush-fet-schematic-sheet-4-before-after.png`).
+* **Checks:** 70/70 nets connected, no clearance below 0.15 mm, no trace below 0.15 mm, native checks the same as before (17 screw-keepout findings, 4 vias in pads, 2 USB-C overhangs), 0 dangling traces, 0 unconnected ports, schematic groups single-net. Inner 1 Gerber reads back identical. BOM and CPL match the board (95 placed parts). The new 0402/DFN parts' courtyards overlap each other and C_BULK's courtyard, but their pads are 0.16–0.23 mm apart and their bodies clear the C_BULK can.
+
 ## Update 13: USB detection restored, RGB LED on 3V3
 
 ![Before and after: DATA_PRESENT divider, GPIO23 route and RGB anode](artifacts/usb-detect-rgb-3v3-before-after.png)
@@ -33,7 +49,7 @@ Fixes three points from the 0.1.15 review.
 * **RGB LED works on POWER alone.** D_STATUS's common anode moves from DATA_VBUS to 3V3. Green and blue are rated 2.8 to 3.9 V at 20 mA, so their resistors drop from 1 kΩ to 100 Ω (C25076). Red drops to 470 Ω (C25117), which keeps the colours roughly balanced at 1 to 5 mA. Expect green and blue to be dimmer than before and to vary a little from part to part. Both new values are JLCPCB basic parts.
 * **Stall detection wording corrected.** The A4988 holds each winding at its current limit, so a stalled motor draws about the same current as a running one. The SENSE1/SENSE2 → GPIO26/27 reading catches overcurrent, shorts and an open winding, not a stall. Reliable stall detection needs position feedback from the AS5600 footprint (DNP, bottom side). The sheet 7 note says so now.
 * **Routing.** No free RP2040 pin had a clear escape any more, so three short routes were redone: DIR on inner 1 and SWDIO on inner 2 move aside, and DATA_PRESENT leaves GPIO23 through a via under the MCU and runs on inner 2. The RP2040 exposed pad keeps its inner 1 ground through a new via beside the pad. The two DATA_VBUS top tracks that fed the LED are removed, and the anode takes a short 3V3 route.
-* **Inrush unchanged on purpose.** C_BULK (47 µF) still sits directly on POWER VBUS, the same as the tested NEMA14 WAGO board. If a charger drops out during bring-up, the fix is a PD_GOOD-gated P-FET in front of C_BULK.
+* **Inrush:** left as on WAGO in this update; fixed in Update 14.
 * **Schematic.** Sheet 2 shows the new divider, sheet 3 labels GPIO23 as DATA_PRESENT, sheet 5 shows the anode on V3V3 with the new resistor values, and sheet 7's note is corrected (`artifacts/usb-detect-schematic-sheet-*-before-after.png`, quick renders).
 * **Checks:** 68/68 nets connected, no clearance violation below 0.15 mm, no trace below 0.15 mm, native checks the same as 0.1.15 (4 vias in pads, 2 connector overhangs, 17 screw-keepout findings), 0 dangling traces, 0 unconnected ports, every drawn schematic group on one net. Inner 1 Gerber reads back identical to the board file. BOM and CPL match the board (92 placed parts; only test points and the DNP encoder parts are left out). The two new 0402s' courtyards overlap by 0.14 mm. Their pads are 0.36 mm apart, so this is fine for assembly.
 
@@ -77,7 +93,7 @@ JLCPCB settings for `fab/NEMA14-JST-Two-PCB-Holes-Gerbers.zip`:
 * **Filled and capped vias are required.** Four vias are in pads: two thermal vias in U_DRV's exposed pad, one on U_DRV.STEP and one on J_PD.VBUS1. The STEP and VBUS pads have no room for an escape outside the pad. Without filling, solder wicks down these vias.
 * **U_ENCODER is not placed.** It is not in the BOM or the CPL.
 * **Check rotations in the JLCPCB preview**, especially J_PD, J_DATA, U_DRV, U_MCU, U_ESD and both diodes, before you confirm the order.
-* **USB-C inrush (kept as on the tested WAGO board):** C_BULK (47 µF) sits directly on PD_VBUS, so about 57 µF is on the POWER port at plug-in, above the 10 µF Type-C limit before a PD contract. The tested NEMA14 WAGO board (`NEMA14_RP2040_V2`, `src/board.tsx`) uses the same arrangement and works, so it is unchanged. At bring-up, test with 3–4 different PD chargers; if one drops out at plug-in, add a PD_GOOD-gated P-FET in front of C_BULK in the next revision.
+* **USB-C inrush (superseded by Update 14):** C_BULK (47 µF) sits directly on PD_VBUS, so about 57 µF is on the POWER port at plug-in, above the 10 µF Type-C limit before a PD contract. The tested NEMA14 WAGO board (`NEMA14_RP2040_V2`, `src/board.tsx`) uses the same arrangement and works, so it is unchanged. At bring-up, test with 3–4 different PD chargers; if one drops out at plug-in, add a PD_GOOD-gated P-FET in front of C_BULK in the next revision.
 * **Screws:** the two Ø4.4 mm holes have outer-layer copper 2.95 mm from their centre (0.75 mm from the hole edge) under solder mask. Use nylon washers under metal screw heads.
 
 ## Update 10: order-ready
