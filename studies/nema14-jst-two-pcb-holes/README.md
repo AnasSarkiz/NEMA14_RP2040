@@ -23,12 +23,21 @@ The table above is the first placement; Update 3 below supersedes it (DATA at +9
 * **DATA does not move further.** A 3.0 mm gap plus about 0.2 mm of lateral play per plug requires at least 13.9 mm between centres.
 * **A −1.0 mm shift is not used.** Once components must clear the Ø5.8 mm boss by 0.3 mm (`search.py`, the same as the existing 3.2 mm-radius keepout), no legal spot is left for R_PG (0603) anywhere on the board. At −1.2 mm the freed +X strip fits it.
 
+## Update 12: NTC at the driver, leftover stubs removed
+
+![NTC moved from the USB-C edge to beside the A4988](artifacts/ntc-at-driver-before-after.png)
+
+* **TH_NTC beside U_DRV.** The thermistor moves from (3.47, 13.37) at the USB-C edge to (2.2, -12.0), 4.1 mm from the A4988's body edge. That is the closest free spot: the driver is surrounded by its own parts and vias on every side. Its ground pad joins the driver's ground copper and the inner GND plane, so it follows the driver's heat. R_NTC stays where it was; only the high-impedance TEMP_NTC line to GPIO29 is long, which is fine for a slow ADC reading.
+* **Current sensing is unchanged:** R_IA and R_IB (1 kΩ) connect SENSE1/SENSE2 (the A4988 sense resistors) to GPIO26/GPIO27 with 10 nF to ground. Use I = V_ADC / 0.24 Ω for stall and overload detection.
+* **Stubs:** copper left behind by the removed INA240s, shunts and TMP102 is gone, including a dead-end TEMP_SCL route and its via, and four overhanging trace ends are trimmed back to their junctions.
+* **Checks:** 67/67 nets connected, no clearance violation, native checks the same as 0.1.12 (4 vias in pads, 2 connector overhangs, 17 screw-keepout findings), 0 dangling traces, 0 unconnected ports. Inner 1 Gerber reads back identical. CPL updated for TH_NTC.
+
 ## Update 11: cost-down (INA240s, TMP102 and DATA_PRESENT removed)
 
 ![Before and after: current sensing and temperature](artifacts/cost-down-before-after.png)
 
 * **Motor current from the A4988 sense resistors.** U_IA, U_IB (INA240A1PWR), their 50 mΩ shunts R_SHUNT_A/B and bypass caps C_IA/C_IB are removed; the motor outputs go straight to J_MOTOR. R_IA and R_IB (now 1 kΩ) feed SENSE1/SENSE2 (R_SA/R_SB, 0.24 Ω to ground) through the existing 10 nF caps into GPIO26/GPIO27. Firmware: I = V_ADC / 0.24 Ω (about 84 mV at 0.35 A). The reading is the chopper current while a winding is driven, without sign: good for stall and overload detection, not for precise phase current.
-* **Temperature from a 10 kΩ NTC.** U_TEMP (TMP102) and C_TEMP are removed. R_NTC (10 kΩ, C25744) from 3V3 and TH_NTC (Murata NCP15XH103F03RC, 10 kΩ, B = 3380 K, C77131) to ground form a divider on GPIO29. They reuse the DATA_PRESENT divider footprints, so TH_NTC sits at (3.47, 13.37) near the USB-C edge. Firmware: R_ntc = 10 kΩ × V / (3.3 V − V); T = 1 / (1/298.15 + ln(R_ntc/10 kΩ)/3380) − 273.15.
+* **Temperature from a 10 kΩ NTC.** U_TEMP (TMP102) and C_TEMP are removed. R_NTC (10 kΩ, C25744) from 3V3 and TH_NTC (Murata NCP15XH103F03RC, 10 kΩ, B = 3380 K, C77131) to ground form a divider on GPIO29. They reuse the DATA_PRESENT divider footprints, (TH_NTC was later moved next to the driver, see Update 12). Firmware: R_ntc = 10 kΩ × V / (3.3 V − V); T = 1 / (1/298.15 + ln(R_ntc/10 kΩ)/3380) − 273.15.
 * **DATA_PRESENT removed.** GPIO29 is now the NTC input. Firmware should treat the DATA port as attached when USB enumerates. The I²C pull-ups R_TEMP_SDA/SCL stay for the do-not-place AS5600 footprint.
 * **Flash:** U_FLASH stays GD25Q16EEIGR (C2986331). It is cheaper at LCSC than the W25Q16JVUXIQ that `@tscircuit/common`'s RP2040 uses, and the RP2040 has no internal flash, so it cannot be removed.
 * **Parts removed:** 8 (2× INA240, 2× shunt, 3× 100 nF, TMP102). Changed: R_IA, R_IB, R_NTC, TH_NTC. BOM and CPL updated.
