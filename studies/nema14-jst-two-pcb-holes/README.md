@@ -1,6 +1,6 @@
 # NEMA14 JST Two PCB Holes: USB-C symmetry
 
-**Status: READY TO ORDER (prototype batch), cost-down revision (Update 11).** Fabrication files are in `fab/`. Order with the settings under [Ordering](#ordering). Not yet hardware-tested: build 5 boards first.
+**Status: READY TO ORDER (prototype batch), Update 13 (USB detect restored, RGB on 3V3).** Fabrication files are in `fab/`. Order with the settings under [Ordering](#ordering). Not yet hardware-tested: build 5 boards first.
 
 Baseline: `@tsci/AnasSarkiz.nema14-jst` 0.1.4, copied byte-for-byte into `baseline/` (272 vias, 70/70 nets, 31.4 × 31.4 mm, holes at (+13, −13) and (−13, +13)). In the 0.1.4 file, native `@tscircuit/checks` reports 16 traces inside the 3.2 mm-radius screw keepouts, 5 vias in pads, and 2 ports that are joined by pour rather than by a trace (`artifacts/drc-baseline.json`).
 
@@ -23,12 +23,26 @@ The table above is the first placement; Update 3 below supersedes it (DATA at +9
 * **DATA does not move further.** A 3.0 mm gap plus about 0.2 mm of lateral play per plug requires at least 13.9 mm between centres.
 * **A −1.0 mm shift is not used.** Once components must clear the Ø5.8 mm boss by 0.3 mm (`search.py`, the same as the existing 3.2 mm-radius keepout), no legal spot is left for R_PG (0603) anywhere on the board. At −1.2 mm the freed +X strip fits it.
 
+## Update 13: USB detection restored, RGB LED on 3V3
+
+![Before and after: DATA_PRESENT divider, GPIO23 route and RGB anode](artifacts/usb-detect-rgb-3v3-before-after.png)
+
+Fixes three points from the 0.1.15 review.
+
+* **DATA_PRESENT on GPIO23.** R_USB_DET_H and R_USB_DET_L (5.1 kΩ each, C25905, already in the BOM for the CC pull-downs) divide DATA_VBUS onto GPIO23. A DATA cable reads 2.2 to 2.6 V (logic high); with only the POWER port the pin is pulled low. The low 5.1 kΩ values keep the pin low even if D_DATA's reverse leakage rises when hot, about 0.5 V at 100 µA. The divider sits at (−3.0, −0.2). Firmware: GPIO23 as a plain input, high = DATA cable attached.
+* **RGB LED works on POWER alone.** D_STATUS's common anode moves from DATA_VBUS to 3V3. Green and blue are rated 2.8 to 3.9 V at 20 mA, so their resistors drop from 1 kΩ to 100 Ω (C25076). Red drops to 470 Ω (C25117), which keeps the colours roughly balanced at 1 to 5 mA. Expect green and blue to be dimmer than before and to vary a little from part to part. Both new values are JLCPCB basic parts.
+* **Stall detection wording corrected.** The A4988 holds each winding at its current limit, so a stalled motor draws about the same current as a running one. The SENSE1/SENSE2 → GPIO26/27 reading catches overcurrent, shorts and an open winding, not a stall. Reliable stall detection needs position feedback from the AS5600 footprint (DNP, bottom side). The sheet 7 note says so now.
+* **Routing.** No free RP2040 pin had a clear escape any more, so three short routes were redone: DIR on inner 1 and SWDIO on inner 2 move aside, and DATA_PRESENT leaves GPIO23 through a via under the MCU and runs on inner 2. The RP2040 exposed pad keeps its inner 1 ground through a new via beside the pad. The two DATA_VBUS top tracks that fed the LED are removed, and the anode takes a short 3V3 route.
+* **Inrush unchanged on purpose.** C_BULK (47 µF) still sits directly on POWER VBUS, the same as the tested NEMA14 WAGO board. If a charger drops out during bring-up, the fix is a PD_GOOD-gated P-FET in front of C_BULK.
+* **Schematic.** Sheet 2 shows the new divider, sheet 3 labels GPIO23 as DATA_PRESENT, sheet 5 shows the anode on V3V3 with the new resistor values, and sheet 7's note is corrected (`artifacts/usb-detect-schematic-sheet-*-before-after.png`, quick renders).
+* **Checks:** 68/68 nets connected, no clearance violation below 0.15 mm, no trace below 0.15 mm, native checks the same as 0.1.15 (4 vias in pads, 2 connector overhangs, 17 screw-keepout findings), 0 dangling traces, 0 unconnected ports, every drawn schematic group on one net. Inner 1 Gerber reads back identical to the board file. BOM and CPL match the board (92 placed parts; only test points and the DNP encoder parts are left out). The two new 0402s' courtyards overlap by 0.14 mm. Their pads are 0.36 mm apart, so this is fine for assembly.
+
 ## Update 12: NTC at the driver, leftover stubs removed
 
 ![NTC moved from the USB-C edge to beside the A4988](artifacts/ntc-at-driver-before-after.png)
 
 * **TH_NTC beside U_DRV.** The thermistor moves from (3.47, 13.37) at the USB-C edge to (2.2, -12.0), 4.1 mm from the A4988's body edge. That is the closest free spot: the driver is surrounded by its own parts and vias on every side. Its ground pad joins the driver's ground copper and the inner GND plane, so it follows the driver's heat. R_NTC stays where it was; only the high-impedance TEMP_NTC line to GPIO29 is long, which is fine for a slow ADC reading.
-* **Current sensing is unchanged:** R_IA and R_IB (1 kΩ) connect SENSE1/SENSE2 (the A4988 sense resistors) to GPIO26/GPIO27 with 10 nF to ground. Use I = V_ADC / 0.24 Ω for stall and overload detection.
+* **Current sensing is unchanged:** R_IA and R_IB (1 kΩ) connect SENSE1/SENSE2 (the A4988 sense resistors) to GPIO26/GPIO27 with 10 nF to ground. Use I = V_ADC / 0.24 Ω for overcurrent and open-winding checks (not stall detection, see Update 13).
 * **Stubs:** copper left behind by the removed INA240s, shunts and TMP102 is gone, including a dead-end TEMP_SCL route and its via, and four overhanging trace ends are trimmed back to their junctions.
 * **Schematic cleaned up.** Sheet 7 no longer shows the INA240 wiring: R_IA/R_IB go from SENSE1/SENSE2 to the ADC, with updated notes. Sheet 5 shows the NTC divider (R_NTC, TH_NTC → TEMP_NTC) in place of the TMP102, and the AS5600 pull-ups are labelled TEMP_SDA/TEMP_SCL. Sheet 2 no longer shows the USB presence divider. 23 orphaned wires and labels removed. Sheet 1 now shows R_FB_TOP (47 kΩ) / R_FB_BOT (15 kΩ) and U_BUCK as AP63200WU-7, and its FB pin goes to BUCK_FB instead of being drawn onto V3V3 (a drawing error since the regulator change). Every drawn schematic group now carries exactly one net, every net pin is drawn, and source-trace names match the current parts. See `artifacts/schematic-sheet-7-before-after.png` and `artifacts/schematic-sheet-5-before-after.png` (quick renders).
 * **Checks:** 67/67 nets connected, no clearance violation, native checks the same as 0.1.12 (4 vias in pads, 2 connector overhangs, 17 screw-keepout findings), 0 dangling traces, 0 unconnected ports. Inner 1 Gerber reads back identical. CPL updated for TH_NTC.
@@ -37,9 +51,9 @@ The table above is the first placement; Update 3 below supersedes it (DATA at +9
 
 ![Before and after: current sensing and temperature](artifacts/cost-down-before-after.png)
 
-* **Motor current from the A4988 sense resistors.** U_IA, U_IB (INA240A1PWR), their 50 mΩ shunts R_SHUNT_A/B and bypass caps C_IA/C_IB are removed; the motor outputs go straight to J_MOTOR. R_IA and R_IB (now 1 kΩ) feed SENSE1/SENSE2 (R_SA/R_SB, 0.24 Ω to ground) through the existing 10 nF caps into GPIO26/GPIO27. Firmware: I = V_ADC / 0.24 Ω (about 84 mV at 0.35 A). The reading is the chopper current while a winding is driven, without sign: good for stall and overload detection, not for precise phase current.
+* **Motor current from the A4988 sense resistors.** U_IA, U_IB (INA240A1PWR), their 50 mΩ shunts R_SHUNT_A/B and bypass caps C_IA/C_IB are removed; the motor outputs go straight to J_MOTOR. R_IA and R_IB (now 1 kΩ) feed SENSE1/SENSE2 (R_SA/R_SB, 0.24 Ω to ground) through the existing 10 nF caps into GPIO26/GPIO27. Firmware: I = V_ADC / 0.24 Ω (about 84 mV at 0.35 A). The reading is the chopper current while a winding is driven, without sign: good for overcurrent and open-winding checks, not for stall detection or precise phase current (see Update 13).
 * **Temperature from a 10 kΩ NTC.** U_TEMP (TMP102) and C_TEMP are removed. R_NTC (10 kΩ, C25744) from 3V3 and TH_NTC (Murata NCP15XH103F03RC, 10 kΩ, B = 3380 K, C77131) to ground form a divider on GPIO29. They reuse the DATA_PRESENT divider footprints, (TH_NTC was later moved next to the driver, see Update 12). Firmware: R_ntc = 10 kΩ × V / (3.3 V − V); T = 1 / (1/298.15 + ln(R_ntc/10 kΩ)/3380) − 273.15.
-* **DATA_PRESENT removed.** GPIO29 is now the NTC input. Firmware should treat the DATA port as attached when USB enumerates. The I²C pull-ups R_TEMP_SDA/SCL stay for the do-not-place AS5600 footprint.
+* **DATA_PRESENT removed** (restored on GPIO23 in Update 13). GPIO29 is now the NTC input. Firmware should treat the DATA port as attached when USB enumerates. The I²C pull-ups R_TEMP_SDA/SCL stay for the do-not-place AS5600 footprint.
 * **Flash:** U_FLASH stays GD25Q16EEIGR (C2986331). It is cheaper at LCSC than the W25Q16JVUXIQ that `@tscircuit/common`'s RP2040 uses, and the RP2040 has no internal flash, so it cannot be removed.
 * **Parts removed:** 8 (2× INA240, 2× shunt, 3× 100 nF, TMP102). Changed: R_IA, R_IB, R_NTC, TH_NTC. BOM and CPL updated.
 * **Checks:** 67/67 nets connected; exact geometric check finds no clearance violation; native `@tscircuit/checks` unchanged from 0.1.12 (4 vias in pads, 2 connector overhangs, 17 screw-keepout findings) with 0 unconnected ports, 0 dangling traces and 0 contiguity errors. Gerbers re-exported; inner 1 reads back identical.
