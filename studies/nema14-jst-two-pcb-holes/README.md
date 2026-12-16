@@ -40,7 +40,7 @@ Like the reference RP2040 motor controller, firmware can now choose the USB-C PD
   * R_BULK_T (22 kΩ, C25768) in series with D_BULK_Z (now PZU5.6BL, 5.6 V, C553761) from gate to GND.
   * Result: Vgs = −(VBUS − 5.6 V) × 100k/122k, clamped at −6.8 V. That's about 0 V at 5 V (off), −2.8 V at 9 V, −5.2 V at 12 V and −6.8 V at 15-20 V.
   * C_BULK still follows VBUS up at the charger's own ramp rate.
-* **Why VREF moved:** I2C_SCL lives under the RP2040, and the long VREF trace from R_REF_L at the USB edge down to the A4988 walled that area off on every layer. R_REF_L now sits beside the driver at (2.3, −13.2), so VREF is a short local net with less motor noise on the current limit. The value is unchanged: VREF = 0.84 V, 0.351 A.
+* **Why VREF moved:** I2C_SCL lives under the RP2040, and the long VREF trace from R_REF_L at the USB edge down to the A4988 walled that area off on every layer. R_REF_L now sits beside the driver at (2.3, −13.2), so VREF is a short local net with less motor noise on the current limit. The value is unchanged: VREF = 0.67 V, 0.351 A.
 * **Other moves:** R_CC2 (DATA CC2 5.1 kΩ) moved to (−9.1, 6.4) near J_DATA, and its old spot holds R_BULK_T/D_BULK_CLAMP. The DATA_CC2 detour through the lower-left corner is gone. The encoder's SCL branch and DATA_CC2 were rerouted.
   * I2C_SCL crosses inner 1 (the ground plane) for about 13 mm. The plane stays in one piece, but it is no longer solid under that line. That's fine for 100/400 kHz I2C.
 * **Firmware:** read VM_SENSE (GPIO28, 100k/10k) after each voltage change. It reads about 0.82 V at 9 V and 1.82 V at 20 V once C_BULK is connected. Change the voltage with the A4988 disabled, as on the reference board.
