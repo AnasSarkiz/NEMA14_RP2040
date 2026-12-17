@@ -1,6 +1,6 @@
 # NEMA14 JST Two PCB Holes: USB-C symmetry
 
-**Status: READY TO ORDER (prototype batch), Update 17 (12.85 mm USB-C spacing, the NEMA-series standard).** Fabrication files are in `fab/`. Order with the settings under [Ordering](#ordering). Not yet hardware-tested: build 5 boards first.
+**Status: READY TO ORDER (prototype batch), Update 19 (full review of v0.1.21).** Fabrication files are in `fab/`. Order with the settings under [Ordering](#ordering). Not yet hardware-tested: build 5 boards first.
 
 Baseline: `@tsci/AnasSarkiz.nema14-jst` 0.1.4, copied byte-for-byte into `baseline/` (272 vias, 70/70 nets, 31.4 × 31.4 mm, holes at (+13, −13) and (−13, +13)). In the 0.1.4 file, native `@tscircuit/checks` reports 16 traces inside the 3.2 mm-radius screw keepouts, 5 vias in pads, and 2 ports that are joined by pour rather than by a trace (`artifacts/drc-baseline.json`).
 
@@ -22,6 +22,34 @@ The table above is the first placement; Update 3 below supersedes it (DATA at +9
 * **Full symmetry is impossible with this bolt pattern.** With a 3.0 mm plug gap, symmetric ports sit at ±6.75 mm. At −6.75 mm the POWER receptacle overlaps the Ø5.8 mm column at (−13, +13) by 1.58 mm. In 0.1.4, POWER already clears that column by only 0.43 mm. Both diagonals put one through-PCB column in a corner on the port edge.
 * **DATA does not move further.** A 3.0 mm gap plus about 0.2 mm of lateral play per plug requires at least 13.9 mm between centres.
 * **A −1.0 mm shift is not used.** Once components must clear the Ø5.8 mm boss by 0.3 mm (`search.py`, the same as the existing 3.2 mm-radius keepout), no legal spot is left for R_PG (0603) anywhere on the board. At −1.2 mm the freed +X strip fits it.
+
+## Update 19: full board review (v0.1.21)
+
+I reviewed the whole board again after Updates 16–18 and fixed what I found:
+
+* **No copper inside the screw keepout.** Two traces ran up to 0.25 mm into the top/bottom keepout around the (−13, +13) motor screw: PD_VBUS on the top layer and STEP on the bottom layer. Both are rerouted outside it. Copper on top and bottom now stays outside the 3.2 mm keepout radius, at least 0.45 mm from the edge of an M3 screw head. The native check still lists 15 keepout findings; they are inner-layer traces (the keepout covers only top and bottom) or top/bottom traces 0–0.15 mm outside the edge.
+
+![Keepout before/after](artifacts/review-0121-keepout-before-after.png)
+
+* **Schematic NC markers fixed.** GPIO11 (now LED_B) and GPIO23 (DATA_PRESENT) still had "not connected" crosses left over from older versions. GPIO3, now unused, had none. The crosses now match the connections exactly: every unused pin has one and no connected pin does.
+
+![Schematic NC markers before/after](artifacts/review-0121-schematic-nc-before-after.png)
+
+* **Checked and OK:**
+  * 71/71 nets connected; nothing closer than 0.15 mm; no trace narrower than 0.15 mm.
+  * Ground pour intact; 0 dangling traces; 0 unconnected ports.
+  * Every IC pin is either on a net or marked NC.
+  * Each schematic net-label group carries a single net.
+  * Inner 1 Gerber reads back identical.
+  * BOM and CPL match the board: 97 placed parts, plus 7 test pads and 3 encoder parts not placed.
+  * All 3D models sit on their footprints with no tilt.
+  * No silkscreen on pads.
+  * The A4988 sense-resistor paths are 0.32–0.45 mm, and the PD_VBUS power path is 0.3–0.45 mm.
+* **Known and accepted:**
+  * Both USB-C shells overhang the board edge by 0.72 mm (by design).
+  * Three vias touch pads: two thermal vias in the A4988 exposed pad, and one same-net STEP via at the edge of a pad. All are covered by the epoxy-filled, capped via option.
+  * The C_IO10 decoupling path to IOVDD10 is about 6 mm. This is fine for a 100 nF bypass cap, but longer than the other IOVDD caps.
+  * Each J_PD VBUS pin connects with a 0.25 mm × 1.4 mm stub. That is fine for USB-PD currents on such a short run.
 
 ## Update 18: 3D models back on the board
 
