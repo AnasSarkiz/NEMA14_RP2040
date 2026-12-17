@@ -1,6 +1,6 @@
 # NEMA14 JST Two PCB Holes: USB-C symmetry
 
-**Status: READY TO ORDER (prototype batch), Update 16 (v0.1.18 review fixes).** Fabrication files are in `fab/`. Order with the settings under [Ordering](#ordering). Not yet hardware-tested: build 5 boards first.
+**Status: READY TO ORDER (prototype batch), Update 17 (12.85 mm USB-C spacing, the NEMA-series standard).** Fabrication files are in `fab/`. Order with the settings under [Ordering](#ordering). Not yet hardware-tested: build 5 boards first.
 
 Baseline: `@tsci/AnasSarkiz.nema14-jst` 0.1.4, copied byte-for-byte into `baseline/` (272 vias, 70/70 nets, 31.4 × 31.4 mm, holes at (+13, −13) and (−13, +13)). In the 0.1.4 file, native `@tscircuit/checks` reports 16 traces inside the 3.2 mm-radius screw keepouts, 5 vias in pads, and 2 ports that are joined by pour rather than by a trace (`artifacts/drc-baseline.json`).
 
@@ -22,6 +22,31 @@ The table above is the first placement; Update 3 below supersedes it (DATA at +9
 * **Full symmetry is impossible with this bolt pattern.** With a 3.0 mm plug gap, symmetric ports sit at ±6.75 mm. At −6.75 mm the POWER receptacle overlaps the Ø5.8 mm column at (−13, +13) by 1.58 mm. In 0.1.4, POWER already clears that column by only 0.43 mm. Both diagonals put one through-PCB column in a corner on the port edge.
 * **DATA does not move further.** A 3.0 mm gap plus about 0.2 mm of lateral play per plug requires at least 13.9 mm between centres.
 * **A −1.0 mm shift is not used.** Once components must clear the Ø5.8 mm boss by 0.3 mm (`search.py`, the same as the existing 3.2 mm-radius keepout), no legal spot is left for R_PG (0603) anywhere on the board. At −1.2 mm the freed +X strip fits it.
+
+## Update 17: USB-C ports 12.85 mm apart (NEMA-series standard)
+
+![Before and after: port spacing 14.10 → 12.85 mm](artifacts/usb-1285-ports-before-after.png)
+
+Every NEMA controller now uses the same USB-C spacing: **12.85 mm centre to centre** (2 × 8.94 mm shells, 3.91 mm shell gap).
+
+* **Placement:** J_DATA stays at x −4.75. J_PD (POWER) moves 1.25 mm toward it, from x +9.35 to **x +8.10**.
+  * The pair is not centred on the board (it is centred at x +1.675). On this 31.4 mm board, centring is impossible: at ±6.425 the J_DATA shell leg would land inside the motor screw hole at (−13, +13).
+* **⚠️ Firmware change: LED_B moved from GPIO3 to GPIO11.** At the new position, J_PD's pin row sits right above the RP2040 top pins. GPIO3 can no longer escape. GPIO11 was unused and escapes up the free channel at the left of J_PD. GPIO11 is PWM5 B, so dimming still works. Update the firmware pin map: `LED_B = 11` (was 3). GPIO3 is now unused.
+* **Parts moved to make room:**
+  * C_IO10 (IOVDD10 100 nF) moved to (2.65, 10.25), in the channel beside J_PD.
+  * R_PG (PG pull-up) moved from the right edge to (−9.60, 7.15), near the CH224A. PD_GOOD no longer crosses the board.
+  * D_BUZZER (buzzer flyback diode) moved from the bottom-right corner to (−7.30, −0.55), beside BZ1 and Q_BUZZER. BUZZER_SINK shrinks from 63.5 mm to 8.6 mm, and the diode now clamps right at the buzzer.
+  * D_PWR shifted 0.15 mm left to clear D_BUZZER's body.
+* **Routing:** the J_PD area was ripped up and rerouted. CC1/CC2 drop to vias right above their pins. The two VBUS pins are joined by a 0.3 mm top-layer bridge above the CC vias. STEP, PD_GOOD and LED_B escape through vias in the strip between the RP2040 and J_PD.
+  * USB D+ is 34.7 mm and D− 32.4 mm (2.3 mm skew, down from 9.3 mm).
+  * Trace length is 2135 mm, down from 2219 mm. There are 321 vias, down from 322.
+
+![Before and after: flyback diode moved beside the buzzer](artifacts/usb-1285-flyback-diode-before-after.png)
+
+* **Checks:** 71/71 nets connected, no clearance below 0.15 mm, no trace below 0.15 mm.
+  * Native checks improved on Update 16: 16 screw-keepout findings (from 17), 3 vias in pads (from 4), 2 USB-C overhangs.
+  * 0 dangling traces, 0 unconnected ports, schematic groups single-net. The inner 1 Gerber reads back identical. BOM unchanged; CPL matches the board (97 parts).
+* **Enclosure:** the POWER opening moves 1.25 mm toward DATA.
 
 ## Update 16: v0.1.18 review fixes (buzzer collision, zener stock, silkscreen on pads)
 
