@@ -1,3 +1,6 @@
+> **Current board: NEMA14 JST (`@tsci/AnasSarkiz.nema14-jst`).** Order only from [`studies/nema14-jst-two-pcb-holes/fab/`](studies/nema14-jst-two-pcb-holes/fab/) on branch `feature/nema14-jst-two-pcb-holes-usb-symmetry`. The status is in [its README](studies/nema14-jst-two-pcb-holes/README.md).
+> Everything below, and all files under `artifacts/` (BOMs, CPLs, Gerbers, JLCPCB review), belong to the older NEMA14_RP2040 1.13 board (56 kΩ CFG1, 15 V). They are kept for history only. Do not order from them.
+
 ## Bottom silkscreen and lean publication — 1.13.2
 
 Registry uploads contain only previews and manufacturing downloads. Full source,
