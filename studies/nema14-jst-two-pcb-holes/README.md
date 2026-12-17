@@ -1,6 +1,6 @@
 # NEMA14 JST Two PCB Holes: USB-C symmetry
 
-**Status: READY TO ORDER (prototype batch), Update 21 (v0.1.23 review fixes).** Fabrication files are in `fab/`. Order with the settings under [Ordering](#ordering). Not yet hardware-tested: build 5 boards first.
+**Status: READY TO ORDER (prototype batch), Update 22 (edge resistors moved in).** Fabrication files are in `fab/`. Order with the settings under [Ordering](#ordering). Not yet hardware-tested: build 5 boards first.
 
 Baseline: `@tsci/AnasSarkiz.nema14-jst` 0.1.4, copied byte-for-byte into `baseline/` (272 vias, 70/70 nets, 31.4 × 31.4 mm, holes at (+13, −13) and (−13, +13)). In the 0.1.4 file, native `@tscircuit/checks` reports 16 traces inside the 3.2 mm-radius screw keepouts, 5 vias in pads, and 2 ports that are joined by pour rather than by a trace (`artifacts/drc-baseline.json`).
 
@@ -22,6 +22,15 @@ The table above is the first placement; Update 3 below supersedes it (DATA at +9
 * **Full symmetry is impossible with this bolt pattern.** With a 3.0 mm plug gap, symmetric ports sit at ±6.75 mm. At −6.75 mm the POWER receptacle overlaps the Ø5.8 mm column at (−13, +13) by 1.58 mm. In 0.1.4, POWER already clears that column by only 0.43 mm. Both diagonals put one through-PCB column in a corner on the port edge.
 * **DATA does not move further.** A 3.0 mm gap plus about 0.2 mm of lateral play per plug requires at least 13.9 mm between centres.
 * **A −1.0 mm shift is not used.** Once components must clear the Ø5.8 mm boss by 0.3 mm (`search.py`, the same as the existing 3.2 mm-radius keepout), no legal spot is left for R_PG (0603) anywhere on the board. At −1.2 mm the freed +X strip fits it.
+
+## Update 22: two resistors moved in from the board edge
+
+![Before and after: R_STATUS_PD_R and R_BUZZER_PD moved in from the +X edge](artifacts/edge-resistors-before-after.png)
+
+* **R_STATUS_PD_R** (LED_R pull-down) moves from (15.13, 14.66) to (14.55, 13.80). Its pads were 0.30 mm from the side edge and 0.33 mm from the front edge. They are now 0.88 mm and 1.18 mm. Its LED_R trace is shortened to the same via. Its GND trace is now an L to the same GND via.
+* **R_BUZZER_PD** (BUZZER_GATE pull-down) moves from (15.13, 8.75) to (14.75, 8.20). Its pads were 0.30 mm from the edge and are now 0.68 mm. Both traces are shortened to the same via and route. It sits 0.55 mm lower so the GND via (14.53, 9.18) stays off its pad.
+* Both parts keep the same orientation and pin order. Only these two CPL lines changed.
+* **Checks:** 71/71 nets connected, no clearance below 0.15 mm, 0 dangling traces, 0 unconnected ports, no silkscreen on pads. The native check list is identical to Update 21. Inner 1 reads back identical.
 
 ## Update 21: v0.1.23 review fixes (shield-leg paste, C_IO10 vs D_TVS, stale GitHub links)
 
