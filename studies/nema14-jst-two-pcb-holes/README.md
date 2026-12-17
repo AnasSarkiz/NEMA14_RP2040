@@ -1,6 +1,6 @@
 # NEMA14 JST Two PCB Holes: USB-C symmetry
 
-**Status: READY TO ORDER (prototype batch), Update 23 (cheaper flash).** Fabrication files are in `fab/`. Order with the settings under [Ordering](#ordering). Not yet hardware-tested: build 5 boards first.
+**Status: READY TO ORDER (prototype batch), Update 24 (cheaper buck inductor).** Fabrication files are in `fab/`. Order with the settings under [Ordering](#ordering). Not yet hardware-tested: build 5 boards first.
 
 Baseline: `@tsci/AnasSarkiz.nema14-jst` 0.1.4, copied byte-for-byte into `baseline/` (272 vias, 70/70 nets, 31.4 × 31.4 mm, holes at (+13, −13) and (−13, +13)). In the 0.1.4 file, native `@tscircuit/checks` reports 16 traces inside the 3.2 mm-radius screw keepouts, 5 vias in pads, and 2 ports that are joined by pour rather than by a trace (`artifacts/drc-baseline.json`).
 
@@ -22,6 +22,15 @@ The table above is the first placement; Update 3 below supersedes it (DATA at +9
 * **Full symmetry is impossible with this bolt pattern.** With a 3.0 mm plug gap, symmetric ports sit at ±6.75 mm. At −6.75 mm the POWER receptacle overlaps the Ø5.8 mm column at (−13, +13) by 1.58 mm. In 0.1.4, POWER already clears that column by only 0.43 mm. Both diagonals put one through-PCB column in a corner on the port edge.
 * **DATA does not move further.** A 3.0 mm gap plus about 0.2 mm of lateral play per plug requires at least 13.9 mm between centres.
 * **A −1.0 mm shift is not used.** Once components must clear the Ø5.8 mm boss by 0.3 mm (`search.py`, the same as the existing 3.2 mm-radius keepout), no legal spot is left for R_PG (0603) anywhere on the board. At −1.2 mm the freed +X strip fits it.
+
+## Update 24: cheaper buck inductor (FNR4018S4R7MT)
+
+![Before and after: L_BUCK part comparison](artifacts/inductor-fnr4018-before-after.png)
+
+* **L_BUCK changes from Bourns SRN4018-4R7M (C780206, $0.31) to Changjiang FNR4018S4R7MT (C167806, about $0.045).** That saves about $0.26 per board.
+* **Drop-in replacement.** Same 4.0 × 4.0 × 1.8 mm two-terminal body and value (4.7 µH ±20%). The existing pads (1.4 × 4.2 mm, 2.8 mm apart) cover its terminals. Copper, Gerbers and CPL are unchanged. Only the BOM line and the part number change.
+* **Rating:** 1.8 A rated, 2.2 A saturation (was 1.9 A / 2.0 A). DCR is 117 mΩ (was 84 mΩ). L_BUCK only feeds the 3.3 V rail (RP2040, LEDs, driver logic), well under 0.5 A, so the extra loss is negligible.
+* The 3D view keeps the SRN4018 model, which is the same body size.
 
 ## Update 23: cheaper QSPI flash (W25Q16JVUXIQ)
 
