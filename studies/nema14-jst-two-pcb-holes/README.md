@@ -1,6 +1,6 @@
 # NEMA14 JST Two PCB Holes: USB-C symmetry
 
-**Status: READY TO ORDER (prototype batch), Update 22 (edge resistors moved in).** Fabrication files are in `fab/`. Order with the settings under [Ordering](#ordering). Not yet hardware-tested: build 5 boards first.
+**Status: READY TO ORDER (prototype batch), Update 23 (cheaper flash).** Fabrication files are in `fab/`. Order with the settings under [Ordering](#ordering). Not yet hardware-tested: build 5 boards first.
 
 Baseline: `@tsci/AnasSarkiz.nema14-jst` 0.1.4, copied byte-for-byte into `baseline/` (272 vias, 70/70 nets, 31.4 × 31.4 mm, holes at (+13, −13) and (−13, +13)). In the 0.1.4 file, native `@tscircuit/checks` reports 16 traces inside the 3.2 mm-radius screw keepouts, 5 vias in pads, and 2 ports that are joined by pour rather than by a trace (`artifacts/drc-baseline.json`).
 
@@ -22,6 +22,15 @@ The table above is the first placement; Update 3 below supersedes it (DATA at +9
 * **Full symmetry is impossible with this bolt pattern.** With a 3.0 mm plug gap, symmetric ports sit at ±6.75 mm. At −6.75 mm the POWER receptacle overlaps the Ø5.8 mm column at (−13, +13) by 1.58 mm. In 0.1.4, POWER already clears that column by only 0.43 mm. Both diagonals put one through-PCB column in a corner on the port edge.
 * **DATA does not move further.** A 3.0 mm gap plus about 0.2 mm of lateral play per plug requires at least 13.9 mm between centres.
 * **A −1.0 mm shift is not used.** Once components must clear the Ø5.8 mm boss by 0.3 mm (`search.py`, the same as the existing 3.2 mm-radius keepout), no legal spot is left for R_PG (0603) anywhere on the board. At −1.2 mm the freed +X strip fits it.
+
+## Update 23: cheaper QSPI flash (W25Q16JVUXIQ)
+
+![Before and after, schematic sheet 2: U_FLASH GD25Q16EEIGR → W25Q16JVUXIQ](artifacts/flash-w25q16-before-after.png)
+
+* **U_FLASH changes from GD25Q16EEIGR (C2986331, about $0.90) to Winbond W25Q16JVUXIQ (C2843335, about $0.22 at 100+).** That saves about $0.68 per board, or about $68 per 100 boards, and makes the flash no longer the most expensive line.
+* **Drop-in replacement.** Same USON-8 (2×3 mm, 0.5 mm pitch) package and the same standard SPI-flash pinout as the existing footprint: CS, IO1, IO2, GND / IO0, CLK, IO3, VCC, plus the exposed pad. Copper, Gerbers and CPL are unchanged. Only the BOM line, the part number and the sheet-2 labels change.
+* **Firmware:** this is the flash family the Raspberry Pi Pico uses, so the default RP2040 second-stage boot (`boot2_w25q080`) works unchanged.
+* The 3D view keeps the GD25Q16 model, which is the same 2×3 mm USON-8 body.
 
 ## Update 22: two resistors moved in from the board edge
 
