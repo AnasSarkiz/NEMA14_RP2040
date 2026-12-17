@@ -23,6 +23,10 @@ The table above is the first placement; Update 3 below supersedes it (DATA at +9
 * **DATA does not move further.** A 3.0 mm gap plus about 0.2 mm of lateral play per plug requires at least 13.9 mm between centres.
 * **A −1.0 mm shift is not used.** Once components must clear the Ø5.8 mm boss by 0.3 mm (`search.py`, the same as the existing 3.2 mm-radius keepout), no legal spot is left for R_PG (0603) anywhere on the board. At −1.2 mm the freed +X strip fits it.
 
+## Update 18: 3D models back on the board
+
+Seven parts added in Updates 13–14 had their 3D model tilted by several degrees and shifted by a few millimetres, so they floated off the board in the 3D view: R_USB_DET_H, R_USB_DET_L, Q_BULK, R_BULK_G, R_BULK_T, D_BULK_Z and D_BULK_CLAMP. The model's x/y position offset had been copied into its x/y rotation. Rotation x/y and the model origin offset are now 0, like every other part. Only the 3D view changes; copper, BOM and CPL are unchanged.
+
 ## Update 17: USB-C ports 12.85 mm apart (NEMA-series standard)
 
 ![Before and after: port spacing 14.10 → 12.85 mm](artifacts/usb-1285-ports-before-after.png)
