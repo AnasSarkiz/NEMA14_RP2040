@@ -1,6 +1,6 @@
 # NEMA14 JST Two PCB Holes: USB-C symmetry
 
-**Status: READY TO ORDER (prototype batch), Update 20 (9 V power-up).** Fabrication files are in `fab/`. Order with the settings under [Ordering](#ordering). Not yet hardware-tested: build 5 boards first.
+**Status: READY TO ORDER (prototype batch), Update 21 (v0.1.23 review fixes).** Fabrication files are in `fab/`. Order with the settings under [Ordering](#ordering). Not yet hardware-tested: build 5 boards first.
 
 Baseline: `@tsci/AnasSarkiz.nema14-jst` 0.1.4, copied byte-for-byte into `baseline/` (272 vias, 70/70 nets, 31.4 × 31.4 mm, holes at (+13, −13) and (−13, +13)). In the 0.1.4 file, native `@tscircuit/checks` reports 16 traces inside the 3.2 mm-radius screw keepouts, 5 vias in pads, and 2 ports that are joined by pour rather than by a trace (`artifacts/drc-baseline.json`).
 
@@ -22,6 +22,19 @@ The table above is the first placement; Update 3 below supersedes it (DATA at +9
 * **Full symmetry is impossible with this bolt pattern.** With a 3.0 mm plug gap, symmetric ports sit at ±6.75 mm. At −6.75 mm the POWER receptacle overlaps the Ø5.8 mm column at (−13, +13) by 1.58 mm. In 0.1.4, POWER already clears that column by only 0.43 mm. Both diagonals put one through-PCB column in a corner on the port edge.
 * **DATA does not move further.** A 3.0 mm gap plus about 0.2 mm of lateral play per plug requires at least 13.9 mm between centres.
 * **A −1.0 mm shift is not used.** Once components must clear the Ø5.8 mm boss by 0.3 mm (`search.py`, the same as the existing 3.2 mm-radius keepout), no legal spot is left for R_PG (0603) anywhere on the board. At −1.2 mm the freed +X strip fits it.
+
+## Update 21: v0.1.23 review fixes (shield-leg paste, C_IO10 vs D_TVS, stale GitHub links)
+
+![Before and after: J_PD shield-leg paste, C_IO10 clear of D_TVS](artifacts/review-0123-paste-cio10-before-after.png)
+
+* **POWER USB-C shield-leg paste moved 1.25 mm.** When J_PD moved to x +8.10 for the 12.85 mm spacing (Update 17), the four paste openings on its shield legs (`pcb_solder_paste_20/22/24/26`) stayed at the old position, 1.25 mm toward +X. Paste would have been printed beside the legs and across nearby copper, with a bridge risk. They are now centred on the legs at x 3.775 and 12.425, the same as J_DATA's. The published `fab/` Gerbers had the same offset. They are regenerated, and all eight shield-leg openings now sit on their holes.
+* **C_IO10 no longer overlaps D_TVS.** The 12.85 mm move also narrowed the gap between D_TVS and J_PD. C_IO10's 0402 body sat 0.13 mm inside the SMF body of D_TVS.
+  * C_IO10 moves to (2.747, 9.70), still vertical. Its body now ends 0.10 mm below the D_TVS body. Its V3V3 pad is 0.158 mm from the J_PD shield leg.
+  * Its V3V3 via moves into the pad centre (via-in-pad, covered by the epoxy-filled, capped via option under Ordering). The GND pad runs straight into the GND shield leg.
+  * To make room, the LED_B via moves 0.1 mm down to (2.43, 8.65), and one BUZZER_GATE bend on inner 2 moves 0.3 mm.
+  * The 0402's nominal courtyard (1.04 mm wide) is wider than the 0.95 mm gap. It still touches the D_TVS courtyard and J_PD's EH2 leg. That is the one new native finding (component overlap). The bodies and copper are clear.
+* **Stale GitHub files.** The tscircuit package README linked to commit 4231a8f, which still had the 56 kΩ / 15 V BOM. It now links to this branch. The repository root README and `artifacts/` belong to the older NEMA14_RP2040 1.13 board. A banner there now points to this folder's `fab/` as the only files to order from.
+* **Checks:** 71/71 nets connected, no clearance below 0.15 mm, 0 dangling traces, 0 unconnected ports. Native checks are the same as Update 19, plus 1 via in pad (C_IO10 V3V3) and 1 courtyard overlap (above). Inner 1 reads back identical. BOM and CPL match the board (97 parts). Only the C_IO10 CPL line changed.
 
 ## Update 20: 9 V at power-up, firmware motor interlock
 
