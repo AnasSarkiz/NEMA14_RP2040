@@ -1,6 +1,6 @@
 # NEMA14 JST Two PCB Holes: USB-C symmetry
 
-**Status: READY TO ORDER (prototype batch), Update 15 (firmware PD voltage selection, 9-20 V).** Fabrication files are in `fab/`. Order with the settings under [Ordering](#ordering). Not yet hardware-tested: build 5 boards first.
+**Status: READY TO ORDER (prototype batch), Update 16 (v0.1.18 review fixes).** Fabrication files are in `fab/`. Order with the settings under [Ordering](#ordering). Not yet hardware-tested: build 5 boards first.
 
 Baseline: `@tsci/AnasSarkiz.nema14-jst` 0.1.4, copied byte-for-byte into `baseline/` (272 vias, 70/70 nets, 31.4 × 31.4 mm, holes at (+13, −13) and (−13, +13)). In the 0.1.4 file, native `@tscircuit/checks` reports 16 traces inside the 3.2 mm-radius screw keepouts, 5 vias in pads, and 2 ports that are joined by pour rather than by a trace (`artifacts/drc-baseline.json`).
 
@@ -22,6 +22,26 @@ The table above is the first placement; Update 3 below supersedes it (DATA at +9
 * **Full symmetry is impossible with this bolt pattern.** With a 3.0 mm plug gap, symmetric ports sit at ±6.75 mm. At −6.75 mm the POWER receptacle overlaps the Ø5.8 mm column at (−13, +13) by 1.58 mm. In 0.1.4, POWER already clears that column by only 0.43 mm. Both diagonals put one through-PCB column in a corner on the port edge.
 * **DATA does not move further.** A 3.0 mm gap plus about 0.2 mm of lateral play per plug requires at least 13.9 mm between centres.
 * **A −1.0 mm shift is not used.** Once components must clear the Ø5.8 mm boss by 0.3 mm (`search.py`, the same as the existing 3.2 mm-radius keepout), no legal spot is left for R_PG (0603) anywhere on the board. At −1.2 mm the freed +X strip fits it.
+
+## Update 16: v0.1.18 review fixes (buzzer collision, zener stock, silkscreen on pads)
+
+![Before and after: D_BULK_CLAMP moved clear of the BZ1 body](artifacts/review-0118-clamp-buzzer-before-after.png)
+
+* **D_BULK_CLAMP no longer sits under the buzzer.** At (−13.59, −7.60) its pads were inside the 5 × 5 mm MLT-5020 body (BZ1 body x ≥ −13.56). It moved to the reviewer's suggested (−14.25, −7.30). Its pads now stay 0.04 mm outside the BZ1 courtyard and 0.42 mm from the body. BULK_GATE and its PD_VBUS link were rerouted, and the GND pour was rebuilt.
+* **Both zeners swapped to in-stock parts** (same SOD-882 footprint, same values):
+  * D_BULK_CLAMP: PZU6.8BL (C553780, 0 in stock) → **BZX884-B6V8,315 (C551212)**.
+  * D_BULK_Z: PZU5.6BL (C553761, 2 in stock) → **BZX884-B5V6,315 (C456143)**.
+  * Check stock again on the day you order.
+* **No silkscreen on exposed copper.** `scripts/silkclip.py` trims every silkscreen line where it crosses a pad or plated hole, with 0.05 mm clearance. It also moves the U_PD and Q_BULK pin-1 dots just off their pads, so the polarity marks stay. Most hits were around the inrush parts (C_BULK, Q_BULK, R_BULK_G, R_BULK_T, D_BULK_Z) and Q_STATUS_G.
+
+![Silkscreen crossing pads (red) before and after](artifacts/review-0118-silk-on-pads-before-after.png)
+
+* **Checks:** 71/71 nets connected, no clearance below 0.15 mm, native checks the same as Update 15 (17 screw-keepout findings, 4 vias in pads, 2 USB-C overhangs), 0 dangling traces, 0 unconnected ports, schematic groups single-net. The inner 1 Gerber reads back identical. BOM and CPL match the board (97 parts).
+* **Still to check on the first boards (no design change):**
+  * Inrush: C_BULK is switched in only after the PD contract, but nothing limits the current when it connects. Measure the USB-C current at 9, 15 and 20 V, and check that Q_BULK stays cool.
+  * Surge headroom: the SMF22A can clamp up to 35.5 V. That is above Q_BULK's 30 V V_DS and right at the A4988's 35 V. A fast surge above about 30 V on VBUS is the risk. Normal PD voltages are fine.
+  * In the JLCPCB preview, check the orientation of Q_BULK, D_TVS, the two zeners and U_BUCK.
+  * Order the board with epoxy-filled, capped vias (see Ordering).
 
 ## Update 15: firmware-selectable PD voltage (5/9/12/15/20 V)
 
