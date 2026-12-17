@@ -1,6 +1,6 @@
 # NEMA14 JST Two PCB Holes: USB-C symmetry
 
-**Status: READY TO ORDER (prototype batch), Update 19 (full review of v0.1.21).** Fabrication files are in `fab/`. Order with the settings under [Ordering](#ordering). Not yet hardware-tested: build 5 boards first.
+**Status: READY TO ORDER (prototype batch), Update 20 (9 V power-up).** Fabrication files are in `fab/`. Order with the settings under [Ordering](#ordering). Not yet hardware-tested: build 5 boards first.
 
 Baseline: `@tsci/AnasSarkiz.nema14-jst` 0.1.4, copied byte-for-byte into `baseline/` (272 vias, 70/70 nets, 31.4 × 31.4 mm, holes at (+13, −13) and (−13, +13)). In the 0.1.4 file, native `@tscircuit/checks` reports 16 traces inside the 3.2 mm-radius screw keepouts, 5 vias in pads, and 2 ports that are joined by pour rather than by a trace (`artifacts/drc-baseline.json`).
 
@@ -22,6 +22,17 @@ The table above is the first placement; Update 3 below supersedes it (DATA at +9
 * **Full symmetry is impossible with this bolt pattern.** With a 3.0 mm plug gap, symmetric ports sit at ±6.75 mm. At −6.75 mm the POWER receptacle overlaps the Ø5.8 mm column at (−13, +13) by 1.58 mm. In 0.1.4, POWER already clears that column by only 0.43 mm. Both diagonals put one through-PCB column in a corner on the port edge.
 * **DATA does not move further.** A 3.0 mm gap plus about 0.2 mm of lateral play per plug requires at least 13.9 mm between centres.
 * **A −1.0 mm shift is not used.** Once components must clear the Ø5.8 mm boss by 0.3 mm (`search.py`, the same as the existing 3.2 mm-radius keepout), no legal spot is left for R_PG (0603) anywhere on the board. At −1.2 mm the freed +X strip fits it.
+
+## Update 20: 9 V at power-up, firmware motor interlock
+
+![Before and after, schematic sheet 1: R_PD_CFG 56 kΩ → 6.8 kΩ](artifacts/pd-9v-startup-schematic-sheet-1-before-after.png)
+
+* **Power-up request is now 9 V, down from 15 V.** R_PD_CFG (CFG1) changes from 56 kΩ (C25796) to 6.8 kΩ (0402WGF6801TCE, C25917). Same 0402 footprint and position, so copper, Gerbers and CPL are unchanged. Only the BOM line and the schematic change.
+  * 5 V at power-up isn't possible with I2C kept. The CH224A only enables I2C in single-resistor mode, and that mode's lowest setting is 9 V (6.8 kΩ). A 5 V start needs CFG1 tied high, which turns CFG2/CFG3 into voltage-select pins and loses I2C.
+  * Firmware still selects 5/9/12/15/20 V with register 0x0A after boot.
+* **Motor interlock is in firmware, not hardware.** R_SLEEP (10 kΩ pull-down) already holds the A4988 asleep from power-up until GPIO9 drives SLEEP high, and PD_GOOD already reaches GPIO10. Firmware must keep SLEEP low until GPIO10 reads low (PG is open-drain, active low), and drop SLEEP if it goes high. The schematic note on sheet 1 says this.
+  * I tried a hardware interlock: an N-FET on SLEEP gated by PD_GOOD, plus a 1 kΩ series resistor from GPIO9. There is no room for the two parts. Placements left of the RP2040, next to R_SLEEP, inline on the SLEEP trace and in the lower-left corner all left 2–4 nets (PD_GOOD, SLEEP_IO, STEP, I2C_SCL, SWDIO, DATA_VBUS) unroutable, or put pads 0.08 mm from other pads.
+* **Q_BULK stays the 30 V DMP31D0UFB4-7B.** No 40 V P-FET exists in its DFN1006-3 package. The 40 V parts with a low enough threshold for the −2.8 V gate drive at 9 V (C49108755, C5122018) are SOT-23, about 6× the area, in the same full area. The surge risk is only before the PD contract (Q_BULK is off then), so it stays a bench check (see Update 19).
 
 ## Update 19: full board review (v0.1.21)
 
@@ -107,7 +118,7 @@ Every NEMA controller now uses the same USB-C spacing: **12.85 mm centre to cent
 Like the reference RP2040 motor controller, firmware can now choose the USB-C PD voltage. That board drives a CH224K's three config pins from GPIOs. Here the CH224A is controlled over I2C instead, so no extra GPIOs are needed.
 
 * **I2C link:** U_PD CFG2/SCL and CFG3/SDA join the RP2040 I2C bus on GPIO5/GPIO4. The bus already has 4.7 kΩ pull-ups and the optional AS5600 at 0x36. The nets are renamed I2C_SCL/I2C_SDA, and the resistor names R_TEMP_SDA/SCL are kept. The CH224A answers at 0x22 or 0x23 (scan both).
-  * At power-up the 56 kΩ on CFG1 still requests 15 V.
+  * At power-up CFG1 requested 15 V (56 kΩ). Update 20 changes this to 9 V (6.8 kΩ).
   * Firmware writes register 0x0A to change the request: 0 = 5 V, 1 = 9 V, 2 = 12 V, 3 = 15 V, 4 = 20 V. The CH224A supports single-byte writes only.
   * Register 0x09 reports the protocol status. Register 0x50 reports the source's maximum current for the active PD level, in 50 mA steps.
 * **20 V allowed:** D_TVS is now SMF22A (22 V stand-off, 35.5 V clamp, C169431), up from SMF18A. Everything else on PD_VBUS is rated ≥ 30 V: C_BULK 35 V, A4988 35 V, AP63200 32 V, Q_BULK 30 V.
