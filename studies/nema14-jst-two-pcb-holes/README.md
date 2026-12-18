@@ -1,6 +1,6 @@
 # NEMA14 JST Two PCB Holes: USB-C symmetry
 
-**Status: READY TO ORDER (prototype batch), Update 24 (cheaper buck inductor).** Fabrication files are in `fab/`. Order with the settings under [Ordering](#ordering). Not yet hardware-tested: build 5 boards first.
+**Status: READY TO ORDER (prototype batch), Update 25 (JLCPCB-priced cheaper flash).** Fabrication files are in `fab/`. Order with the settings under [Ordering](#ordering). Not yet hardware-tested: build 5 boards first.
 
 Baseline: `@tsci/AnasSarkiz.nema14-jst` 0.1.4, copied byte-for-byte into `baseline/` (272 vias, 70/70 nets, 31.4 × 31.4 mm, holes at (+13, −13) and (−13, +13)). In the 0.1.4 file, native `@tscircuit/checks` reports 16 traces inside the 3.2 mm-radius screw keepouts, 5 vias in pads, and 2 ports that are joined by pour rather than by a trace (`artifacts/drc-baseline.json`).
 
@@ -22,6 +22,18 @@ The table above is the first placement; Update 3 below supersedes it (DATA at +9
 * **Full symmetry is impossible with this bolt pattern.** With a 3.0 mm plug gap, symmetric ports sit at ±6.75 mm. At −6.75 mm the POWER receptacle overlaps the Ø5.8 mm column at (−13, +13) by 1.58 mm. In 0.1.4, POWER already clears that column by only 0.43 mm. Both diagonals put one through-PCB column in a corner on the port edge.
 * **DATA does not move further.** A 3.0 mm gap plus about 0.2 mm of lateral play per plug requires at least 13.9 mm between centres.
 * **A −1.0 mm shift is not used.** Once components must clear the Ø5.8 mm boss by 0.3 mm (`search.py`, the same as the existing 3.2 mm-radius keepout), no legal spot is left for R_PG (0603) anywhere on the board. At −1.2 mm the freed +X strip fits it.
+
+## Update 25: flash priced from JLCPCB, BY25Q16ESMIG(R)
+
+![Before and after, schematic sheet 2: U_FLASH W25Q16JVUXIQ → BY25Q16ESMIG(R)](artifacts/flash-by25q16-before-after.png)
+
+* **Correction to Update 23.** W25Q16JVUXIQ was chosen on its LCSC price (about $0.22). JLCPCB's v0.1.27 quote charges $91.89 per 100 boards for it ($0.92 each), slightly more than the original GD25Q16EEIGR, so it saved nothing.
+* **U_FLASH is now BOYAMICRO BY25Q16ESMIG(R) (C50176342).** JLCPCB lists it at about $0.11 each, which saves about $0.81 per board, or about $81 per 100.
+* **Same spec class:** 16 Mbit (2 MB), 2.7–3.6 V, quad SPI, up to 108 MHz (the RP2040 runs its flash at about 62.5 MHz by default), −40 to +105 °C.
+* **Drop-in replacement.** Same USON-8 2×3 mm package and standard SPI-flash pinout (CS, IO1, IO2, GND / IO0, CLK, IO3, VCC). Copper, Gerbers and CPL are unchanged. Only the BOM line, the part number and the sheet-2 labels change.
+* **Firmware:** the chip supports Write Status Register 01h/31h/11h, the commands the RP2040's `boot2_w25q080` uses to enable quad mode.
+* **To check on the next quote:** JLCPCB's page showed no stock count, so confirm it's in stock for the batch size.
+* The 3D view keeps the GD25Q16 model, which is the same 2×3 mm USON-8 body.
 
 ## Update 24: cheaper buck inductor (FNR4018S4R7MT)
 
