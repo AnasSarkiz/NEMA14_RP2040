@@ -1,6 +1,6 @@
 # NEMA14 JST Two PCB Holes: USB-C symmetry
 
-**Status: READY TO ORDER (prototype batch), Update 25 (JLCPCB-priced cheaper flash).** Fabrication files are in `fab/`. Order with the settings under [Ordering](#ordering). Not yet hardware-tested: build 5 boards first.
+**Status: READY TO ORDER (prototype batch), Update 26 (v0.1.28 review: clearances, BOOT pads).** Fabrication files are in `fab/`. Order with the settings under [Ordering](#ordering). Not yet hardware-tested: build 5 boards first.
 
 Baseline: `@tsci/AnasSarkiz.nema14-jst` 0.1.4, copied byte-for-byte into `baseline/` (272 vias, 70/70 nets, 31.4 × 31.4 mm, holes at (+13, −13) and (−13, +13)). In the 0.1.4 file, native `@tscircuit/checks` reports 16 traces inside the 3.2 mm-radius screw keepouts, 5 vias in pads, and 2 ports that are joined by pour rather than by a trace (`artifacts/drc-baseline.json`).
 
@@ -22,6 +22,24 @@ The table above is the first placement; Update 3 below supersedes it (DATA at +9
 * **Full symmetry is impossible with this bolt pattern.** With a 3.0 mm plug gap, symmetric ports sit at ±6.75 mm. At −6.75 mm the POWER receptacle overlaps the Ø5.8 mm column at (−13, +13) by 1.58 mm. In 0.1.4, POWER already clears that column by only 0.43 mm. Both diagonals put one through-PCB column in a corner on the port edge.
 * **DATA does not move further.** A 3.0 mm gap plus about 0.2 mm of lateral play per plug requires at least 13.9 mm between centres.
 * **A −1.0 mm shift is not used.** Once components must clear the Ø5.8 mm boss by 0.3 mm (`search.py`, the same as the existing 3.2 mm-radius keepout), no legal spot is left for R_PG (0603) anywhere on the board. At −1.2 mm the freed +X strip fits it.
+
+## Update 26: v0.1.28 review fixes (R_PG, C_IO10, BOOT pads at 2.54 mm)
+
+![Before and after: R_PG, C_IO10 and the bottom BOOT pads](artifacts/review-0128-clearances-boot-pads-before-after.png)
+
+* **R_PG moved clear of the CH224A.** R_PG sat 0.045–0.095 mm from the U_PD body (depending on the 4.9–5.0 mm body length), and its left pad reached under the body edge. It moves from (−9.60, 7.15) to (−9.10, 7.50), turned 180°. The body is now 0.55 mm from the IC body and the nearest pad edge is 0.33 mm away.
+  * Its PD_GOOD pad now sits on the existing PD_GOOD via (one more via in pad; filled and capped vias are already in the order settings). Its V3V3 pad is fed by a new 1.6 mm top trace from the existing V3V3 via.
+* **C_IO10 moved away from D_TVS.** C_IO10 moves 0.2 mm toward the RP2040, from (2.747, 9.70) to (2.747, 9.50). The gap to the D_TVS body goes from 0.105 mm to 0.305 mm.
+  * 0.2 mm is the most that fits. At 0.25 mm the LED_B trace would be 0.147 mm from the C_XIN pad.
+  * The LED_B via moves from (2.43, 8.65) to (2.10, 9.02). C_IO10's V3V3 via stays in its pad and moves with it. A short piece of the V3V3 inner-layer trace is rerouted around the LED_B via.
+* **BOOT pads for a jig.** A BOOTSEL button doesn't fit on the top side:
+  * The smallest switch with a published land pattern (E-Switch TL3780, 3 × 2 mm) is about 0.1 mm too long for the only low-traffic spot, next to J_MOTOR, and would sit on the QSPI_SS via and a V3V3 link.
+  * The other free spot would need five vias moved.
+  * Instead the two bottom pads are rebuilt for a pogo-pin claw: **TP_BOOT at (9.80, −8.55) and TP_BOOT_GND at (9.80, −6.01)**, 1.1 mm round, 2.54 mm pitch, labelled BOOT and GND in bottom silkscreen. Short them while plugging in DATA USB to force the USB bootloader.
+  * They are 5.9 mm in from the J_MOTOR edge. No pair of 1.0 mm pads fits closer to an edge near the BOOT net.
+  * The BOOT net reaches the new pad over about 7 mm on inner 1, past the (13, −13) screw hole. The ground plane stays in one piece after the re-pour.
+* **Not changed:** the review's rotation checks (D_TVS, Q_BULK, U_BUCK) are for JLCPCB's assembly preview. D_TVS's cathode pad is the one on PD_VBUS at (1.625, 10.055), the pad further from the board edge.
+* **Checks:** 71/71 nets connected, no clearance below 0.15 mm, 0 dangling traces, 0 unconnected ports, no silkscreen on pads. Native checks match Update 25 except +1 via in pad (R_PG) and −1 keepout-overlap finding. Inner 1 reads back identical to the board. BOM is unchanged; the CPL changes on two lines (R_PG, C_IO10) and matches the board for all 97 parts.
 
 ## Update 25: flash priced from JLCPCB, BY25Q16ESMIG(R)
 
