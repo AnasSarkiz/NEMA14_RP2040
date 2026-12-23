@@ -3,7 +3,9 @@ Outside = the motor's 35 x 35 mm face with its 2.6 mm corner cuts, so nothing st
  * The base is a tray: its wall goes up to the board's top face, so the board drops in and its square corner tips sit behind full, closed corners.
    The tips end 0.71 mm inside the motor's cut corner: 0.15 mm gap + a 0.56 mm wall that is that thin only at the very tip and gets thicker on both sides.
  * The lid starts at the board's top face, so it needs no notch. Three tongues reach into slots in the base wall and keep both outsides in line.
- * 2 x M3 x 35 through the board's two holes. The motor keeps its other two screws; the base has blind holes over their heads (3.6 mm deep).
+ * FOUR bolts, all through the spacer (base) into the motor. LONG, one diagonal, 2 x M3 x 35: lid + board + spacer + motor. SHORT, the other
+   diagonal, 2 x M3 x 25: spacer + motor, heads sunk in the spacer under the board. A USB-C leg pokes 0.85 mm through the board above the short
+   bolt at (13, 13), so the spacer is 5.4 mm high up to the board: a 3.0 mm socket head then stays clear of it.
  * The USB-C mouths are 1.4 mm behind the case face, so the face is set back 1.0 mm round them: a plug's grip goes in and the plug seats fully."""
 import json, math, os
 import cadquery as cq
@@ -20,13 +22,13 @@ for e in _c:
         PADS.append((min(xs), min(ys), max(xs), max(ys)))
 LEGS = [(e['x'], e['y'], e['outer_width'], e['outer_height']) for e in _c if e['type'] == 'pcb_plated_hole']      # USB-C shield legs
 SOLDER_H = 0.6; GAP, GAP_Z, CAN_GAP, HOLD_GAP, LEG_GAP, PORT_GAP = 0.5, 0.5, 0.8, 0.3, 0.5, 0.4
-O, MCH, PCB_H = 17.5, 2.6, 15.7; ZB, ZT = 4.4, 6.0; IN = ZT + 5.8 + CAN_GAP; TOP = IN + 1.4                           # 14.0
-S, CLR, COL, HEAD_D, HEAD_H, POCKET_D = 13.0, 3.6, 4.0, 5.5, 3.0, 6.0; SEAT = TOP - 0.6 - HEAD_H; BOLT_L, MOTOR_L = 35.0, 28.2
-BOLTS = [(13, -13), (-13, 13)]; KEEP = [(13, 13), (-13, -13)]                                                          # long bolts / motor screws that stay in
+O, MCH, PCB_H = 17.5, 2.6, 15.7; ZB, ZT = 5.4, 7.0; IN = ZT + 5.8 + CAN_GAP; TOP = IN + 1.4                           # 15.0
+S, CLR, COL, HEAD_D, HEAD_H, POCKET_D = 13.0, 3.6, 4.0, 5.5, 3.0, 6.0; SEAT = TOP - 1.6 - HEAD_H; BOLT_L, MOTOR_L = 35.0, 28.2
+BOLTS = [(13, -13), (-13, 13)]; SHORT = [(13, 13), (-13, -13)]                                                          # long bolts / short bolts
 USB = {n: ((REAL[n]['xy'][0] + REAL[n]['xy'][2]) / 2, REAL[n]['xy'][3]) for n in ('J_PD', 'J_DATA')}; USB_W, USB_H, USB_R = 8.94, 3.25, 1.0
 MOUTH = max(v[1] for v in USB.values()); FACE = 16.5                                                                   # set-back face round the ports
-XS = sorted(v[0] for v in USB.values()); RX0, RX1, RZ0, RZ1 = XS[0] - 6.45, XS[1] + 6.25, 3.7, 11.6                      # recess: USB-C grips up to 12.35 x 7.3 mm; stops before the +X corner, so that corner stays whole
-BG, TIP, SEAM = 0.2, 0.15, 0.18; WT = ZT - SEAM; KH = 3.6                                                              # board gap at the sides / at the corner tips; rim gap lid-base, so the lid always clamps the board; motor screw head room
+XS = sorted(v[0] for v in USB.values()); RX0, RX1, RZ0, RZ1 = XS[0] - 6.45, XS[1] + 6.25, 4.7, 12.6                      # recess: USB-C grips up to 12.35 x 7.3 mm; stops before the +X corner, so that corner stays whole
+BG, TIP, SEAM = 0.2, 0.15, 0.18; WT = ZT - SEAM; SEAT2, SHORT_L, CB_R = 1.2, 25.0, 3.1                                                              # board gap at the sides / at the corner tips; rim gap lid-base, so the lid always clamps the board; short bolts: head seat, length, counterbore radius
 TONGUE = [('+x', 8.5), ('-x', 3.0), ('-y', 3.0)]; TW, TT, TD = 6.0, 0.75, 1.1                                            # lid tongues: side, centre, width, thickness, depth
 JST_Y, JST_W, JST_WH = -4.0, 8.4, 4.1
 
@@ -52,14 +54,14 @@ def tongue(side, c, x0, x1, w, z0, z1):
     b = box(x0, c - w / 2, z0, x1, c + w / 2, z1); return b.rotate((0, 0, 0), (0, 0, 1), 0) if side == '+x' else box(-x1, c - w / 2, z0, -x0, c + w / 2, z1) if side == '-x' else box(c - w / 2, -x1, z0, c + w / 2, -x0, z1)
 # ---------------------------------------------------------------- base
 base = outline(0, ZB).cut(rsq(O - 2.0, 2.0, -1, ZB + 1))
-for sx, sy in BOLTS + KEEP:
+for sx, sy in BOLTS + SHORT:
     col = cyl(sx, sy, 0, ZB, COL if (sx, sy) in BOLTS else 4.6)
     base = base.union(col.intersect(outline(0, ZB)))
 base = base.union(box(-9.0, -O + 0.5, 0, 9.0, -13.5, ZB)).union(box(-O + 0.5, -8.0, 0, -13.5, 8.0, ZB))              # board ledges
 for xc in XS: base = base.union(box(xc - 3.2, 12.6, 0, xc + 3.2, O - 1.5, ZB))                                         # under each USB-C
 for x, y, w, h in LEGS: base = base.cut(box(x - w / 2 - LEG_GAP, y - h / 2 - LEG_GAP, ZB - 1.6, x + w / 2 + LEG_GAP, y + h / 2 + LEG_GAP, ZB + 1))
 for x, y in BOLTS: base = base.cut(cyl(x, y, -1, ZB + 1, CLR / 2))
-for x, y in KEEP: base = base.cut(cyl(x, y, -1, KH, 3.4))                                                              # over the motor's own screw heads; closed above them
+for x, y in SHORT: base = base.cut(cyl(x, y, -1, ZB + 1, CLR / 2)).cut(cyl(x, y, SEAT2, ZB + 1, CB_R).intersect(box(-20, -20, 0, 20, 15.9, 20)))   # bolt hole + sunk head; a 0.6 mm wall stays towards the USB-C recess
 base = base.union(outline(ZB, WT).cut(tray(ZB - 1, WT + 1)))                                                          # the tray wall
 for t in TONGUE: base = base.cut(tongue(*t, PCB_H, PCB_H + BG + 0.15 + TT + 0.15, TW + 0.5, WT - TD - 0.2, WT + 1))            # 0.55 mm wall stays outside the slots
 base = base.cut(recess)
@@ -90,11 +92,12 @@ DRV = REAL['U_DRV']['xy']; dcx, dcy = (DRV[0] + DRV[2]) / 2, (DRV[1] + DRV[3]) /
 for k in range(5): lid = lid.cut(box(dcx - 3.8 + 1.8 * k, dcy - 2.6, IN - 1, dcx - 3.0 + 1.8 * k, dcy + 3.4, TOP + 1))     # driver vents: 0.8 mm slots, 1.0 mm ribs
 for sx, sy in BOLTS: lid = lid.cut(cyl(sx, sy, ZT - 1, TOP + 1, CLR / 2)).cut(cyl(sx, sy, SEAT, TOP + 1, POCKET_D / 2))
 for t in TONGUE: lid = lid.union(tongue(*t, PCB_H + BG + 0.15, PCB_H + BG + 0.15 + TT, TW, WT - TD, ZT + 1.0))              # 0.15 mm to the slot's outer face
+def short(x, y): return cyl(x, y, SEAT2 - SHORT_L, SEAT2 + 0.01, 1.5).union(cyl(x, y, SEAT2, SEAT2 + HEAD_H, HEAD_D / 2))
 def bolt(x, y): return cyl(x, y, SEAT - BOLT_L, SEAT + 0.01, 1.5).union(cyl(x, y, SEAT, SEAT + HEAD_H, HEAD_D / 2))
 vol = lambda s: round(s.val().Volume(), 4) if s.solids().size() else 0.0
 if __name__ == '__main__':
     import trimesh
-    P = HERE + '/print/NEMA14-JST-v2-'
+    P = HERE + '/print/NEMA14-JST-v3-'
     lp = lid.rotate((0, 0, 0), (1, 0, 0), 180).translate((0, 0, TOP))
     for n, s in (('base', base), ('lid', lp)):
         cq.exporters.export(s, P + n + '.stl', tolerance=0.01, angularTolerance=0.1); cq.exporters.export(s, P + n + '.step'); m = trimesh.load(P + n + '.stl')
@@ -106,5 +109,9 @@ if __name__ == '__main__':
     for d in ((0, 0), (.1, .1), (-.1, -.1), (.1, -.1), (-.1, .1)):
         q = allp.translate((*d, 0)); print('board moved', d, 'lid', vol(lid.intersect(q)), 'base', vol(base.intersect(q)))
     print('bolts vs case', [vol(bolt(*b).intersect(lid.union(base))) for b in BOLTS], 'vs board', [vol(bolt(*b).intersect(board())) for b in BOLTS])
+    legs = None
+    for x, y, w, h in LEGS: l = box(x - w / 2, y - h / 2, ZB - 1.0, x + w / 2, y + h / 2, ZB); legs = l if legs is None else legs.union(l)
+    print('short bolts vs case', [vol(short(*b).intersect(lid.union(base))) for b in SHORT], 'vs board', [vol(short(*b).intersect(board())) for b in SHORT], 'vs USB legs (1.0 mm with solder)', [vol(short(*b).intersect(legs)) for b in SHORT], 'head to leg', round(short(*SHORT[0]).val().distance(legs.val()), 2))
+    print('into the motor: long', BOLT_L - SEAT, 'short', SHORT_L - SEAT2)
     print('clamp area on board', [round(vol(lid.intersect(cyl(x, y, ZT, ZT + 0.2, COL)).cut(cyl(x, y, 0, 20, 2.2))) / 0.2, 1) for x, y in BOLTS], 'mm2')
     print('mouth', MOUTH, 'behind recess floor', round(FACE - MOUTH, 2), 'board corner inside motor corner', round((2 * O - MCH - 2 * PCB_H) / math.sqrt(2), 2))
