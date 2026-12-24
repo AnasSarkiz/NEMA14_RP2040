@@ -11,6 +11,22 @@ wglb(C.base, 'nema14-jst-spacer', (43, 46, 51)); wglb(C.lid, 'nema14-jst-lid', (
 r = ((C.BH_D / 2) ** 2 + C.BH_H ** 2) / (2 * C.BH_H)                                                                      # ISO 7380-1 M3: domed head 5.7 x 1.65, 2.0 hex, 1.04 deep
 head = cq.Workplane('XY').circle(C.BH_D / 2).extrude(C.BH_H).intersect(cq.Workplane('XY').sphere(r).translate((0, 0, C.BH_H - r))).cut(cq.Workplane('XY').workplane(offset=C.BH_H - 1.04).polygon(6, 2.0 / 0.8660254).extrude(2))
 wglb(head.union(C.cyl(0, 0, -C.SHORT_L, 0.01, 1.5).faces('<Z').chamfer(0.3)), 'bolt-m3x25-iso7380', (150, 153, 158), 0.3)
+def small(m):                                          # every corner once, no stored normals (viewers then shade flat): 11 MB -> 3 MB. The registry refuses big uploads
+    if getattr(m.visual, 'uv', None) is not None and getattr(m.visual.material, 'baseColorTexture', None) is not None: return m
+    v, i = np.unique(m.vertices.round(4), axis=0, return_inverse=True); f = i.reshape(-1)[m.faces]; f = f[(f[:, 0] != f[:, 1]) & (f[:, 1] != f[:, 2]) & (f[:, 0] != f[:, 2])]
+    return trimesh.Trimesh(v, f, visual=trimesh.visual.TextureVisuals(material=m.visual.material), process=False)
+def index16(g):                                       # triangle indexes as 16-bit numbers where they fit
+    import struct
+    n = struct.unpack('<I', g[12:16])[0]; j = json.loads(g[20:20 + n]); b = g[28 + n:]; use = {}; out = b''
+    for a in j['accessors']: use.setdefault(a['bufferView'], []).append(a)
+    for k, v in enumerate(j['bufferViews']):
+        d = b[v.get('byteOffset', 0):v.get('byteOffset', 0) + v['byteLength']]; A = use.get(k, [])
+        if len(A) == 1 and A[0]['componentType'] == 5125 and not A[0].get('byteOffset'):
+            q = np.frombuffer(d, '<u4')[:A[0]['count']]
+            if q.max() < 65535: d = q.astype('<u2').tobytes(); A[0]['componentType'] = 5123
+        v['byteOffset'], v['byteLength'] = len(out), len(d); out += d + bytes(-len(d) % 4)
+    j['buffers'] = [{'byteLength': len(out)}]; h = json.dumps(j, separators=(',', ':')).encode(); h += b' ' * (-len(h) % 4)
+    return struct.pack('<4sII', b'glTF', 2, 28 + len(h) + len(out)) + struct.pack('<I4s', len(h), b'JSON') + h + struct.pack('<I4s', len(out), b'BIN\0') + out
 s = trimesh.load(src); s.apply_transform(np.array([[-1, 0, 0, 0], [0, 0, 1, 0], [0, 1, 0, 0], [0, 0, 0, 1]], float)); flat = trimesh.Scene()   # Y-up, X mirrored -> board frame
-for i, n in enumerate(sorted(s.graph.nodes_geometry)): T, g = s.graph[n]; m = s.geometry[g].copy(); m.apply_transform(T); flat.add_geometry(m, geom_name=f'p{i}', node_name=f'p{i}')   # one mesh per part: the Drawing tab drops shared meshes
-assert abs(flat.bounds - s.bounds).max() < 1e-6 and len(flat.geometry) == len(s.graph.nodes_geometry); flat.export(f'{out}/nema14-jst-pcba{TAG}.glb'); print('pcba', flat.bounds.round(2).tolist(), len(flat.geometry), 'meshes')
+for i, n in enumerate(sorted(s.graph.nodes_geometry)): T, g = s.graph[n]; m = s.geometry[g].copy(); m.apply_transform(T); flat.add_geometry(small(m), geom_name=f'p{i}', node_name=f'p{i}')   # one mesh per part: the Drawing tab drops shared meshes
+assert abs(flat.bounds - s.bounds).max() < 1e-3 and len(flat.geometry) == len(s.graph.nodes_geometry); open(f'{out}/nema14-jst-pcba{TAG}.glb', 'wb').write(index16(trimesh.exchange.gltf.export_glb(flat, include_normals=False))); print('pcba', flat.bounds.round(2).tolist(), len(flat.geometry), 'meshes')

@@ -83,6 +83,9 @@ GPIO 0, 1, 3, 12–15, 17–22 and 24 are unused.
 
 ## Changelog
 
+### 0.1.31
+* Same as 0.1.30, with smaller 3D and circuit files: two files of 0.1.30 were too big to upload.
+
 ### 0.1.30
 * Added the printed case with motor and bolts in 3D, the system block diagram and six drawing sheets.
 * **The board is the same as 0.1.29:** copper, parts, positions, Gerbers, BOM and CPL are unchanged.

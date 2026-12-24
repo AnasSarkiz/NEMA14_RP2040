@@ -1,6 +1,6 @@
 # NEMA14 JST Two PCB Holes: USB-C symmetry
 
-**Status: ORDERED (v0.1.29). Update 27 (v0.1.30) adds the case, system diagram and drawings; the board is unchanged.** Fabrication files are in `fab/`. Order with the settings under [Ordering](#ordering). Not yet hardware-tested: build 5 boards first.
+**Status: ORDERED (v0.1.29). Update 27 (v0.1.31) adds the case, system diagram and drawings; the board is unchanged.** Fabrication files are in `fab/`. Order with the settings under [Ordering](#ordering). Not yet hardware-tested: build 5 boards first.
 
 Baseline: `@tsci/AnasSarkiz.nema14-jst` 0.1.4, copied byte-for-byte into `baseline/` (272 vias, 70/70 nets, 31.4 × 31.4 mm, holes at (+13, −13) and (−13, +13)). In the 0.1.4 file, native `@tscircuit/checks` reports 16 traces inside the 3.2 mm-radius screw keepouts, 5 vias in pads, and 2 ports that are joined by pour rather than by a trace (`artifacts/drc-baseline.json`).
 
@@ -23,7 +23,7 @@ The table above is the first placement; Update 3 below supersedes it (DATA at +9
 * **DATA does not move further.** A 3.0 mm gap plus about 0.2 mm of lateral play per plug requires at least 13.9 mm between centres.
 * **A −1.0 mm shift is not used.** Once components must clear the Ø5.8 mm boss by 0.3 mm (`search.py`, the same as the existing 3.2 mm-radius keepout), no legal spot is left for R_PG (0603) anywhere on the board. At −1.2 mm the freed +X strip fits it.
 
-## Update 27: case, system diagram and drawings (v0.1.30)
+## Update 27: case, system diagram and drawings (v0.1.31)
 
 ![Before and after: 3D tab](artifacts/viewer-0130-before-after.png)
 ![Assembly and exploded drawing sheets](artifacts/viewer-0130-drawings.png)

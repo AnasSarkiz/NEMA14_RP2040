@@ -1,9 +1,9 @@
 import { assembly } from "tscircuit"
 import { SystemDiagram } from "./system-diagram"
-import pcbaGlb from "./assets/nema14-jst-pcba-v0130.glb"
-import spacerGlb from "./assets/nema14-jst-spacer-v0130.glb"
-import lidGlb from "./assets/nema14-jst-lid-v0130.glb"
-import shortBoltGlb from "./assets/bolt-m3x25-iso7380-v0130.glb"
+import pcbaGlb from "./assets/nema14-jst-pcba-v0131.glb"
+import spacerGlb from "./assets/nema14-jst-spacer-v0131.glb"
+import lidGlb from "./assets/nema14-jst-lid-v0131.glb"
+import shortBoltGlb from "./assets/bolt-m3x25-iso7380-v0131.glb"
 
 /**
  * The NEMA14 JST board on a 28.2 mm NEMA14 motor (StepperOnline 14HM11-0404S), inside its printed case (enclosure/case.py, version 4).
