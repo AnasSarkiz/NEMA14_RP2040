@@ -6,10 +6,10 @@ P = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'print/'); PROF = s
 PRINTER, PROCESS, FILAMENT = 'Bambu Lab P2S 0.6 nozzle', '0.18mm Balanced Quality @BBL P2S 0.6 nozzle', 'Bambu PLA Basic @BBL P2S 0.6 nozzle'
 CHANGED = {'wall_loops': '3', 'wall_generator': 'arachne', 'elefant_foot_compensation': '0.15', 'outer_wall_speed': ['60', '60', '60']}   # last two: as in Bambu's 0.4 mm High Quality preset
 LID = {'enable_support': '1', 'support_type': 'normal(auto)', 'support_on_build_plate_only': '1', 'support_remove_small_overhang': '0'}   # bolt-head seats in the 2 pockets
-PINS = ('Test pins', 'v3-test-pins', 128.0, {}, 90.0)
-PARTS = [('Dummy board', 'board-dummy', 84.0, {}), ('Lid', 'v3-lid', 128.0, LID), ('Base', 'v3-base', 172.0, {}), PINS]
-OUT, STLOUT, TITLE = 'v3-fit-test-P2S-0.6mm.3mf', 'v3-fit-test-plate.stl', 'NEMA14 JST fit test v3'
-if '--pins' in sys.argv: sys.argv.remove('--pins'); PARTS, OUT, STLOUT, TITLE = [('Test pins', 'v3-test-pins', 128.0, {})], 'test-pins-P2S-0.6mm.3mf', None, 'NEMA14 test pins'
+PINS = ('Test pins', 'v4-test-pins', 128.0, {}, 90.0)
+PARTS = [('Dummy board', 'board-dummy', 84.0, {}), ('Lid', 'v4-lid', 128.0, LID), ('Base', 'v4-base', 172.0, {}), PINS]
+OUT, STLOUT, TITLE = 'v4-fit-test-P2S-0.6mm.3mf', 'v4-fit-test-plate.stl', 'NEMA14 JST fit test v4'
+if '--pins' in sys.argv: sys.argv.remove('--pins'); PARTS, OUT, STLOUT, TITLE = [('Test pins', 'v4-test-pins', 128.0, {})], 'test-pins-P2S-0.6mm.3mf', None, 'NEMA14 test pins'
 VERSION = '02.03.00.70'                                              # first series with the P2S; newer apps read it without a warning
 META = {'type', 'name', 'from', 'instantiation', 'setting_id', 'inherits', 'include', 'description', 'filament_id', 'compatible_printers', 'compatible_prints',
         'compatible_printers_condition', 'compatible_prints_condition', 'renamed_from', 'version', 'url',
