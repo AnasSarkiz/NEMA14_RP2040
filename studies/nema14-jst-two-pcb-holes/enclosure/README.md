@@ -19,5 +19,5 @@ For `nema14-jst` v0.1.29: 31.4 × 31.4 mm, square corners, two Ø4.4 mm holes. *
 |---|---|
 | `print/NEMA14-JST-v4-fit-test-P2S-0.6mm.3mf` | Bambu Studio project: dummy board, lid, base, 4 test pins, P2S with a 0.6 mm nozzle |
 | `print/NEMA14-JST-v4-lid`, `-v4-base`, `-v4-test-pins`, `-board-dummy` | STL and STEP |
-| `case.py`, `check.py`, `dummy.py`, `pins.py` | The case, its checks, the dummy board, the test pins |
+| `case.py`, `check.py`, `triple_check.py`, `dummy.py`, `pins.py` | The case, its checks (the second one tests the STL files against the real part meshes), the dummy board, the test pins |
 | `bodies.py` → `bodies.json` | Part sizes from the manufacturers' 3D models |
