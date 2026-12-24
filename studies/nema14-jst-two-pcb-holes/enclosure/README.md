@@ -11,7 +11,7 @@ For `nema14-jst` v0.1.29: 31.4 × 31.4 mm, square corners, two Ø4.4 mm holes. *
   * long, 2 × M3 × 35 at (13, −13) and (−13, 13): lid + board + spacer + motor
   * short, 2 × M3 × 25 **button head (ISO 7380, 5.7 × 1.65 mm)** at (13, 13) and (−13, −13): spacer + motor. Heads sink into the spacer under the board
   * they replace all 4 motor screws; the long ones reach 24.6 mm into the motor, the short ones 23.8 mm
-  * a USB-C leg pokes 0.85 mm through the board above the bolt at (13, 13). With button heads 0.55 mm stays free, counting 1.0 mm of leg and solder, so the board sits at 4.4 mm (version 3: 5.4 mm, for 3 mm socket heads). A 3 mm socket head does not fit there. The whole case is 14 mm tall
+  * a USB-C leg is soldered in the board right above the bolt at (13, 13). The leg itself ends inside the board (0.85 mm long, board 1.6 mm), so only its solder joint can stand out below. A button head stays 1.5 mm below the board, a 3 mm socket head would leave only 0.2 mm. The whole case is 14 mm tall
 * The USB-C mouths are 1.4 mm behind the case face (0.9 mm deeper than on the CH32X035 board), so the face is set back 1.0 mm round them.
 * Not checked: a real print, real cables, the motor's rear screw thread.
 

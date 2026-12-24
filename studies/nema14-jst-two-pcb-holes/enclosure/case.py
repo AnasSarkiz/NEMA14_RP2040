@@ -4,8 +4,8 @@ Outside = the motor's 35 x 35 mm face with its 2.6 mm corner cuts, so nothing st
    The tips end 0.71 mm inside the motor's cut corner: 0.15 mm gap + a 0.56 mm wall that is that thin only at the very tip and gets thicker on both sides.
  * The lid starts at the board's top face, so it needs no notch. Three tongues reach into slots in the base wall and keep both outsides in line.
  * FOUR bolts, all through the spacer (base) into the motor. LONG, one diagonal, 2 x M3 x 35: lid + board + spacer + motor. SHORT, the other
-   diagonal, 2 x M3 x 25 BUTTON head (ISO 7380, 5.7 x 1.65 mm): spacer + motor, heads sunk in the spacer under the board. A USB-C leg pokes 0.85 mm
-   through the board above the short bolt at (13, 13): the low head keeps clear of it, so the spacer needs only 4.4 mm up to the board (5.4 in version 3).
+   diagonal, 2 x M3 x 25 BUTTON head (ISO 7380, 5.7 x 1.65 mm): spacer + motor, heads sunk in the spacer under the board. The solder joint of a
+   USB-C leg is on the board's underside above the short bolt at (13, 13); the low head keeps 1.5 mm from the board, a 3 mm socket head only 0.2 mm.
  * The USB-C mouths are 1.4 mm behind the case face, so the face is set back 1.0 mm round them: a plug's grip goes in and the plug seats fully."""
 import json, math, os
 import cadquery as cq
