@@ -31,13 +31,13 @@ RP2040 + A4988 stepper controller for NEMA14 motors. 31.4 × 31.4 mm, 4 layers, 
 
 ## Case and bolts
 
-3D-printed spacer and lid, 35 × 35 × 14 mm, exactly the motor's shape with closed corners. **Checked in CAD, not printed yet.**
+3D-printed spacer and lid, 35 × 35 × 14 mm, exactly the motor's shape with closed corners. Black, with the same soft corners and bevels as the shop's NEMA17. **Checked in CAD, not printed yet.**
 [STL, STEP and Bambu Studio files](https://github.com/AnasSarkiz/NEMA14_RP2040/tree/feature/nema14-jst-two-pcb-holes-usb-symmetry/studies/nema14-jst-two-pcb-holes/enclosure)
 
 | Bolts | Go through |
 |---|---|
-| 2 × M3 × 35 socket head (DIN 912) | lid, board, spacer, motor |
-| 2 × M3 × 25 **button head** (ISO 7380) | spacer, motor; heads sit under the board |
+| 2 × M3 × 35 socket head (DIN 912), black | lid, board, spacer, motor |
+| 2 × M3 × 25 **button head** (ISO 7380), black | spacer, motor; heads sit under the board |
 
 They replace the motor's 4 rear screws (StepperOnline 14HM11-0404S, 28.2 mm). Measure one of those screws before buying: it must be M3.
 
@@ -82,6 +82,9 @@ GPIO 0, 1, 3, 12–15, 17–22 and 24 are unused.
 * Surge headroom: the SMF22A can clamp up to 35.5 V. That is above Q_BULK's 30 V rating and close to the A4988's 35 V limit.
 
 ## Changelog
+
+### 0.1.32
+* Case only: black lid, spacer and bolts, soft corner cuts and beveled bolt pockets, the same as the shop's NEMA17. **The board is unchanged.**
 
 ### 0.1.31
 * Same as 0.1.30, with smaller 3D and circuit files: two files of 0.1.30 were too big to upload.

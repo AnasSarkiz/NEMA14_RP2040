@@ -1,13 +1,14 @@
 import { assembly } from "tscircuit"
 import { SystemDiagram } from "./system-diagram"
-import pcbaGlb from "./assets/nema14-jst-pcba-v0131.glb"
-import spacerGlb from "./assets/nema14-jst-spacer-v0131.glb"
-import lidGlb from "./assets/nema14-jst-lid-v0131.glb"
-import shortBoltGlb from "./assets/bolt-m3x25-iso7380-v0131.glb"
+import pcbaGlb from "./assets/nema14-jst-pcba-v0132.glb"
+import spacerGlb from "./assets/nema14-jst-spacer-v0132.glb"
+import lidGlb from "./assets/nema14-jst-lid-v0132.glb"
+import longBoltGlb from "./assets/bolt-m3x35-din912-v0132.glb"
+import shortBoltGlb from "./assets/bolt-m3x25-iso7380-v0132.glb"
 
 /**
- * The NEMA14 JST board on a 28.2 mm NEMA14 motor (StepperOnline 14HM11-0404S), inside its printed case (enclosure/case.py, version 4).
- * The case's outline is the motor's 35 x 35 mm face, 45 deg corners included.
+ * The NEMA14 JST board on a 28.2 mm NEMA14 motor (StepperOnline 14HM11-0404S), inside its printed case (enclosure/case.py, version 5).
+ * The case's outline is the motor's 35 x 35 mm face, 45 deg corners included. Black, with the soft corners and bevels of the shop's NEMA17 case.
  * Case frame: Z = 0 is the motor's rear face.
  *   Spacer 0 - 5.8 mm    a tray: the board drops in and its square corners stay hidden
  *   Board  4.4 - 6.0 mm
@@ -37,12 +38,12 @@ export default () => (
     <assembly.motor name="MOTOR" model={NEMA14} shaftFacingDirection="z-" />
     <assembly.subassembly name="CASE" mountedTo="MOTOR.backface" mountFace="motorface">
       <assembly.referencesurface name="motorface" normalDirection="z-" />
-      <assembly.printedpart name="SPACER" displayName="Printed spacer (dark)" modelUrl={spacerGlb} />
+      <assembly.printedpart name="SPACER" displayName="Printed spacer (black)" modelUrl={spacerGlb} />
       {SHORT_XY.map(([x, y], i) => (
         <assembly.part
           key={i}
           name={`SHORT${i + 1}`}
-          displayName="M3 x 25 button-head bolt, ISO 7380"
+          displayName="M3 x 25 button-head bolt, ISO 7380, black"
           cadModel={{ glbUrl: shortBoltGlb, positionOffset: { x, y, z: SHORT_SEAT_Z } }}
         />
       ))}
@@ -51,7 +52,7 @@ export default () => (
         displayName="NEMA14 JST board"
         cadModel={{ glbUrl: pcbaGlb, positionOffset: { x: 0, y: 0, z: PCB_CENTER_Z } }}
       />
-      <assembly.printedpart name="LID" displayName="Printed lid (orange)" modelUrl={lidGlb} />
+      <assembly.printedpart name="LID" displayName="Printed lid (black)" modelUrl={lidGlb} />
       <assembly.part name="BOLT_SEATS" cadModel={null}>
         {LONG_XY.map(([x, y], i) => (
           <assembly.referencesurface
@@ -67,7 +68,8 @@ export default () => (
         <assembly.bolt
           key={i}
           name={`LONG${i + 1}`}
-          model="hexsocketbolt_m3_l35mm_nothreads"
+          displayName="M3 x 35 socket-head bolt, DIN 912, black"
+          modelUrl={longBoltGlb}
           fastenedTo={`BOLT_SEATS.seat${i + 1}`}
         />
       ))}

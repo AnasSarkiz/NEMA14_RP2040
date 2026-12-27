@@ -1,7 +1,7 @@
 """Case for the ordered NEMA14 JST board (nema14-jst v0.1.29, RP2040): 31.4 x 31.4 mm, SQUARE corners, two O4.4 holes at (13,-13) and (-13,13).
-Outside = the motor's 35 x 35 mm face with its 2.6 mm corner cuts, so nothing sticks out anywhere. Z = 0 is the motor's back face; +Y = USB-C edge.
+Outside = the motor's 35 x 35 mm face with its 2.65 mm corner cuts, so nothing sticks out anywhere. Black, with the shop NEMA17 case's soft corners and bevels. Z = 0 is the motor's back face; +Y = USB-C edge.
  * The base is a tray: its wall goes up to the board's top face, so the board drops in and its square corner tips sit behind full, closed corners.
-   The tips end 0.71 mm inside the motor's cut corner: 0.15 mm gap + a 0.56 mm wall that is that thin only at the very tip and gets thicker on both sides.
+   The tips end 0.67 mm inside the motor's cut corner: 0.15 mm gap + a 0.52 mm wall that is that thin only at the very tip and gets thicker on both sides.
  * The lid starts at the board's top face, so it needs no notch. Three tongues reach into slots in the base wall and keep both outsides in line.
  * FOUR bolts, all through the spacer (base) into the motor. LONG, one diagonal, 2 x M3 x 35: lid + board + spacer + motor. SHORT, the other
    diagonal, 2 x M3 x 25 BUTTON head (ISO 7380, 5.7 x 1.65 mm): spacer + motor, heads sunk in the spacer under the board. The solder joint of a
@@ -22,7 +22,8 @@ for e in _c:
         PADS.append((min(xs), min(ys), max(xs), max(ys)))
 LEGS = [(e['x'], e['y'], e['outer_width'], e['outer_height']) for e in _c if e['type'] == 'pcb_plated_hole']      # USB-C shield legs
 SOLDER_H = 0.6; GAP, GAP_Z, CAN_GAP, HOLD_GAP, LEG_GAP, PORT_GAP = 0.5, 0.5, 0.8, 0.3, 0.5, 0.4
-O, MCH, PCB_H = 17.5, 2.6, 15.7; ZB, ZT = 4.4, 6.0; IN = ZT + 5.8 + CAN_GAP; TOP = IN + 1.4                           # 14.0
+O, MCH, PCB_H = 17.5, 2.65, 15.7; EDGE_R, TOP_CH, POCKET_CH = 2.5, 0.5, 0.4   # soft ends of the corner cuts, bevel round the top, bevel round each bolt pocket: same numbers in the CH32X035 case
+ZB, ZT = 4.4, 6.0; IN = ZT + 5.8 + CAN_GAP; TOP = IN + 1.4                           # 14.0
 S, CLR, COL, HEAD_D, HEAD_H, POCKET_D = 13.0, 3.6, 4.0, 5.5, 3.0, 6.0; SEAT = TOP - 0.6 - HEAD_H; BOLT_L, MOTOR_L = 35.0, 28.2
 BOLTS = [(13, -13), (-13, 13)]; SHORT = [(13, 13), (-13, -13)]                                                          # long bolts / short bolts
 USB = {n: ((REAL[n]['xy'][0] + REAL[n]['xy'][2]) / 2, REAL[n]['xy'][3]) for n in ('J_PD', 'J_DATA')}; USB_W, USB_H, USB_R = 8.94, 3.25, 1.0
@@ -38,7 +39,7 @@ def cyl(x, y, z0, z1, r): return cq.Workplane('XY').workplane(offset=z0).center(
 def poly(h, c, z0, z1):
     p = [(-h + c, -h), (h - c, -h), (h, -h + c), (h, h - c), (h - c, h), (-h + c, h), (-h, h - c), (-h, -h + c)]
     return cq.Workplane('XY').workplane(offset=z0).polyline(p).close().extrude(z1 - z0)
-def outline(z0, z1): return poly(O, MCH, z0, z1)
+def outline(z0, z1): return poly(O, MCH, z0, z1).edges('|Z').fillet(EDGE_R)
 def rsq(h, r, z0, z1): return cq.Workplane('XY').workplane(offset=z0).rect(2 * h, 2 * h).extrude(z1 - z0).edges('|Z').fillet(r)
 def shell(xc, g, y0, y1): return cq.Workplane('XZ', origin=(0, y1, 0)).center(xc, ZT + USB_H / 2).rect(USB_W + 2 * g, USB_H + 2 * g).extrude(y1 - y0).edges('|Y').fillet(USB_R + g)
 def slot_x(yc, zc, w, h, r, x0, x1): return cq.Workplane('YZ', origin=(x0, 0, 0)).center(yc, zc).rect(w, h).extrude(x1 - x0).edges('|X').fillet(r)
@@ -67,7 +68,7 @@ for t in TONGUE: base = base.cut(tongue(*t, PCB_H, PCB_H + BG + 0.15 + TT + 0.15
 base = base.cut(recess)
 
 # ---------------------------------------------------------------- lid
-SKIN = outline(ZT, TOP).faces('>Z').edges().chamfer(0.6); lid = SKIN
+SKIN = outline(ZT, TOP).faces('>Z').edges().chamfer(TOP_CH); lid = SKIN
 lid = lid.cut(rsq(O - 1.5, 2.0, ZT - 1, IN))
 lid = lid.union(box(XS[0] - 7.6, 14.4, ZT, O, FACE, IN + 0.1).intersect(outline(0, 40)))                          # wall behind the set-back face
 for sx, sy in BOLTS:
@@ -90,14 +91,14 @@ lid = lid.cut(slot_x(JST_Y, ZT + 1.55, JST_W, JST_WH, 0.8, O - 3, O + 1))
 LED = [(REAL['D_STATUS']['xy'][k] + REAL['D_STATUS']['xy'][k + 2]) / 2 for k in (0, 1)]; lid = lid.cut(cyl(*LED, IN - 1, TOP + 1, 0.8))      # the only hole on top
 DRV = REAL['U_DRV']['xy']; dcx, dcy = (DRV[0] + DRV[2]) / 2, (DRV[1] + DRV[3]) / 2
 for k in range(5): lid = lid.cut(box(dcx - 3.8 + 1.8 * k, dcy - 2.6, IN - 1, dcx - 3.0 + 1.8 * k, dcy + 3.4, TOP + 1))     # driver vents: 0.8 mm slots, 1.0 mm ribs
-for sx, sy in BOLTS: lid = lid.cut(cyl(sx, sy, ZT - 1, TOP + 1, CLR / 2)).cut(cyl(sx, sy, SEAT, TOP + 1, POCKET_D / 2))
+for sx, sy in BOLTS: lid = lid.cut(cyl(sx, sy, ZT - 1, TOP + 1, CLR / 2)).cut(cyl(sx, sy, SEAT, TOP + 1, POCKET_D / 2)).cut(cq.Workplane(obj=cq.Solid.makeCone(POCKET_D / 2, POCKET_D / 2 + POCKET_CH, POCKET_CH, cq.Vector(sx, sy, TOP - POCKET_CH))))
 for t in TONGUE: lid = lid.union(tongue(*t, PCB_H + BG + 0.15, PCB_H + BG + 0.15 + TT, TW, WT - TD, ZT + 1.0))              # 0.15 mm to the slot's outer face
 def short(x, y): return cyl(x, y, SEAT2 - SHORT_L, SEAT2 + 0.01, 1.5).union(cyl(x, y, SEAT2, SEAT2 + BH_H, BH_D / 2))
 def bolt(x, y): return cyl(x, y, SEAT - BOLT_L, SEAT + 0.01, 1.5).union(cyl(x, y, SEAT, SEAT + HEAD_H, HEAD_D / 2))
 vol = lambda s: round(s.val().Volume(), 4) if s.solids().size() else 0.0
 if __name__ == '__main__':
     import trimesh
-    P = HERE + '/print/NEMA14-JST-v4-'
+    P = HERE + '/print/NEMA14-JST-v5-'
     lp = lid.rotate((0, 0, 0), (1, 0, 0), 180).translate((0, 0, TOP))
     for n, s in (('base', base), ('lid', lp)):
         cq.exporters.export(s, P + n + '.stl', tolerance=0.01, angularTolerance=0.1); cq.exporters.export(s, P + n + '.step'); m = trimesh.load(P + n + '.stl')

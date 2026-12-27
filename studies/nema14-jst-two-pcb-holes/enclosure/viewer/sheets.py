@@ -59,11 +59,11 @@ def case_sheets(S, ids, pcba, boards):
     S.view('above', 'From above', 'top', fitted, 120, 75, 120, 100, k, (0, 0, 0))
     S.dim(dict(x=-O, y=u * O), dict(x=O, y=u * O), '35.0', 8, 'x'); S.dim(dict(x=u * O, y=-O), dict(x=u * O, y=O), '35.0', 9, 'y')
     S.notes(50, 5, ['KEY DIMENSIONS (mm)', f'Case 35.0 x 35.0, {TOP:.1f} tall. Motor body {L} max.', 'Board 31.4 x 31.4 x 1.6, square corners, hidden inside the spacer.', 'USB-C centres 12.85 apart, mouths 1.3 behind the case face.',
-        f'2 long bolts M3 x {C.BOLT_L:.0f} socket head: lid + board + spacer + motor.', f'2 short bolts M3 x {C.SHORT_L:.0f} BUTTON head (ISO 7380): spacer + motor.', 'A tall head leaves only 0.2 under a USB-C solder joint.', f'Case corners {C.MCH} x 45 deg, like the motor. Lid rim {C.SEAM:.1f} above the spacer.', 'Keep front mounting screws under 3.4 deep.'])
+        f'2 long bolts M3 x {C.BOLT_L:.0f} socket head: lid + board + spacer + motor.', f'2 short bolts M3 x {C.SHORT_L:.0f} BUTTON head (ISO 7380): spacer + motor.', 'A tall head leaves only 0.2 under a USB-C solder joint.', f'Case corners {C.MCH} x 45 deg, like the motor, soft ends r {C.EDGE_R}.', f'Lid rim {C.SEAM:.1f} above the spacer.', 'Keep front mounting screws under 3.4 deep.'])
     S.page('exploded', 'Exploded view')
     S.add('drawing_explosion_view', drawing_page_id=S.pid, name='exploded_view', display_name='Order of assembly', direction='isometric', center={'x': -85, 'y': 10}, width=190, height=250, show_hidden_edges=False, drawing_assembly_stage_id=fitted, factor=1, show_trails=True,
           moves=[z([M], 0), z([SP], 14), z(sh, 44), z(pcba, 48, True), z([LI], 74), z(lo, 114)])
-    S.notes(35, 110, ['PARTS, TOP TO BOTTOM', f'2 x M3 x {C.BOLT_L:.0f} socket-head bolt (DIN 912)', '1 x lid, printed (orange)', '1 x circuit board, NEMA14 JST', f'2 x M3 x {C.SHORT_L:.0f} button-head bolt (ISO 7380)', '1 x spacer, printed (dark)', '1 x NEMA14 motor, StepperOnline 14HM11-0404S'])
+    S.notes(35, 110, ['PARTS, TOP TO BOTTOM', f'2 x M3 x {C.BOLT_L:.0f} socket-head bolt (DIN 912), black', '1 x lid, printed (black)', '1 x circuit board, NEMA14 JST', f'2 x M3 x {C.SHORT_L:.0f} button-head bolt (ISO 7380), black', '1 x spacer, printed (black)', '1 x NEMA14 motor, StepperOnline 14HM11-0404S'])
     S.notes(35, 53, ['ALSO NEEDED', '1 x JST-SH 4-pin plug (1.0 mm pitch) for the motor leads', '2.5 and 2.0 mm hex keys, small screwdriver for the motor screws', 'USB-C cable (DATA), USB-C PD charger (POWER)'])
     S.notes(35, 17, ['HOW TO PUT IT TOGETHER', 'Step by step on the next sheet.'])
     S.page('assembly_steps', 'How to assemble')
@@ -90,10 +90,10 @@ def case_sheets(S, ids, pcba, boards):
     S.view('lid_usb', 'Lid, USB side', 'usb', lid, -40, -25, 100, 54, k, (0, 0, L + (WT - C.TD + TOP) / 2)); S.dim(dict(x=O, z=L + ZT), dict(x=O, z=L + TOP), f'{TOP - ZT:.1f}', -9, 'y'); S.dim(dict(x=XP, z=L + ZT), dict(x=XD, z=L + ZT), '12.85', -9, 'x')
     S.view('lid_below', 'Lid, from below', 'bottom', lid, 70, 72, 100, 100, k, (0, 0, 0))
     S.view('spacer_section', 'Spacer, section through two bolt holes', 'usb', base, 70, -25, 100, 54, k, (0, 0, L + WT / 2), ('y', -13.0, 'less')); S.dim(dict(x=-O, z=L), dict(x=-O, z=L + ZB), f'{ZB}', 9, 'y')
-    S.notes(130, 112, ['LID', 'Orange. Print upside down.', f'2 bolt pockets, {C.POCKET_D} dia, {TOP - C.SEAT:.1f} deep', f'2 through holes, {C.CLR} dia', f'2 ports, {C.USB_W + 2 * C.PORT_GAP:.2f} wide, r 1.4', f'Motor plug window, {C.JST_W} wide', 'Status LED hole, 1.6 dia', '5 vents, 0.8 x 6.0, 1.0 ribs', '3 tongues, 6.0 x 0.75 x 1.1', 'Side walls 1.5'], 3, 6)
-    S.notes(130, 50, ['SPACER', 'Dark. Open in the middle.', f'4 through holes, {C.CLR} dia,', f'  2 with head pockets, {2 * C.CB_R:.1f} dia,', f'  floor {C.SEAT2} thick', 'Wall 0.56 at the board tips'], 3, 6)
+    S.notes(130, 112, ['LID', 'Black. Print upside down.', f'2 bolt pockets, {C.POCKET_D} dia, {TOP - C.SEAT:.1f} deep', f'2 through holes, {C.CLR} dia', f'2 ports, {C.USB_W + 2 * C.PORT_GAP:.2f} wide, r 1.4', f'Motor plug window, {C.JST_W} wide', 'Status LED hole, 1.6 dia', '5 vents, 0.8 x 6.0, 1.0 ribs', '3 tongues, 6.0 x 0.75 x 1.1', 'Side walls 1.5'], 3, 6)
+    S.notes(130, 50, ['SPACER', 'Black. Open in the middle.', f'4 through holes, {C.CLR} dia,', f'  2 with head pockets, {2 * C.CB_R:.1f} dia,', f'  floor {C.SEAT2} thick', 'Wall 0.52 at the board tips'], 3, 6)
     S.notes(130, 8, ['PRINTING', '0.6 nozzle, 0.18 layers for the', 'fit test in PLA. PETG or ASA', 'for real use. Files: on GitHub,', 'enclosure/print/'], 3, 6)
-    S.notes(-200, -72, ['MATCHES THE MOTOR FACE', f'Outer corners {C.MCH} x 45 deg, scaled from the 14HM11-0404S drawing. Other motor: change MCH in enclosure/case.py.', 'Print from the STL or STEP files, not from this sheet.'], 3.2)
+    S.notes(-200, -72, ['MATCHES THE MOTOR FACE', f'Outer corners {C.MCH} x 45 deg with soft ends r {C.EDGE_R}, bevels {C.TOP_CH} round the top and {C.POCKET_CH} at the bolt pockets. Other motor: change MCH in enclosure/case.py.', 'Print from the STL or STEP files, not from this sheet.'], 3.2)
     return fitted
 
 NAMES = ['MOTOR', 'SPACER', 'SHORT1', 'SHORT2', 'LID', 'LONG1', 'LONG2']

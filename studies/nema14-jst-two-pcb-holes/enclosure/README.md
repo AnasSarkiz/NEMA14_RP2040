@@ -1,10 +1,13 @@
 # Case for the NEMA14 JST board (RP2040, square corners)
 
-For `nema14-jst` v0.1.29: 31.4 × 31.4 mm, square corners, two Ø4.4 mm holes. **Case version 4. Checked in CAD and sliced for a 0.6 mm nozzle, not printed yet.**
+For `nema14-jst` v0.1.29: 31.4 × 31.4 mm, square corners, two Ø4.4 mm holes. **Case version 5. Checked in CAD and sliced for a 0.6 mm nozzle, not printed yet.**
 
-* Outside is exactly the motor's 35 × 35 mm face with its 2.6 mm corner cuts. Nothing sticks out.
+* Outside is exactly the motor's 35 × 35 mm face with its 2.65 mm corner cuts. The corners end within 0.02 mm of the motor's.
+* **Look (same on both NEMA14 cases, taken from the shop's [NEMA17](https://shop.tscircuit.com/products/nema17-motor-with-integrated-usb-controller-usb-pd-power)):** black lid, black spacer and black bolts.
+  Corner cuts 2.65 mm × 45° like the motor, with soft ends (radius 2.5 mm; the NEMA17's 3 mm scaled to a 35 mm motor), a 0.5 mm bevel round the top and a 0.4 mm bevel round each bolt pocket.
+  The shop prints the NEMA17 in black Polymaker HT-PLA Pro.
 * **Closed, full corners (since version 2).** The base is a tray: its wall goes up to the board's top, the board drops in, and the lid covers only what is above it. Version 1's lid slid down over the board and needed a notch at every corner.
-* The board's square tips end 0.71 mm inside the motor's cut corners. That leaves a 0.15 mm gap and a 0.56 mm wall at the tip; beside the tip the wall gets thicker. Every sliced layer is closed there.
+* The board's square tips end 0.67 mm inside the motor's cut corners. That leaves a 0.15 mm gap and a 0.52 mm wall at the tip; beside the tip the wall gets thicker. Every sliced layer is closed there.
 * The lid stops on the board; its rim stays 0.18 mm above the base, so boards 1.44-1.76 mm thick are all clamped. Three tongues on the lid keep both outsides in line.
 * The wall below the USB-C ports is closed too.
 * **Four bolts, all through the spacer (base) into the motor (new in version 3):**
@@ -17,7 +20,7 @@ For `nema14-jst` v0.1.29: 31.4 × 31.4 mm, square corners, two Ø4.4 mm holes. *
 
 | File | Use |
 |---|---|
-| `print/NEMA14-JST-v4-fit-test-P2S-0.6mm.3mf` | Bambu Studio project: dummy board, lid, base, 4 test pins, P2S with a 0.6 mm nozzle |
-| `print/NEMA14-JST-v4-lid`, `-v4-base`, `-v4-test-pins`, `-board-dummy` | STL and STEP |
+| `print/NEMA14-JST-v5-fit-test-P2S-0.6mm.3mf` | Bambu Studio project: dummy board, lid, base, 4 test pins, P2S with a 0.6 mm nozzle |
+| `print/NEMA14-JST-v5-lid`, `-v5-base`, `-v5-test-pins`, `-board-dummy` | STL and STEP |
 | `case.py`, `check.py`, `triple_check.py`, `dummy.py`, `pins.py` | The case, its checks (the second one tests the STL files against the real part meshes), the dummy board, the test pins |
 | `bodies.py` → `bodies.json` | Part sizes from the manufacturers' 3D models |
