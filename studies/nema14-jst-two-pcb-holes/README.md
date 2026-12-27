@@ -1,6 +1,6 @@
 # NEMA14 JST Two PCB Holes: USB-C symmetry
 
-**Status: READY TO ORDER (prototype batch), Update 26 (v0.1.28 review: clearances, BOOT pads).** Fabrication files are in `fab/`. Order with the settings under [Ordering](#ordering). Not yet hardware-tested: build 5 boards first.
+**Status: ORDERED (v0.1.29). Update 27 (v0.1.31) adds the case, system diagram and drawings; the board is unchanged.** Fabrication files are in `fab/`. Order with the settings under [Ordering](#ordering). Not yet hardware-tested: build 5 boards first.
 
 Baseline: `@tsci/AnasSarkiz.nema14-jst` 0.1.4, copied byte-for-byte into `baseline/` (272 vias, 70/70 nets, 31.4 × 31.4 mm, holes at (+13, −13) and (−13, +13)). In the 0.1.4 file, native `@tscircuit/checks` reports 16 traces inside the 3.2 mm-radius screw keepouts, 5 vias in pads, and 2 ports that are joined by pour rather than by a trace (`artifacts/drc-baseline.json`).
 
@@ -22,6 +22,18 @@ The table above is the first placement; Update 3 below supersedes it (DATA at +9
 * **Full symmetry is impossible with this bolt pattern.** With a 3.0 mm plug gap, symmetric ports sit at ±6.75 mm. At −6.75 mm the POWER receptacle overlaps the Ø5.8 mm column at (−13, +13) by 1.58 mm. In 0.1.4, POWER already clears that column by only 0.43 mm. Both diagonals put one through-PCB column in a corner on the port edge.
 * **DATA does not move further.** A 3.0 mm gap plus about 0.2 mm of lateral play per plug requires at least 13.9 mm between centres.
 * **A −1.0 mm shift is not used.** Once components must clear the Ø5.8 mm boss by 0.3 mm (`search.py`, the same as the existing 3.2 mm-radius keepout), no legal spot is left for R_PG (0603) anywhere on the board. At −1.2 mm the freed +X strip fits it.
+
+## Update 27: case, system diagram and drawings (v0.1.31)
+
+![Before and after: 3D tab](artifacts/viewer-0130-before-after.png)
+![Assembly and exploded drawing sheets](artifacts/viewer-0130-drawings.png)
+![System diagram](artifacts/viewer-0130-system.png)
+
+* **Case** (`enclosure/`, version 4): printed spacer and lid, 35 × 35 × 14 mm, closed corners. 2 × M3 × 35 through lid, board, spacer and motor; 2 × M3 × 25 button head through spacer and motor.
+* **Viewer build** (`publish/`): this folder is the tscircuit package. `enclosure/viewer/build.sh` rebuilds it: `assets.py` makes the GLB files, `sheets.py` the drawing sheets and the links from system blocks to parts.
+* **Board unchanged.** `enclosure/viewer/board.circuit.json` differs from the ordered v0.1.29 file only in: 3D position of the two USB-C models (0.40 mm back, legs in their slots), the value label of R_PD_CFG (56 kΩ → 6.8 kΩ, the fitted part), and the two ports marked as overhanging the edge on purpose. Copper, parts and `fab/` are the same.
+* In the separate case build, five small parts (R_STATUS_R, R_BULK_T, Q_BULK, D_BULK_Z, D_BULK_CLAMP) use the model of another part with the same package. The main 3D tab uses their own models.
+* **Not done:** a real print, real cables, the motor's rear screw thread.
 
 ## Update 26: v0.1.28 review fixes (R_PG, C_IO10, BOOT pads at 2.54 mm)
 
