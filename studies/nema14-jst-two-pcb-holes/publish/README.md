@@ -31,7 +31,7 @@ RP2040 + A4988 stepper controller for NEMA14 motors. 31.4 × 31.4 mm, 4 layers, 
 
 ## Case and bolts
 
-3D-printed spacer and lid, 35 × 35 × 14 mm, exactly the motor's shape with closed corners. Black, with the same soft corners and bevels as the shop's NEMA17. **Checked in CAD, not printed yet.**
+3D-printed spacer and lid, 35 × 35 × 14 mm, exactly the motor's shape with closed corners. Black, with the same soft corners and bevels as the shop's NEMA17, and a flat top without vents for the UV print. **Checked in CAD, not printed yet.**
 [STL, STEP and Bambu Studio files](https://github.com/AnasSarkiz/NEMA14_RP2040/tree/feature/nema14-jst-two-pcb-holes-usb-symmetry/studies/nema14-jst-two-pcb-holes/enclosure)
 
 | Bolts | Go through |
@@ -78,10 +78,14 @@ GPIO 0, 1, 3, 12–15, 17–22 and 24 are unused.
 
 ## Test on the first boards
 
+* Heat: run 0.35 A at 15 V for 30 minutes in the closed case and measure the driver (TEMP_NTC).
 * Inrush: measure the USB-C current at plug-in and after selecting 9, 15 and 20 V. Check that Q_BULK stays cool.
 * Surge headroom: the SMF22A can clamp up to 35.5 V. That is above Q_BULK's 30 V rating and close to the A4988's 35 V limit.
 
 ## Changelog
+
+### 0.1.33
+* Case only: the 5 vents are gone, so the top is flat for the UV print, as on the shop's NEMA17. **The board is unchanged.**
 
 ### 0.1.32
 * Case only: black lid, spacer and bolts, soft corner cuts and beveled bolt pockets, the same as the shop's NEMA17. **The board is unchanged.**

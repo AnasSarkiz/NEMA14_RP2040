@@ -1,18 +1,18 @@
 import { assembly } from "tscircuit"
 import { SystemDiagram } from "./system-diagram"
-import pcbaGlb from "./assets/nema14-jst-pcba-v0132.glb"
-import spacerGlb from "./assets/nema14-jst-spacer-v0132.glb"
-import lidGlb from "./assets/nema14-jst-lid-v0132.glb"
-import longBoltGlb from "./assets/bolt-m3x35-din912-v0132.glb"
-import shortBoltGlb from "./assets/bolt-m3x25-iso7380-v0132.glb"
+import pcbaGlb from "./assets/nema14-jst-pcba-v0133.glb"
+import spacerGlb from "./assets/nema14-jst-spacer-v0133.glb"
+import lidGlb from "./assets/nema14-jst-lid-v0133.glb"
+import longBoltGlb from "./assets/bolt-m3x35-din912-v0133.glb"
+import shortBoltGlb from "./assets/bolt-m3x25-iso7380-v0133.glb"
 
 /**
- * The NEMA14 JST board on a 28.2 mm NEMA14 motor (StepperOnline 14HM11-0404S), inside its printed case (enclosure/case.py, version 5).
+ * The NEMA14 JST board on a 28.2 mm NEMA14 motor (StepperOnline 14HM11-0404S), inside its printed case (enclosure/case.py, version 6).
  * The case's outline is the motor's 35 x 35 mm face, 45 deg corners included. Black, with the soft corners and bevels of the shop's NEMA17 case.
  * Case frame: Z = 0 is the motor's rear face.
  *   Spacer 0 - 5.8 mm    a tray: the board drops in and its square corners stay hidden
  *   Board  4.4 - 6.0 mm
- *   Lid    6.0 - 14.0 mm USB-C ports, motor plug window, status LED hole, driver vents, a pocket for each long bolt's head
+ *   Lid    6.0 - 14.0 mm USB-C ports, motor plug window, status LED hole, flat closed top, a pocket for each long bolt's head
  * Four bolts replace the motor's own corner screws:
  *   long  2 x M3 x 35 socket head  lid + board + spacer + motor
  *   short 2 x M3 x 25 button head  spacer + motor, heads sunk in the spacer under the board

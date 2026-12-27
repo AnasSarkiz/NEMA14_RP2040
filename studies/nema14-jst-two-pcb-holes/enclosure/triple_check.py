@@ -3,7 +3,7 @@ usage: python3 triple_check.py"""
 import json, glob, os, re, numpy as np, trimesh, fcl
 H = os.path.dirname(os.path.abspath(__file__)); c = json.load(open(H + '/board-v0.1.29.circuit.json')); R = '/home/claude/'
 ZB, T = 4.4, 1.6; ZT = ZB + T
-lid = trimesh.load(H + '/print/NEMA14-JST-v5-lid.stl'); base = trimesh.load(H + '/print/NEMA14-JST-v5-base.stl')
+lid = trimesh.load(H + '/print/NEMA14-JST-v6-lid.stl'); base = trimesh.load(H + '/print/NEMA14-JST-v6-base.stl')
 lid.apply_transform(trimesh.transformations.rotation_matrix(np.pi, (1, 0, 0))); lid.apply_translation((0, 0, 14.0 - lid.bounds[1][2]))
 base.apply_translation((0, 0, -base.bounds[0][2]))
 print('STL lid', lid.bounds.round(2).tolist(), lid.is_watertight, '| spacer', base.bounds.round(2).tolist(), base.is_watertight)

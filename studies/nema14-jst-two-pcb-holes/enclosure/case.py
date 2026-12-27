@@ -6,6 +6,7 @@ Outside = the motor's 35 x 35 mm face with its 2.65 mm corner cuts, so nothing s
  * FOUR bolts, all through the spacer (base) into the motor. LONG, one diagonal, 2 x M3 x 35: lid + board + spacer + motor. SHORT, the other
    diagonal, 2 x M3 x 25 BUTTON head (ISO 7380, 5.7 x 1.65 mm): spacer + motor, heads sunk in the spacer under the board. The solder joint of a
    USB-C leg is on the board's underside above the short bolt at (13, 13); the low head keeps 1.5 mm from the board, a 3 mm socket head only 0.2 mm.
+ * No vents: the top stays flat for the UV print, as on the NEMA17 case.
  * The USB-C mouths are 1.4 mm behind the case face, so the face is set back 1.0 mm round them: a plug's grip goes in and the plug seats fully."""
 import json, math, os
 import cadquery as cq
@@ -89,8 +90,6 @@ lid = lid.cut(box(XS[0], 13.0, ZT - 0.1, XS[1], 15.7, ZT + 1.1))                
 lid = lid.cut(recess)
 lid = lid.cut(slot_x(JST_Y, ZT + 1.55, JST_W, JST_WH, 0.8, O - 3, O + 1))
 LED = [(REAL['D_STATUS']['xy'][k] + REAL['D_STATUS']['xy'][k + 2]) / 2 for k in (0, 1)]; lid = lid.cut(cyl(*LED, IN - 1, TOP + 1, 0.8))      # the only hole on top
-DRV = REAL['U_DRV']['xy']; dcx, dcy = (DRV[0] + DRV[2]) / 2, (DRV[1] + DRV[3]) / 2
-for k in range(5): lid = lid.cut(box(dcx - 3.8 + 1.8 * k, dcy - 2.6, IN - 1, dcx - 3.0 + 1.8 * k, dcy + 3.4, TOP + 1))     # driver vents: 0.8 mm slots, 1.0 mm ribs
 for sx, sy in BOLTS: lid = lid.cut(cyl(sx, sy, ZT - 1, TOP + 1, CLR / 2)).cut(cyl(sx, sy, SEAT, TOP + 1, POCKET_D / 2)).cut(cq.Workplane(obj=cq.Solid.makeCone(POCKET_D / 2, POCKET_D / 2 + POCKET_CH, POCKET_CH, cq.Vector(sx, sy, TOP - POCKET_CH))))
 for t in TONGUE: lid = lid.union(tongue(*t, PCB_H + BG + 0.15, PCB_H + BG + 0.15 + TT, TW, WT - TD, ZT + 1.0))              # 0.15 mm to the slot's outer face
 def short(x, y): return cyl(x, y, SEAT2 - SHORT_L, SEAT2 + 0.01, 1.5).union(cyl(x, y, SEAT2, SEAT2 + BH_H, BH_D / 2))
@@ -98,7 +97,7 @@ def bolt(x, y): return cyl(x, y, SEAT - BOLT_L, SEAT + 0.01, 1.5).union(cyl(x, y
 vol = lambda s: round(s.val().Volume(), 4) if s.solids().size() else 0.0
 if __name__ == '__main__':
     import trimesh
-    P = HERE + '/print/NEMA14-JST-v5-'
+    P = HERE + '/print/NEMA14-JST-v6-'
     lp = lid.rotate((0, 0, 0), (1, 0, 0), 180).translate((0, 0, TOP))
     for n, s in (('base', base), ('lid', lp)):
         cq.exporters.export(s, P + n + '.stl', tolerance=0.01, angularTolerance=0.1); cq.exporters.export(s, P + n + '.step'); m = trimesh.load(P + n + '.stl')
